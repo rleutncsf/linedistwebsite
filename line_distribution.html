@@ -564,7 +564,7 @@ body[data-theme="light"] .sv :is(.m-name, .time-display) { text-shadow: none; }
    5c. FRAME, TEXT AND VIDEO EDITOR
    ============================================================ */
 #monitor { grid-area: main; position: relative; display: grid; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); }
-#frame { position: relative; display: grid; grid-template: "lyt" auto "stage" minmax(0, 1fr) "lyr" auto / minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); container: frame / size; }
+#frame { position: relative; display: grid; grid-template: "lyt" auto "stage" minmax(0, 1fr) "eq" auto "lyr" auto / minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; background: var(--bg); container: frame / size; }
 #titles-stage, #fade-cover { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 #fade-cover { background: #000; opacity: 0; z-index: 6; }
 .ttl { position: absolute; transform: translate(-50%, -50%); width: max-content; max-width: 92cqw; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); font-weight: 700; line-height: 1.15; text-shadow: 0 .04em .25em rgba(0, 0, 0, .45); }
@@ -666,6 +666,24 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 #stats-dialog .seg { margin-bottom: 14px; } #stats-dialog select { width: 100%; min-width: 0; }
 .st-table { display: grid; gap: 14px; } .st-name { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 4px; font-variant-numeric: tabular-nums; } .st-name span { color: var(--text2); }
 .st-bar { position: relative; height: 22px; background: var(--bg4); border-radius: 4px; overflow: hidden; margin-top: 3px; display: flex; } .st-bar i { display: block; height: 100%; flex: none; } .st-bar.sum { height: 14px; } .st-bar span { position: absolute; right: 6px; top: 3px; bottom: 3px; padding: 0 6px; border-radius: 3px; background: var(--bg2); font: 600 11px/16px var(--ui); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   5e. AMBIENT BACKGROUNDS AND EQUALIZERS
+   ============================================================ */
+#bg-viz, #eq-host-behind { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 0; }
+#app.bg-on #bg-viz { display: block; }
+#app.has-bg :is(#stage, #lyrics-stage) { background: transparent; } #app.has-bg #lyrics-stage { position: relative; z-index: 1; } #app.has-bg #stage { z-index: 1; }
+/* A soft patch keeps lyrics readable over anything moving behind them */
+#app.has-bg #lyrics-stage:has(.ly-line)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 50% 62% at 50% 52%, color-mix(in srgb, var(--bg) 84%, transparent) 35%, transparent); }
+#eq-viz { display: block; width: 100%; height: 100%; }
+#app.eq-behind #eq-host-behind { display: block; top: 45%; height: 55%; } #app.eq-behind.eq-round #eq-host-behind { top: 0; height: 100%; }
+#eq-host-strip { grid-area: eq; display: none; height: 17cqh; min-width: 0; padding: 0 clamp(14px, 2.4cqw, 44px); position: relative; z-index: 1; } #app.eq-strip #eq-host-strip { display: block; }
+#eq-host-panel { display: none; min-width: 0; min-height: 0; flex: 1 1 0; padding: 20px; position: relative; } #app.eq-panel #eq-host-panel { display: block; }
+#eq-host-panel #eq-viz { position: absolute; inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); }
+#app.has-video.eq-panel #eq-host-panel { flex: 0 0 34%; } body:is(.vstyle-dim, .vstyle-none) #app.eq-panel #eq-host-panel { flex: 1 1 0; z-index: 1; }
+#viz-dialog .viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.viz-opt { padding: 0; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); color: var(--text); cursor: pointer; text-align: left; font: 600 13px/1 var(--ui); } .viz-opt:hover { border-color: var(--border2); } .viz-opt[aria-pressed="true"] { border-color: var(--accent); }
+.viz-opt canvas { display: block; width: 100%; aspect-ratio: 16 / 9; } .viz-opt span { display: block; padding: 9px 10px; border-top: 1px solid var(--border); }
 
 /* ============================================================
    7. DIALOGS, TOASTS, STUDIO
@@ -845,15 +863,18 @@ kbd { font-family: var(--mono); }
     </header>
 
     <div id="monitor"><div id="frame">
+    <canvas id="bg-viz"></canvas><div id="eq-host-behind"></div>
     <div id="stage">
         <div class="main-content-area"><div id="viewport-container"><div id="viewport" class="sv"></div></div></div>
         <div id="col-divider" title="Drag to resize, double-click to reset"></div>
         <div id="right-panel">
             <div id="inline-video-wrap"><video id="bg-video" playsinline></video></div>
+            <div id="eq-host-panel"></div>
             <div id="chart-container-wrap"><canvas id="distributionChart"></canvas></div>
         </div>
     </div>
 
+    <div id="eq-host-strip"><canvas id="eq-viz"></canvas></div>
     <div id="lyrics-stage"><div id="ly-now"></div><div id="ly-next"></div></div>
     <div id="titles-stage"></div><div id="fade-cover"></div>
     </div></div>
@@ -875,6 +896,16 @@ kbd { font-family: var(--mono); }
             <div class="field"><label for="sizeSlider">Line size <output id="size-out"></output></label><div class="inline"><input type="range" id="sizeSlider" min="20" max="160" oninput="updateLineSizes(this.value, true)"><button class="v-btn" id="size-auto-btn" onclick="resetLineSizeAuto()">Fit</button></div></div>
             <label class="field"><span>Video position</span><select id="vid-style-select" onchange="setVideoStyle(this.value)">
                 <option value="right">Right</option><option value="left">Left</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="dim">Dimmed background</option><option value="none">Hidden, audio only</option></select></label>
+        </section>
+        <section>
+            <h2>Background and equalizer</h2>
+            <button class="btn" id="viz-bg-btn" onclick="openViz('bg')"></button>
+            <label class="field" id="viz-bg-row"><span>Background strength</span><input type="range" id="viz-bg-level" min="10" max="100" step="5" oninput="setViz('bgLevel', +this.value)"></label>
+            <button class="btn" id="viz-eq-btn" onclick="openViz('eq')"></button>
+            <label class="field viz-eq-row"><span>Equalizer position</span><select id="viz-place" onchange="setViz('eqPlace', this.value)"><option value="strip">Strip under the bars</option><option value="behind">Behind the bars</option><option value="panel">Beside the bars</option></select></label>
+            <label class="field viz-eq-row"><span>Equalizer strength</span><input type="range" id="viz-eq-level" min="10" max="100" step="5" oninput="setViz('eqLevel', +this.value)"></label>
+            <label class="field" id="viz-color-row"><span>Colours</span><select id="viz-color" onchange="setViz('vizColor', this.value)"><option value="sing">Whoever is singing</option><option value="all">All members</option><option value="one">One colour</option></select></label>
+            <label class="switch" id="viz-one-row">Colour<input type="color" id="viz-one" oninput="setViz('vizOne', this.value)"></label>
         </section>
         <section>
             <h2>Show</h2>
@@ -1012,6 +1043,8 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>Ctrl + scroll</kbd><span>Zoom the timeline</span></div>
         <p>Double-click an empty spot on a track to add text, a lyric or a line. Drag a line onto another member to give it to them. Press a member's key to arm them, then Play to record over what is there.</p>
         <p>Drag the Video or Audio track to line them up with each other. To move the whole song and everything on it, select all and drag.</p>
+        <h3>Backgrounds and equalizers</h3>
+        <p>Pick them in the settings panel. They follow the song and take the colours of whoever is singing. With audio only, put the equalizer beside the bars to fill the space a video would use.</p>
         <h3>Saving</h3>
         <p>Unsaved work is kept every few seconds and offered on the start screen if the tab closes. Saves remember the song and video when your browser has room for them.</p>
     </div>
@@ -1085,6 +1118,7 @@ All: everybody</pre>
 </dialog>
 
 <dialog id="confirm-dialog"><p id="confirm-msg"></p><div class="dlg-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="confirm-yes"></button></div></dialog>
+<dialog id="viz-dialog" class="side" aria-label="Background and equalizer"></dialog>
 <dialog id="style-dialog" class="side" aria-label="Bar style"></dialog>
 <dialog id="mc-modal" class="side" aria-label="Customise members"></dialog>
 <dialog id="lc-modal" class="side" aria-label="Positions and colour modes"></dialog>
@@ -1316,6 +1350,7 @@ function _loadMedia(el, input) {
 function setMedia(el, file) {
     if (hasSrc(el)) URL.revokeObjectURL(el.src);
     el.src = URL.createObjectURL(file); _files.set(el, file); el.playbackRate = _rate; video.muted = hasSrc(audio);      // a loaded audio track replaces the video's own sound
+    if (vizOn() || stOpen) loadWave();
     syncStage(); syncTransport();
 }
 function removeMedia(el) {
@@ -1323,7 +1358,7 @@ function removeMedia(el) {
     video.muted = hasSrc(audio); stSel.clear(); _editTick++; seekTo(now()); syncStage(); syncTransport(); toast(el === video ? 'Video removed' : 'Audio removed');
 }
 function handleVideo(input) { _loadMedia(video, input); }
-function handleAudio(input) { _loadMedia(audio, input); if (hasSrc(audio)) toast(hasSrc(video) ? "Audio loaded. It replaces the video's sound." : 'Audio loaded. Press Play when you are ready.'); }
+function handleAudio(input) { _loadMedia(audio, input); if (hasSrc(audio) && !hasSrc(video) && !vizOn()) toast('Audio loaded. Want something moving behind the bars?', 'Pick a background', () => openViz('bg')); else if (hasSrc(audio)) toast(hasSrc(video) ? "Audio loaded. It replaces the video's sound." : 'Audio loaded. Press Play when you are ready.'); }
 function setVolume(v) { video.volume = audio.volume = v; $('volume').value = v; setPref('volume', v); }
 function _unloadMedia() {
     [video, audio].forEach(el => { if (hasSrc(el)) { URL.revokeObjectURL(el.src); el.pause(); el.removeAttribute('src'); el.load(); } });
@@ -1727,14 +1762,14 @@ async function _peaks(b) {
     for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step, e = j + step; j < e; j += 4) { const v = Math.abs(ch[j]); if (v > m) m = v; } p[i] = m; if (i % 6000 === 5999) await new Promise(r => setTimeout(r)); }
     const top = Math.max(0.05, p.reduce((a, v) => Math.max(a, v), 0)); return p.map(v => v / top);
 }
-async function loadWave() {
-    const f = media() && songFile(); if (!f) { _wave = null; return; } if (_wave && _wave.f === f) return;
-    const w = _wave = { f, p: null, state: 'Reading audio' };
-    try {
-        const b = await decodeSong(f), step = Math.floor(b.sampleRate / 100), n = Math.floor(b.length / step), p = new Float32Array(n), ch = b.getChannelData(0);
-        for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step, e = j + step; j < e; j += 4) { const v = Math.abs(ch[j]); if (v > m) m = v; } p[i] = m; if (i % 6000 === 5999) await new Promise(r => setTimeout(r)); }
-        const top = Math.max(0.05, p.reduce((a, v) => Math.max(a, v), 0)); w.p = p.map(v => v / top); w.state = '';
-    } catch (e) { w.state = 'No waveform for this file'; }
+function loadWave() {
+    const f = media() && songFile(); if (!f) { _wave = null; return Promise.resolve(); }
+    if (!_wave || _wave.f !== f) _wave = { f, p: null, spec: null, state: 'Reading audio' }; const w = _wave;
+    if (w.busy || (w.p || w.dead) && (w.spec || w.dead || !vizOn())) return w.busy || Promise.resolve();
+    return w.busy = (async () => {
+        try { const b = await decodeSong(f); if (!w.p) w.p = await _peaks(b); w.state = ''; if (vizOn() && !w.spec && _wave === w) w.spec = await songBands(b); }
+        catch (e) { w.dead = true; w.state = 'No waveform for this file'; } finally { w.busy = null; }
+    })();
 }
 async function loadThumbs() {
     const f = hasSrc(video) && _files.get(video); if (!f) { _thumbs = null; return; } if (_thumbs && _thumbs.f === f) return;
@@ -2185,6 +2220,160 @@ function _lyClean(a, idMap) {
 }
 
 // ════════════════════════════════════════════════════════════
+// 7b. AMBIENT BACKGROUNDS AND EQUALIZERS
+// Every drawing depends only on the song time, the song's sound and who is singing, never on earlier frames.
+// That is why scrubbing, the preview and the exported video always show the same picture.
+// ════════════════════════════════════════════════════════════
+const BGS = { none: 'None', glow: 'Soft glow', aurora: 'Aurora', ocean: 'Lightstick ocean', beams: 'Stage lights', bokeh: 'Bokeh', stars: 'Starfield', waves: 'Waves', silk: 'Silk', ripples: 'Ripples', horizon: 'Horizon' };
+const EQS = { none: 'None', bars: 'Bars', caps: 'Peak bars', mirror: 'Mirror', led: 'LED', dots: 'Pulse dots', line: 'Line', ribbon: 'Ribbon', ring: 'Ring', halo: 'Halo' };
+const VIZ_DEF = { bg: 'none', bgLevel: 70, eq: 'none', eqPlace: 'strip', eqLevel: 100, vizColor: 'sing', vizOne: '#7c5cff' };
+Object.entries(VIZ_DEF).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+if (!Object.hasOwn(BGS, prefs.bg)) prefs.bg = 'none'; if (!Object.hasOwn(EQS, prefs.eq)) prefs.eq = 'none';
+const vizOn = () => prefs.bg !== 'none' || prefs.eq !== 'none';
+
+// ── The song as 64 frequency bands, 30 times a second ──
+const BANDS = 64, SPS = 30;
+async function songBands(buf) {
+    const N = 4096, sr = buf.sampleRate, a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a, frames = Math.ceil(buf.duration * SPS), raw = new Float32Array(frames * BANDS), re = new Float32Array(N), im = new Float32Array(N);
+    const win = Float32Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N)), cos = new Float32Array(N / 2), sin = new Float32Array(N / 2), rev = new Uint16Array(N); for (let i = 0; i < N / 2; i++) { cos[i] = Math.cos(2 * Math.PI * i / N); sin[i] = -Math.sin(2 * Math.PI * i / N); } for (let i = 0; i < N; i++) rev[i] = (rev[i >> 1] >> 1) | (i & 1 ? N / 2 : 0);
+    const edge = Array.from({ length: BANDS + 1 }, (_, i) => 40 * Math.pow(14000 / 40, i / BANDS) * N / sr); let top = -200;
+    for (let f = 0; f < frames; f++) {
+        const s0 = Math.round(f / SPS * sr) - N / 2; for (let i = 0; i < N; i++) { const s = s0 + i, v = s >= 0 && s < a.length ? (a[s] + b[s]) * 0.5 : 0; re[rev[i]] = v * win[i]; im[i] = 0; }
+        for (let len = 2; len <= N; len <<= 1) { const h = len >> 1, st = N / len; for (let i = 0; i < N; i += len) for (let j = 0, k = 0; j < h; j++, k += st) { const p = i + j, q = p + h, xr = re[q] * cos[k] - im[q] * sin[k], xi = re[q] * sin[k] + im[q] * cos[k]; re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi; } }
+        for (let k = 0; k < BANDS; k++) { const lo = Math.max(1, Math.floor(edge[k])), hi = Math.max(lo + 1, Math.ceil(edge[k + 1])); let m = 0; for (let j = lo; j < hi; j++) m = Math.max(m, re[j] * re[j] + im[j] * im[j]); const db = 10 * Math.log10(m + 1e-9) + k * 0.28; raw[f * BANDS + k] = db; if (db > top) top = db; }      // high notes are quieter in every song, so they get a lift
+        if (f % 120 === 119) await new Promise(r => setTimeout(r));
+    }
+    const out = new Uint8Array(frames * BANDS), bass = new Float32Array(frames), prev = new Float32Array(BANDS), floor = Math.max(-40, top - 50);
+    for (let f = 0; f < frames; f++) { let s = 0; for (let k = 0; k < BANDS; k++) { const v = Math.pow(Math.max(0, Math.min(1, (raw[f * BANDS + k] - floor) / (top - floor + 1e-6))), 1.5), d = prev[k] = Math.max(v, prev[k] - 0.055); out[f * BANDS + k] = d * 255; if (k < 14) s += d; } bass[f] = s / 14; }
+    return { data: out, bass, frames };
+}
+// Levels at a moment of the timeline, 0 to 1. Quiet when the song isn't playing there.
+function bandsAt(t, back = 0) {
+    const o = new Float32Array(BANDS), c = mediaClips().find(c => c.k === 'audio') || mediaClips()[0], S = _wave && _wave.spec; o.bass = 0; if (!c || !S) return o;
+    const tail = _rendering && t > rangeOut() ? Math.max(0, 1 - (t - rangeOut()) / 0.5) : 1, x = (Math.min(t, _rendering ? rangeOut() : t) - c.at) * SPS - back, i = Math.floor(x), f = x - i; if (i < 0 || i >= S.frames) return o;
+    const j = Math.min(S.frames - 1, i + 1); for (let k = 0; k < BANDS; k++) o[k] = (S.data[i * BANDS + k] * (1 - f) + S.data[j * BANDS + k] * f) / 255 * tail; o.bass = (S.bass[i] * (1 - f) + S.bass[j] * f) * tail; return o;
+}
+// Made-up music for the picker when no song is loaded
+function demoBands(t) { const o = new Float32Array(BANDS), beat = Math.pow(1 - (t * 1.9 % 1), 2); for (let k = 0; k < BANDS; k++) { const u = k / BANDS; o[k] = Math.max(0.04, Math.min(1, beat * Math.exp(-u * 5) + (0.3 + 0.3 * Math.sin(t * 3.1 + k * 0.7)) * (0.5 + 0.5 * Math.sin(t * 1.7 + k * 1.9)) * (1.1 - u * 0.6))); } o.bass = 0.25 + beat * 0.6; return o; }
+
+// ── Colour: whoever is singing tints everything, easing in and out ──
+const _rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), _css = ([r, g, b], a) => `rgba(${r | 0},${g | 0},${b | 0},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+function vizPalette(t) {
+    const light = document.body.dataset.theme === 'light', idle = light ? [120, 118, 128] : [128, 130, 158]; let seg;
+    if (prefs.vizColor === 'one') seg = [[_rgb(prefs.vizOne), 1]];
+    else if (prefs.vizColor === 'all') seg = singers().map(m => [_rgb(m.color), 1]);
+    else {
+        const w = {}; timelineClips.forEach(c => { const e = c.start + clipLen(c); if (t < c.start || t > e + 0.9) return; w[c.memberId] = Math.max(w[c.memberId] || 0, Math.min(1, (t - c.start) / 0.35) * (t > e ? 1 - (t - e) / 0.9 : 1)); });
+        seg = singers().filter(m => w[m.id] > 0).map(m => [_rgb(m.color), w[m.id]]); const sum = seg.reduce((a, s) => a + s[1], 0); if (sum < 1) seg.push([idle, 1 - sum]);
+    }
+    if (!seg.length) seg = [[idle, 1]]; const sum = seg.reduce((a, s) => a + s[1], 0), n = 24, p = [];
+    for (let i = 0; i < n; i++) { const u = i / (n - 1), a = Math.max(0, u - 0.16), b = Math.min(1, u + 0.16), o = [0, 0, 0]; let at = 0; seg.forEach(([c, w]) => { const e = at + w / sum, k = Math.max(0, Math.min(b, e) - Math.max(a, at)) / (b - a); for (let j = 0; j < 3; j++) o[j] += c[j] * k; at = e; }); p.push(o); }
+    const f = u => p[Math.max(0, Math.min(n - 1, Math.round(u * (n - 1))))]; f.light = light; return f;
+}
+
+// ── Backgrounds. Units are the picture's own, so they come out the same at any size. ──
+const _h = (i, s = 0) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }, _mod = (a, b) => ((a % b) + b) % b;
+function _blob(g, x, y, r, c, a) { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, _css(c, a)); q.addColorStop(0.5, _css(c, a * 0.42)); q.addColorStop(1, _css(c, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+// Blurry pictures are drawn small and stretched: smoother, and many times faster
+let _softCv = null;
+function _soft(g, w, h, draw) { const k = 240 / Math.max(w, h), W = Math.round(w * k), H = Math.round(h * k); _softCv = _softCv || document.createElement('canvas'); _softCv.width = W; _softCv.height = H; draw(_softCv.getContext('2d'), W, H); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(_softCv, 0, 0, W, H, 0, 0, w, h); }
+const DRAW_BG = {
+    glow(g, w, h, t, s, c) { _soft(g, w, h, (g, w, h) => { const m = Math.max(w, h); for (let i = 0; i < 6; i++) _blob(g, w * (0.5 + 0.46 * Math.sin(t * (0.11 + i * 0.023) + i * 2.1)), h * (0.5 + 0.46 * Math.cos(t * (0.09 + i * 0.019) + i * 1.3)), m * (0.3 + 0.1 * _h(i) + s.bass * 0.07), c(i / 5), 0.34 + s.bass * 0.2); }); },
+    aurora(g, w, h, t, s, c) {
+        _soft(g, w, h, (g, w, h) => { for (let l = 0; l < 3; l++) for (let x = 0; x < w; x++) {
+            const u = x / w, y = h * (0.46 + l * 0.13 + 0.11 * Math.sin(u * 5 + t * 0.22 + l * 1.7) + 0.05 * Math.sin(u * 13 - t * 0.35 + l)), len = h * (0.38 + 0.13 * Math.sin(u * 9 + t * 0.4 + l * 2)) * (1 + s.bass * 0.3), a = (0.24 + 0.09 * Math.sin(u * 21 + t * 0.8 + l * 3) + 0.05 * Math.sin(u * 47 - t * 1.1 + l)) * (0.8 + s.bass * 0.7);
+            const q = g.createLinearGradient(0, y - len, 0, y + h * 0.06), k = c(1 - Math.abs(_mod(u + l * 0.35, 1) * 2 - 1)); q.addColorStop(0, _css(k, 0)); q.addColorStop(0.75, _css(k, a)); q.addColorStop(1, _css(k, 0)); g.fillStyle = q; g.fillRect(x, y - len, 1, len + h * 0.06);
+        } });
+    },
+    // A crowd at the bottom of the picture, waving together
+    ocean(g, w, h, t, s, c) {
+        const m = Math.min(w, h); _blob(g, w / 2, h * 1.05, Math.max(w, h) * 0.6, c(0.5), 0.2 + s.bass * 0.2);
+        for (let r = 0; r < 8; r++) {
+            const d = r / 7, size = m * (0.012 + d * 0.026), gap = size * 3.5, n = Math.ceil(w / gap) + 2, y0 = h * (0.62 + d * 0.36);
+            for (let i = 0; i < n; i++) {
+                const id = r * 97 + i, x = (i - 0.5 + (r % 2) * 0.5 + (_h(id) - 0.5) * 0.5) * gap, a = Math.sin(t * 2.6 + x / w * 2.2 + _h(id, 1) * 0.7) * 0.42, y = y0 + (_h(id, 2) - 0.5) * size * 2, len = size * 2.3, tx = x + Math.sin(a) * len, ty = y - Math.cos(a) * len, k = c(_h(id, 3)), al = (0.3 + d * 0.5) * (0.75 + 0.25 * _h(id, 4)) + s.bass * 0.18;
+                g.strokeStyle = c.light ? `rgba(60,60,70,${0.1 + d * 0.16})` : `rgba(220,220,235,${0.05 + d * 0.13})`; g.lineWidth = size * 0.3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(tx, ty); g.stroke();
+                if (r > 3) _blob(g, tx, ty, size * (2.1 + s.bass * 0.9), k, al * 0.55); else { g.fillStyle = _css(k, al * 0.2); g.beginPath(); g.arc(tx, ty, size * 1.25, 0, 7); g.fill(); } g.fillStyle = _css(k.map(v => c.light ? v * 0.9 : v + (255 - v) * 0.45), al); g.beginPath(); g.arc(tx, ty, size * 0.62, 0, 7); g.fill();
+            }
+        }
+    },
+    beams(g, w, h, t, s, c) {
+        const n = 7, L = Math.hypot(w, h) * 1.1; for (let i = 0; i < n; i++) {
+            const top = i % 2 === 0, x = w * (0.06 + 0.88 * i / (n - 1)), y = top ? -h * 0.04 : h * 1.04, a = Math.sin(t * (0.32 + _h(i) * 0.25) + i * 1.9) * 0.55, wd = 0.07 + 0.03 * _h(i, 1), dir = top ? 1 : -1, k = c(i / (n - 1)), al = (top ? 0.42 : 0.2) * (0.55 + s.bass * 0.9);
+            const q = g.createRadialGradient(x, y, 0, x, y, L); q.addColorStop(0, _css(k, al)); q.addColorStop(0.45, _css(k, al * 0.35)); q.addColorStop(1, _css(k, 0)); g.fillStyle = q;
+            for (const f of [1, 0.45]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a - wd * f) * L, y + dir * Math.cos(a - wd * f) * L); g.lineTo(x + Math.sin(a + wd * f) * L, y + dir * Math.cos(a + wd * f) * L); g.fill(); }
+        }
+    },
+    bokeh(g, w, h, t, s, c) { const m = Math.min(w, h); for (let i = 0; i < 46; i++) { const r = m * (0.02 + 0.075 * _h(i) ** 1.6), sp = 0.012 + 0.03 * _h(i, 1), y = h + r - _mod(_h(i, 2) + t * sp, 1) * (h + 2 * r), x = w * _h(i, 3) + Math.sin(t * 0.3 + i) * m * 0.03, a = (0.1 + 0.2 * _h(i, 4)) * (0.65 + 0.35 * Math.sin(t * 0.9 + i * 2)) * (1 + s.bass * 0.6), k = c(_h(i, 5)); g.fillStyle = _css(k, a); g.beginPath(); g.arc(x, y, r * (1 + s.bass * 0.08), 0, 7); g.fill(); g.strokeStyle = _css(k, a * 0.9); g.lineWidth = m * 0.002; g.stroke(); } },
+    stars(g, w, h, t, s, c) { const m = Math.max(w, h); _blob(g, w / 2, h / 2, m * 0.45, c(0.5), 0.1 + s.bass * 0.16); for (let i = 0; i < 240; i++) { const z = 1 - _mod(_h(i) + t * 0.035, 1), a = _h(i, 1) * 6.283, d = (0.03 + _h(i, 2) * 0.5) * m * 0.32 / (z + 0.06), x = w / 2 + Math.cos(a) * d, y = h / 2 + Math.sin(a) * d, al = Math.min(1, (1 - z) * 2.2) * (0.45 + 0.55 * _h(i, 3)), r = m * 0.0011 * (0.6 + (1 - z) * 1.9); if (x < -9 || y < -9 || x > w + 9 || y > h + 9) continue; const k = c(_h(i, 4)), q = c.light ? k.map(v => v * 0.7) : k.map(v => v + (255 - v) * 0.6); g.strokeStyle = _css(q, al); g.lineWidth = r * 1.7; g.lineCap = 'round'; const tr = 1 - 0.012 * (1 + s.bass * 4) * (1 - z); g.beginPath(); g.moveTo(x, y); g.lineTo(w / 2 + (x - w / 2) * tr, h / 2 + (y - h / 2) * tr); g.stroke(); } },
+    waves(g, w, h, t, s, c) { for (let l = 0; l < 6; l++) { const y0 = h * (0.5 + l * 0.085), A = h * (0.035 + 0.012 * l) * (1 + s.bass * 1.1), k = c(l / 5), q = g.createLinearGradient(0, y0 - A * 2, 0, h); q.addColorStop(0, _css(k, 0.3)); q.addColorStop(1, _css(k, 0.03)); g.fillStyle = q; g.beginPath(); g.moveTo(0, h); for (let i = 0; i <= 60; i++) { const u = i / 60; g.lineTo(u * w, y0 + A * Math.sin(u * (4 + l * 0.7) + t * (0.35 + l * 0.07) + l * 1.4) + A * 0.5 * Math.sin(u * 11 - t * 0.5 + l)); } g.lineTo(w, h); g.fill(); } },
+    silk(g, w, h, t, s, c) { const m = Math.min(w, h); g.lineWidth = m * 0.0022; for (let l = 0; l < 44; l++) { const v = l / 43; g.strokeStyle = _css(c(v), 0.16 + 0.32 * Math.sin(v * Math.PI)); g.beginPath(); for (let i = 0; i <= 70; i++) { const u = i / 70, y = h * 0.5 + h * (v - 0.5) * (0.28 + 0.62 * Math.abs(Math.sin(u * 2.6 + t * 0.17))) + h * 0.17 * (1 + s.bass * 0.5) * Math.sin(u * 4.2 + t * 0.3 + v * 1.6) + h * 0.05 * Math.sin(u * 9 - t * 0.45 + v * 4); i ? g.lineTo(u * w, y) : g.moveTo(u * w, y); } g.stroke(); } },
+    ripples(g, w, h, t, s, c) { const L = Math.hypot(w, h) * 0.62, every = 1.1, life = 8; _blob(g, w / 2, h / 2, L * (0.32 + s.bass * 0.14), c(0.5), 0.3 + s.bass * 0.3); for (let b = Math.floor((t - life) / every); b <= t / every; b++) { const age = (t - b * every) / life; if (age < 0 || age > 1) continue; const a = Math.sin(Math.PI * Math.min(1, age * 1.15)) * 0.5, k = c(_h(b + 1000)); g.strokeStyle = _css(k, a * 0.25); g.lineWidth = L * 0.05 * (1 - age * 0.5); g.beginPath(); g.arc(w / 2, h / 2, age * L, 0, 7); g.stroke(); g.strokeStyle = _css(k, a); g.lineWidth = L * 0.004; g.stroke(); } },
+    horizon(g, w, h, t, s, c) {
+        const y0 = h * 0.58, r = Math.min(w, h) * (0.25 + s.bass * 0.015), k = c(0.5), q = g.createLinearGradient(0, y0 - r, 0, y0); _blob(g, w / 2, y0, r * 2.6, k, 0.25 + s.bass * 0.25); q.addColorStop(0, _css(c(0.1), 0.85)); q.addColorStop(1, _css(c(0.9), 0.55)); g.fillStyle = q;
+        g.save(); g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9, b = a + (1 / 9) * (1 - a * 0.55); g.rect(w / 2 - r, y0 - r + a * r, r * 2, (b - a) * r); } g.clip(); g.beginPath(); g.arc(w / 2, y0, r, Math.PI, 0); g.fill(); g.restore();
+        g.lineWidth = Math.min(w, h) * 0.0022; for (let i = -16; i <= 16; i++) { g.strokeStyle = _css(c((i + 16) / 32), 0.4); g.beginPath(); g.moveTo(w / 2 + i * w * 0.03, y0); g.lineTo(w / 2 + i * w * 0.24, h); g.stroke(); }
+        for (let i = 0; i < 14; i++) { const z = _mod(i / 14 + t * 0.05, 1), y = y0 + (h - y0) * z ** 2.4; g.strokeStyle = _css(k, 0.08 + 0.5 * z); g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    }
+};
+
+// ── Equalizers ──
+const _lv = (s, u) => { const x = Math.max(0, Math.min(1, u)) * (BANDS - 1), i = Math.floor(x), f = x - i; return s[i] * (1 - f) + s[Math.min(BANDS - 1, i + 1)] * f; };
+const _count = (w, h, k) => Math.max(12, Math.min(BANDS, Math.round(w / (Math.max(h, w * 0.12) * k))));
+function _curve(g, pts, close) { const n = pts.length; g.beginPath(); if (close) { const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g.moveTo(...m(pts[n - 1], pts[0])); for (let i = 0; i < n; i++) g.quadraticCurveTo(...pts[i], ...m(pts[i], pts[(i + 1) % n])); g.closePath(); return; } g.moveTo(...pts[0]); for (let i = 1; i < n - 1; i++) g.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); g.lineTo(...pts[n - 1]); }
+const _across = (g, w, c, a) => { const q = g.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 8; i++) q.addColorStop(i / 8, _css(c(i / 8), a)); return q; };
+const DRAW_EQ = {
+    bars(g, w, h, t, s, c) { const n = _count(w, h, 0.12), st = w / n, b = st * 0.66; for (let i = 0; i < n; i++) { const v = Math.max(0.02, _lv(s, i / (n - 1))), H = v * h * 0.96; g.fillStyle = _css(c(i / (n - 1)), 0.95); g.beginPath(); g.roundRect(i * st + (st - b) / 2, h - H, b, H, [b * 0.3, b * 0.3, 0, 0]); g.fill(); } },
+    caps(g, w, h, t, s, c, at) { const n = _count(w, h, 0.12), st = w / n, b = st * 0.7, past = Array.from({ length: 12 }, (_, j) => at(j * 3)), cap = Math.max(1.5, h * 0.022); for (let i = 0; i < n; i++) { const u = i / (n - 1), v = Math.max(0.01, _lv(s, u)) * 0.92, p = Math.max(v, ...past.map((q, j) => _lv(q, u) * 0.92 - (j * j) * 0.004)), k = c(u), x = i * st + (st - b) / 2, q = g.createLinearGradient(0, h, 0, h - h * 0.95); q.addColorStop(0, _css(k, 0.25)); q.addColorStop(1, _css(k, 1)); g.fillStyle = q; g.fillRect(x, h - v * h, b, v * h); g.fillStyle = _css(k.map(z => c.light ? z * 0.7 : z + (255 - z) * 0.5), 1); g.fillRect(x, h - p * h - cap * 2, b, cap); } },
+    mirror(g, w, h, t, s, c) { const n = _count(w, h, 0.1) * 2, st = w / n, b = st * 0.6; for (let i = 0; i < n; i++) { const u = Math.abs((i + 0.5) / n * 2 - 1), H = Math.max(b, _lv(s, u) * h * 0.96); g.fillStyle = _css(c(i / (n - 1)), 0.95); g.beginPath(); g.roundRect(i * st + (st - b) / 2, (h - H) / 2, b, H, b / 2); g.fill(); } },
+    led(g, w, h, t, s, c) { const n = _count(w, h, 0.16), rows = 14, st = w / n, b = st * 0.8, sh = h / rows; for (let i = 0; i < n; i++) { const v = _lv(s, i / (n - 1)) * rows, k = c(i / (n - 1)); for (let r = 0; r < rows; r++) { g.fillStyle = _css(k, r < v ? 0.6 + 0.4 * r / rows : 0.09); g.fillRect(i * st + (st - b) / 2, h - (r + 1) * sh + sh * 0.14, b, sh * 0.72); } } },
+    dots(g, w, h, t, s, c) { const n = _count(w, h, 0.22), st = w / n, m = Math.min(st, h); for (let i = 0; i < n; i++) { const v = _lv(s, i / (n - 1)), r = m * (0.09 + 0.38 * v), x = (i + 0.5) * st, y = h / 2 - v * (h / 2 - m * 0.47) * Math.sin(t * 2 + i * 0.5), k = c(i / (n - 1)); g.fillStyle = _css(k, 0.22); g.beginPath(); g.arc(x, y, r * 1.25, 0, 7); g.fill(); g.fillStyle = _css(k, 0.95); g.beginPath(); g.arc(x, y, r * 0.8, 0, 7); g.fill(); } },
+    line(g, w, h, t, s, c) { const n = 48, pts = Array.from({ length: n + 1 }, (_, i) => { const u = i / n, e = Math.sin(Math.PI * u) ** 0.6; return [u * w, h / 2 + (i % 2 ? 1 : -1) * _lv(s, Math.abs(u * 2 - 1)) * h * 0.46 * e]; }); g.lineJoin = g.lineCap = 'round'; const m = Math.min(w * 0.3, h); [[0.09, 0.12], [0.045, 0.25], [0.016, 1]].forEach(([lw, a]) => { g.strokeStyle = _across(g, w, c, a); g.lineWidth = Math.max(1, m * lw); _curve(g, pts); g.stroke(); }); },
+    ribbon(g, w, h, t, s, c) { for (let l = 0; l < 3; l++) { const n = 30, up = [], dn = []; for (let i = 0; i <= n; i++) { const u = i / n, e = Math.sin(Math.PI * u) ** 0.7, v = (0.03 + _lv(s, _mod(Math.abs(u * 2 - 1) * 0.9 + l * 0.07, 1))) * e, y = h / 2 + h * 0.06 * Math.sin(u * 6 + t * (0.7 + l * 0.3) + l * 2); up.push([u * w, y - v * h * (0.44 - l * 0.1)]); dn.unshift([u * w, y + v * h * (0.44 - l * 0.1)]); } g.fillStyle = _across(g, w, c, 0.3 + l * 0.2); _curve(g, up); dn.forEach(p => g.lineTo(...p)); g.closePath(); g.fill(); } },
+    ring(g, w, h, t, s, c) { const m = Math.min(w, h), R = m * (0.27 + s.bass * 0.012), n = 96, cx = w / 2, cy = h / 2; g.lineCap = 'round'; g.lineWidth = m * 0.0105; for (let i = 0; i < n; i++) { const u = i / n, v = _lv(s, Math.abs(u * 2 - 1) * 0.92), a = u * 6.2832 + Math.PI / 2, L = m * (0.008 + 0.2 * v); g.strokeStyle = _css(c(Math.abs(u * 2 - 1)), 0.95); g.beginPath(); g.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a) * (R + L), cy + Math.sin(a) * (R + L)); g.stroke(); } g.strokeStyle = _css(c(0.5), 0.35); g.lineWidth = m * 0.004; g.beginPath(); g.arc(cx, cy, R - m * 0.022, 0, 7); g.stroke(); },
+    halo(g, w, h, t, s, c) { const m = Math.min(w, h), cx = w / 2, cy = h / 2; _blob(g, cx, cy, m * 0.5, c(0.5), 0.2 + s.bass * 0.3); for (let l = 2; l >= 0; l--) { const n = 48, pts = []; for (let i = 0; i < n; i++) { const u = i / n, v = _lv(s, Math.abs(u * 2 - 1) * 0.9), a = u * 6.2832 + t * (0.1 + l * 0.05) * (l % 2 ? -1 : 1) + l, r = m * (0.25 + l * 0.02 + v * (0.1 + l * 0.05)); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } const q = g.createLinearGradient(cx - m / 2, cy - m / 2, cx + m / 2, cy + m / 2); q.addColorStop(0, _css(c(0), 0.85)); q.addColorStop(1, _css(c(1), 0.85)); _curve(g, pts, true); if (l) { g.strokeStyle = q; g.lineWidth = m * 0.006 / l; g.stroke(); } else { g.strokeStyle = q; g.lineWidth = m * 0.016; g.stroke(); } } }
+};
+function paintBg(g, w, h, t, id = prefs.bg, s = bandsAt(t), level = prefs.bgLevel / 100) { if (!DRAW_BG[id]) return; g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.globalAlpha *= level; DRAW_BG[id](g, w, h, t, s, vizPalette(t)); g.restore(); }
+function paintEq(g, w, h, t, id = prefs.eq, at, level = prefs.eqLevel / 100 * (prefs.eqPlace === 'behind' ? 0.5 : 1)) {
+    if (!DRAW_EQ[id]) return; at = at || (b => bandsAt(t, b)); g.save(); g.globalAlpha *= level; DRAW_EQ[id](g, w, h, t, at(0), vizPalette(t), at); g.restore();
+}
+
+// ── On stage ──
+let _vizT = 0; const _still = matchMedia('(prefers-reduced-motion: reduce)');
+function _fit(cv, max) { const w = cv.clientWidth, h = cv.clientHeight, k = Math.min((devicePixelRatio || 1) * _frameScale, max / Math.max(1, w, h)); if (!w || !h) return null; const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const g = cv.getContext('2d'); g.setTransform(W / w, 0, 0, H / h, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h]; }
+function drawViz(t) {
+    _vizT = t; if (_rendering || !vizOn()) return; let f;
+    if (prefs.bg !== 'none' && (f = _fit($('bg-viz'), 1600))) paintBg(...f, _still.matches && !stOpen ? 0 : t);
+    if (prefs.eq !== 'none' && (f = _fit($('eq-viz'), 1920))) paintEq(...f, t);
+}
+function composeViz(g, k, rect, part) {        // for export: drawn again at full size instead of enlarging the preview
+    const cv = $(part === 'bg' ? 'bg-viz' : 'eq-viz'); if (prefs[part] === 'none' || !cv.getClientRects().length) return; const [x, y, w, h] = rect(cv);
+    g.save(); g.translate(x, y); g.scale(k, k); (part === 'bg' ? paintBg : paintEq)(g, w / k, h / k, _vizT); g.restore();
+}
+function setViz(k, v) {
+    if (k) setPref(k, v); const app = $('app'), eq = prefs.eq !== 'none', place = prefs.eqPlace;
+    app.classList.toggle('has-bg', prefs.bg !== 'none' || (eq && place === 'behind')); app.classList.toggle('bg-on', prefs.bg !== 'none'); app.classList.toggle('eq-round', prefs.eq === 'ring' || prefs.eq === 'halo');
+    ['strip', 'behind', 'panel'].forEach(p => app.classList.toggle('eq-' + p, eq && place === p)); const host = $('eq-host-' + place) || $('eq-host-strip'), cv = $('eq-viz'); if (cv.parentElement !== host) host.append(cv);
+    $('viz-bg-btn').textContent = 'Background: ' + BGS[prefs.bg]; $('viz-eq-btn').textContent = 'Equalizer: ' + EQS[prefs.eq];
+    $('viz-place').value = place; $('viz-color').value = prefs.vizColor; $('viz-one').value = prefs.vizOne; $('viz-bg-level').value = prefs.bgLevel; $('viz-eq-level').value = prefs.eqLevel;
+    $('viz-one-row').classList.toggle('hidden', prefs.vizColor !== 'one' || !vizOn()); $('viz-color-row').classList.toggle('hidden', !vizOn()); $('viz-bg-row').classList.toggle('hidden', prefs.bg === 'none'); $$('.viz-eq-row').forEach(e => e.classList.toggle('hidden', !eq));
+    $$('.viz-opt').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.k] === b.dataset.v));
+    if (vizOn()) loadWave(); syncStage(); _propSig = '';
+}
+// The picker shows every design moving, to the loaded song or to a made-up beat
+let _pickRaf = 0;
+function openViz(k) {
+    const list = k === 'bg' ? BGS : EQS, d = $('viz-dialog'); if (vizOn() || media()) loadWave();
+    d.innerHTML = dlgShell(k === 'bg' ? 'Background' : 'Equalizer', `<div class="viz-grid">${Object.entries(list).map(([v, n]) => `<button class="viz-opt" data-k="${k}" data-v="${v}" aria-pressed="${prefs[k] === v}" onclick="setViz('${k}', '${v}')"><canvas width="320" height="180"></canvas><span>${n}</span></button>`).join('')}</div>`); openDialog('viz-dialog');
+    const t0 = performance.now(), base = now(); cancelAnimationFrame(_pickRaf);
+    const tick = () => {
+        if (!d.open) return; _pickRaf = requestAnimationFrame(tick); const el = _still.matches ? 1 : (performance.now() - t0) / 1000, S = _wave && _wave.spec, real = S && isPlaying;
+        $$('.viz-opt', d).forEach(b => { const cv = b.firstChild, r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || b.dataset.v === 'none') return; const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 320, 180); const t = real ? now() : base + el, at = x => real ? bandsAt(t, x) : demoBands(t - x / SPS); if (k === 'bg') paintBg(g, 320, 180, t, b.dataset.v, at(0), 1); else { const round = b.dataset.v === 'ring' || b.dataset.v === 'halo'; g.translate(16, round ? 8 : 40); paintEq(g, 288, round ? 164 : 100, t, b.dataset.v, at, 1); } });
+    }; tick();
+    const on = d.querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus(); }
+}
+
+// ════════════════════════════════════════════════════════════
 // 7. APPEARANCE + STAGE LAYOUT
 // ════════════════════════════════════════════════════════════
 const THEMES = { dark: ['Dark', '#0f0f13', '#f3f1ec'], light: ['Light', '#f4f3ef', '#17171b'], midnight: ['Midnight', '#070c1c', '#63d8ff'], rose: ['Rose', '#17060f', '#ff7ab8'], amber: ['Amber', '#130c02', '#ffb52e'], forest: ['Forest', '#06120a', '#6fe08a'], slate: ['Slate', '#0d0d17', '#b09aff'], cherry: ['Cherry', '#150405', '#ff6464'] };
@@ -2225,7 +2414,7 @@ let _split = null;
 function syncStage() {
     const app = $('app'), v = hasSrc(video);
     app.classList.toggle('has-video', v); app.classList.toggle('show-chart', sdvVisible);
-    app.classList.toggle('panel-on', sdvVisible || (v && videoStyle !== 'dim' && videoStyle !== 'none'));
+    app.classList.toggle('panel-on', sdvVisible || app.classList.contains('eq-panel') || (v && videoStyle !== 'dim' && videoStyle !== 'none'));
     $('vid-btn').setAttribute('aria-pressed', v); $('aud-btn').setAttribute('aria-pressed', hasSrc(audio));
     $('stage').style.setProperty('--split', (_split || (colCount() > 1 ? 60 : 50)) + '%');
     relayout();
@@ -2811,11 +3000,12 @@ async function makePainter(W, H) {
             lg.clearRect(0, 0, W, H); lg.drawImage(im, 0, 0, W, H);
         },
         compose(g, footage) {
-            g.fillStyle = getComputedStyle($('stage')).backgroundColor; g.fillRect(0, 0, W, H);
+            g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); composeViz(g, k, rect, 'bg'); if (prefs.eqPlace === 'behind') composeViz(g, k, rect, 'eq');
             if (footage && footage.w && !footage.off && video.getClientRects().length) {
                 const [x, y, w, h] = rect(video), cover = getComputedStyle(video).objectFit === 'cover', s = (cover ? Math.max : Math.min)(w / footage.w, h / footage.h), dw = footage.w * s, dh = footage.h * s;
                 g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); footage.draw(g, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore();
             }
+            if (prefs.eqPlace !== 'behind') composeViz(g, k, rect, 'eq');
             const c = $('distributionChart'); if (sdvVisible && c.width && c.getClientRects().length) g.drawImage(c, ...rect(c));
             g.drawImage(layer, 0, 0);
         },
@@ -2866,7 +3056,7 @@ async function startExport() {
         const MB = await loadMB(); check();
         const mp4 = EX.format === 'mp4', size = { width: W, height: H, bitrate: exBitrate() };
         const vc = await MB.getFirstEncodableVideoCodec(mp4 ? ['avc', 'hevc', 'vp9', 'av1'] : ['vp9', 'av1', 'vp8'], size); if (!vc) throw new Error(`This browser can't make ${W} × ${H} video. Try a lower resolution.`);
-        const sound = await renderSound(MB); check();
+        const sound = await renderSound(MB); check(); if (vizOn()) { say('Listening to the song'); await loadWave(); check(); }
         const ac = sound && await MB.getFirstEncodableAudioCodec(mp4 ? ['aac', 'opus', 'mp3'] : ['opus', 'vorbis'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 });
         if (sound && !ac) throw new Error("This browser can't encode sound.");
         beginRender();
@@ -3019,13 +3209,14 @@ function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.str
 function saveLook() {
     askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
         const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? $('max-input').value : null, lc: structuredClone(LC) };
-        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort'].forEach(k => l[k] = prefs[k]);
+        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
         _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
     });
 }
 function useLook(i) {
     const l = _looks[i]; LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
     selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke'].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
+    Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
     setPref('columns', l.columns); cardsColumns = l.cards || 0;
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
     $('max-chk').checked = l.max != null; if (l.max != null) $('max-input').value = l.max; setMax();
@@ -3366,7 +3557,7 @@ function loop() {
 }
 // Draws the stage for the current time. dt only drives the easing. The exporter calls this too, with its own clock.
 function renderTick(dt, clock) {
-    updateLyrics(now()); updateOverlays(clock ?? now());
+    updateLyrics(now()); updateOverlays(clock ?? now()); drawViz(clock ?? now());
     const t = now(), sum = {}, singing = {}, adlib = {}, passing = new Set();
     for (const c of timelineClips) {
         if (t < c.start) continue;
@@ -3565,7 +3756,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); setViz(); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>

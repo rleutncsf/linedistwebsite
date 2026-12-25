@@ -40,6 +40,8 @@ All: everybody
 **Look**
 - 28 bar styles, 8 colour themes and a choice of fonts.
 - Colours, gradients and photos for each member.
+- 10 moving backgrounds, such as a lightstick ocean, aurora and stage lights.
+- 9 equalizers that follow the song, under, behind or beside the bars. Both take the colours of whoever is singing, so audio-only videos don't look empty.
 - Optional percentages, share chart and member positions.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
