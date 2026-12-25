@@ -1,0 +1,107 @@
+# Line Distribution
+
+A web app for making K-pop line distribution videos. Tap along to a song to record who sings when, add lyrics, then edit and export the result as a video.
+
+![The video editor, with a preview of the finished picture above a timeline of text, lyrics, video, audio and member tracks](docs/editor.png)
+
+Everything is in one file, `line_distribution.html`. There is nothing to install, and your songs, videos and photos stay on your computer.
+
+## Get started
+
+1. Download [`line_distribution.html`](line_distribution.html) and open it in Chrome or Edge on a computer.
+2. Add your members: name, colour, photo and a key for each one. Press **Start**.
+3. Load a song with **Video** or **Audio** at the top.
+4. Press Play. Press a member's key when they start singing, and again when they stop.
+5. Open **Edit video** to fix the timing and add text.
+6. Press **Export** to make the video file.
+
+## What it does
+
+**Recording**
+- Record with keys, by clicking a member's row, or with on-screen tap pads.
+- Save a group's names, colours, photos and keys once, then start from it every time.
+- Mark ad-libs separately, and mute members you don't want to record.
+
+**Lyrics**
+- Paste lyrics, or open an LRC, SRT or VTT file.
+- Give each line to one member or several.
+- Set times by pressing Enter as each line starts, or type them in.
+- Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
+- Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
+
+To assign members while pasting, write their names in front:
+
+```
+Ari, Bora: we sing this together
+[0:12.50] Chae: this one is timed
+All: everybody
+```
+
+**Look**
+- 28 bar styles, 8 colour themes and a choice of fonts.
+- Colours, gradients and photos for each member.
+- Optional percentages, share chart and member positions.
+- Save a bar style, theme, font and layout together as a look, and apply it in one click.
+
+**Video editor**
+- Tracks for text, images, lyrics, video, audio and each member.
+- Intro and ending cards. The ending card shows the final ranking.
+- Album covers, logos and watermarks, for part of the video or all of it.
+- Line up a music video with a separate audio track, by hand or automatically from their sound.
+- Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
+- Drag a line onto another member to give it to them.
+- Shapes: 16:9, 9:16, 1:1 and 4:5.
+- Start and end points, fades, and a hold on the final result.
+
+**Export**
+- MP4 or WebM, from 720p to 4K, at 24, 30 or 60 frames per second.
+- Each frame is drawn one at a time, so a slow computer takes longer but doesn't drop frames.
+- Keep the tab open and in front until it finishes.
+- Save the final ranking, or any moment, as a PNG picture.
+
+**Comparing**
+- Put two saved distributions side by side.
+- Add up several songs for album totals. Members are matched by name.
+
+## Saving your work
+
+**Save / open** keeps distributions in your browser. They include the members, lines, lyrics and edits. The song and video are kept too when the browser has room; if not, the app asks you to load them again.
+
+Unsaved work is also kept every few seconds. If the tab closes or crashes, the start screen offers it back.
+
+Clearing your browser data deletes your saves, and another browser or a moved copy of the file may not show them. Use the export buttons in **Save / open** to keep a backup file, and **Import** to load it again. Backup files don't contain the song or video.
+
+## Shortcuts
+
+Press **?** in the app for the full list.
+
+| Key | While recording | In the video editor |
+| --- | --- | --- |
+| Member's key | Start or stop their line | Arm them; they record when you press Play |
+| Space | Return to the start, or play from there | Play or pause |
+| `[` `]` `\` | Play, pause, stop | Play, pause, stop |
+| ← → | Skip 5 seconds | One frame, or one second with Shift |
+| ↑ ↓ | | Previous or next cut |
+| Delete | Remove the last recorded clip | Remove the selection |
+| `/` | | Split at the playhead |
+| Ctrl Z | Undo | Undo; Ctrl Shift Z to redo |
+| Ctrl C, V, D | | Copy, paste, duplicate |
+| H | Hide the controls | |
+| `` ` `` | Open the video editor | Back to recording |
+
+On a Mac, use Cmd in place of Ctrl.
+
+## Good to know
+
+- **Browsers:** developed and tested in Chromium. Safari and Firefox haven't been tested.
+- **Internet:** recording and editing work offline. Exporting, the share chart and the web fonts need a connection to load.
+- **MP4 sound:** if your browser can't make AAC sound, the file uses Opus, which some players won't open. The export window tells you when that happens.
+- **If a file won't load:** try an MP4 (H.264) video or an MP3.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with no build step. These load from the web when needed:
+
+- [Chart.js](https://www.chartjs.org/) for the share chart
+- [Mediabunny](https://mediabunny.dev/) for reading and writing video files
+- [Google Fonts](https://fonts.google.com/)

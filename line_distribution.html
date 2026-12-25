@@ -635,6 +635,39 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 }
 
 /* ============================================================
+   5d. CARDS, IMAGES, KARAOKE, GROUPS, STATS
+   ============================================================ */
+.card { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); font-weight: 700; padding: 7cqmin; line-height: 1.1; }
+#titles-stage > div:not([class]) { position: absolute; inset: 0; }
+.card h3 { font-size: 11cqmin; line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; } .card header p { font-size: 4.2cqmin; font-weight: 600; color: var(--text3); margin-top: .5em; }
+.card.intro { justify-content: center; gap: 6cqmin; } .card.intro footer { position: absolute; inset: auto 0 0; display: flex; height: 2.4cqmin; } .card.intro footer i { flex: 1; }
+.cd-line { display: flex; flex-wrap: wrap; gap: 1.6cqmin; font-size: 3.6cqmin; } .cd-line > span { background: var(--c); color: var(--ink); padding: .35em .7em; border-radius: .25em; text-transform: uppercase; }
+.cd-line.photos { gap: 3cqmin; } .cd-line.photos > span { background: none; color: var(--text); padding: 0; display: grid; justify-items: center; gap: .6em; font-size: 2.8cqmin; } .cd-line.photos .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; box-shadow: 0 0 0 .5cqmin var(--c); }
+.cd-pic { border-radius: 50%; background: color-mix(in srgb, var(--c) 30%, var(--bg4)) center 15%/cover no-repeat; display: grid; place-items: center; }
+.card.end { --rh: calc(min(12cqh, 66cqh / var(--n))); gap: 4cqmin; } .card.end h3 { font-size: 7.5cqmin; } .card.end header p { font-size: 3.4cqmin; }
+.card.end ol { list-style: none; margin: auto 0; padding: 0; display: grid; }
+.card.end li { height: var(--rh); display: grid; grid-template-columns: 1.4em auto minmax(0, 24cqw) minmax(0, 1fr) auto 3.6em; align-items: center; gap: .6em; font-size: min(calc(var(--rh) * .42), 5cqmin); font-variant-numeric: tabular-nums; }
+.card.end li b { text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card.end li:not(:has(.cd-pic)) { grid-template-columns: 1.4em minmax(0, 24cqw) minmax(0, 1fr) auto 3.6em; }
+.card.end em { font-style: normal; color: var(--text3); } .card.end small { font-size: .8em; color: var(--text3); text-align: right; } .card.end .cd-pic { width: calc(var(--rh) * .76); height: calc(var(--rh) * .76); font-size: .9em; }
+.cd-bar { height: calc(var(--rh) * .2); background: color-mix(in srgb, var(--text) 9%, transparent); border-radius: .2em; overflow: hidden; } .cd-bar i { display: block; height: 100%; width: calc(var(--f) * 100%); background: var(--c); border-radius: inherit; }
+@container frame (max-aspect-ratio: 1/1) {
+    .card.end li { grid-template-columns: 1.2em auto minmax(0, 1fr) auto 3.2em; grid-template-rows: 1fr auto; row-gap: calc(var(--rh) * .08); padding: calc(var(--rh) * .12) 0; } .card.end li:not(:has(.cd-pic)) { grid-template-columns: 1.2em minmax(0, 1fr) auto 3.2em; }
+    .card.end li > * { grid-row: 1; } .card.end li > :is(em, .cd-pic) { grid-row: 1 / 3; } .card.end li > .cd-bar { grid-row: 2; grid-column: 3 / -1; height: calc(var(--rh) * .16); } .card.end li:not(:has(.cd-pic)) > .cd-bar { grid-column: 2 / -1; }
+}
+.ttl-img { z-index: 0; max-width: none; } .ttl:not(.ttl-img) { z-index: 1; } .ttl-img.round { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.kw { color: transparent !important; background: linear-gradient(90deg, var(--wc, var(--text)) calc(var(--k, 0) * 1%), color-mix(in srgb, var(--text) 38%, var(--bg)) calc(var(--k, 0) * 1%)); background-clip: text; -webkit-background-clip: text; }
+
+#drafts { margin-bottom: 28px; padding: 14px 16px; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg2); } #drafts.hidden { display: none; } #drafts h2 { font-size: 15px; margin-bottom: 6px; }
+.draft { display: flex; align-items: center; gap: 8px; padding: 6px 0; } .draft span { flex: 1; min-width: 0; } .draft b, .draft small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .draft small { color: var(--text3); font-size: 12px; }
+#look-list { display: flex; flex-wrap: wrap; gap: 6px; } #look-list:empty { display: none; }
+.look { display: flex; border: 1px solid var(--border2); border-radius: 6px; overflow: hidden; } .look button { min-height: 30px; border: 0; background: transparent; color: var(--text); font: 600 13px/1 var(--ui); padding: 0 10px; cursor: pointer; } .look button:hover { background: var(--bg4); } .look button + button { padding: 0 6px; color: var(--text3); } .look .i { width: 14px; height: 14px; }
+#picture-dialog, #stats-dialog { width: min(620px, calc(100vw - 24px)); } #picture-dialog .dlg-body, #st-out { display: grid; gap: 14px; align-content: start; } #picture-dialog .hidden { display: none; }
+#pic-img { display: block; max-width: 100%; max-height: 42vh; margin: 0 auto; border-radius: 6px; } #pic-img:not([src]) { display: none; }
+#stats-dialog .seg { margin-bottom: 14px; } #stats-dialog select { width: 100%; min-width: 0; }
+.st-table { display: grid; gap: 14px; } .st-name { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 4px; font-variant-numeric: tabular-nums; } .st-name span { color: var(--text2); }
+.st-bar { position: relative; height: 22px; background: var(--bg4); border-radius: 4px; overflow: hidden; margin-top: 3px; display: flex; } .st-bar i { display: block; height: 100%; flex: none; } .st-bar.sum { height: 14px; } .st-bar span { position: absolute; right: 6px; top: 3px; bottom: 3px; padding: 0 6px; border-radius: 3px; background: var(--bg2); font: 600 11px/16px var(--ui); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
    7. DIALOGS, TOASTS, STUDIO
    ============================================================ */
 dialog { color: var(--text); background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 0; width: min(520px, calc(100vw - 24px)); max-height: min(86dvh, 820px); font: 500 14px/1.4 var(--ui); overflow: hidden; }
@@ -761,10 +794,12 @@ kbd { font-family: var(--mono); }
         <div id="roster-strip" aria-hidden="true"></div>
         <div class="setup-grid">
             <section>
+                <div id="drafts" class="hidden" role="region" aria-label="Unsaved work"></div>
                 <h2>Members <small id="roster-count"></small></h2>
                 <div id="member-builder"></div>
                 <div class="builder-actions">
                     <button class="btn" onclick="addMemberRow().querySelector('.mb-name').focus()"><svg class="i"><use href="#i-new"/></svg>Add member</button>
+                    <button class="btn" onclick="saveGroupTpl()">Save as a group</button>
                     <button class="btn" id="logo-member-btn" onclick="toggleLogoRow()">Add logo row</button>
                 </div>
                 <p class="builder-note">Click a key to change it. Letters and numbers only.</p>
@@ -772,9 +807,13 @@ kbd { font-family: var(--mono); }
             <aside class="setup-side">
                 <div class="start-wrap"><button class="btn primary start-btn" onclick="startEngine()">Start</button></div>
                 <section>
+                    <h2>Groups</h2>
+                    <div id="group-list"></div>
+                </section>
+                <section>
                     <h2>Saved distributions</h2>
                     <div class="save-list"></div>
-                    <div class="builder-actions"><button class="btn" onclick="$('dist-import-file').click()"><svg class="i"><use href="#i-up"/></svg>Import distributions</button></div>
+                    <div class="builder-actions"><button class="btn" onclick="$('dist-import-file').click()"><svg class="i"><use href="#i-up"/></svg>Import distributions</button><button class="btn" onclick="openStats()">Compare and add up</button></div>
                 </section>
                 <section>
                     <h2>Member file</h2>
@@ -823,9 +862,11 @@ kbd { font-family: var(--mono); }
         <section id="ed-props"></section>
         <section>
             <h2>Look</h2>
+            <div id="look-list"></div>
             <div class="field"><span>Bar style</span><div class="style-pick"><button class="btn icon" onclick="stepStyle(-1)" aria-label="Previous style">‹</button><button class="btn" id="style-btn" onclick="openStyles()" title="See all styles"></button><button class="btn icon" onclick="stepStyle(1)" aria-label="Next style">›</button></div></div>
             <label class="field" id="cards-cols-field"><span>Cards per row</span><select id="cards-cols-select" onchange="setCardsColumns(+this.value)"></select></label>
             <button class="btn" id="font-btn" onclick="openFonts()">Font</button>
+            <button class="btn" onclick="saveLook()" title="Keep this bar style, theme, font and layout under a name">Save this look</button>
             <div class="field"><span>Theme <output id="theme-name"></output></span><div class="theme-row" id="theme-row"></div></div>
         </section>
         <section>
@@ -847,6 +888,7 @@ kbd { font-family: var(--mono); }
         <section>
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
+            <label class="switch">Karaoke fill<input type="checkbox" id="ly-kar" onchange="setLyricsOpt('karaoke', this.checked)"></label>
             <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option></select></label>
             <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
             <button class="btn" onclick="toggleLyrics(true)">Edit lyrics</button>
@@ -854,6 +896,8 @@ kbd { font-family: var(--mono); }
         <section>
             <h2>Edit</h2>
             <button class="btn" onclick="openMemberCustom()">Customise members</button>
+            <button class="btn" onclick="saveGroupTpl()">Save as a group</button>
+            <button class="btn" onclick="openPicture()">Save a picture</button>
             <button class="btn" onclick="openLC()">Positions and colour modes</button>
             <button class="btn danger" onclick="resetTimers()">Reset timers</button>
         </section>
@@ -954,6 +998,7 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>Enter</kbd><span>Show or hide percentages</span></div>
         <div class="help-row"><kbd>=</kbd><span>Show or hide key labels</span></div>
         <div class="help-row"><kbd>`</kbd><span>Switch between recording and the video editor</span></div>
+        <div class="help-row"><kbd>Enter</kbd><span>While timing words for karaoke: the next word starts now</span></div>
         <h3>Video editor</h3>
         <div class="help-row"><kbd>Space</kbd><span>Play or pause</span></div>
         <div class="help-row"><kbd>← →</kbd><span>One frame back or forward. Hold Shift for one second.</span></div>
@@ -966,6 +1011,9 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>Ctrl Shift Z</kbd><span>Redo</span></div>
         <div class="help-row"><kbd>Ctrl + scroll</kbd><span>Zoom the timeline</span></div>
         <p>Double-click an empty spot on a track to add text, a lyric or a line. Drag a line onto another member to give it to them. Press a member's key to arm them, then Play to record over what is there.</p>
+        <p>Drag the Video or Audio track to line them up with each other. To move the whole song and everything on it, select all and drag.</p>
+        <h3>Saving</h3>
+        <p>Unsaved work is kept every few seconds and offered on the start screen if the tab closes. Saves remember the song and video when your browser has room for them.</p>
     </div>
 </dialog>
 
@@ -979,6 +1027,7 @@ kbd { font-family: var(--mono); }
     <div class="dlg-head"><h2 id="ex-h">Export video</h2><button class="btn ghost icon" id="ex-x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="dlg-body">
         <div id="ex-set"><div id="ex-opts"></div><p id="ex-sum"></p><p id="ex-warn"></p>
+            <button class="btn ghost" onclick="$('export-dialog').close();openPicture()">Save a picture instead</button>
             <div class="ed-two"><button class="btn" onclick="$('export-dialog').close();closeStudio();toggleScreenRecord()">Record the screen instead</button><button class="btn primary" onclick="startExport()">Export</button></div></div>
         <div id="ex-run" class="hidden"><canvas id="ex-cv"></canvas><div id="ex-track"><div id="ex-bar"></div></div><p id="ex-status" role="status"></p><p>Keep this tab open and in front until it is done.</p><button class="btn" onclick="cancelExport()">Cancel</button></div>
         <div id="ex-done" class="hidden"><video id="ex-video" controls playsinline></video><p id="ex-info"></p>
@@ -986,10 +1035,30 @@ kbd { font-family: var(--mono); }
     </div>
 </dialog>
 
+<dialog id="name-dialog" aria-labelledby="name-h">
+    <div class="dlg-head"><h2 id="name-h"></h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body"><form class="inline" id="name-form"><input type="text" id="name-input" aria-label="Name" placeholder="Name" maxlength="60" autocomplete="off"><button class="btn primary" id="name-yes">Save</button></form></div>
+</dialog>
+
+<dialog id="picture-dialog" aria-labelledby="pic-h">
+    <div class="dlg-head"><h2 id="pic-h">Save a picture</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+        <div class="seg" id="pic-modes"></div><img id="pic-img" alt="Preview">
+        <div id="pic-rank" class="ed-two"><label class="field"><span>Heading</span><input type="text" id="pic-text" maxlength="120" onchange="picSet('text', this.value)"></label><label class="field"><span>Second line</span><input type="text" id="pic-sub" maxlength="120" onchange="picSet('sub', this.value)"></label><label class="switch">Photos<input type="checkbox" id="pic-photos" onchange="picSet('photos', this.checked)"></label></div>
+        <div id="pic-shape" class="seg"><span id="pic-aspect" style="display:contents"></span></div><p id="pic-note" role="status"></p>
+    </div>
+    <div class="dlg-foot"><button class="btn primary" id="pic-save" onclick="savePicture()">Save picture</button></div>
+</dialog>
+
+<dialog id="stats-dialog" aria-labelledby="stats-h">
+    <div class="dlg-head"><h2 id="stats-h">Compare and add up</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body"><div class="seg" id="st-tabs"></div><div id="st-out"></div></div>
+</dialog>
+
 <dialog id="lyrics-dialog" aria-labelledby="ly-h">
     <div class="dlg-head"><h2 id="ly-h">Add lyrics</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="dlg-body">
-        <p>One line per row. LRC, SRT and VTT times are kept. Write names in front to assign them:</p>
+        <p>One line per row. LRC, SRT and VTT times are kept, and so are word times in karaoke LRC files. Write names in front to assign them:</p>
         <pre>Minji, Hanni: we sing this together
 [0:12.50] Danielle: this one is timed
 All: everybody</pre>
@@ -1009,6 +1078,7 @@ All: everybody</pre>
     </div>
     <div class="dlg-foot">
         <button class="btn" onclick="$('dist-import-file').click()">Import</button>
+        <button class="btn" onclick="openStats()">Compare and add up</button>
         <button class="btn" onclick="exportSavedGroups()">Export all</button>
         <button class="btn" onclick="exportCurrentDistribution()">Export current</button>
     </div>
@@ -1025,6 +1095,7 @@ All: everybody</pre>
 <input type="file" id="dist-import-file" accept=".json,application/json" multiple hidden onchange="importDistributions(this)">
 <input type="file" id="members-import-file" accept=".json,application/json" hidden onchange="importMembers(this)">
 <input type="file" id="lyrics-upload" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden onchange="readLyricsFile(this)">
+<input type="file" id="image-upload" accept="image/*" hidden onchange="addImage(this)">
 <div id="toasts" role="status" popover="manual"></div>
 
 <script>
@@ -1049,7 +1120,7 @@ const safeStorage = {
 const readJSON = (k, d) => { try { return JSON.parse(safeStorage.getItem(k)) || d; } catch (e) { return d; } };
 
 const PREFS_KEY = 'KPOP_PREFS';
-const prefs = Object.assign({ theme: 'dark', font: '', style: 1, columns: 'auto', video: 'right', lyrics: true, lyricsPos: 'bottom', lyricsSize: 100, volume: 0.6, sort: true, inspector: innerWidth > 1000 }, readJSON(PREFS_KEY, {}));
+const prefs = Object.assign({ karaoke: false, theme: 'dark', font: '', style: 1, columns: 'auto', video: 'right', lyrics: true, lyricsPos: 'bottom', lyricsSize: 100, volume: 0.6, sort: true, inspector: innerWidth > 1000 }, readJSON(PREFS_KEY, {}));
 function setPref(k, v) { prefs[k] = v; safeStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
 
 function toast(msg, action, fn) {
@@ -1120,7 +1191,10 @@ const byRank = (a, b) => (a.logo ? 1 : 0) - (b.logo ? 1 : 0) || b.time - a.time;
 const isLive = c => members.some(m => m.activeClipId === c.id);
 const clipLen = c => isLive(c) ? Math.max(0, now() - c.start) : c.duration;
 const songEnd = () => timelineClips.reduce((e, c) => Math.max(e, c.start + clipLen(c)), 0);
-const songLength = () => { const m = media(); return (m && isFinite(m.duration) && m.duration) || Math.max(60, songEnd(), now(), ...edit.titles.map(x => x.end), ...lyrics.map(l => l.start == null ? 0 : l.end || l.start + 5)); };
+// Each loaded file sits on the timeline at its own start: at = the timeline second where it begins (can be negative)
+const mediaClips = () => [[video, 'vAt', 'v-video', 'video'], [audio, 'aAt', 'v-audio', 'audio']].filter(c => hasSrc(c[0])).map(([el, key, id, k]) => ({ el, key, id, k, at: edit[key], dur: el.duration > 0 ? el.duration : Infinity }));
+const mediaEnd = () => mediaClips().reduce((e, c) => isFinite(c.dur) ? Math.max(e, c.at + c.dur) : e, 0);      // 0 while nothing is loaded or lengths aren't known
+const songLength = () => (mediaEnd() > 0 && contentEnd()) || Math.max(60, songEnd(), now(), ...edit.titles.map(x => x.end), ...lyrics.map(l => l.start == null ? 0 : l.end || l.start + 5));
 const clipsSig = () => JSON.stringify(timelineClips);
 const sessionSig = () => clipsSig() + JSON.stringify([lyrics, edit]);
 
@@ -1141,17 +1215,31 @@ function playVid() {
     if (_countdownTimer) { cancelCountdown(); _doPlayVid(); return; }      // pressing Play again skips the countdown
     if (_videoFinished || _loadedAtEnd) seekTo(0);
     if (stOpen && edit.out != null && now() >= rangeOut() - 0.02) seekTo(rangeIn());
-    if (hasSrc(video) && video.currentTime < 0.25 && !stOpen) startCountdown(3, _doPlayVid); else _doPlayVid();
+    if (hasSrc(video) && now() < 0.25 && !stOpen) startCountdown(3, _doPlayVid); else _doPlayVid();
+}
+// Starts and stops each file as the playhead enters and leaves it
+const _inside = (c, t) => t >= c.at - 0.001 && t < c.at + c.dur - 0.03 && !c.el.ended;
+function _hush(el) { if (!el.paused) { el._mine = true; el.pause(); } }
+function syncMedia() {
+    const t = now();
+    mediaClips().forEach(c => {
+        if (!_inside(c, t)) { _hush(c.el); return; }
+        if (!c.el.paused) return;
+        const at = Math.max(0, t - c.at); if (Math.abs(c.el.currentTime - at) > 0.05) c.el.currentTime = at;
+        c.el._mine = false; Promise.resolve(c.el.play()).catch(err => { if ((err && err.name === 'AbortError') || !isPlaying) return; pauseVid(); toast("This browser can't play that file. Try MP4 (H.264) or MP3."); });
+    });
+}
+// Moves the playhead: a playing file sets the time, and real time carries it across parts with nothing playing
+function advanceClock(real) {
+    const t = now(), here = mediaClips().filter(c => _inside(c, t)), lead = here[0];
+    if (!lead) playheadPx += real * pxPerSec * _rate;
+    else if (!lead.el.paused && !lead.el.seeking) playheadPx = (lead.el.currentTime + lead.at) * pxPerSec;
+    const o = here[1]; if (o && !o.el.paused && !o.el.seeking && !lead.el.seeking) { const want = now() - o.at; if (Math.abs(o.el.currentTime - want) > 0.2 && want < o.dur) o.el.currentTime = Math.max(0, want); }
+    if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= contentEnd() - 0.03) _songDone(); else syncMedia();
 }
 function _doPlayVid() {
-    const m = media();
-    isPlaying = true; _videoFinished = false; _loadedAtEnd = false;
-    if (m) {
-        const failed = err => { if (err && err.name === 'AbortError') return; pauseVid(); toast("This browser can't play that file. Try MP4 (H.264) or MP3."); };
-        Promise.resolve(m.play()).catch(failed);
-        if (m === video && hasSrc(audio)) Promise.resolve(audio.play()).catch(() => {});
-    }
-    // Members armed in the studio, or left singing over a pause, record from here
+    isPlaying = true; _videoFinished = false; _loadedAtEnd = false; syncMedia();
+    // Members armed in the editor, or left singing over a pause, record from here
     members.forEach(x => { if (x.armed) { x.armed = false; x.active = true; } if (x.active && !x.muted) startRecording(x, x.adlib); });
     syncTransport();
 }
@@ -1164,13 +1252,11 @@ function pauseVid() {
 function stopVid() { _halt(); _silence(); seekTo(0); syncTransport(); }
 
 function seekTo(t) {
-    const m = media();
-    t = Math.max(0, Math.min(t, m && isFinite(m.duration) ? m.duration : Infinity));
+    t = Math.max(0, Math.min(t, mediaEnd() > 0 ? contentEnd() : Infinity));
     // A line being recorded ends where you left and a new one starts where you land
     const live = members.filter(x => x.activeClipId);
     live.forEach(stopRecording);
-    if (hasSrc(video)) video.currentTime = t;
-    if (hasSrc(audio)) audio.currentTime = t;
+    mediaClips().forEach(c => { const x = Math.max(0, Math.min(t - c.at, c.dur)); if (Math.abs(c.el.currentTime - x) > 0.001) c.el.currentTime = x; });
     playheadPx = t * pxPerSec; _videoFinished = false; _loadedAtEnd = false;
     if (isPlaying) live.forEach(x => startRecording(x, x.adlib));
 }
@@ -1203,14 +1289,18 @@ function startCountdown(seconds, onDone) {
 }
 function cancelCountdown() { clearTimeout(_countdownTimer); _countdownTimer = null; const o = $('countdown'); if (o) o.remove(); }
 
-function _onMediaEnded(e) {
-    if (e.target !== media()) return;          // an MP3 shorter than its video must not stop the video
-    playheadPx = songLength() * pxPerSec;
+function _songDone() {
+    playheadPx = contentEnd() * pxPerSec;
     _halt(); _silence(); setCheckpoint(); _videoFinished = true; syncTransport();
+}
+// Also runs in a background tab, where the frame loop is asleep
+function _onMediaEnded(e) {
+    if (!isPlaying) return; const c = mediaClips().find(x => x.el === e.target); if (!c) return;
+    playheadPx = Math.max(playheadPx, (c.at + c.dur) * pxPerSec); advanceClock(0);
 }
 [video, audio].forEach(el => {
     el.addEventListener('ended', _onMediaEnded);
-    el.addEventListener('pause', () => { if (el === media() && isPlaying && !el.ended) pauseVid(); });   // paused by headset / media keys
+    el.addEventListener('pause', () => { if (el._mine) { el._mine = false; return; } if (isPlaying && !el.ended && _inside(mediaClips().find(c => c.el === el) || { at: 0, dur: 0, el }, now())) pauseVid(); });   // paused by headset / media keys
     el.addEventListener('error', () => { if (hasSrc(el)) toast("This browser can't open that file. Try MP4 (H.264) or MP3."); });
 });
 
@@ -1218,18 +1308,26 @@ function _loadMedia(el, input) {
     const file = input.files[0]; input.value = '';      // so the same file can be picked again
     if (!file) return;
     if (isPlaying || _countdownTimer) pauseVid();
-    if (hasSrc(el)) URL.revokeObjectURL(el.src);
-    el.src = URL.createObjectURL(file); _files.set(el, file); el.playbackRate = _rate;
-    seekTo(0); video.muted = hasSrc(audio);             // a loaded audio track replaces the video's own sound
+    if (hasSrc(el)) edit[el === video ? 'vAt' : 'aAt'] = 0;             // a different file: its old position means nothing
+    delete _want[el === video ? 'video' : 'audio']; setMedia(el, file); seekTo(0);
     if (!$('title-input').value) $('title-input').value = file.name.replace(/\.[^.]+$/, '').slice(0, 80);
     syncStage(); syncTransport();
+}
+function setMedia(el, file) {
+    if (hasSrc(el)) URL.revokeObjectURL(el.src);
+    el.src = URL.createObjectURL(file); _files.set(el, file); el.playbackRate = _rate; video.muted = hasSrc(audio);      // a loaded audio track replaces the video's own sound
+    syncStage(); syncTransport();
+}
+function removeMedia(el) {
+    if (isPlaying) pauseVid(); URL.revokeObjectURL(el.src); el.removeAttribute('src'); el.load(); _files.delete(el); edit[el === video ? 'vAt' : 'aAt'] = 0; delete _want[el === video ? 'video' : 'audio'];
+    video.muted = hasSrc(audio); stSel.clear(); _editTick++; seekTo(now()); syncStage(); syncTransport(); toast(el === video ? 'Video removed' : 'Audio removed');
 }
 function handleVideo(input) { _loadMedia(video, input); }
 function handleAudio(input) { _loadMedia(audio, input); if (hasSrc(audio)) toast(hasSrc(video) ? "Audio loaded. It replaces the video's sound." : 'Audio loaded. Press Play when you are ready.'); }
 function setVolume(v) { video.volume = audio.volume = v; $('volume').value = v; setPref('volume', v); }
 function _unloadMedia() {
     [video, audio].forEach(el => { if (hasSrc(el)) { URL.revokeObjectURL(el.src); el.pause(); el.removeAttribute('src'); el.load(); } });
-    video.muted = false; _files.clear(); _wave = _thumbs = null;
+    video.muted = false; _files.clear(); _want = {}; _session++; _wave = _thumbs = null;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1402,12 +1500,13 @@ function padTap(e, id) { if (e.button) return; e.preventDefault(); tapMode === '
 // The preview is the real stage at the size of the exported frame, scaled to fit. Tracks: text, lyrics, video, audio, members.
 // ════════════════════════════════════════════════════════════
 const ST_RULER = 28, ST_EDGE = 7, FRAMES = { '16:9': [1280, 720], '9:16': [540, 960], '1:1': [720, 720], '4:5': [720, 900] };
-const ED_DEF = { aspect: '16:9', in: 0, out: null, fadeIn: 0, fadeOut: 0, hold: 0, titles: [] };
+const ED_DEF = { aspect: '16:9', in: 0, out: null, fadeIn: 0, fadeOut: 0, hold: 0, vAt: 0, aAt: 0, titles: [] };
+let assets = {};                         // pictures on the timeline, by id, kept out of the undo history
 let edit = structuredClone(ED_DEF);      // in / out: the part that is exported. out is null until it is set.
 let stPps = 60, stOpen = false, stSel = new Set(), stDrag = null, stGuide = null, stUndoStack = [], stRedoStack = [], stRaf = 0, _clipBd = [];
 const stCv = $('st-cv'), stScroll = $('st-scroll');
 const tId = () => 't-' + Date.now() + Math.random().toString(36).slice(2, 7);
-const contentEnd = () => { const m = media(); return (m && isFinite(m.duration) && m.duration) || Math.max(1, songEnd(), ...edit.titles.map(x => x.end), ...lyrics.map(l => l.start == null ? 0 : lyEnd(l))); };
+const contentEnd = () => mediaEnd() > 0 ? Math.max(mediaEnd(), ...edit.titles.map(x => x.end)) : Math.max(1, songEnd(), ...edit.titles.map(x => x.end), ...lyrics.map(l => l.start == null ? 0 : lyEnd(l)));
 const rangeIn = () => Math.min(edit.in, contentEnd() - 0.1), rangeOut = () => edit.out == null ? contentEnd() : Math.max(rangeIn() + 0.1, media() ? Math.min(edit.out, contentEnd()) : edit.out);
 const stDur = () => Math.max(songLength(), songEnd(), rangeOut()) + 10;
 
@@ -1422,7 +1521,8 @@ function _travel(from, to, none) {
     if (!from.length) { toast(none); return; }
     if (from[from.length - 1].clips && members.some(m => m.activeClipId)) { toast('Finish the line being recorded first.'); return; }
     const state = from.pop(), cur = timelineClips; to.push(_snap(!!state.clips));
-    lyrics = state.lyrics; edit = state.edit; _lyDrawn = ''; renderLyrics(); syncFrame();
+    const moved = state.edit.vAt !== edit.vAt || state.edit.aAt !== edit.aAt;
+    lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
     if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0);
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
     if (state.clips) stSync(); else _editTick++;
@@ -1433,9 +1533,9 @@ function stRedo() { _travel(stRedoStack, stUndoStack, 'Nothing to redo.'); }
 function stSync() { renderTimeline(); setCheckpoint(); _editTick++; }
 
 // ── Open and close ──
-function openStudio() {
+function openStudio(keepDialogs) {
     if (stOpen || !members.length || !appVisible()) return;
-    closeDialogs(); if (isPlaying || _countdownTimer) pauseVid();
+    if (keepDialogs !== true) closeDialogs(); if (isPlaying || _countdownTimer) pauseVid();
     setLySync(false); stOpen = true; stSel.clear(); toggleUI(false);
     $('app').classList.add('editing'); $('mode-rec').setAttribute('aria-pressed', false); $('mode-edit').setAttribute('aria-pressed', true);
     syncFrame(); stBuildHeads(); loadWave(); loadThumbs(); _propSig = '';
@@ -1444,7 +1544,7 @@ function openStudio() {
 }
 function closeStudio() {
     if (!stOpen) return;
-    members.forEach(m => m.armed = false); stOpen = false; stDrag = null; setRate(1); cancelAnimationFrame(stRaf);
+    members.forEach(m => m.armed = false); stOpen = false; endWords(); stDrag = null; setRate(1); cancelAnimationFrame(stRaf);
     $('app').classList.remove('editing'); $('mode-rec').setAttribute('aria-pressed', true); $('mode-edit').setAttribute('aria-pressed', false);
     syncFrame();
 }
@@ -1467,13 +1567,20 @@ function setRate(r) { _rate = r; [video, audio].forEach(el => { el.defaultPlayba
 let _ttlSig = '';
 function updateOverlays(t) {
     const clock = t; if (_rendering) t = Math.min(t, rangeOut() - 0.001);        // text stays up while the last picture is held
-    const on = edit.titles.filter(x => (t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id) && t >= x.start && t <= x.end));
-    const sig = JSON.stringify(on) + [...stSel].filter(i => i[0] === 't') + _rendering;
+    const on = edit.titles.filter(x => (stOpen || _rendering || x.type !== 'intro' && x.type !== 'end') && ((t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id) && t >= x.start && t <= x.end)));
+    const list = on.some(x => x.type === 'end' || x.type === 'intro') ? on.some(x => x.type === 'end') ? rankNow() : singers() : 0;
+    const sig = JSON.stringify([on, list && list.map(m => [m.name, m.color, m.sec, (m.img || '').length])]) + [...stSel].filter(i => i[0] === 't') + _rendering;
     if (sig !== _ttlSig) {
         _ttlSig = sig;
-        $('titles-stage').innerHTML = on.map(x => `<div class="ttl${x.plate ? ' plate' : ''}${stSel.has(x.id) && !_rendering ? ' sel' : ''}" data-id="${x.id}" style="left:${x.x * 100}%;top:${x.y * 100}%;font-size:${x.size}cqmin;color:${x.color}">${esc(x.text) || '&nbsp;'}</div>`).join('');
+        $('titles-stage').innerHTML = on.map(x => {
+            const cls = stSel.has(x.id) && !_rendering ? ' sel' : '', pos = `left:${x.x * 100}%;top:${x.y * 100}%`;
+            if (x.type === 'intro') return cardHtml(x, singers()); if (x.type === 'end') return cardHtml(x, rankNow());
+            if (x.type === 'img') return `<img class="ttl ttl-img${x.round ? ' round' : ''}${cls}" alt="" draggable="false" data-id="${x.id}" src="${assets[x.src] || ''}" style="${pos};width:${x.size}cqmin">`;
+            return `<div class="ttl${x.plate ? ' plate' : ''}${cls}" data-id="${x.id}" style="${pos};font-size:${x.size}cqmin;color:${x.color}">${esc(x.text) || '&nbsp;'}</div>`;
+        }).join('');
     }
-    [...$('titles-stage').children].forEach((el, i) => { const x = on[i], f = Math.min(x.fade, (x.end - x.start) / 2), o = f > 0 ? Math.min(1, (t - x.start) / f, _rendering && edit.hold && x.end >= rangeOut() ? 1 : (x.end - t) / f) : 1; el.style.opacity = (stSel.has(x.id) && !isPlaying && !_rendering ? Math.max(0.35, o) : Math.max(0, o)).toFixed(3); });
+    [...$('titles-stage').children].forEach((el, i) => { const x = on[i], f = Math.min(x.fade, (x.end - x.start) / 2), o = f > 0 ? Math.min(1, (t - x.start) / f, _rendering && edit.hold && x.end >= rangeOut() ? 1 : (x.end - t) / f) : 1; el.style.opacity = ((stSel.has(x.id) && !isPlaying && !_rendering ? Math.max(0.35, o) : Math.max(0, o)) * (x.op ?? 1)).toFixed(3); });
+    const vc = hasSrc(video) && mediaClips()[0], vis = !vc || (t >= vc.at - 0.02 && t <= vc.at + vc.dur + 0.02) ? '' : 'hidden'; if (video.style.visibility !== vis) video.style.visibility = vis;
     $('fade-cover').style.opacity = stOpen || _rendering ? pictureFade(clock).toFixed(3) : 0;
 }
 function pictureFade(t) { const a = rangeIn(), b = rangeOut() + (_rendering ? edit.hold : 0); return Math.min(1, Math.max(0, edit.fadeIn ? 1 - (t - a) / edit.fadeIn : 0, edit.fadeOut ? 1 - (b - t) / edit.fadeOut : 0)); }
@@ -1495,45 +1602,53 @@ function pictureFade(t) { const a = rangeIn(), b = rangeOut() + (_rendering ? ed
 })();
 
 // ── Tracks and the things on them ──
+const LANE = 30, isCard = x => x.type === 'intro' || x.type === 'end';
 function stRows() {
-    const r = [{ k: 'text', h: 30, name: 'Text' }, { k: 'lyrics', h: 30, name: 'Lyrics' }];
+    const its = stItems(), lanes = k => Math.max(1, ...its.filter(i => i.k === k).map(i => i.lane + 1)), r = [{ k: 'text', h: LANE * lanes('text'), name: 'Text' }];
+    if (edit.titles.some(x => x.type === 'img')) r.push({ k: 'image', h: LANE * lanes('image'), name: 'Images' });
+    r.push({ k: 'lyrics', h: 30, name: 'Lyrics' });
     if (hasSrc(video)) r.push({ k: 'video', h: 46, name: 'Video' });
     if (media()) r.push({ k: 'audio', h: 40, name: 'Audio' });
     members.forEach(m => r.push({ k: 'm', h: 34, m }));
     let y = 0; r.forEach(x => { x.y = y; y += x.h; }); r.h = y; return r;
 }
 function stItems() {
-    return [...edit.titles.map(x => ({ id: x.id, k: 'text', s: x.start, e: x.end, ref: x, name: x.text || 'Text' })),
+    // Text and images that overlap in time get a lane each
+    const ends = { text: [], image: [] }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : 'text', s: x.start, e: x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (x.type === 'intro' ? 'Intro card: ' : 'Ending card: ') + x.text : x.text || 'Text' }));
+    [...t].sort((a, b) => a.s - b.s).forEach(i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = n; });
+    return [...mediaClips().map(c => ({ id: c.id, k: c.k, s: c.at, e: c.at + (isFinite(c.dur) ? c.dur : 1), ref: { file: (_files.get(c.el) || {}).name || '' }, media: c, name: '' })), ...t,
         ...lyrics.filter(l => l.start != null).map(l => ({ id: l.id, k: 'lyrics', s: l.start, e: lyEnd(l), ref: l, name: l.text })),
         ...timelineClips.map(c => ({ id: c.id, k: 'm', mid: c.memberId, s: c.start, e: c.start + clipLen(c), ref: c, name: c.name + (c.isAdlib ? ' (ad-lib)' : ''), live: isLive(c) }))];
 }
-const selItems = () => stItems().filter(i => stSel.has(i.id) && !i.live);
+const allSel = () => stItems().filter(i => stSel.has(i.id) && !i.live), selItems = () => allSel().filter(i => !i.media);
 const rowOf = (rows, it) => rows.find(r => r.k === it.k && (r.k !== 'm' || r.m.id === it.mid));
 function setSpan(it, s, e, mode) {
-    if (it.k === 'm') { it.ref.start = s; it.ref.duration = e - s; }
-    else if (it.k === 'text') { it.ref.start = s; it.ref.end = e; }
+    if (it.media) edit[it.media.key] = s;
+    else if (it.k === 'm') { it.ref.start = s; it.ref.duration = e - s; }
+    else if (it.k !== 'lyrics') { it.ref.start = s; it.ref.end = e; }
     else { it.ref.start = s; if (it.ref.end != null || mode === 'r') it.ref.end = e; }
 }
 function _edited(its) {
+    if (its.some(i => i.media)) seekTo(now());
     if (its.some(i => i.k === 'lyrics')) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); renderLyrics(); }
     if (its.some(i => i.k === 'm')) stSync(); else _editTick++;
 }
 const _snapFor = its => its.some(i => i.k === 'm') ? stSnapshot() : lySnapshot();
 
 function stDelete() {
-    const its = selItems(); if (!its.length) return; _snapFor(its); const ids = new Set(its.map(i => i.id));
+    const its = selItems(); if (!its.length) { if (allSel().length) toast('Use Remove in the panel to take a video or song out.'); return; } _snapFor(its); const ids = new Set(its.map(i => i.id));
     timelineClips = timelineClips.filter(c => !ids.has(c.id)); lyrics = lyrics.filter(l => !ids.has(l.id)); edit.titles = edit.titles.filter(x => !ids.has(x.id));
     stSel.clear(); _edited(its);
 }
 // Cuts whatever is selected under the playhead. With nothing selected there, cuts every member line under it.
 function stSplit() {
-    const t = now(), under = i => !i.live && t > i.s + .05 && t < i.e - .05, all = stItems().filter(under), sel = all.filter(i => stSel.has(i.id)), its = sel.length ? sel : all.filter(i => i.k === 'm');
+    const t = now(), under = i => !i.live && !i.media && t > i.s + .05 && t < i.e - .05, all = stItems().filter(under), sel = all.filter(i => stSel.has(i.id)), its = sel.length ? sel : all.filter(i => i.k === 'm');
     if (!its.length) { toast('Move the playhead over a clip to split it.'); return; }
     _snapFor(its); stSel.clear();
     its.forEach((i, n) => {
         const r = structuredClone(i.ref);
         if (i.k === 'm') { r.id = newClipId() + n; r.start = t; r.duration = i.e - t; i.ref.duration = t - i.s; timelineClips.push(r); }
-        else { r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k === 'text') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
+        else { r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
         stSel.add(r.id);
     });
     _edited(its);
@@ -1545,7 +1660,7 @@ function stPaste(at) {
     list.forEach((b, n) => {
         const r = structuredClone(b.data), s = at + b.at; r.start = s;
         if (b.k === 'm') { r.id = newClipId() + n; r.duration = b.len; timelineClips.push(r); }
-        else { if (r.end != null) r.end = s + b.len; if (b.k === 'text') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
+        else { if (r.end != null) r.end = s + b.len; if (b.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
         stSel.add(r.id);
     });
     _edited(list);
@@ -1564,6 +1679,30 @@ function addLine(m, at) {
     stSnapshot(); const c = { id: newClipId(), memberId: m.id, start: at, duration: 1, color: m.color, name: m.name, isAdlib: false };
     timelineClips.push(c); stSel = new Set([c.id]); stSync();
 }
+// Moves everything, the song included, to make room at the start
+function shiftAll(d) {
+    edit.vAt += d; edit.aAt += d; if (edit.in > 0) edit.in += d; if (edit.out != null) edit.out += d; edit.titles.forEach(x => { x.start += d; x.end += d; });
+    lyrics.forEach(l => { if (l.start != null) l.start += d; if (l.end != null) l.end += d; }); timelineClips.forEach(c => { c.start += d; });
+    renderLyrics(); stSync(); seekTo(now() + d); stFit();
+}
+function addCard(type) {
+    if (isPlaying) pauseVid(); const old = edit.titles.find(x => x.type === type); if (old) { stSel = new Set([old.id]); seekTo((old.start + old.end) / 2); toast('This video already has one.'); return; }
+    stSnapshot(); const x = { id: tId(), type, text: $('title-input').value.trim() || (type === 'intro' ? 'Song title' : 'Final result'), sub: 'Line distribution', photos: members.some(m => m.img), fade: 0.4, x: .5, y: .5, size: 9, color: '#ffffff', plate: false };
+    if (type === 'intro') { shiftAll(4); x.start = Math.max(0, rangeIn() - 4); x.end = x.start + 4; edit.in = x.start; } else { x.start = rangeOut(); x.end = x.start + 5; if (edit.out != null) edit.out += 5; }
+    edit.titles.push(x); stSel = new Set([x.id]); _editTick++; toggleInspector(true); stFit(); seekTo(x.start + (x.end - x.start) / 2);
+}
+function addImage(input) {
+    const f = input.files[0]; input.value = '';
+    readImage(f, async src => {
+        try {
+            const i = new Image(); i.src = src; await i.decode(); const w = i.naturalWidth || 800, h = i.naturalHeight || 800, k = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, w * k); c.height = Math.max(1, h * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+            const id = 'a-' + Date.now() + Math.random().toString(36).slice(2, 6); assets[id] = c.toDataURL('image/webp', 0.9);
+            lySnapshot(); const s = now(), x = { id: tId(), type: 'img', src: id, text: f.name.slice(0, 60), start: s, end: s + 5, x: .5, y: .5, size: 40, op: 1, round: false, color: '#ffffff', fade: .3, plate: false };
+            edit.titles.push(x); stSel = new Set([x.id]); _editTick++; toggleInspector(true);
+        } catch (e) { toast("Couldn't read that image."); }
+    });
+}
+const usedAssets = () => Object.fromEntries(edit.titles.filter(x => x.type === 'img' && assets[x.src]).map(x => [x.src, assets[x.src]]));
 function setIn(t) { lySnapshot(); edit.in = Math.max(0, Math.min(t, rangeOut() - 0.1)); }
 function setOut(t) { lySnapshot(); edit.out = t == null ? null : Math.max(t, rangeIn() + 0.1); }
 
@@ -1573,16 +1712,21 @@ function stTgl(id) { isPlaying ? tgl(id) : stArm(id); }
 function stArm(id) { const m = findMember(id); if (m && !m.muted && !m.logo) m.armed = !m.armed; }
 let _headSig = '';
 function stBuildHeads() {
-    const rows = stRows(); _headSig = rows.map(r => r.k).join();
+    const rows = stRows(); _headSig = rows.map(r => r.k + r.h).join();
     $('st-heads-in').innerHTML = rows.map(r => r.k === 'm'
         ? `<button class="st-head" id="sth-${r.m.id}" style="height:${r.h}px;--c:${r.m.color}" title="Record ${esc(r.m.name)}" onclick="stTgl(${r.m.id})"${r.m.logo ? ' disabled' : ''}><span class="st-dot"></span><b>${esc(r.m.name)}</b><small id="stt-${r.m.id}"></small><kbd>${esc(r.m.hotkey)}</kbd></button>`
-        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
+        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'image' ? `<button class="v-btn" onclick="$('image-upload').click()" aria-label="Add image">Add</button>` : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
 }
 
 // ── Waveform and filmstrip ──
 let _files = new Map(), _wave = null, _thumbs = null;             // File objects kept so export can read them again
 const songFile = () => _files.get(hasSrc(audio) ? audio : video);
 const decodeSong = async f => new OfflineAudioContext(2, 1, 48000).decodeAudioData(await f.arrayBuffer());
+async function _peaks(b) {
+    const step = Math.floor(b.sampleRate / 100), n = Math.floor(b.length / step), p = new Float32Array(n), ch = b.getChannelData(0);
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step, e = j + step; j < e; j += 4) { const v = Math.abs(ch[j]); if (v > m) m = v; } p[i] = m; if (i % 6000 === 5999) await new Promise(r => setTimeout(r)); }
+    const top = Math.max(0.05, p.reduce((a, v) => Math.max(a, v), 0)); return p.map(v => v / top);
+}
 async function loadWave() {
     const f = media() && songFile(); if (!f) { _wave = null; return; } if (_wave && _wave.f === f) return;
     const w = _wave = { f, p: null, state: 'Reading audio' };
@@ -1620,9 +1764,10 @@ const stPos = e => { const r = stCv.getBoundingClientRect(); return { x: e.clien
 function stHit(p) {
     if (p.y < ST_RULER) { const near = t => Math.abs(p.x - t * stPps) < 8; return near(rangeOut()) ? { mode: 'out' } : near(rangeIn()) ? { mode: 'in' } : null; }
     const rows = stRows(), row = rows.find(r => p.ry >= r.y && p.ry < r.y + r.h); if (!row) return null;
-    const its = stItems().filter(i => rowOf(rows, i) === row), t = p.x / stPps;
+    const its = stItems().filter(i => rowOf(rows, i) === row && (i.lane === undefined || i.lane === Math.floor((p.ry - row.y) / LANE))), t = p.x / stPps;
     for (let i = its.length - 1; i >= 0; i--) {
         const c = its[i]; if (t < c.s - 2 / stPps || t > c.e + 2 / stPps) continue;
+        if (c.media) return { it: c, row, mode: 'move' };
         const lx = (t - c.s) * stPps, rx = (c.e - t) * stPps, edge = Math.min(ST_EDGE, (c.e - c.s) * stPps / 3);
         return { it: c, row, mode: lx <= edge ? 'l' : rx <= edge ? 'r' : 'move' };
     }
@@ -1645,7 +1790,7 @@ function stSnapTo(t, skip) {
         if (hit.it.live) return;
         const id = hit.it.id, add = e.shiftKey || e.ctrlKey || e.metaKey;
         if (add) { stSel.has(id) ? stSel.delete(id) : stSel.add(id); if (!stSel.has(id)) return; } else if (!stSel.has(id)) stSel = new Set([id]);
-        stDrag = { mode: hit.mode, it: hit.it, its: hit.mode === 'move' ? selItems() : [hit.it], x: p.x, y: p.y, moved: false, single: !add };
+        stDrag = { mode: hit.mode, it: hit.it, its: hit.mode === 'move' ? allSel() : [hit.it], x: p.x, y: p.y, moved: false, single: !add };
     });
     cv.addEventListener('pointermove', e => {
         const p = stPos(e), d = stDrag;
@@ -1665,7 +1810,7 @@ function stSnapTo(t, skip) {
         if (d.mode === 'move') {
             let dt = (p.x - d.x) / stPps; const a = stSnapTo(it.s + dt, ids), gA = stGuide; stGuide = null; const b = stSnapTo(it.e + dt, ids), da = a - it.s - dt, db = b - it.e - dt;
             if (da && (!db || Math.abs(da) <= Math.abs(db))) { dt += da; stGuide = gA; } else dt += db;
-            dt = Math.max(dt, -Math.min(...d.its.map(i => i.s))); d.its.forEach(i => setSpan(i, i.s + dt, i.e + dt));
+            const solid = d.its.filter(i => !i.media); if (solid.length) dt = Math.max(dt, -Math.min(...solid.map(i => i.s))); d.its.forEach(i => setSpan(i, i.s + dt, i.e + dt));
             // Dragging one line up or down hands it to another member
             if (d.its.length === 1 && it.k === 'm') { const r = stRows().find(r => r.k === 'm' && !r.m.logo && p.ry >= r.y && p.ry < r.y + r.h); if (r && r.m.id !== it.ref.memberId) _giveTo(it.ref, r.m); }
         }
@@ -1704,31 +1849,31 @@ function stFrame() {
     if (!stOpen) return; stRaf = requestAnimationFrame(stFrame);
     const css = getComputedStyle(document.body), col = v => css.getPropertyValue(v), text = css.color, dpr = devicePixelRatio || 1, g = stCv.getContext('2d');
     const W = stScroll.clientWidth, H = stScroll.clientHeight, sx = stScroll.scrollLeft, sy = stScroll.scrollTop, rows = stRows(), t0 = now(), px = t => t * stPps - sx; if (!W) return;
-    if (rows.map(r => r.k).join() !== _headSig) { stBuildHeads(); loadWave(); loadThumbs(); }
+    if (rows.map(r => r.k + r.h).join() !== _headSig) { stBuildHeads(); loadWave(); loadThumbs(); }
     if (stCv.width !== Math.round(W * dpr) || stCv.height !== Math.round(H * dpr)) { stCv.width = Math.round(W * dpr); stCv.height = Math.round(H * dpr); stCv.style.width = W + 'px'; stCv.style.height = H + 'px'; }
     _stSpace(); $('st-heads-in').style.transform = `translateY(${-sy}px)`;
     if (isPlaying && !stDrag && (px(t0) > W - 60 || px(t0) < 0)) stScroll.scrollLeft = Math.max(0, t0 * stPps - 80);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H);
     g.save(); g.beginPath(); g.rect(0, ST_RULER, W, H - ST_RULER); g.clip();
     g.fillStyle = text; rows.forEach((r, i) => { g.globalAlpha = i % 2 ? .02 : .055; g.fillRect(0, ST_RULER + r.y - sy, W, r.h); }); g.globalAlpha = 1;
-    const rowY = r => ST_RULER + r.y - sy, vr = rows.find(r => r.k === 'video'), ar = rows.find(r => r.k === 'audio'), len = media() ? contentEnd() : 0;
+    const rowY = r => ST_RULER + r.y - sy, vr = rows.find(r => r.k === 'video'), ar = rows.find(r => r.k === 'audio'), mc = mediaClips(), vm = mc.find(c => c.k === 'video'), am = mc.find(c => c.k === 'audio') || vm, fin = c => c.at + (isFinite(c.dur) ? c.dur : 0);
     if (vr && _thumbs && _thumbs.list.length) {
-        const y = rowY(vr) + 3, h = vr.h - 6, w = _thumbs.list[0].width * h / 46, x0 = px(0), x1 = px(len);
+        const y = rowY(vr) + 3, h = vr.h - 6, w = _thumbs.list[0].width * h / 46, x0 = px(vm.at), x1 = px(fin(vm));
         g.save(); g.beginPath(); g.roundRect(x0, y, x1 - x0, h, 5); g.clip();
         for (let x = x0 + Math.max(0, Math.floor(-x0 / w)) * w; x < Math.min(x1, W); x += w) { const c = _thumbs.list[Math.min(_thumbs.list.length - 1, Math.floor((x + w / 2 - x0) / stPps / _thumbs.dur * _thumbs.n))]; if (c) g.drawImage(c, x, y, w - 1, h); }
         g.restore();
     }
     if (ar && _wave) {
         const y = rowY(ar), m = y + ar.h / 2; g.fillStyle = text;
-        if (_wave.p) { g.globalAlpha = .6; for (let x = Math.max(0, px(0)); x < Math.min(W, px(len)); x += 2) { const a = Math.floor((x + sx) / stPps * 100), b = Math.max(a + 1, Math.floor((x + 2 + sx) / stPps * 100)); let v = 0; for (let i = a; i < b; i++) if (_wave.p[i] > v) v = _wave.p[i]; const hh = Math.max(.5, v * (ar.h / 2 - 4)); g.fillRect(x, m - hh, 1.4, hh * 2); } g.globalAlpha = 1; }
+        if (_wave.p) { g.globalAlpha = .6; for (let x = Math.max(0, px(am.at)); x < Math.min(W, px(fin(am))); x += 2) { const a = Math.max(0, Math.floor(((x + sx) / stPps - am.at) * 100)), b = Math.max(a + 1, Math.floor(((x + 2 + sx) / stPps - am.at) * 100)); let v = 0; for (let i = a; i < b; i++) if (_wave.p[i] > v) v = _wave.p[i]; const hh = Math.max(.5, v * (ar.h / 2 - 4)); g.fillRect(x, m - hh, 1.4, hh * 2); } g.globalAlpha = 1; }
         else { g.globalAlpha = .6; g.font = '500 12px ' + col('--ui'); g.textBaseline = 'middle'; g.fillText(_wave.state, Math.max(10, px(0) + 10), m); g.globalAlpha = 1; }
     }
     g.textBaseline = 'middle'; g.font = '600 12px ' + col('--ui');
     stItems().forEach(i => {
         const r = rowOf(rows, i), x = px(i.s), w = Math.max(2, (i.e - i.s) * stPps - 1); if (!r || x + w < 0 || x > W) return;
-        const y = rowY(r) + 3, h = r.h - 6, sel = stSel.has(i.id); let ink = '#0b0b0d'; g.beginPath(); g.roundRect(x, y, w, h, 4);
+        const y = rowY(r) + 3 + (i.lane || 0) * LANE, h = (i.lane === undefined ? r.h : LANE) - 6, sel = stSel.has(i.id); if (i.media) { if (sel || mc.length > 1) { g.beginPath(); g.roundRect(x, y, w, h, 5); g.strokeStyle = text; g.lineWidth = sel ? 2 : 1; g.globalAlpha = sel ? 1 : .35; g.stroke(); g.globalAlpha = 1; } return; } let ink = '#0b0b0d'; g.beginPath(); g.roundRect(x, y, w, h, 4);
         if (i.k === 'm') { g.globalAlpha = i.live ? .75 : 1; g.fillStyle = i.ref.color; ink = inkFor(i.ref.color); g.fill(); }
-        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k === 'text' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
+        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k !== 'lyrics' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
         g.globalAlpha = 1;
         if (w > 26) { g.save(); g.beginPath(); g.rect(x, y, w - 5, h); g.clip(); g.fillStyle = ink; g.fillText(i.name, Math.max(x, 0) + 9, y + h / 2 - (i.k === 'lyrics' ? 1 : 0)); g.restore(); }
         if (sel) { g.beginPath(); g.roundRect(x, y, w, h, 4); g.strokeStyle = text; g.lineWidth = 2; g.stroke(); if (w > 14) { g.fillStyle = ink; g.fillRect(x + 3, y + 7, 2, h - 14); g.fillRect(x + w - 5, y + 7, 2, h - 14); } }
@@ -1763,8 +1908,8 @@ const _rng = (label, v, min, max, step, unit, key) => `<div class="field"><label
 let _grabbed = false;
 function _propGrab() { if (!_grabbed) { _grabbed = true; lySnapshot(); addEventListener('pointerup', () => { _grabbed = false; }, { once: true }); addEventListener('keyup', () => { _grabbed = false; }, { once: true }); } }
 function renderProps() {
-    const its = selItems(), box = $('ed-props'), one = its.length === 1 && its[0], x = one && one.ref;
-    const sig = JSON.stringify([its.map(i => i.id), one ? [x, one.e] : edit, !!media(), one ? 0 : contentEnd().toFixed(1)]);
+    const its = allSel(), box = $('ed-props'), one = its.length === 1 && its[0], x = one && one.ref;
+    const sig = JSON.stringify([its.map(i => i.id), one ? [x, one.s, one.e, _wordRun && _wordRun.at.length] : edit, mediaClips().length, one ? 0 : contentEnd().toFixed(1)]);
     if (sig === _propSig || stDrag) return;
     if (box.contains(document.activeElement) && document.activeElement.matches('textarea, input') && !_focusProp && _propSig && JSON.parse(_propSig)[0].join() === its.map(i => i.id).join()) return;   // don't pull a field out from under someone typing
     _propSig = sig; const btns = `<div class="ed-two"><button class="btn" onclick="stDuplicate()">Duplicate</button><button class="btn danger" onclick="stDelete()">Delete</button></div>`;
@@ -1772,16 +1917,23 @@ function renderProps() {
     const times = one && `<div class="ed-two">${_tIn('Start', one.s, "propTime('s', this)")}${_tIn('End', one.k === 'lyrics' && x.end == null ? null : one.e, "propTime('e', this)", 'Next line')}</div>`;
     let h;
     if (!its.length) h = `<h2>Video</h2><div class="field"><span>Shape</span><div class="seg">${Object.keys(FRAMES).map(k => `<button aria-pressed="${edit.aspect === k}" onclick="setAspect('${k}')">${k}</button>`).join('')}</div></div>
+        <div class="ed-two"><button class="btn" onclick="addCard('intro')">Intro card</button><button class="btn" onclick="addCard('end')">Ending card</button></div><button class="btn" onclick="$('image-upload').click()">Add image</button>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
         <div class="ed-two">${_tIn('Starts at', rangeIn(), "propRange('in', this)")}${_tIn('Ends at', rangeOut(), "propRange('out', this)")}</div>
         <div class="ed-two"><button class="btn" onclick="setIn(now())">Start here</button><button class="btn" onclick="setOut(now())">End here</button></div>
         ${edit.in > 0 || edit.out != null ? `<button class="btn ghost" onclick="lySnapshot();edit.in=0;edit.out=null">Use the whole song</button>` : ''}
         ${_rng('Fade in', edit.fadeIn, 0, 5, 0.25, 's', 'edit.fadeIn=+this.value')}${_rng('Fade out', edit.fadeOut, 0, 5, 0.25, 's', 'edit.fadeOut=+this.value')}${_rng('Hold the final result', edit.hold, 0, 15, 0.5, 's', 'edit.hold=+this.value')}`;
-    else if (!one) h = `<h2>${its.length} selected</h2>${its.every(i => i.k === 'm') ? `<div class="field"><span>Give to</span></div>${who}` : ''}${btns}`;
+    else if (!one) h = `<h2>${its.length} selected</h2>${selItems().length && its.every(i => i.k === 'm') ? `<div class="field"><span>Give to</span></div>${who}` : ''}${btns}`;
+    else if (one.media) h = `<h2>${one.k === 'video' ? 'Video' : 'Audio'}</h2><p class="builder-note" style="margin:0;overflow-wrap:anywhere">${esc(x.file)}</p><label class="field"><span>Starts at, in seconds</span><input type="number" step="0.01" value="${+one.s.toFixed(2)}" onchange="mediaAt(+this.value)"></label>
+        <div class="ed-two"><button class="btn" onclick="mediaAt(${one.s} - 0.05)">0.05s earlier</button><button class="btn" onclick="mediaAt(${one.s} + 0.05)">0.05s later</button></div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()">Line up video with audio</button>' : ''}<button class="btn danger" onclick="removeMedia(${one.k})">Remove ${one.k === 'video' ? 'video' : 'audio'}</button>`;
+    else if (isCard(x)) h = `<h2>${x.type === 'intro' ? 'Intro card' : 'Ending card'}</h2><label class="field"><span>Heading</span><input type="text" maxlength="120" value="${esc(x.text)}" onfocus="lySnapshot()" oninput="propSet('text', this.value)"></label><label class="field"><span>Second line</span><input type="text" maxlength="120" value="${esc(x.sub)}" onfocus="lySnapshot()" oninput="propSet('sub', this.value)"></label>${times}
+        <label class="switch">Member photos<input type="checkbox"${x.photos ? ' checked' : ''} onchange="lySnapshot();propSet('photos', this.checked)"></label>${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}<button class="btn danger" onclick="stDelete()">Delete</button>`;
+    else if (x.type === 'img') h = `<h2>Image</h2>${times}<button class="btn" onclick="lySnapshot();propSet('start', rangeIn());propSet('end', rangeOut())">Show for the whole video</button>${_rng('Size', x.size, 4, 200, 1, '', "propSet('size', +this.value)")}${_rng('Opacity', Math.round(x.op * 100), 5, 100, 5, '%', "propSet('op', this.value / 100)")}${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}
+        <div class="field"><span>Corner</span><div class="seg">${[['↖', .1, .12], ['↗', .9, .12], ['↙', .1, .88], ['↘', .9, .88]].map(([n, a, b], i) => `<button aria-label="${['Top left', 'Top right', 'Bottom left', 'Bottom right'][i]}" onclick="lySnapshot();propSet('x', ${a});propSet('y', ${b})">${n}</button>`).join('')}</div></div><label class="switch">Round<input type="checkbox"${x.round ? ' checked' : ''} onchange="lySnapshot();propSet('round', this.checked)"></label>${btns}`;
     else if (one.k === 'text') h = `<h2>Text</h2><textarea aria-label="Text" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>${times}
         ${_rng('Size', x.size, 2, 30, 0.5, '', "propSet('size', +this.value)")}${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}
         <div class="field"><span>Position</span><div class="seg">${[['Top', .12], ['Middle', .5], ['Bottom', .88]].map(([n, v]) => `<button aria-pressed="${x.y === v && x.x === .5}" onclick="lySnapshot();propSet('x', .5);propSet('y', ${v})">${n}</button>`).join('')}</div></div>
         <label class="switch">Colour<input type="color" value="${x.color}" onclick="lySnapshot()" oninput="propSet('color', this.value)"></label><label class="switch">Dark background<input type="checkbox"${x.plate ? ' checked' : ''} onchange="lySnapshot();propSet('plate', this.checked)"></label>${btns}`;
-    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>${times}<div class="field"><span>Sung by</span></div>${who}${btns}`;
+    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>${times}<div class="field"><span>Sung by</span></div>${who}${_wordRun ? `<button class="btn primary" onclick="stampWord()">Next word starts (Enter)</button><button class="btn" onclick="endWords()">Stop</button>` : `<button class="btn" onclick="timeWords('${x.id}')" title="For karaoke: press Enter as each word starts">Time the words</button>${x.words ? '<button class="btn ghost" onclick="lySnapshot();propSet(\'words\', undefined)">Forget word times</button>' : ''}`}${btns}`;
     else h = `<h2>${x.isAdlib ? 'Ad-lib' : 'Line'}</h2>${times}<div class="field"><span>Sung by</span></div>${who}<label class="switch">Ad-lib<input type="checkbox"${x.isAdlib ? ' checked' : ''} onchange="propAdlib(this.checked)"></label>${btns}`;
     box.innerHTML = h;
     if (_focusProp && one) { const f = box.querySelector('textarea'); if (f) { f.focus(); f.select(); } } _focusProp = false;
@@ -1796,15 +1948,17 @@ function propTime(k, input) {
 function propRange(k, input) { const t = parseTime(input.value); _propSig = ''; if (t == null) { toast('Write times like 0:12.50.'); input.blur(); return; } k === 'in' ? setIn(t) : setOut(t); }
 function propGive(id) { const its = selItems().filter(i => i.k === 'm'), m = findMember(id); if (!its.length) return; stSnapshot(); its.forEach(i => _giveTo(i.ref, m)); stSync(); }
 function propAdlib(on) { const i = selItems()[0]; if (!i) return; stSnapshot(); i.ref.isAdlib = on; i.ref.color = on ? ADLIB_COLOR : findMember(i.ref.memberId).color; stSync(); }
+function mediaAt(v) { const i = allSel()[0]; if (!i || !i.media || !isFinite(v)) return; lySnapshot(); edit[i.media.key] = Math.max(-36000, Math.min(36000, v)); _editTick++; seekTo(now()); }
 function setAspect(a) { lySnapshot(); edit.aspect = a; syncFrame(); }
 // Editor settings from a file: keep only known, well-formed values
-function _edClean(e) {
+function _edClean(e, pics) {
     const o = structuredClone(ED_DEF); if (!e || typeof e !== 'object') return o;
     const n = (v, d, a, b) => { v = v == null ? NaN : Number(v); return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
     if (typeof e.aspect === 'string' && Object.hasOwn(FRAMES, e.aspect)) o.aspect = e.aspect;
     o.in = n(e.in, 0, 0, 36000); o.out = n(e.out, null, 0, 36000); if (o.out != null && o.out <= o.in) o.out = null;
     o.fadeIn = n(e.fadeIn, 0, 0, 5); o.fadeOut = n(e.fadeOut, 0, 0, 5); o.hold = n(e.hold, 0, 0, 15);
-    o.titles = (Array.isArray(e.titles) ? e.titles : []).slice(0, 200).filter(x => x && typeof x === 'object').map(x => { const s = n(x.start, 0, 0, 36000); return { id: tId(), text: _mxText(x.text, 300), start: s, end: n(x.end, s + 3, s + 0.05, 36001), x: n(x.x, .5, 0, 1), y: n(x.y, .5, 0, 1), size: n(x.size, 9, 2, 30), color: _MX_HEX.test(x.color) ? x.color : '#ffffff', fade: n(x.fade, .3, 0, 2), plate: !!x.plate }; });
+    o.vAt = n(e.vAt, 0, -36000, 36000); o.aAt = n(e.aAt, 0, -36000, 36000); pics = pics || {};
+    o.titles = (Array.isArray(e.titles) ? e.titles : []).slice(0, 200).filter(x => x && typeof x === 'object' && (x.type !== 'img' || (typeof x.src === 'string' && Object.hasOwn(pics, x.src)))).map(x => { const s = n(x.start, 0, 0, 36000), more = x.type === 'img' ? { type: 'img', src: x.src, op: n(x.op, 1, 0, 1), round: !!x.round } : x.type === 'intro' || x.type === 'end' ? { type: x.type, sub: _mxText(x.sub, 120), photos: !!x.photos } : {}; return { ...more, id: tId(), text: _mxText(x.text, 300), start: s, end: n(x.end, s + 3, s + 0.05, 36001), x: n(x.x, .5, 0, 1), y: n(x.y, .5, 0, 1), size: n(x.size, 9, 2, 200), color: _MX_HEX.test(x.color) ? x.color : '#ffffff', fade: n(x.fade, .3, 0, 2), plate: !!x.plate }; });
     return o;
 }
 
@@ -1821,6 +1975,24 @@ function lyEnd(l) {
     return lyrics.reduce((e, x) => x.start != null && x.start > l.start ? Math.min(e, x.start) : e, l.start + LY_MAX);
 }
 const lyColors = who => who.map(findMember).filter(Boolean).map(m => m.color);
+// Karaoke: words fill as they are sung. l.words holds each word's start, counted from the line's start; without it times are estimated.
+const lyTokens = s => String(s).match(/[\u3040-\u30ff\u3400-\u9fff][\u3001\u3002\uff0c\uff01\uff1f]*|[^\s\u3040-\u30ff\u3400-\u9fff]+/g) || [];
+function lyWordTimes(l) {
+    const w = lyTokens(l.text), len = lyEnd(l) - l.start, size = w.map(x => 1.5 + x.length), sum = size.reduce((a, b) => a + b, 0) || 1, est = Math.min(len * 0.95, l.end == null ? Math.max(1, sum * 0.13) : len * 0.95);
+    let at = 0; const s = l.words && l.words.length === w.length ? l.words : size.map(x => { const v = at; at += x / sum * est; return v; });
+    return w.map((x, i) => [s[i], Math.max(s[i] + 0.05, i + 1 < w.length ? s[i + 1] : Math.min(len, s[i] + (l.words ? 0.6 : size[i] / sum * est)))]);
+}
+let _wordRun = null;
+function timeWords(id) {
+    const l = lyFind(id); if (!l || l.start == null || !lyTokens(l.text).length) return; if (isPlaying) pauseVid();
+    _wordRun = { l, at: [] }; if (!prefs.karaoke) setLyricsOpt('karaoke', true); _lyDrawn = ''; seekTo(l.start - 1.5); playVid(); toast('Press Enter as each word starts.');
+}
+function stampWord() {
+    const r = _wordRun; if (!r) return; const n = lyTokens(r.l.text).length; if (!isPlaying) { playVid(); return; }
+    r.at.push(Math.max(0, r.at.length ? r.at[r.at.length - 1] + 0.01 : 0, now() - r.l.start)); if (r.at.length < n) return;
+    lySnapshot(); r.l.words = r.at; _wordRun = null; pauseVid(); _lyDrawn = ''; toast('Word times saved', 'Undo', stUndo);
+}
+function endWords() { if (_wordRun) { _wordRun = null; _lyDrawn = ''; if (isPlaying) pauseVid(); } }
 function parseTime(s) {
     const m = String(s).trim().match(/^(?:(\d+):)?(?:(\d+):)?(\d+(?:[.,]\d+)?)$/); if (!m) return null;
     const p = [m[1], m[2], m[3].replace(',', '.')].filter(x => x !== undefined).map(Number); return p.reduce((a, b) => a * 60 + b, 0);
@@ -1840,14 +2012,15 @@ function parseLyrics(raw) {
     const text = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), out = [];
     let carry = [];
     const add = (start, end, line) => {
-        let t = line.replace(/<[^>]*>/g, '').trim(), who = null, m;
+        const marks = start == null ? [] : [...line.matchAll(/<(\d+:\d{1,2}(?:[.:]\d+)?)>\s*([^<]*)/g)].filter(x => x[2].trim()).flatMap(x => lyTokens(x[2]).map((_, i, a) => [parseTime(x[1]) - start, i, a.length]));      // word times inside an LRC line
+        let t = line.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(), who = null, m;
         if ((m = t.match(/^\[([^\]]+)\]\s*(.*)$/))) {
             const names = _lyNames(m[1]) || _lyNames(m[1].split(/[:：]/).slice(1).join(':'));
             if (names && m[2]) { who = names; t = m[2]; }
             else if (!m[2]) { carry = names || []; return; }                 // "[Minji]" or "[Chorus]" on its own
         }
         if (!who && (m = t.match(/^([^:：]{1,120})[:：]\s*(.+)$/))) { const names = _lyNames(m[1]); if (names) { who = names; t = m[2]; } }
-        if (t) out.push({ id: lyId(), start, end, text: t.slice(0, 300), who: who || [...carry] });
+        if (t) { const l = { id: lyId(), start, end, text: t.slice(0, 300), who: who || [...carry] }; if (marks.length && marks.length === lyTokens(l.text).length && marks.every((m, i) => m[1] === 0 && m[0] >= 0 && (!i || m[0] >= marks[i - 1][0]))) l.words = marks.map(m => m[0]); out.push(l); }
     };
     if (/-->/.test(text)) {
         text.split(/\n\s*\n/).forEach(b => {
@@ -1979,13 +2152,14 @@ function clipsToLyrics() {
 function updateLyrics(t) {
     if (!lyrics.length) return;
     const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
-    const sig = on.map(l => l.id).join() + '|' + (next ? next.id : '');
+    const kar = prefs.karaoke, sig = on.map(l => l.id).join() + '|' + (next ? next.id : '') + kar;
     if (sig !== _lyDrawn) {
         _lyDrawn = sig;
         const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
-        $('ly-now').innerHTML = on.slice(0, 3).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p><span style="${paint(l)}">${esc(l.text)}</span></p></div>`).join('');
+        $('ly-now').innerHTML = on.slice(0, 3).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p></div>`).join('');
         $('ly-next').textContent = next && (on.length || next.start - t < 6) ? next.text : '';
     }
+    if (kar) $$('#ly-now .ly-line').forEach((el, n) => { const l = on[n], run = _wordRun && _wordRun.l === l ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); });
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
     _lyRow = rs;
@@ -1993,15 +2167,20 @@ function updateLyrics(t) {
     const el = $(mark || (on[0] || {}).id), list = $('ly-list');
     if (el && (isPlaying || lySync) && !list.contains(document.activeElement)) list.scrollTop = el.offsetTop - list.clientHeight / 2 + el.offsetHeight / 2;
 }
+// Several singers share a line's words from left to right, blending where they meet
+function karaokeHtml(l) {
+    const c = lyColors(l.who), n = lyTokens(l.text).length; let i = 0;
+    return esc(l.text) && l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part : lyTokens(part).map(w => { const p = n > 1 ? i++ / (n - 1) * (c.length - 1) : 0, a = Math.floor(p), b = Math.min(c.length - 1, a + 1), f = Math.round((1 - (p - a)) * 100), col = !c.length ? 'var(--text)' : `color-mix(in srgb, color-mix(in srgb, ${c[a]} ${f}%, ${c[b]}) var(--ly-mix, 80%), var(--text))`; return `<span class="kw" style="--wc:${col}">${esc(w)}</span>`; }).join('')).join('');
+}
 function setLyricsOpt(k, v) {
-    setPref(k, v); $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
+    setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
     const app = $('app'); app.classList.toggle('lyrics-top', prefs.lyricsPos === 'top'); app.style.setProperty('--ly-size', prefs.lyricsSize / 100);
     app.classList.toggle('show-lyrics', prefs.lyrics && lyrics.length > 0);
 }
 function _lyClean(a, idMap) {
     return (Array.isArray(a) ? a : []).slice(0, 1000).filter(l => l && typeof l === 'object').map(l => {
         const num = v => v == null || !isFinite(Number(v)) || Number(v) < 0 ? null : Number(v), start = num(l.start), end = num(l.end);
-        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
+        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), ...(Array.isArray(l.words) && l.words.length <= 300 && l.words.every((w, i, a) => typeof w === 'number' && w >= 0 && w < 600 && (!i || w >= a[i - 1])) ? { words: [...l.words] } : {}), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
     });
 }
 
@@ -2578,9 +2757,9 @@ function _stageCss() {
     return out;
 }
 // Photos straight from a phone can be many megabytes. Frames carry copies no bigger than the picture needs.
-async function _smallPhotos() {
+async function _smallPhotos(list = [...members.flatMap(m => [m.img, m.imgSing]), ...Object.values(usedAssets())]) {
     const map = new Map();
-    await Promise.all([...new Set(members.flatMap(m => [m.img, m.imgSing]).filter(Boolean))].map(async src => {
+    await Promise.all([...new Set(list.filter(Boolean))].map(async src => {
         try { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 640 / Math.max(i.naturalWidth, i.naturalHeight)); if (src.length < 120e3) return; const c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const s = c.toDataURL('image/webp', 0.88); if (s.length < src.length) map.set(src, s); } catch (e) {}
     }));
     return map;
@@ -2604,10 +2783,21 @@ function _stepMotion(clock, dt) {
     seen.forEach(e => { css += `${e.sel}{${[...e.p].map(p => `${p}:${e.cs.getPropertyValue(p)}!important`).join(';')}}`; });
     return css;
 }
+async function sceneCss(text, fw, fh) {
+    return esc(await _fontCss(text) + _stageCss() + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
+}
+async function sceneImage(html, css, W, H, fw, fh) {
+    const body = document.body, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"><style>${css}</style><div id="app" class="${esc($('app').className)}"><div id="monitor">${html}</div></div></body></foreignObject></svg>`;
+    const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); } return im;
+}
+// While rendering, the page's own loops stand still and the exporter moves the stage
+function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
+function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
-    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, body = document.body, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text).join('') + edit.titles.map(x => x.text).join('') + '0123456789.,% ';
-    const base = esc(await _fontCss(text) + _stageCss() + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
+    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
+    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + '0123456789.,:% ';
+    const base = await sceneCss(text, fw, fh);
     const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
     return {
@@ -2617,14 +2807,12 @@ async function makePainter(W, H) {
             $$('img', copy).forEach((i, n) => { if (!live[n].getClientRects().length) i.removeAttribute('src'); }); $$('.mic-icon, video', copy).forEach(e => e.remove());
             let html = new XMLSerializer().serializeToString(copy).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''); photos.forEach((s, big) => { html = html.split(big).join(s); });
             if (motion + html === last) return; last = motion + html;
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"><style>${base}${esc(motion)}</style><div id="app" class="${esc($('app').className)}"><div id="monitor">${html}</div></div></body></foreignObject></svg>`;
-            const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-            try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); }
+            const im = await sceneImage(html, base + esc(motion), W, H, fw, fh);
             lg.clearRect(0, 0, W, H); lg.drawImage(im, 0, 0, W, H);
         },
         compose(g, footage) {
             g.fillStyle = getComputedStyle($('stage')).backgroundColor; g.fillRect(0, 0, W, H);
-            if (footage && footage.w && video.getClientRects().length) {
+            if (footage && footage.w && !footage.off && video.getClientRects().length) {
                 const [x, y, w, h] = rect(video), cover = getComputedStyle(video).objectFit === 'cover', s = (cover ? Math.max : Math.min)(w / footage.w, h / footage.h), dw = footage.w * s, dh = footage.h * s;
                 g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); footage.draw(g, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore();
             }
@@ -2636,7 +2824,12 @@ async function makePainter(W, H) {
 }
 
 // ── Footage: decoded straight from the file, or by seeking the player when the format isn't readable ──
-async function openFootage(MB, times) {
+// Only the frames where the video is on the timeline are read; footage.off hides it for the others
+async function openFootage(MB, all) {
+    if (!hasSrc(video)) return null; const c = mediaClips()[0], on = all.map(t => t >= c.at - 0.001 && t < c.at + c.dur), f = await _openFootage(MB, all.filter((_, i) => on[i]).map(t => Math.max(0, t - c.at)));
+    if (f) f.step = async i => { f.off = !on[i]; if (on[i]) await f.next(); }; return f;
+}
+async function _openFootage(MB, times) {
     if (!hasSrc(video) || videoStyle === 'none') return null;
     const f = _files.get(video);
     try {
@@ -2657,10 +2850,11 @@ async function renderSound(MB) {
         const tr = await new MB.Input({ source: new MB.BlobSource(f), formats: MB.ALL_FORMATS }).getPrimaryAudioTrack().catch(() => null);
         if (tr || hasSrc(audio)) throw new Error("This browser can't read the sound in that file. Try an MP3 or MP4 version."); return null;      // a silent video
     }
-    const a = rangeIn(), len = rangeOut() - a, ctx = new OfflineAudioContext(2, Math.ceil(exLength() * 48000), 48000), src = ctx.createBufferSource(), v = ctx.createGain(); src.buffer = buf; src.connect(v).connect(ctx.destination);
+    const c = mediaClips().find(c => c.el === audio) || mediaClips()[0], a = rangeIn(), lead = c.at - a, len = Math.min(rangeOut() - a, lead + buf.duration), ctx = new OfflineAudioContext(2, Math.ceil(exLength() * 48000), 48000), src = ctx.createBufferSource(), v = ctx.createGain(); src.buffer = buf; src.connect(v).connect(ctx.destination);
+    if (len <= Math.max(0, lead)) return ctx.startRendering();       // the song is outside the exported part
     if (edit.fadeIn) { v.gain.setValueAtTime(0, 0); v.gain.linearRampToValueAtTime(1, Math.min(edit.fadeIn, len)); }
     const out = Math.max(0.03, edit.fadeOut), from = Math.max(edit.fadeIn, len - out); if (edit.fadeOut || edit.out != null) { v.gain.setValueAtTime(1, Math.min(from, len)); v.gain.linearRampToValueAtTime(0, len); }
-    src.start(0, a, len); return ctx.startRendering();
+    src.start(Math.max(0, lead), Math.max(0, -lead), len - Math.max(0, lead)); return ctx.startRendering();
 }
 
 async function startExport() {
@@ -2675,8 +2869,7 @@ async function startExport() {
         const sound = await renderSound(MB); check();
         const ac = sound && await MB.getFirstEncodableAudioCodec(mp4 ? ['aac', 'opus', 'mp3'] : ['opus', 'vorbis'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 });
         if (sound && !ac) throw new Error("This browser can't encode sound.");
-        _halt(); _silence(); setRate(1); stSel.clear(); document.activeElement && document.activeElement.blur();
-        cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering');
+        beginRender();
         const a = rangeIn(), end = rangeOut(), n = Math.max(1, Math.round(exLength() * fps)), eps = 1e-4, times = Array.from({ length: n }, (_, i) => Math.min(a + i / fps + eps, end - eps));
         if (document.fonts) await document.fonts.ready;
         const cv = $('ex-cv'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { alpha: false });
@@ -2693,7 +2886,7 @@ async function startExport() {
         for (let i = 0; i < n; i++) {
             check();
             playheadPx = times[i] * pxPerSec; renderTick(1 / fps, a + i / fps);
-            if (footage) await footage.next();
+            if (footage) await footage.step(i);
             await painter.layer(1000 / fps); painter.compose(g, footage);
             while (as && sec <= i / fps) await addSound(sec++);
             await vs.add(i / fps, 1 / fps);
@@ -2713,7 +2906,7 @@ async function startExport() {
         if (output) try { await output.cancel(); } catch (e) {}
         if (footage) try { await footage.close(); } catch (e) {}
         if (painter) painter.stop();
-        if (_rendering) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
+        if (_rendering) endRender(back);
         document.title = 'Line Distribution'; _job = null; syncTransport();
     }
 }
@@ -2721,6 +2914,213 @@ function cancelExport() { if (_job) { _job.cancel = true; $('ex-status').textCon
 $('export-dialog').addEventListener('cancel', e => { if (_job) e.preventDefault(); });
 $('export-dialog').addEventListener('close', () => { $('ex-video').pause(); $('ex-video').removeAttribute('src'); $('ex-video').load(); $('export-btn').blur(); });      // or Space would open it again
 addEventListener('beforeunload', e => { if (_job) e.preventDefault(); });
+
+// ════════════════════════════════════════════════════════════
+// 8c. AUTOSAVE, REMEMBERED MEDIA, GROUPS, LOOKS, PICTURES, COMPARING
+// ════════════════════════════════════════════════════════════
+const kvGet = k => _idb('readonly', s => s.get(k)), kvPut = (k, v) => _idb('readwrite', s => s.put(v, k)), kvDel = k => _idb('readwrite', s => s.delete(k)), kvKeys = () => _idb('readonly', s => s.getAllKeys());
+function askName(title, value, yes, fn) {
+    $('name-h').textContent = title; $('name-input').value = value || ''; $('name-yes').textContent = yes;
+    $('name-form').onsubmit = e => { e.preventDefault(); const v = $('name-input').value.trim(); if (!v) return; $('name-dialog').close(); fn(v); };
+    openDialog('name-dialog'); $('name-input').select();
+}
+
+// ── Remembered media: songs and videos are kept in the browser next to the saves that use them ──
+let _want = {}, _kept = new Set(), _session = 0, _keepFailed = new Set();
+const fileKey = f => 'media:' + [f.name, f.size, f.lastModified].join('|');
+// What a save should remember: the loaded files, or the ones it asked for that aren't here
+function mediaRefs() { const o = {}; [['video', video], ['audio', audio]].forEach(([k, el]) => { const f = hasSrc(el) && _files.get(el); if (f) o[k] = { key: f._key || fileKey(f), name: f.name || k }; else if (_want[k]) o[k] = { ..._want[k] }; }); return o; }
+async function keepMedia(quiet) {
+    for (const el of [video, audio]) {
+        const f = hasSrc(el) && _files.get(el); if (!f) continue; const key = f._key || fileKey(f); if (_kept.has(key) || _keepFailed.has(key)) continue;
+        try {
+            if (navigator.storage && navigator.storage.estimate) { const { quota, usage } = await navigator.storage.estimate(); if (quota && quota - usage < f.size * 1.1) throw new Error('full'); }
+            await kvPut(key, f); _kept.add(key); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        } catch (e) { _keepFailed.add(key); if (!quiet) toast(`Saved, but there's no room in the browser for “${f.name}”. You'll need to load it again next time.`); }
+    }
+}
+async function restoreMedia(refs) {
+    const mine = _session, missing = []; _want = structuredClone(refs || {});
+    for (const [k, el] of [['video', video], ['audio', audio]]) {
+        const r = _want[k]; if (!r || !r.key) continue; let f = null; try { f = await kvGet(r.key); } catch (e) {}
+        if (mine !== _session) return; if (hasSrc(el)) continue;
+        if (f instanceof Blob) { const file = f.name ? f : new File([f], r.name); file._key = r.key; _kept.add(r.key); setMedia(el, file); } else missing.push(r.name);
+    }
+    if (missing.length) toast(`Load “${missing.join('” and “')}” again with the buttons at the top.`);
+}
+async function sweepMedia() {       // files no save or draft uses any more
+    try {
+        const keys = await kvKeys(), used = new Set(), take = g => { if (g && g.media) Object.values(g.media).forEach(r => r && used.add(r.key)); };
+        _sgLoadAll().forEach(take); for (const k of keys) if (String(k).startsWith('draft:')) take(((await kvGet(k)) || {}).group); Object.values(mediaRefs()).forEach(r => used.add(r.key));
+        for (const k of keys) if (String(k).startsWith('media:') && !used.has(k)) await kvDel(k);
+    } catch (e) {}
+}
+
+// ── Autosave: unsaved work is written every few seconds and offered again if the tab closes ──
+const _draftId = 'draft:' + Date.now() + Math.random().toString(36).slice(2, 6);
+let _draftSig = '', _draftBusy = false;
+if (navigator.locks) navigator.locks.request(_draftId, () => new Promise(() => {})).catch(() => {});     // held while this tab lives, so other tabs don't offer its work
+async function autosave() {
+    if (_draftBusy || _rendering || !appVisible()) return; _draftBusy = true;
+    try {
+        if (isDirty()) { const sig = sessionSig() + currentTitle() + JSON.stringify(mediaRefs()); if (sig !== _draftSig) { await kvPut(_draftId, { at: Date.now(), group: structuredClone(currentGroup(currentTitle() || 'UNTITLED')) }); _draftSig = sig; await keepMedia(true); } }
+        else await dropDraft();
+    } catch (e) {} finally { _draftBusy = false; }
+}
+async function dropDraft() { if (_draftSig) { _draftSig = ''; await kvDel(_draftId).catch(() => {}); } }
+setInterval(autosave, 4000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) autosave(); });
+const _ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(t).toLocaleDateString(); };
+async function loadDrafts() {
+    const box = $('drafts'); let list = [];
+    try {
+        const keys = (await kvKeys()).filter(k => String(k).startsWith('draft:') && k !== _draftId), live = new Set(navigator.locks ? (await navigator.locks.query()).held.map(l => l.name) : []);
+        for (const k of keys) if (!live.has(k)) { const d = await kvGet(k); if (d && d.group) list.push({ k, ...d }); }
+        list.sort((a, b) => b.at - a.at); for (const d of list.splice(5)) await kvDel(d.k);
+    } catch (e) {}
+    box.innerHTML = ''; box.classList.toggle('hidden', !list.length); if (!list.length) return;
+    box.innerHTML = `<h2>Unsaved work</h2>` + list.map((d, i) => `<div class="draft"><span><b>${esc(d.group.title === 'UNTITLED' ? 'Untitled' : d.group.title)}</b><small>${esc(_ago(d.at))}, ${(d.group.timeline || []).length} lines, ${(d.group.lyrics || []).length} lyrics</small></span><button class="btn primary" data-i="${i}">Restore</button><button class="btn ghost" data-x="${i}">Discard</button></div>`).join('');
+    box.onclick = async e => {
+        const b = e.target.closest('button'); if (!b) return; const d = list[b.dataset.i ?? b.dataset.x];
+        if (b.dataset.x) { await kvDel(d.k).catch(() => {}); loadDrafts(); return; }
+        openGroup(d.group); if (!appVisible()) return; _savedSig = ''; _openedTitle = ''; if (d.group.title === 'UNTITLED') $('title-input').value = '';
+        await autosave(); if (_draftSig) kvDel(d.k).catch(() => {});
+        loadDrafts();
+    };
+}
+
+// ── Groups: a line-up to start from ──
+let _groups = [];
+async function loadGroups() { try { const g = await kvGet('KPOP_GROUPS'); _groups = Array.isArray(g) ? g.filter(x => x && x.name && Array.isArray(x.members)) : []; } catch (e) { _groups = readJSON('KPOP_GROUPS', []); } renderGroups(); }
+async function _storeGroups(list) { _groups = list; renderGroups(); try { await kvPut('KPOP_GROUPS', list); return true; } catch (e) { return safeStorage.setItem('KPOP_GROUPS', JSON.stringify(list)); } }
+function renderGroups() {
+    $('group-list').innerHTML = _groups.map((g, i) => `<div class="save-slot"><button class="save-open" onclick="useGroup(${i})"><b>${esc(g.name)}</b><small>${esc(g.members.filter(m => !m.logo).map(m => m.name).join(', '))}</small><span class="save-bar">${g.members.map(m => _MX_HEX.test(m.color) ? `<i style="background:${m.color};flex:1"></i>` : '').join('')}</span></button><button class="btn ghost icon" onclick="deleteGroupTpl(${i})" title="Delete" aria-label="Delete ${esc(g.name)}">${icon('trash')}</button></div>`).join('') || `<p class="empty">Save a line-up once and start from it every time.</p>`;
+}
+const _memberList = () => mcList().map((m, i) => ({ name: m.name || 'Member ' + (i + 1), pos: m.pos || '', color: m.color, hotkey: m.hotkey || '', img: m.img || '', logo: !!m.logo, ..._mcPick(m) }));
+function saveGroupTpl() {
+    const members = structuredClone(appVisible() ? _memberList() : mcSetupList().map(m => ({ ...m }))); if (!members.some(m => !m.logo)) { toast('Add at least one member first.'); return; }
+    askName('Save this group', '', 'Save group', async name => {
+        await loadGroups(); const i = _groups.findIndex(g => g.name.toLowerCase() === name.toLowerCase());
+        const go = async () => { const l = [..._groups], g = { name: name.slice(0, 60), members }; if (i >= 0) l[i] = g; else l.push(g); toast(await _storeGroups(l) ? `Saved ${g.name}. It's on the start screen under Groups.` : "Your browser wouldn't store this group."); };
+        if (i >= 0) showConfirm(`Replace the group “${name}”?`, 'Replace', go); else go();
+    });
+}
+function useGroup(i) {
+    const list = _groups[i].members.map(_mxClean).filter(Boolean); if (!list.length) return;
+    const go = () => { fillBuilder(list); toast(`${_groups[i].name} is ready. Press Start.`); };
+    if ($$('.mb-name').some(n => n.value.trim())) showConfirm(`Replace the members with ${_groups[i].name}?`, 'Replace', go); else go();
+}
+function deleteGroupTpl(i) { const before = _groups; _storeGroups(before.filter((_, j) => j !== i)); toast('Group deleted', 'Undo', () => _storeGroups(before)); }
+
+// ── Looks: bar style, theme, font and layout under one name ──
+let _looks = readJSON('KPOP_LOOKS', []); if (!Array.isArray(_looks)) _looks = [];
+function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span class="look"><button onclick="useLook(${i})">${esc(l.name)}</button><button onclick="deleteLook(${i})" aria-label="Delete ${esc(l.name)}" title="Delete">${icon('x')}</button></span>`).join(''); }
+function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
+function saveLook() {
+    askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
+        const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? $('max-input').value : null, lc: structuredClone(LC) };
+        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort'].forEach(k => l[k] = prefs[k]);
+        _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
+    });
+}
+function useLook(i) {
+    const l = _looks[i]; LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
+    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke'].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
+    setPref('columns', l.columns); cardsColumns = l.cards || 0;
+    if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
+    $('max-chk').checked = l.max != null; if (l.max != null) $('max-input').value = l.max; setMax();
+    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); toast(`Look: ${l.name}`);
+}
+function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
+
+// ── Cards: whole-picture title and result screens ──
+const rankNow = () => { const s = {}; timelineClips.forEach(c => s[c.memberId] = (s[c.memberId] || 0) + clipLen(c)); return singers().map(m => ({ name: m.name, color: m.color, img: m.img || '', sec: s[m.id] || 0 })).sort((a, b) => b.sec - a.sec); };
+function cardHtml(x, list) {
+    const n = list.length, sum = list.reduce((a, m) => a + m.sec, 0), top = Math.max(0.001, ...list.map(m => m.sec)), pic = m => `<span class="cd-pic" style="${m.img && _IMG_OK(m.img) ? `background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</span>`;
+    const head = `<header><h3>${esc(x.text)}</h3>${x.sub ? `<p>${esc(x.sub)}</p>` : ''}</header>`;
+    if (x.type === 'intro') return `<div class="card intro">${head}<div class="cd-line${x.photos ? ' photos' : ''}">${list.map(m => `<span style="--c:${m.color};--ink:${inkFor(m.color)}">${x.photos ? pic(m) : ''}<b>${esc(m.name)}</b></span>`).join('')}</div><footer>${list.map(m => `<i style="background:${m.color}"></i>`).join('')}</footer></div>`;
+    return `<div class="card end${n > 8 ? ' many' : ''}" style="--n:${n}">${head}<ol>${list.map((m, i) => `<li style="--c:${m.color};--f:${(m.sec / top).toFixed(4)}"><em>${i + 1}</em>${x.photos ? pic(m) : ''}<b>${esc(m.name)}</b><span class="cd-bar"><i></i></span><strong>${m.sec >= 600 ? fmtTime(m.sec) : m.sec.toFixed(1)}</strong><small>${sum ? (m.sec / sum * 100).toFixed(1) : '0.0'}%</small></li>`).join('')}</ol></div>`;
+}
+
+// ── Pictures ──
+let _pic = null, _picBlob = null, _picRun = 0;
+function openPicture(from) {
+    if (isPlaying || _countdownTimer) pauseVid();
+    _pic = { mode: 'rank', aspect: edit.aspect, x: { type: 'end', text: currentTitle() ? $('title-input').value.trim() : 'Final result', sub: 'Line distribution', photos: true }, list: rankNow(), ...from };
+    $('pic-modes').classList.toggle('hidden', !!from); $('pic-text').value = _pic.x.text; $('pic-sub').value = _pic.x.sub; $('pic-photos').checked = true; openDialog('picture-dialog'); drawPicture();
+}
+function picSet(k, v) { if (k === 'mode' || k === 'aspect') _pic[k] = v; else _pic.x[k] = v; drawPicture(); }
+async function drawPicture() {
+    const run = ++_picRun, p = _pic, moment = p.mode === 'moment', seg = (k, l) => l.map(([v, n]) => `<button aria-pressed="${p[k] === v}" onclick="picSet('${k}', '${v}')">${n}</button>`).join('');
+    $('pic-modes').innerHTML = seg('mode', [['rank', 'Final ranking'], ['moment', 'This moment']]); $('pic-aspect').innerHTML = seg('aspect', Object.keys(FRAMES).map(k => [k, k])); $('pic-rank').classList.toggle('hidden', moment); $('pic-shape').classList.toggle('hidden', moment);
+    $('pic-save').disabled = true; $('pic-note').textContent = 'Drawing';
+    try {
+        const cv = moment ? await momentPicture() : await cardPicture(p.x, p.list, p.aspect); const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (run !== _picRun) return;
+        _picBlob = blob; const i = $('pic-img'); if (i.src.startsWith('blob:')) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(blob); $('pic-save').disabled = false; $('pic-note').textContent = `${cv.width} × ${cv.height} PNG`;
+    } catch (e) { if (run === _picRun) $('pic-note').textContent = e.message || "The picture couldn't be drawn."; }
+}
+function savePicture() { if (_picBlob) _download(_picBlob, _slug(_pic.mode === 'moment' ? currentTitle() || 'line distribution' : _pic.x.text) + (_pic.mode === 'moment' ? '-' + now().toFixed(1).replace('.', '-') + 's' : '-ranking') + '.png'); }
+async function cardPicture(x, list, aspect) {
+    const [fw, fh] = FRAMES[aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    const photos = await _smallPhotos(list.map(m => m.img)), text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', css = await sceneCss(text, fw, fh); let html = cardHtml(x, list); photos.forEach((s, big) => { html = html.split(big).join(s); });
+    const holder = document.createElement('div'); holder.innerHTML = html;
+    const im = await sceneImage(`<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>`, css, W, H, fw, fh);
+    g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); return cv;
+}
+async function momentPicture() {
+    const back = now(), [fw, fh] = FRAMES[edit.aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), was = stOpen; let painter;
+    if (_rendering) throw new Error('One moment, still drawing.'); if (!was) openStudio(true);
+    beginRender(); try {
+        renderTick(0); painter = await makePainter(W, H); await painter.layer(0); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = mediaClips().find(c => c.el === video);
+        painter.compose(cv.getContext('2d'), c && now() >= c.at - 0.001 && now() <= c.at + c.dur ? { w: video.videoWidth, h: video.videoHeight, draw: (g, ...r) => g.drawImage(video, ...r) } : null); return cv;
+    } finally { if (painter) painter.stop(); endRender(back); if (!was) closeStudio(); }
+}
+
+// ── Comparing and adding up ──
+let _st = { tab: 'compare', a: 0, b: 1, on: null };
+function statSets() {
+    const read = (g, title) => { const sec = saveSeconds(g), by = new Map(); g.members.forEach((m, i) => { if (m.logo) return; const k = String(m.name).trim().toUpperCase(), e = by.get(k) || { name: String(m.name), color: _MX_HEX.test(m.color) ? m.color : '#888888', img: _IMG_OK(m.img) ? m.img : '', sec: 0 }; e.sec += sec[i]; by.set(k, e); }); return { title, by, sum: sec.reduce((a, b) => a + b, 0) }; };
+    const out = _sgLoadAll().map(g => read(g, g.title)); if (appVisible() && timelineClips.length) out.unshift(read(currentGroup(''), (currentTitle() || 'UNTITLED') + ' (open now)')); return out;
+}
+function openStats(tab) { const s = statSets(); if (!s.length) { toast('Save a distribution first.'); return; } closeDialogs(); _st = { tab: tab || 'compare', a: 0, b: Math.min(1, s.length - 1), on: new Set(s.map((_, i) => i).filter(i => !/\(open now\)$/.test(s[i].title) || s.length === 1)) }; drawStats(); openDialog('stats-dialog'); }
+function totalList(sets) { const by = new Map(); sets.forEach(s => s.by.forEach((m, k) => { const e = by.get(k) || { ...m, sec: 0, parts: [] }; e.sec += m.sec; e.parts.push(m.sec); by.set(k, e); })); return [...by.values()].sort((a, b) => b.sec - a.sec); }
+function drawStats() {
+    const S = statSets(), p = (v, s) => s ? (v / s * 100).toFixed(1) + '%' : '0%', opt = sel => S.map((s, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(s.title)}</option>`).join(''); let h;
+    if (_st.tab === 'compare') {
+        const A = S[_st.a], B = S[_st.b], keys = [...new Set([...A.by.keys(), ...B.by.keys()])].sort((x, y) => ((B.by.get(y) || { sec: 0 }).sec + (A.by.get(y) || { sec: 0 }).sec) - ((B.by.get(x) || { sec: 0 }).sec + (A.by.get(x) || { sec: 0 }).sec)), top = Math.max(0.001, ...[A, B].flatMap(s => [...s.by.values()].map(m => m.sec)));
+        const bar = (m, s) => `<div class="st-bar"><i style="width:${m ? m.sec / top * 100 : 0}%;background:${m ? m.color : 'none'}"></i><span>${m ? `${m.sec.toFixed(1)}s, ${p(m.sec, s.sum)}` : 'Not in this one'}</span></div>`;
+        h = `<div class="ed-two"><select aria-label="First" onchange="_st.a=+this.value;drawStats()">${opt(_st.a)}</select><select aria-label="Second" onchange="_st.b=+this.value;drawStats()">${opt(_st.b)}</select></div>${S.length < 2 ? '<p>Save a second distribution to compare it with this one.</p>' : ''}
+            <div class="st-table">${keys.map(k => { const a = A.by.get(k), b = B.by.get(k), d = (b ? b.sec : 0) - (a ? a.sec : 0); return `<div class="st-row"><div class="st-name"><b>${esc((a || b).name)}</b><span>${Math.abs(d) < 0.05 ? 'Same' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1) + 's'}</span></div>${bar(a, A)}${bar(b, B)}</div>`; }).join('')}</div><p>The first bar is ${esc(A.title)}, the second is ${esc(B.title)}. Members are matched by name.</p>`;
+    } else {
+        const sets = S.filter((_, i) => _st.on.has(i)), list = totalList(sets), sum = list.reduce((a, m) => a + m.sec, 0), top = Math.max(0.001, ...list.map(m => m.sec));
+        h = `<div class="st-picks">${S.map((s, i) => `<label class="switch">${esc(s.title)}<input type="checkbox"${_st.on.has(i) ? ' checked' : ''} onchange="this.checked?_st.on.add(${i}):_st.on.delete(${i});drawStats()"></label>`).join('')}</div>
+            <div class="st-table">${list.map((m, i) => `<div class="st-row"><div class="st-name"><b>${i + 1}. ${esc(m.name)}</b><span>${fmtTime(m.sec)}, ${p(m.sec, sum)}</span></div><div class="st-bar sum" title="${m.parts.map(x => x.toFixed(1) + 's').join(', ')}">${m.parts.map((x, j) => `<i style="width:${x / top * 100}%;background:${m.color};opacity:${j % 2 ? .72 : 1}"></i>`).join('')}</div></div>`).join('') || '<p class="empty">Pick at least one distribution.</p>'}</div>
+            ${list.length ? `<p>${sets.length} song${sets.length === 1 ? '' : 's'}, ${fmtTime(sum)} sung. Members are matched by name.</p><button class="btn" onclick="totalsPicture()">Save as a picture</button>` : ''}`;
+    }
+    $('st-tabs').innerHTML = [['compare', 'Compare two'], ['total', 'Add up']].map(([k, n]) => `<button aria-pressed="${_st.tab === k}" onclick="_st.tab='${k}';drawStats()">${n}</button>`).join(''); const y = $('st-out').parentElement.scrollTop; $('st-out').innerHTML = h; $('st-out').parentElement.scrollTop = y;
+}
+function totalsPicture() { const sets = statSets().filter((_, i) => _st.on.has(i)); openPicture({ x: { type: 'end', text: 'Total line distribution', sub: `${sets.length} song${sets.length === 1 ? '' : 's'}`, photos: true }, list: totalList(sets) }); }
+
+// ── Lining the video up with a separate audio track, by comparing how loud each one is over time ──
+async function alignMedia() {
+    if (!hasSrc(video) || !hasSrc(audio)) return; toast('Listening to both');
+    try {
+        const [a, v] = await Promise.all([audio, video].map(async el => _peaks(await decodeSong(_files.get(el)))));
+        const r = findLag(v, a); if (!r) { toast("These two don't sound alike enough to line up. Drag the Video track by hand."); return; }
+        lySnapshot(); edit.vAt = Math.round((edit.aAt - r) * 100) / 100; _editTick++; seekTo(now());
+        if (edit.vAt < -0.05) toast(`Lined up. The first ${(-edit.vAt).toFixed(1)}s of the video plays before the song, so it's cut off.`, 'Keep it', () => { stSnapshot(); shiftAll(-edit.vAt); });
+        else toast('Lined up', 'Undo', stUndo);
+    } catch (e) { toast("Couldn't read the sound in one of these files."); }
+}
+// How many seconds later the same sound comes in v than in a. Both are 100 levels per second.
+function findLag(v, a) {
+    const rise = (p, k) => { const n = Math.floor(p.length / k), o = new Float32Array(n); let q = 0, m = 0; for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < k; j++) s += p[i * k + j]; s = Math.log(1 + 20 * s / k); o[i] = Math.max(0, s - q); q = s; m += o[i]; } m /= n || 1; for (let i = 0; i < n; i++) o[i] -= m; return o; };
+    const score = (x, y, lag) => { let s = 0, xx = 0, yy = 0; const i0 = Math.max(0, -lag), i1 = Math.min(y.length, x.length - lag); for (let i = i0; i < i1; i++) { const p = x[i + lag], q = y[i]; s += p * q; xx += p * p; yy += q * q; } return xx && yy ? s / Math.sqrt(xx * yy) : 0; };
+    const K = 5, x = rise(v, K), y = rise(a, K), need = Math.min(x.length, y.length) * 0.4; let best = 0, at = 0;
+    for (let l = -y.length + 1; l < x.length; l++) { if (Math.min(y.length, x.length - l) - Math.max(0, -l) < need) continue; const s = score(x, y, l); if (s > best) { best = s; at = l; } }
+    if (best < 0.3) return null; const X = rise(v, 1), Y = rise(a, 1); let fb = -1, fa = at * K; for (let l = at * K - K * 2; l <= at * K + K * 2; l++) { const s = score(X, Y, l); if (s > fb) { fb = s; fa = l; } } return fa / 100;
+}
+function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedia); }
 
 // ════════════════════════════════════════════════════════════
 // 8. SAVES, IMPORT, EXPORT
@@ -2764,7 +3164,7 @@ function renderSaveList() {
 const currentTitle = () => $('title-input').value.trim().toUpperCase();
 function currentGroup(title) {
     const secs = {}; timelineClips.forEach(c => secs[c.memberId] = (secs[c.memberId] || 0) + clipLen(c));
-    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics), edit: structuredClone(edit),
+    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics), edit: structuredClone(edit), assets: usedAssets(), media: mediaRefs(),
         members: members.map(m => ({ id: m.id, name: m.name, pos: m.pos || '', hotkey: m.hotkey || '', color: m.color, img: m.img || '', time: secs[m.id] || 0, ..._mcPick(m) })) };
 }
 function openSaveManager() { $('save-group-title-input').value = currentTitle(); renderSaveList(); openDialog('save-manager-dialog'); }
@@ -2775,7 +3175,7 @@ function commitGroupSave() {
     const write = async () => {
         const g = structuredClone(currentGroup(title)), sig = sessionSig(); if (i >= 0) all[i] = g; else all.push(g);
         $('title-input').value = title;
-        if (await _sgStore(all)) { _savedSig = sig; toast('Saved'); }
+        if (await _sgStore(all)) { _savedSig = sig; toast('Saved'); await dropDraft(); await keepMedia(); }
         else toast("Your browser wouldn't store this. Use Export current to keep a copy.");
     };
     if (i >= 0 && title !== _openedTitle) showConfirm(`Replace the saved “${title}”?`, 'Replace', write); else write();
@@ -2792,9 +3192,10 @@ function openGroup(g) {
     resetSession();
     const used = clean.members.map(m => m.hotkey).filter(Boolean);
     members = clean.members.map(m => { if (!m.logo && !m.hotkey) { m.hotkey = nextFreeKey(used); if (m.hotkey) used.push(m.hotkey); } return newMember(m); });
-    timelineClips = clean.timeline; lyrics = clean.lyrics; edit = clean.edit; _savedSig = sessionSig(); _openedTitle = clean.title;
+    timelineClips = clean.timeline; lyrics = clean.lyrics; edit = clean.edit; assets = clean.assets; _savedSig = sessionSig(); _openedTitle = clean.title;
     $('title-input').value = clean.title;
     enterApp();
+    if (Object.keys(clean.media).length) { _unloadMedia(); syncStage(); syncTransport(); restoreMedia(clean.media); }       // an older save keeps whatever is loaded
     if (timelineClips.length) { seekTo(0); playheadPx = (songEnd() + 0.05) * pxPerSec; _loadedAtEnd = true; }   // show the final totals
 }
 function handleDeleteClick(i) {
@@ -2847,13 +3248,15 @@ function _sgClean(g) {
     const title = _mxText(g.title, 80).toUpperCase(), idMap = new Map(), mem = [], ids = new Set(); if (!title) return null;
     g.members.slice(0, 60).forEach(raw => { const c = _mxClean(raw); if (!c) return; c.id = mem.length; if (!c.name) c.name = 'MEMBER ' + (c.id + 1); if (!idMap.has(String(raw.id))) idMap.set(String(raw.id), c.id); mem.push(c); });
     if (!mem.length) return null;
-    const timeline = [];
+    const timeline = [], pics = {}, refs = {};
+    if (g.assets && typeof g.assets === 'object') Object.entries(g.assets).slice(0, 100).forEach(([k, v]) => { if (/^a-[a-z0-9]{1,40}$/.test(k) && _IMG_OK(v)) pics[k] = v; });
+    ['video', 'audio'].forEach(k => { const r = g.media && g.media[k]; if (r && typeof r.key === 'string' && r.key.startsWith('media:')) refs[k] = { key: r.key.slice(0, 400), name: _mxText(r.name, 200) || k }; });
     (Array.isArray(g.timeline) ? g.timeline : []).slice(0, 5000).forEach(c => {
         const m = c && mem[idMap.get(String(c.memberId))], dur = c && _mxNum(c.duration, 0); if (!m || !(dur > 0)) return;
         let id = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); if (!id.startsWith('c-') || ids.has(id)) id = newClipId() + timeline.length; ids.add(id);
         timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib });
     });
-    return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit), stamp: _mxNum(g.stamp, Date.now()) };
+    return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit, pics), assets: pics, media: refs, stamp: _mxNum(g.stamp, Date.now()) };
 }
 async function importMembers(input) {
     const f = input.files[0]; input.value = ''; if (!f) return;
@@ -2904,7 +3307,7 @@ async function toggleScreenRecord() {
 const newMember = m => ({ pos: '', hotkey: '', img: '', ...m, time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null });
 function resetSession() {
     _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
-    members = []; timelineClips = []; stUndoStack = []; stSel = new Set(); _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; lyrics = []; edit = structuredClone(ED_DEF); _savedSig = sessionSig(); stRedoStack = []; setLySync(false); renderLyrics(); _openedTitle = '';
+    members = []; timelineClips = []; stUndoStack = []; stSel = new Set(); _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; lyrics = []; edit = structuredClone(ED_DEF); assets = {}; _wordRun = null; _savedSig = sessionSig(); stRedoStack = []; setLySync(false); renderLyrics(); _openedTitle = '';
     playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
     pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on'); cardsColumns = 0;
 }
@@ -2946,7 +3349,7 @@ function wipeAll() {
         $('timeline-wrapper').classList.add('hidden'); $('tl-toggle-btn').setAttribute('aria-pressed', false);
         sdvVisible = false; _split = null; $('max-chk').checked = false; setMax();
         $('app').classList.add('hidden'); $('setup').classList.remove('hidden');
-        fillBuilder(Array.from({ length: 6 }, () => ({}))); renderSaveList(); syncStage();
+        fillBuilder(Array.from({ length: 6 }, () => ({}))); renderSaveList(); syncStage(); dropDraft(); loadDrafts();
     });
 }
 
@@ -2956,12 +3359,7 @@ const _approach = (cur, target, speed, dt, eps) => Math.abs(target - cur) > eps 
 function loop() {
     const ts = performance.now(), real = (ts - lastTime) / 1000, dt = Math.min(0.05, real);   // dt is clamped for animation only
     lastTime = ts;
-    const clock = media();
-    if (isPlaying) {
-        if (!clock) playheadPx += real * pxPerSec * _rate;                   // real time, so a background tab doesn't lose seconds
-        else if (!clock.paused) playheadPx = clock.currentTime * pxPerSec;
-        if (clock === video && hasSrc(audio) && !audio.ended && !video.seeking && !audio.seeking && Math.abs(audio.currentTime - video.currentTime) > 0.2 && video.currentTime < (audio.duration || 0)) audio.currentTime = video.currentTime;
-    }
+    if (isPlaying) advanceClock(real);                              // real time, so a background tab doesn't lose seconds
     if (stOpen && isPlaying && edit.out != null && now() >= rangeOut()) { pauseVid(); seekTo(rangeOut()); }
     updatePlayheadUI(); renderTick(dt);
     activeLoop = requestAnimationFrame(loop);
@@ -3116,6 +3514,7 @@ addEventListener('keydown', e => {
     }
     if (mod || e.altKey) return;                                              // leave browser shortcuts alone
     if ((k === ' ' || k === 'Enter') && t.closest && t.closest('button, input')) return;   // reached with Tab: press the focused control
+    if (_wordRun) { if (k === 'Enter') { done(); if (!e.repeat) stampWord(); return; } if (k === 'Escape') { done(); endWords(); return; } }
     if (stOpen && t.type !== 'range') {
         if (k === 'ArrowLeft' || k === 'ArrowRight') { done(); if (isPlaying) pauseVid(); seekTo(now() + (k === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 1 : 1 / 30)); return; }
         if (k === 'ArrowUp' || k === 'ArrowDown') { done(); stJumpEdge(k === 'ArrowUp' ? -1 : 1); return; }
@@ -3168,7 +3567,7 @@ ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
 setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
-_pushState(); _sgBoot();
+_pushState(); _sgBoot().then(bootExtras);
 </script>
 </body>
 </html>
