@@ -1082,6 +1082,13 @@ kbd { font-family: var(--mono); }
 @media (max-width: 760px) { dialog#mc-modal { margin: auto 0 0; width: 100vw; max-width: none; height: min(74dvh, 640px); border-radius: 14px 14px 0 0; } .mc-top { padding: 8px 16px; gap: 8px; } .mc-stage { padding: 8px 12px 2px; } }
 
 .font-add { position: relative; width: 100%; margin: 8px 0 6px; } .font-add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; } .font-add:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } #font-list { margin-top: 2px; } .font-own { display: flex; align-items: center; } .font-own .font-btn-opt { flex: 1; min-width: 0; }
+
+/* ---- Lyric times as recordings ---- */
+.lyrec-row { display: grid; grid-template-columns: 20px minmax(0, 96px) minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 38px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 13px/1 var(--ui); text-align: left; cursor: pointer; } .lyrec-row:hover { background: var(--bg3); } .lyrec-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .lyrec-row[aria-pressed="false"] { color: var(--text3); }
+.lyrec-tick { width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--border2); display: grid; place-items: center; } .lyrec-row[aria-pressed="true"] .lyrec-tick { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); } .lyrec-tick .i { width: 12px; height: 12px; }
+.lyrec-bar { position: relative; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; } .lyrec-bar i { position: absolute; top: 0; bottom: 0; background: var(--c); border-radius: 2px; } .lyrec-bar i.ad { background: var(--adlib, #ffe600); top: 60%; } .lyrec-bar i.old { opacity: .42; }
+.lyrec-s { font-variant-numeric: tabular-nums; min-width: 84px; text-align: right; } .lyrec-s s { color: var(--text3); font-weight: 500; }
+.lyrec-todo { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--border2); border-radius: 10px; font-size: 14px; } .lyrec-todo span { flex: 1; } .lyrec-shift { margin-top: 22px; } #lyrec-body .seg button { min-height: 34px; } #lyrec-body .builder-note { margin: 8px 0 0; }
 </style>
 </head>
 <body class="vstyle-right">
@@ -1110,6 +1117,7 @@ kbd { font-family: var(--mono); }
     <symbol id="i-pads" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
     <symbol id="i-join" viewBox="0 0 24 24"><path d="M5 4.5h14M5 19.500h14M12 7.500v8M8.500 12.500l3.500 3.500 3.500-3.500"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
     <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500L20 17M8 15.500L20 7"/></symbol>
 </svg>
@@ -1249,6 +1257,7 @@ kbd { font-family: var(--mono); }
             <label class="switch ly-sub-row" data-k="tr">Translation underneath<input type="checkbox" id="ly-s-tr" onchange="setLyricsOpt('lyricsTr', this.checked)"></label>
             <label class="field ly-sub-row"><span>Subtitle size</span><input type="range" id="ly-subsize" min="40" max="100" step="5" oninput="setLyricsOpt('lyricsSubSize', +this.value)"></label>
             <button class="btn" onclick="openSubs()">Romanization and translation</button>
+            <button class="btn" onclick="openLyRec()">Import times into recordings</button>
             <button class="btn" onclick="toggleLyrics(true)">Edit lyrics</button>
         </section>
         <section>
@@ -1275,7 +1284,7 @@ kbd { font-family: var(--mono); }
                 <button class="v-btn ly-needs" onclick="openSubs()" title="Add a romanization or a translation to every line">Add subtitles</button>
                 <button class="v-btn ly-needs" id="ly-subrow-btn" aria-pressed="false" onclick="toggleSubRows()" title="Edit the romanization and translation of each line">Edit subtitles</button>
                 <button class="v-btn ly-needs" onclick="clipsToLyrics()" title="Fill in lines that have no member from who was recorded singing">Match singers</button>
-                <button class="v-btn ly-needs" onclick="lyricsToClips()" title="Count each member's seconds from the lyrics they are assigned">Count seconds from lyrics</button>
+                <button class="v-btn ly-needs" onclick="openLyRec()" title="Turn the timed lyrics into each member's recorded lines">Use as recordings</button>
                 <button class="v-btn ly-needs" onclick="lyShift(-0.1)" title="Move every line 0.1 seconds earlier">−0.1s</button>
                 <button class="v-btn ly-needs" onclick="lyShift(0.1)" title="Move every line 0.1 seconds later">+0.1s</button>
                 <button class="v-btn ly-needs" onclick="lyClear()">Clear</button>
@@ -1287,6 +1296,7 @@ kbd { font-family: var(--mono); }
         <div id="timeline-wrapper" class="hidden">
             <div id="timeline-toolbar" class="drawer-head"><strong>Timeline</strong><span class="hint">Drag a clip to move it, drag its ends to trim, right-click to delete.</span><span class="grow"></span>
                 <button class="v-btn" onclick="stUndo()">Undo</button>
+                <button class="v-btn" onclick="openLyRec()" title="Turn timed lyrics into each member's recorded lines">Import lyric times</button>
                 <button class="v-btn" onclick="saveCurrentTimeline()" title="A retake keeps everything up to here">Set checkpoint</button>
                 <button class="v-btn" onclick="retake()" title="Back to the start, dropping lines recorded since your last pause or checkpoint (R)">Retake</button>
                 <button class="v-btn" onclick="resetTimers()">Clear</button></div>
@@ -1433,6 +1443,12 @@ All: everybody</pre>
         <label class="switch" id="lyrics-append-row">Keep the lyrics I already have<input type="checkbox" id="lyrics-append"></label>
     </div>
     <div class="dlg-foot"><button class="btn" onclick="$('lyrics-upload').click()">Open file</button><button class="btn primary" onclick="commitLyrics()">Add lyrics</button></div>
+</dialog>
+
+<dialog id="lyrec-dialog" aria-labelledby="lyrec-h">
+    <div class="dlg-head"><h2 id="lyrec-h">Import lyric times into recordings</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body" id="lyrec-body"></div>
+    <div class="dlg-foot"><button class="btn" onclick="$('lyrec-dialog').close()">Cancel</button><button class="btn primary" id="lyrec-go" onclick="lyRecGo()"></button></div>
 </dialog>
 
 <dialog id="lysub-dialog" aria-labelledby="lysub-h">
@@ -2442,7 +2458,7 @@ function commitLyrics() {
     lySnapshot(); lyrics = ($('lyrics-append').checked ? [...lyrics, ...add] : add).slice(0, 1000);
     $('lyrics-dialog').close(); renderLyrics(); setLyricsOpt('lyrics', prefs.lyrics);
     const timed = add.filter(l => l.start != null).length;
-    toast(`Added ${add.length} line${add.length === 1 ? '' : 's'}. ${timed === add.length ? 'All of them are timed.' : 'Use Time lines to set when each one starts.'}`);
+    const ready = timed === add.length && add.some(l => l.who.length); toast(`Added ${add.length} line${add.length === 1 ? '' : 's'}. ${timed === add.length ? 'All of them are timed.' : 'Use Time lines to set when each one starts.'}`, ready && 'Use as recordings', openLyRec);
 }
 
 // ── The panel ──
@@ -2514,20 +2530,6 @@ const _lyLast = () => lyrics.filter(l => l.start != null).reduce((a, l) => !a ||
 function lyBreak() { const l = _lyLast(); if (l && l.end == null && now() > l.start) lyEdit(() => { l.end = now(); }); }
 
 // ── Lyrics and the line timeline feed each other ──
-function lyricsToClips() {
-    const src = lyrics.filter(l => l.start != null && l.who.length); if (!src.length) { toast('Give lines a time and at least one member first.'); return; }
-    const run = () => {
-        if (isPlaying) pauseVid();
-        stSnapshot(); const made = [];
-        src.forEach(l => l.who.forEach(id => { const m = findMember(id), end = lyEnd(l); if (m) made.push({ id: newClipId() + made.length, memberId: id, start: l.start, duration: end - l.start, color: m.color, name: m.name, isAdlib: false }); }));
-        // The same member over overlapping lines is still one voice, so those seconds count once
-        made.sort((a, b) => a.memberId - b.memberId || a.start - b.start);
-        const merged = []; made.forEach(c => { const p = merged[merged.length - 1]; if (p && p.memberId === c.memberId && c.start < p.start + p.duration - 1e-6) p.duration = Math.max(p.duration, c.start + c.duration - p.start); else merged.push(c); });
-        timelineClips = [...timelineClips.filter(c => c.isAdlib), ...merged]; stSync();
-        toast('Everyone’s seconds now come from the lyrics', 'Undo', stUndo);
-    };
-    if (timelineClips.some(c => !c.isAdlib)) showConfirm('Replace the recorded lines with times from the lyrics? Ad-libs stay.', 'Replace', run); else run();
-}
 function clipsToLyrics() {
     const todo = lyrics.filter(l => l.start != null && !l.who.length); let hit = 0;
     if (!todo.length) { toast('Every timed line already has a member.'); return; }
@@ -3126,6 +3128,66 @@ function _lyCut(l, t) {
     const W = lyWordTimes(l), n = W.length; if (n < 2) return null; const k = Math.max(1, Math.min(n - 1, W.filter(w => l.start + w[0] < t - 0.01).length));
     const at = (s, k) => { let p = 0; lyTokens(s).slice(0, k).forEach(w => { p = s.indexOf(w, p) + w.length; }); return [s.slice(0, p).trim(), s.slice(p).trim()]; }, out = { text: at(l.text, k) };
     if (l.rom) out.rom = lyTokens(l.rom).length === n ? at(l.rom, k) : [l.rom, l.rom]; if (l.words && l.words.length === n) out.words = [l.words.slice(0, k), l.words.slice(k).map(w => Math.max(0, w + l.start - t))]; return out;
+}
+
+// ════════════════════════════════════════════════════════════
+// 7e. LYRIC TIMES AS RECORDINGS: timed, assigned lyrics become the members' recorded lines
+// lyRecPlan() works everything out without touching the song, so the window can show the result before it is used.
+// ════════════════════════════════════════════════════════════
+const LY_REC = { mode: 'replace', shared: 'full', open: 'next', adlibs: true, shift: 0 };
+let _lyRec = { ...LY_REC }, _lyRecOff = new Set();
+const _isAside = l => /^[(（].*[)）]$/.test(l.text.trim());
+// What is left of [s, e] once the spans in "cuts" are taken out
+function _lyLeft(s, e, cuts) {
+    let out = [[s, e]]; cuts.forEach(([a, b]) => { out = out.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, Math.min(y, a)], [Math.max(x, b), y]].filter(q => q[1] > q[0])); }); return out;
+}
+function lyRecPlan(o = LY_REC, off = new Set()) {
+    const use = lyrics.filter(l => l.start != null && l.who.some(findMember)), made = [], had = timelineClips.map(c => ({ ...c, duration: clipLen(c) }));
+    use.forEach(l => {
+        const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), who = l.who.filter(findMember), n = who.length, len = (end - l.start) / (o.shared === 'split' ? n : 1);
+        who.forEach((id, i) => { if (off.has(id)) return; const at = l.start + (o.shared === 'split' ? i * len : 0) + o.shift, s = Math.max(0, at), e = at + len; if (e - s > 0.04) made.push({ id, s, e, ad }); });
+    });
+    // The same member over overlapping lines is still one voice, so those seconds count once
+    made.sort((a, b) => a.id - b.id || a.ad - b.ad || a.s - b.s);
+    const merged = []; made.forEach(c => { const p = merged[merged.length - 1]; if (p && p.id === c.id && p.ad === c.ad && c.s < p.e - 1e-6) p.e = Math.max(p.e, c.e); else merged.push({ ...c }); });
+    const keep = o.mode === 'fill' ? had : had.filter(c => c.isAdlib || off.has(c.memberId)), add = [];
+    merged.forEach(c => {      // never on top of the member's other lines or ad-libs, since every clip counts; slivers left by a slightly early or late key press aren't lines
+        const cuts = [...keep.filter(k => k.memberId === c.id).map(k => [k.start, k.start + k.duration]), ...add.filter(k => k.id === c.id).map(k => [k.s, k.e])].filter(k => k[0] < c.e && k[1] > c.s); _lyLeft(c.s, c.e, cuts).forEach(([s, e]) => { if (!cuts.length || e - s === c.e - c.s || e - s >= 0.3) add.push({ id: c.id, s, e, ad: c.ad }); });
+    });
+    return { keep, add, use, noWho: lyrics.filter(l => l.start != null && !l.who.some(findMember)).length, noTime: lyrics.filter(l => l.start == null).length, noEnd: use.filter(l => l.end == null).length, shared: use.filter(l => l.who.length > 1).length, asides: use.filter(_isAside).length };
+}
+function lyricsToClips(o = LY_REC, off = new Set()) {
+    if (isPlaying) pauseVid(); const p = lyRecPlan(o, off); if (!p.use.length) { toast('Give lines a time and at least one member first.'); return false; } if (!p.add.length) { toast(o.mode === 'fill' ? 'Everything in the lyrics is already recorded.' : 'There is nothing to add.'); return false; }
+    stSnapshot(); const ids = new Set(p.keep.map(c => c.id));
+    timelineClips = [...timelineClips.filter(c => ids.has(c.id)), ...p.add.map((c, i) => { const m = findMember(c.id); return { id: newClipId() + '-' + i, memberId: c.id, start: c.s, duration: c.e - c.s, color: c.ad ? ADLIB_COLOR : m.color, name: m.name, isAdlib: c.ad }; })];
+    stSync(); toast(`Added ${p.add.length} line${p.add.length === 1 ? '' : 's'} from the lyrics.`, 'Undo', stUndo); return true;
+}
+
+// ── The window ──
+function openLyRec() { if (members.some(m => m.activeClipId)) pauseVid(); _lyRec = { ...LY_REC, ...prefs.lyRec, mode: timelineClips.some(c => !c.isAdlib) ? 'fill' : 'replace', shift: 0 }; _lyRecOff = new Set(); lyRecBuild(); openDialog('lyrec-dialog'); }
+function lyRecSet(k, v) { _lyRec[k] = v; if (k !== 'shift' && k !== 'mode') { const { shared, open, adlibs } = _lyRec; setPref('lyRec', { shared, open, adlibs }); } if (k === 'shift') lyRecShow(); else lyRecBuild(); }
+function lyRecWho(id) { _lyRecOff.has(id) ? _lyRecOff.delete(id) : _lyRecOff.add(id); lyRecBuild(); }
+function lyRecGo() { if (lyricsToClips(_lyRec, _lyRecOff)) $('lyrec-dialog').close(); }
+function lyRecFix(kind) { $('lyrec-dialog').close(); if (kind === 'add') { openLyricsDialog(); return; } if (stOpen) closeStudio(); toggleLyrics(true); if (kind === 'time') setLySync(true); else { const l = lyrics.find(l => l.start != null && !l.who.length), r = l && $(l.id); if (r) { r.scrollIntoView({ block: 'center' }); const c = r.querySelector('.ly-chip'); if (c) c.focus(); } } }
+const _s1 = v => v.toFixed(1) + 's', _sum = L => L.reduce((a, c) => a + c, 0);
+function lyRecShow() {      // the picture of the result and the button; the choices stay as they are
+    const p = lyRecPlan(_lyRec, _lyRecOff), L = [...p.keep.map(c => ({ id: c.memberId, s: c.start, e: c.start + c.duration, ad: c.isAdlib, old: true })), ...p.add], end = Math.max(1, songLength(), ...L.map(c => c.e));
+    $('lyrec-rows').innerHTML = singers().map(m => { const mine = L.filter(c => c.id === m.id), secs = _sum(mine.map(c => c.e - c.s)), was = _sum(timelineClips.filter(c => c.memberId === m.id).map(clipLen)), off = _lyRecOff.has(m.id);
+        return `<button class="lyrec-row" style="--c:${m.color}" aria-pressed="${!off}" onclick="lyRecWho(${m.id})" title="${off ? 'Include' : 'Leave out'} ${esc(m.name)}"><span class="lyrec-tick">${off ? '' : icon('check')}</span><b>${esc(m.name)}</b><span class="lyrec-bar">${mine.map(c => `<i class="${c.old ? 'old' : ''}${c.ad ? ' ad' : ''}" style="left:${(c.s / end * 100).toFixed(2)}%;width:${(Math.max(0.3, (c.e - c.s) / end * 100)).toFixed(2)}%"></i>`).join('')}</span><span class="lyrec-s">${Math.abs(was - secs) > 0.05 && was ? `<s>${_s1(was)}</s> ` : ''}${_s1(secs)}</span></button>`; }).join('');
+    const v = $('lyrec-shift-v'); if (v) v.textContent = !_lyRec.shift ? 'none' : `${Math.abs(_lyRec.shift).toFixed(2)}s ${_lyRec.shift < 0 ? 'earlier' : 'later'}`;
+    const b = $('lyrec-go'); b.disabled = !p.add.length; b.textContent = p.add.length ? `Add ${p.add.length} line${p.add.length === 1 ? '' : 's'}` : 'Nothing to add'; return p;
+}
+function lyRecBuild() {
+    const o = _lyRec, p = lyRecPlan(o, _lyRecOff), rec = timelineClips.some(c => !c.isAdlib), seg = (k, list) => `<div class="seg" role="group">${list.map(([v, n]) => `<button aria-pressed="${o[k] === v}" onclick="lyRecSet('${k}', '${v}')">${n}</button>`).join('')}</div>`, note = t => `<p class="builder-note">${t}</p>`, n = (c, s) => `${c} line${c === 1 ? '' : 's'} ${c === 1 ? s[0] : s[1]}`, at = document.activeElement && document.activeElement.closest('#lyrec-dialog') && document.activeElement.getAttribute('onclick'), y = $('lyrec-body').scrollTop;
+    const todo = !lyrics.length ? `<div class="lyrec-todo"><span>Add timed lyrics with names in front, such as an LRC file, and they can become recordings.</span><button class="v-btn" onclick="lyRecFix('add')">Add lyrics</button></div>` : (p.noWho ? `<div class="lyrec-todo"><span>${n(p.noWho, ['has no member', 'have no member'])} and will be skipped.</span><button class="v-btn" onclick="lyRecFix('who')">Choose members</button></div>` : '') + (p.noTime ? `<div class="lyrec-todo"><span>${n(p.noTime, ['has no time', 'have no time'])} and will be skipped.</span><button class="v-btn" onclick="lyRecFix('time')">Time lines</button></div>` : '');
+    $('lyrec-body').innerHTML = `${todo}${!p.use.length ? '' : `${rec ? `<h3>Lines you already recorded</h3>${seg('mode', [['fill', 'Keep, and fill the gaps'], ['replace', 'Replace']])}${note(o.mode === 'fill' ? 'Your lines stay as they are. The lyrics only add what’s missing.' : 'Everyone ticked below gets their lines from the lyrics instead. Recorded ad-libs stay.')}` : ''}
+        <h3>What each member gets</h3><div id="lyrec-rows"></div>
+        ${p.shared ? `<h3>Lines sung by several members</h3>${seg('shared', [['full', 'Count in full for each'], ['split', 'Split between them']])}${note(o.shared === 'split' ? 'They take turns in order, with equal time each.' : 'Everyone on the line gets all of its seconds.')}` : ''}
+        ${p.noEnd ? `<h3>Lines without an end time</h3>${seg('open', [['next', 'Run to the next line'], ['words', 'Stop when the words end']])}${note(o.open === 'words' ? 'Uses word times where the lyrics have them, and an estimate from the length of the words elsewhere.' : `Up to ${LY_MAX} seconds, so pauses before the next line are counted too.`)}` : ''}
+        <label class="field lyrec-shift"><span>Move earlier or later: <b id="lyrec-shift-v"></b></span><input type="range" min="-2" max="2" step="0.05" value="${o.shift}" oninput="lyRecSet('shift', +this.value)"></label>
+        ${p.asides ? `<label class="switch">Lines in (brackets) are ad-libs<input type="checkbox"${o.adlibs ? ' checked' : ''} onchange="lyRecSet('adlibs', this.checked)"></label>` : ''}`}`;
+    if (p.use.length) lyRecShow(); else { $('lyrec-go').disabled = true; $('lyrec-go').textContent = 'Nothing to add'; } $('lyrec-body').scrollTop = y;
+    if (at) { const e = [...$('lyrec-dialog').querySelectorAll('button')].find(b => b.getAttribute('onclick') === at); if (e) e.focus({ preventScroll: true }); }
 }
 
 // ════════════════════════════════════════════════════════════
