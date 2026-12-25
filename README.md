@@ -28,7 +28,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
 - Join lines together or split them, keeping their singers, subtitles and word times.
-- Show them in 18 styles: as a group chat, live comments, notifications, a social feed, a scrolling lyric sheet or voice notes, or with animated words such as a bouncing ball, neon and typewriter.
+- Show them in 32 styles: as a group chat, notifications, a video call, sticky notes, a receipt or karaoke TV, or with animated words such as a bouncing ball, split-flap board, glitch and liquid fill.
 - Place them above, below, beside or instead of the bars.
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
