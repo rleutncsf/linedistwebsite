@@ -919,6 +919,9 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 .lyx[data-ly="big"] .lsubs { margin-top: .55em; } .lyx[data-ly="live"] .lbody { margin-top: 2.1em; }
 #lyrics-stage.has-subs #ly-next { margin-top: .45em; opacity: .6; } #lyrics-stage.has-subs #ly-next:not(:empty)::before { content: 'Next: '; }
 
+/* A chosen lyrics font goes on every style, in place of the style's own */
+.ly-font, .ly-font * { font-family: var(--ly-font) !important; }
+
 /* ---- More lyric styles ---- */
 .lyx[data-ly="flap"] p, .lyx[data-ly="ransom"] p { line-height: 1.5; } .lyx[data-ly="flap"] .lw { white-space: nowrap; margin: 0 .12em; } .lyx[data-ly="flap"] .lw b { position: relative; min-width: .82em; padding: 0 .08em; margin: 0 .03em; line-height: 1.36; text-align: center; text-transform: uppercase; border-radius: .1em; background: linear-gradient(#2b2b31 0 48%, #08080a 48% 52%, #1d1d22 52%); color: color-mix(in srgb, var(--hc, #fff) 78%, #fff); color: rgb(from color-mix(in srgb, var(--hc, #fff) 78%, #fff) r g b / var(--see, 0)); }
 .lyx[data-ly="flap"] .lw b::after { content: var(--g, ''); position: absolute; inset: 0; color: #e9e9ec; transform: scaleY(var(--f, 1)); }
@@ -986,11 +989,6 @@ kbd { font-family: var(--mono); }
 .style-pick { display: flex; gap: 4px; }
 .style-pick #style-btn { flex: 1; min-width: 0; overflow: hidden; }
 
-.mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.mc-chip { min-height: 32px; padding: 0 12px 0 8px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border2); border-radius: 16px; background: transparent; font: 600 13px/1 var(--ui); cursor: pointer; }
-.mc-chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
-.mc-chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.mc-sec { margin: 22px 0 8px; font-size: 13px; font-weight: 700; }
 .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text3); min-width: 0; }
 .mc-field > div { display: flex; gap: 6px; align-items: center; }
@@ -1030,8 +1028,58 @@ kbd { font-family: var(--mono); }
     .transport-row .btn:has(.txt) { width: 40px; padding: 0; }
     .drawer-head .hint { display: none; }
 }
-@media (pointer: coarse) { .btn, .seg button, .mc-chip { min-height: 40px; } }
+@media (pointer: coarse) { .btn, .seg button, .mc-tags button { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---- A member's own look ---- */
+.m-badge { flex: none; font-size: .86em; line-height: 1; text-shadow: none; } .m-badge:empty { display: none; }
+.sv .member-row :is(.m-name, .fill-label) { font-family: var(--nf, inherit); } .sv .m-name { font-size: calc(1em * var(--ns, 1)); } .sv .fill-label { font-size: calc(var(--name) * var(--ns, 1)); }
+.n-italic :is(.m-name, .fill-label) { font-style: italic; } .sv .n-outline :is(.m-name, .fill-label) { -webkit-text-stroke: .13em var(--no); paint-order: stroke fill; } .sv .n-outline .fill-label :is(.m-badge, .m-position) { -webkit-text-stroke: 0; }
+.member-row.flip .m-avatar:not([data-i]:not([data-i=""])) { scale: -1 1; } .member-row.flip :is(.m-avatar-pop, .bar-lead-avatar img) { scale: -1 1; }
+/* Names that would vanish: a colour too close to the panel behind it, a dark outline round dark letters, a badge with no room */
+.sv:is(.lds-30, .lds-31, .lds-37, .lds-38, .lds-56) .t-clash .m-name { background: none !important; color: var(--ink) !important; } .sv.lds-37 .t-clash .m-name { color: #fff !important; } .sv.lds-38 .t-clash .m-name { color: var(--text) !important; }
+.sv .o-clash .fill-label { -webkit-text-stroke: 0; } .sv.lds-28 .o-clash .m-name { -webkit-text-stroke: 0; } .sv:is(.lds-25, .lds-26, .lds-28) .m-badge { display: none; }
+/* Photo filters */
+[data-fx="bw"]:is(.mc-th, .member-row) { --fx: grayscale(1) contrast(1.12); } [data-fx="wait"].mc-th { background: linear-gradient(90deg, transparent 50%, transparent 50%) ; } [data-fx="wait"].member-row:not(.active) { --fx: grayscale(1) brightness(.85); } [data-fx="sepia"]:is(.mc-th, .member-row) { --fx: sepia(.85) contrast(1.05); } [data-fx="vivid"]:is(.mc-th, .member-row) { --fx: saturate(1.7) contrast(1.1); } [data-fx="soft"]:is(.mc-th, .member-row) { --fx: brightness(1.1) saturate(.75) contrast(.9); }
+.member-row[data-fx] :is(.m-avatar:not([data-i]:not([data-i=""])), .m-avatar-pop, .bar-lead-avatar img), .mc-th { filter: var(--fx, none) !important; } .member-row[data-fx="tint"] .m-avatar:not([data-i]:not([data-i=""])), .mc-th[data-fx="tint"] { filter: none; background-color: var(--c) !important; background-blend-mode: luminosity; } .member-row[data-fx="tint"] .bar-lead-avatar { background: var(--c); isolation: isolate; } .member-row.member-row.member-row[data-fx="tint"] .bar-lead-avatar img { mix-blend-mode: luminosity; } .member-row.member-row.member-row[data-fx="tint"] .m-avatar-pop { filter: grayscale(1) sepia(1) hue-rotate(var(--tint, 0deg)) saturate(3) !important; }
+/* Photo shapes. The styles left out here give the photo a form of their own. */
+[data-shape="hex"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0L94 25V75L50 100 6 75V25z'/%3E%3C/svg%3E"); }
+[data-shape="diamond"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M44 3Q50-2 56 3L97 44Q102 50 97 56L56 97Q50 102 44 97L3 56Q-2 50 3 44z'/%3E%3C/svg%3E"); }
+[data-shape="star"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath stroke='%23000' stroke-width='8' stroke-linejoin='round' d='M50 5L63.500 34 95 38 72 60 78 92 50 76.500 22 92 28 60 5 38 36.500 34z'/%3E%3C/svg%3E"); }
+[data-shape="heart"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 98C18 72 0 54 0 31 0 14 13 3 28 3 38 3 46 8 50 16 54 8 62 3 72 3 87 3 100 14 100 31 100 54 82 72 50 98z'/%3E%3C/svg%3E"); }
+[data-shape="flower"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0a19 19 0 0 1 17 11 19 19 0 0 1 21 4 19 19 0 0 1 2 20 19 19 0 0 1 10 15 19 19 0 0 1-10 15 19 19 0 0 1-2 20 19 19 0 0 1-21 4 19 19 0 0 1-34 0 19 19 0 0 1-21-4 19 19 0 0 1-2-20 19 19 0 0 1 0-30 19 19 0 0 1 2-20 19 19 0 0 1 21-4A19 19 0 0 1 50 0z'/%3E%3C/svg%3E"); }
+[data-shape="burst"] { --sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0L58 10 69 4 74 15 86 13 87 25 98 29 93 40 100 50 93 60 98 71 87 75 86 87 74 85 69 96 58 90 50 100 42 90 31 96 26 85 14 87 13 75 2 71 7 60 0 50 7 40 2 29 13 25 14 13 26 15 31 4 42 10z'/%3E%3C/svg%3E"); }
+.mc-sh[data-shape="circle"], [data-shape="circle"] { --sr: 50%; } [data-shape="rounded"] { --sr: 22%; } [data-shape="square"] { --sr: 0; } [data-shape="arch"] { --sr: 50% 50% 6% 6%/42% 42% 6% 6%; }
+.sv:not(.lds-19, .lds-21, .lds-23, .lds-30, .lds-31, .lds-32, .lds-33, .lds-37, .lds-45, .lds-53) {
+    & .member-row[data-shape] .m-avatar { border-radius: var(--sr, 0) !important; mask: var(--sm, none) 0 0/100% 100% no-repeat; }
+    & .member-row:is([data-shape="hex"], [data-shape="diamond"], [data-shape="star"], [data-shape="heart"], [data-shape="flower"], [data-shape="burst"]).active .avatar-wrap { filter: drop-shadow(0 0 calc(var(--h) * .06) var(--m-outer-glow, var(--c))); }
+    & .has-border .avatar-wrap::before { content: ''; position: absolute; inset: 0; border-radius: var(--sr, var(--av-r, 50%)); background: var(--bc, var(--c)); mask: var(--sm, none) 0 0/100% 100% no-repeat; }
+    & .has-border .m-avatar { position: relative; scale: calc(1 - 2 * var(--bw, 0)); } & .has-border.flip .m-avatar:not([data-i]:not([data-i=""])) { scale: calc(2 * var(--bw, 0) - 1) calc(1 - 2 * var(--bw, 0)); }
+}
+.sv.lds-15 .member-row:is([data-shape="hex"], [data-shape="diamond"], [data-shape="star"], [data-shape="heart"], [data-shape="flower"], [data-shape="burst"]) .avatar-wrap { height: auto; aspect-ratio: 1; align-self: end; }
+.sv .is-logo .avatar-wrap::before { content: none !important; }
+
+/* ---- The member window ---- */
+.mc-hbtns { display: flex; gap: 2px; } #mc-modal .dlg-head { padding: 10px 12px 10px 20px; } #mc-modal .dlg-foot { padding: 10px 16px; } #mc-modal .dlg-foot .btn { flex: 1; }
+.mc-top { padding: 12px 16px; border-bottom: 1px solid var(--border); display: grid; gap: 12px; min-width: 0; }
+.mc-faces { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; } .mc-face { flex: none; width: 60px; padding: 6px 2px; display: grid; justify-items: center; gap: 5px; border: 0; border-radius: 10px; background: none; color: var(--text3); font: 600 11px/1.1 var(--ui); cursor: pointer; } .mc-face > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mc-face:hover { background: var(--bg3); } .mc-face.on { background: var(--bg4); color: var(--text); }
+.mc-av { width: 36px; height: 36px; border-radius: 50%; background: var(--c) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font: 700 15px/1 var(--ui); } .mc-face.on .mc-av { box-shadow: 0 0 0 2px var(--bg4), 0 0 0 4px var(--c); }
+.mc-stage { position: relative; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 14px 14px 8px; display: grid; justify-items: center; gap: 6px; overflow: hidden; } #mc-prev { width: 100%; pointer-events: none; display: flex; justify-content: center; } #mc-prev .member-row { position: relative; flex: none; transition: none; } .mc-stage .switch { width: 100%; padding: 4px 0; font-size: 13px; color: var(--text2); border: 0; }
+.mc-tabs button { padding: 0 4px; min-height: 32px; } .mc-note { margin: 0 0 10px; font-size: 13px; } .mc-wide { width: 100%; } .mc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .mc-two .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); } .mc-two + .mc-note { margin: 8px 0 0; } .mc-id { grid-template-columns: minmax(0, 1fr) 72px; } .mc-id > :last-child input { text-align: center; } .mc-gap { margin: 14px 0 6px; grid-template-columns: 1fr; }
+.mc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .mc-tags button { min-height: 32px; padding: 0 12px; border: 1px solid var(--border2); border-radius: 16px; background: transparent; color: var(--text2); font: 600 13px/1 var(--ui); cursor: pointer; } .mc-tags button:hover { border-color: var(--text3); color: var(--text); } .mc-tags button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.mc-emoji { margin-top: 0; display: grid; grid-template-columns: repeat(7, 1fr); } .mc-emoji button { padding: 0; font-size: 17px; min-height: 38px; border-radius: 8px; } .mc-emoji input { grid-column: span 2; min-width: 0; text-align: center; min-height: 38px; }
+.mc-slots { display: flex; gap: 14px; } .mc-slot { display: grid; justify-items: center; align-content: start; gap: 8px; width: 96px; font-size: 13px; color: var(--text2); text-align: center; } .mc-drop { position: relative; width: 96px; height: 96px; border-radius: 12px; border: 1px dashed var(--border2); background: var(--bg3) center 15%/cover no-repeat; color: var(--text3); display: grid; place-items: center; cursor: pointer; } .mc-drop:hover, .mc-drop:focus-within { border-color: var(--text3); color: var(--text); } .mc-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; font-size: 0; }
+.mc-frame { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; } #mc-framebox { width: 150px; height: 150px; border-radius: 12px; background-color: var(--bg3); background-repeat: no-repeat; cursor: grab; touch-action: none; } #mc-framebox:active { cursor: grabbing; } #mc-framebox.flip { scale: -1 1; } .mc-frame .mc-two { margin-top: 12px; } .mc-frame .btn { padding: 0 6px; }
+.mc-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .mc-pick { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 8px 2px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text2); font: 600 11.5px/1.2 var(--ui); cursor: pointer; min-width: 0; } .mc-pick:hover { background: var(--bg3); } .mc-pick[aria-pressed="true"] { border-color: var(--accent); background: var(--bg3); color: var(--text); }
+.mc-th { width: 52px; height: 52px; border-radius: 8px; background: center 15%/cover no-repeat; } .mc-th[data-fx="wait"] { position: relative; } .mc-th[data-fx="wait"]::after { content: ''; position: absolute; inset: 0 50% 0 0; border-radius: 8px 0 0 8px; backdrop-filter: grayscale(1) brightness(.85); } .mc-sh { width: 38px; height: 38px; background: var(--c); border-radius: var(--sr, 0); mask: var(--sm, none) 0 0/100% 100% no-repeat; } .mc-sh[data-shape=""] { background: none; border: 1.5px dashed var(--text3); border-radius: 50%; }
+.mc-pats .mc-pick > span { width: 100%; height: 28px; border-radius: 6px; } .mc-line { display: flex; gap: 14px; align-items: center; } .mc-line .mc-field { flex: 1; }
+.mc-main { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; } .mc-main > input { width: 64px; height: 64px; } .mc-sw { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; } .mc-sw button { aspect-ratio: 1; min-width: 0; width: 100%; padding: 0; border: 0; border-radius: 50%; cursor: pointer; } .mc-sw button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg2), 0 0 0 4px var(--text); } .mc-crow .mc-sw { display: flex; } .mc-crow .mc-sw button { width: 28px; }
+.mc-crow { display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid var(--border); font-size: 14px; } .mc-crow > span { flex: 1; } .mc-crow em { font-style: normal; font-size: 13px; color: var(--text3); } .mc-crow + .mc-field { margin-top: 14px; }
+.mc-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; } .mc-looks button { padding: 0 0 8px; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); font: 600 13px/1.2 var(--ui); cursor: pointer; overflow: hidden; } .mc-looks button:hover { border-color: var(--text3); } .mc-looks .sv { display: block; height: 58px; padding: 7px 6px 0; pointer-events: none; text-align: left; } .mc-looks .member-row { position: relative; transition: none; }
+.mc-pals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .mc-pals button { padding: 0 0 8px; border: 1px solid var(--border2); border-radius: 10px; background: none; color: var(--text); font: 600 13px/1.2 var(--ui); cursor: pointer; overflow: hidden; } .mc-pals button:hover { border-color: var(--text3); } .mc-pals span { display: flex; height: 26px; margin-bottom: 8px; } .mc-pals i { flex: 1; }
+.mc-gradrow { display: flex; align-items: center; gap: 8px; margin: 12px 0; } .mc-gradbar { flex: 1; height: 36px; border-radius: var(--r); order: -1; } #mc-modal h3 { margin: 22px 0 10px; } #mc-modal h3:first-child { margin-top: 0; } .mc-grid > .mc-field .seg { width: 100%; }
+.mb-cust-btn { position: relative; } .mb-cust-btn.has-look::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 760px) { dialog#mc-modal { margin: auto 0 0; width: 100vw; max-width: none; height: min(74dvh, 640px); border-radius: 14px 14px 0 0; } .mc-top { padding: 8px 16px; gap: 8px; } .mc-stage { padding: 8px 12px 2px; } }
 </style>
 </head>
 <body class="vstyle-right">
@@ -1060,6 +1108,7 @@ kbd { font-family: var(--mono); }
     <symbol id="i-pads" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
     <symbol id="i-join" viewBox="0 0 24 24"><path d="M5 4.5h14M5 19.500h14M12 7.500v8M8.500 12.500l3.500 3.500 3.500-3.500"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
     <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500L20 17M8 15.500L20 7"/></symbol>
 </svg>
 
@@ -1184,6 +1233,7 @@ kbd { font-family: var(--mono); }
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
             <button class="btn" onclick="openLyricStyles()" title="See all lyric styles">Style: <span id="lystyle-btn"></span></button>
+            <button class="btn" id="ly-font-btn" onclick="openFonts('lyrics')" title="Choose the font for the lyrics"></button>
             <label class="switch">Karaoke fill<input type="checkbox" id="ly-kar" onchange="setLyricsOpt('karaoke', this.checked)"></label>
             <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option><option value="side">Beside the bars</option><option value="full">Instead of the bars</option></select></label>
             <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
@@ -1301,7 +1351,7 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>?</kbd><span>Open this help</span></div>
         <div class="help-row"><kbd>Esc</kbd><span>Close or cancel what you’re doing</span></div>
         <h3>Recording lines</h3>
-        <div class="help-row"><kbd>1 2 3 …</kbd><span>Start or stop a member. You can also click their row or use the tap pads.</span></div>
+        <div class="help-row"><kbd>1 2 3 …</kbd><span>Start or stop a member. You can also click their row or use the tap pads. Right-click a row to customise the member.</span></div>
         <div class="help-row"><kbd data-key="R">R</kbd><span>Retake: back to the start, dropping lines recorded since your last pause or checkpoint</span></div>
         <div class="help-row"><kbd>Delete</kbd><span>Remove the clip recorded last</span></div>
         <div class="help-row"><kbd data-key="H">H</kbd><span>Hide or show the controls</span></div>
@@ -2512,7 +2562,7 @@ function setLyricsOpt(k, v) {
     const app = $('app'); $('lystyle-btn').textContent = LY_STYLES[prefs.lyricsStyle][0]; $('ly-me').innerHTML = `<option value="-1">Nobody</option>` + singers().map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join(''); $('ly-me').value = prefs.lyricsMe < singers().length ? prefs.lyricsMe : -1; $('ly-bubble').value = prefs.lyricsBubble; $('ly-react').checked = prefs.lyricsReact; if (document.activeElement !== $('ly-chat')) $('ly-chat').value = prefs.lyricsChat; $$('.ly-chat-row').forEach(e => e.classList.toggle('hidden', !e.dataset.for.split(' ').includes(prefs.lyricsStyle)));
     const subs = lyHasSubs(), main = prefs.lyricsMain; $$('.ly-sub-row').forEach(e => e.classList.toggle('hidden', !subs || e.dataset.k === main || (e.dataset.k === 'text' && main === 'text'))); $('ly-main').value = main; $('ly-s-text').checked = prefs.lyricsOrig; $('ly-s-rom').checked = prefs.lyricsRom; $('ly-s-tr').checked = prefs.lyricsTr; $('ly-subsize').value = prefs.lyricsSubSize;
     $('lyrics-stage').style.setProperty('--ly-sub', prefs.lyricsSubSize); $('lyrics-stage').classList.toggle('has-subs', subs); $('lyrics-stage').style.setProperty('--subs', lyrics.reduce((n, l) => Math.max(n, (lyView(l).subs || []).length), 0));
-    $('lyrics-stage').style.setProperty('--ly-size', prefs.lyricsSize / 100);
+    $('lyrics-stage').style.setProperty('--ly-size', prefs.lyricsSize / 100); showLyFont();
     placeLyrics();
 }
 function _lyClean(a, idMap) {
@@ -2759,7 +2809,13 @@ const LY_STYLES = {
 };
 Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '' }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
 if (!Object.hasOwn(LY_STYLES, prefs.lyricsStyle)) prefs.lyricsStyle = 'classic';
-const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat'], lyScreen = s => !!LY_STYLES[s][1];
+const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat', 'lyricsFont'], lyScreen = s => !!LY_STYLES[s][1];
+// '' leaves each lyric style its own font, 'stage' follows the bars, anything else is a font from the list
+const lyFont = () => prefs.lyricsFont === 'stage' ? prefs.font || FONT_LIST.find(f => f.name === 'Inter').stack : FONT_LIST.some(f => f.stack === prefs.lyricsFont) ? prefs.lyricsFont : '';
+function showLyFont() {
+    const f = lyFont(), el = $('lyrics-stage'), b = $('ly-font-btn'), hit = FONT_LIST.find(x => x.stack === f); el.classList.toggle('ly-font', !!f); if (f) el.style.setProperty('--ly-font', f); else el.style.removeProperty('--ly-font');
+    b.textContent = 'Font: ' + (prefs.lyricsFont === 'stage' ? 'same as the bars' : hit ? hit.name : 'automatic'); b.style.fontFamily = f; _lyDrawn = '';
+}
 const _pr = (t, len) => { const x = t / len; return _still.matches && !stOpen && !_rendering ? (x >= 0 ? 1 : 0) : Math.max(0, Math.min(1, x)); }, _out = x => 1 - (1 - x) ** 3, _back = x => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
 const _hexMix = (a, b, f) => '#' + _rgb(a).map((v, i) => Math.round(v + (_rgb(b)[i] - v) * f).toString(16).padStart(2, '0')).join('');
 const _put = (el, k, v) => { const c = el._c || (el._c = {}); if (c[k] !== v) { c[k] = v; k[0] === '-' ? el.style.setProperty(k, v) : el.style[k] = v; } };
@@ -2881,7 +2937,7 @@ function setLyricStyle(id) {
 let _lyPick = 0;
 function openLyricStyles() {
     const S = singers(), d = $('lystyle-dialog'), who = i => S.length ? [S[i % S.length].id] : [], real = lyrics.filter(l => l.start != null && l.text.trim() && l.who.length).slice(0, 5), say = ['Are you still up?', 'Always, for you', 'Meet me where the lights are', 'On my way', 'Sing it with me now'];
-    const demo = say.map((x, i) => lyView({ id: 'd' + i, text: real[i] ? real[i].text : x, rom: real[i] && real[i].rom, tr: real[i] && real[i].tr, who: real[i] ? real[i].who : i === 4 ? S.slice(0, 2).map(m => m.id) : who(i), start: 0.5 + i * 2.3, end: 2.6 + i * 2.3 })), opt = v => `<button class="ly-opt" data-v="${v}" aria-pressed="${prefs.lyricsStyle === v}" onclick="setLyricStyle('${v}')"><span class="lyd"><span class="lyx"></span></span><span class="lbl">${LY_STYLES[v][0]}</span></button>`, ids = Object.keys(LY_STYLES);
+    const demo = say.map((x, i) => lyView({ id: 'd' + i, text: real[i] ? real[i].text : x, rom: real[i] && real[i].rom, tr: real[i] && real[i].tr, who: real[i] ? real[i].who : i === 4 ? S.slice(0, 2).map(m => m.id) : who(i), start: 0.5 + i * 2.3, end: 2.6 + i * 2.3 })), opt = v => `<button class="ly-opt" data-v="${v}" aria-pressed="${prefs.lyricsStyle === v}" onclick="setLyricStyle('${v}')"><span class="lyd${lyFont() ? ' ly-font' : ''}" style="--ly-font:${esc(lyFont())}"><span class="lyx"></span></span><span class="lbl">${LY_STYLES[v][0]}</span></button>`, ids = Object.keys(LY_STYLES);
     d.innerHTML = dlgShell('Lyric style', `<div class="style-grid"><h3>Screens</h3>${ids.filter(lyScreen).map(opt).join('')}<h3>Words</h3>${ids.filter(v => !lyScreen(v)).map(opt).join('')}</div>`); openDialog('lystyle-dialog');
     const t0 = performance.now(), tick = () => { if (!d.open) return; _lyPick = requestAnimationFrame(tick); const t = _still.matches ? 8 : (performance.now() - t0) / 1000 % 12.6; $$('.ly-opt', d).forEach(b => { const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; lyShow(b.querySelector('.lyx'), demo, t, b.dataset.v, { keep: true, name: $('title-input').value.trim() }); }); };
     cancelAnimationFrame(_lyPick); tick(); const on = d.querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus({ preventScroll: true }); }
@@ -3290,17 +3346,21 @@ const FONT_LIST = [
     { name: 'Work Sans',         stack: "'Work Sans', sans-serif" },
     { name: 'Yanone Kaffeesatz', stack: "'Yanone Kaffeesatz', sans-serif" },
 ];
+let _fontFor = 'stage';       // which text the font window is choosing for: the bars or the lyrics
 function _buildFontList(query) {
-    const q = (query || '').trim().toLowerCase(), hits = FONT_LIST.filter(f => f.name.toLowerCase().includes(q));
-    $('font-list').innerHTML = hits.map(f => `<button class="font-btn-opt" style="font-family:${esc(f.stack)}" aria-pressed="${prefs.font === f.stack}" data-font="${esc(f.stack)}">${esc(f.name)}</button>`).join('') || `<p class="empty">No font matches “${esc(query)}”.</p>`;
+    const q = (query || '').trim().toLowerCase(), ly = _fontFor === 'lyrics', cur = ly ? prefs.lyricsFont || '' : prefs.font, opt = (v, name, font) => `<button class="font-btn-opt" style="font-family:${esc(font)}" aria-pressed="${cur === v}" data-font="${esc(v)}">${esc(name)}</button>`;
+    const extra = ly ? [['', 'Automatic (each lyric style’s own)', 'var(--ui)'], ['stage', 'Same as the bars', prefs.font || "'Inter', sans-serif"]].filter(x => x[1].toLowerCase().includes(q)) : [], hits = FONT_LIST.filter(f => f.name.toLowerCase().includes(q));
+    $('font-list').innerHTML = [...extra.map(x => opt(...x)), ...hits.map(f => opt(f.stack, f.name, f.stack))].join('') || `<p class="empty">No font matches “${esc(query)}”.</p>`;
 }
-$('font-list').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (b) { selectFont(b.dataset.font); $('font-dialog').close(); } });
-function openFonts() { $('font-search').value = ''; _buildFontList(''); openDialog('font-dialog'); }
+$('font-list').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; if (_fontFor === 'lyrics') setLyricsOpt('lyricsFont', b.dataset.font); else selectFont(b.dataset.font); $('font-dialog').close(); });
+function openFonts(which = 'stage') { _fontFor = which; $('font-h').textContent = which === 'lyrics' ? 'Lyrics font' : 'Font'; $('font-search').value = ''; _buildFontList(''); openDialog('font-dialog'); const on = $('font-list').querySelector('[aria-pressed="true"]'); if (on) on.scrollIntoView({ block: 'center' }); }
+// Widths measured before a font had arrived are wrong, so measure again once it has
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => { if (_rendering) return; _emMap.clear(); _lyDrawn = ''; relayout(); });
 function selectFont(stack) {
     const f = FONT_LIST.find(x => x.stack === stack);
     $('viewport').style.setProperty('--stage-font', f ? f.stack : ''); if (!f) $('viewport').style.removeProperty('--stage-font');
     $('font-btn').textContent = 'Font: ' + (f ? f.name : 'Inter'); $('font-btn').style.fontFamily = f ? f.stack : '';
-    setPref('font', f ? f.stack : '');
+    setPref('font', f ? f.stack : ''); showLyFont();
     if (document.fonts) document.fonts.ready.then(relayout);
 }
 
@@ -3454,7 +3514,7 @@ function placeFree(order, dt) {
     list.forEach((m, i) => {
         const d = _domCache[m.id]; if (!d) return; const b = out[i]; b[1] += top; b[4] = b[4] || b[2] * 0.88;
         d.g = snap || !d.g ? b : d.g.map((v, k) => _approach(v, b[k], 7, dt, 0.05)); const sig = d.g.join() + L[i].front + L[i].sing; if (d.sig === sig) return; d.sig = sig; d.x = null;
-        d.row.classList.toggle('front', L[i].front); d.row.classList.toggle('odd', i % 2 === 1); d.row.classList.toggle('lead', L[i].r === 0); _freeBox(d.row, d.g, nameEm(m.name, _freeFont), out.stack ? i + 1 : L[i].front ? (ldsStyle === 34 ? 1 : 60) : 40 - L[i].r, out.font);
+        d.row.classList.toggle('front', L[i].front); d.row.classList.toggle('odd', i % 2 === 1); d.row.classList.toggle('lead', L[i].r === 0); _freeBox(d.row, d.g, (nameEm(m.name, m.font || _freeFont) + (m.badge ? 1.3 : 0)) * Math.max(1, (m.nameSize || 100) / 100), out.stack ? i + 1 : L[i].front ? (ldsStyle === 34 ? 1 : 60) : 40 - L[i].r, out.font);
     });
     logos.forEach((m, i) => { const d = _domCache[m.id]; if (d) { d.x = null; _freeBox(d.row, [i * W / logos.length, 0, W / logos.length, top], nameEm(m.name, _freeFont), 0); d.row.style.setProperty('--name', top * 0.5 + 'px'); } }); _freeSnap = false;
 }
@@ -3497,9 +3557,9 @@ function setCardsColumns(n) { cardsColumns = n; pcSnapCards(); relayout(); }
 function inkFor(hex) { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? '#0b0b0d' : '#ffffff'; }
 function rowInner(m, rank, secs) {
     return `<span class="m-rank">${rank || ''}</span><span class="avatar-wrap"><span class="m-avatar"${m.img ? ` style="background-image:url('${m.img}')"` : ` data-i="${esc(Array.from(m.name)[0] || '')}"`}></span><img class="m-avatar-pop" alt="" draggable="false"></span>
-        <span class="m-id"><span class="m-name">${esc(m.name)}</span>${m.hotkey ? `<span class="key-badge">${esc(m.hotkey)}</span>` : ''}<span class="m-position"></span></span>
+        <span class="m-id"><span class="m-name">${esc(m.name)}</span><span class="m-badge"></span>${m.hotkey ? `<span class="key-badge">${esc(m.hotkey)}</span>` : ''}<span class="m-position"></span></span>
         <span class="time-display"><span class="time-box">${secs || '0.0'}</span><span class="m-pct">0.0%</span></span>
-        <span class="bar-bg"><span class="bar-fill"><span class="fill-label">${esc(m.name)}<span class="m-position"></span></span></span><span class="bar-lead-avatar"><img alt="" draggable="false"${m.img ? ` src="${m.img}"` : ''}></span></span>`;
+        <span class="bar-bg"><span class="bar-fill"><span class="fill-label">${esc(m.name)}<span class="m-badge"></span><span class="m-position"></span></span></span><span class="bar-lead-avatar"><img alt="" draggable="false"${m.img ? ` src="${m.img}"` : ''}></span></span>`;
 }
 // Card styles: at 1x the cards fill the row they are given without growing past the stage height;
 // the size slider zooms from there and cards that no longer fit wrap to a new row.
@@ -3520,8 +3580,7 @@ let _fitCtx = null;
 function fitCardsNameFont(vp, slot) {
     const names = $$('.m-name', vp); if (!names.length) return;
     _fitCtx = _fitCtx || document.createElement('canvas').getContext('2d');
-    _fitCtx.font = '700 100px ' + getComputedStyle(names[0]).fontFamily;
-    const widest = Math.max(...names.map(n => _fitCtx.measureText(n.textContent.toUpperCase()).width));
+    const widest = Math.max(...names.map(n => { const m = members.find(x => 'row-' + x.id === n.closest('.member-row').id) || {}; _fitCtx.font = '700 100px ' + getComputedStyle(n).fontFamily; return (_fitCtx.measureText(n.textContent.toUpperCase()).width + (m.badge ? 110 : 0)) * (m.nameSize || 100) / 100; }));
     if (widest) vp.style.setProperty('--name-fit', Math.max(7, slot * (ldsStyle === 23 ? 0.74 : 0.86) / widest * 97) + 'px');
 }
 // Changes that should land at once (size slider, first layout) skip the glide
@@ -3582,8 +3641,43 @@ function lcSet(k, v) {
 function lcMode(k, f, v) { LC[k][f] = v; applyLC(true); if (f === 'on') lcBuild(); }
 function lcReset() { LC = structuredClone(LC_DEF); applyLC(true); relayout(); lcBuild(); }
 
-// ── Member customisation: works on the setup screen and live ──
-const MC_FIELDS = ['imgSing', 'pic', 'innerGlowColor', 'outerGlowColor', 'fillColor', 'textColor', 'pieColor', 'shadowColor', 'fillGrad', 'textGrad'];
+// ════════════════════════════════════════════════════════════
+// 9b. MEMBER CUSTOMISATION: works on the setup screen and live
+// A member's look is plain fields on the member, all optional. applyLook() draws them on any row, so the stage and the
+// preview in the window can't disagree.
+// ════════════════════════════════════════════════════════════
+const MC_GROUPS = {
+    colours: ['innerGlowColor', 'outerGlowColor', 'shadowColor', 'pieColor', 'glow'],
+    bar: ['fillColor', 'fillGrad', 'barPattern'],
+    name: ['textColor', 'textGrad', 'font', 'nameSize', 'italic', 'outline'],
+    photo: ['shape', 'photoFx', 'borderColor', 'borderW']
+};
+const MC_FIELDS = ['imgSing', 'pic', 'flip', 'badge', ...Object.values(MC_GROUPS).flat()];
+const MC_SHAPES = { '': 'Style’s own', circle: 'Circle', rounded: 'Rounded', square: 'Square', arch: 'Arch', hex: 'Hexagon', diamond: 'Diamond', star: 'Star', heart: 'Heart', flower: 'Flower', burst: 'Burst' };
+const MC_FX = { '': 'None', bw: 'Black and white', wait: 'Grey until singing', sepia: 'Sepia', vivid: 'Vivid', soft: 'Soft', tint: 'Member colour' };
+const _tile = (d, s) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' fill-opacity='.42' d='${d}'/%3E%3C/svg%3E") 0 50%/calc(var(--h) * ${s}) calc(var(--h) * ${s})`;
+const MC_PATTERNS = {
+    '': ['Plain', ''], stripes: ['Stripes', 'repeating-linear-gradient(-45deg, rgba(255,255,255,.34) 0 calc(var(--h) * .055), transparent calc(var(--h) * .055) calc(var(--h) * .12))'],
+    dots: ['Dots', 'radial-gradient(circle, rgba(255,255,255,.5) 0 28%, transparent 33%) 0 0/calc(var(--h) * .09) calc(var(--h) * .09)'], checks: ['Checks', 'conic-gradient(rgba(0,0,0,.26) 25%, transparent 0 50%, rgba(0,0,0,.26) 0 75%, transparent 0) 0 0/calc(var(--h) * .14) calc(var(--h) * .14)'],
+    chevrons: ['Chevrons', 'linear-gradient(45deg, transparent 50%, rgba(255,255,255,.36) 50%) 0 100%/calc(var(--h) * .16) 50.5% repeat-x, linear-gradient(135deg, transparent 50%, rgba(255,255,255,.36) 50%) 0 0/calc(var(--h) * .16) 50.5% repeat-x'],
+    gloss: ['Gloss', 'linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.12) 47%, rgba(0,0,0,.16) 53%, rgba(255,255,255,.08))'], hearts: ['Hearts', _tile('M12 20C6 15 3 12 3 8.500 3 6 5 4.500 7.200 4.500 9 4.500 11 5.500 12 7.500 13 5.500 15 4.500 16.800 4.500 19 4.500 21 6 21 8.500 21 12 18 15 12 20z', 0.17)], stars: ['Stars', _tile('M12 2l3 7 7 .6-5.300 4.600L18.300 21 12 17.200 5.700 21l1.600-6.800L2 9.600 9 9z', 0.17)]
+};
+const MC_COLORS = { fillColor: 'Bar', textColor: 'Name', shadowColor: 'Text glow', innerGlowColor: 'Bar glow', outerGlowColor: 'Photo glow', pieColor: 'Chart slice' };
+const MC_SWATCHES = ['#ff0055', '#ff5a3c', '#ff9f1c', '#ffdd00', '#a8e600', '#00d26a', '#00d9c0', '#00e5ff', '#2f8cff', '#5b5bff', '#9b4dff', '#d000ff', '#ff4fc3', '#ff8fab', '#c08a5a', '#f1f1f4'];
+const MC_PALETTES = { Bright: ['#ff0055', '#00e5ff', '#ffdd00', '#9b4dff', '#00d26a', '#ff8a1c', '#2f8cff', '#ff4fc3'], Pastel: ['#ffadc6', '#a5d8ff', '#ffe08a', '#c9b6ff', '#a8e6cf', '#ffc9a3', '#9be7e4', '#f3b4f0'], Jewel: ['#c2185b', '#00897b', '#5e35b1', '#d98e04', '#1565c0', '#2e7d32', '#ad1457', '#6d4c41'], Sunset: ['#ff3d6e', '#ff6b4a', '#ff9f45', '#ffcf56', '#e052a0', '#a24bcf', '#6f4bd8', '#ff85a1'], Ocean: ['#00c2d1', '#2f8cff', '#5ee6b5', '#3f51d9', '#7fd4ff', '#00a08a', '#8a9bff', '#b6f0e6'], Candy: ['#ff4fa3', '#36d6e7', '#ffd93d', '#a46bff', '#ff7a59', '#6ee668', '#ff9ad5', '#5a9bff'] };
+const MC_KEEP_SHAPE = [19, 21, 23, 30, 31, 32, 33, 37, 45, 53], MC_NO_BAR = [21, 25, 30, 31, 32, 53, 55, 56, 57];     // styles that give the photo its own form, or have no bar to paint
+// One-click looks, all built from the member's own colour
+const MC_LOOKS = {
+    Plain: () => ({}),
+    Neon: c => ({ fillGrad: { type: 'linear', c1: c, c2: _hexMix(c, '#ffffff', 0.55), angle: 90 }, textColor: _hexMix(c, '#ffffff', 0.45), shadowColor: c, borderColor: c, borderW: 5 }),
+    Pastel: c => ({ fillColor: _hexMix(c, '#ffffff', 0.5), barPattern: 'dots', textColor: _hexMix(c, '#ffffff', 0.6), shape: 'rounded', photoFx: 'soft', glow: 40 }),
+    Candy: c => ({ barPattern: 'stripes', shape: 'flower', borderColor: '#ffffff', borderW: 5, font: "'Fredoka', sans-serif" }),
+    Chrome: c => ({ fillGrad: { type: 'linear', c1: '#f4f5f8', c2: c, angle: 90 }, barPattern: 'gloss', textGrad: { type: 'linear', c1: '#ffffff', c2: _hexMix(c, '#aab0bd', 0.55), angle: 180 }, borderColor: '#d9dce4', borderW: 5 }),
+    Gold: () => ({ fillGrad: { type: 'linear', c1: '#fff0b8', c2: '#c98a1b', angle: 90 }, barPattern: 'gloss', textGrad: { type: 'linear', c1: '#fff0b8', c2: '#dfa334', angle: 180 }, borderColor: '#e3b04b', borderW: 5, outerGlowColor: '#e3b04b', innerGlowColor: '#e3b04b' }),
+    Comic: c => ({ barPattern: 'checks', shape: 'burst', font: "'Permanent Marker', sans-serif", textColor: '#ffffff', outline: '#111114', glow: 0 }),
+    Dreamy: c => ({ fillGrad: { type: 'linear', c1: c, c2: '#ffc8ec', angle: 90 }, barPattern: 'stars', textGrad: { type: 'linear', c1: c, c2: '#ffc8ec', angle: 90 }, shape: 'heart', borderColor: '#ffc8ec', borderW: 4 }),
+    Classic: c => ({ fillColor: _hexMix(c, '#000000', 0.18), font: "'Playfair Display', serif", italic: true, photoFx: 'wait', shape: 'arch', glow: 50 })
+};
 function _mcPick(m) { const o = {}; MC_FIELDS.forEach(k => { if (m[k] !== undefined) o[k] = m[k]; }); if (m.logo) o.logo = true; return o; }
 function _mcDim(src, cb) { if (!src) return cb(null); const im = new Image(); im.onload = () => cb({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => cb(null); im.src = src; }
 function _mcGradCSS(g) { return !g ? '' : g.type === 'radial' ? `radial-gradient(circle at center, ${g.c1}, ${g.c2})` : `linear-gradient(${g.angle == null ? 90 : g.angle}deg, ${g.c1}, ${g.c2})`; }
@@ -3602,102 +3696,239 @@ function mcSetupList() {
 }
 const mcList = () => appVisible() ? members : mcSetupList();
 const mcFind = id => mcList().find(x => x.id === id);
+const _fontOk = f => !!f && FONT_LIST.some(x => x.stack === f);
 
-function applyMemberCustom(m) {
-    const row = $('row-' + m.id); if (!row) return;
-    const set = (k, v) => v ? row.style.setProperty(k, v) : row.style.removeProperty(k), d = _domCache[m.id];
-    set('--m-inner-glow', m.innerGlowColor || m.color); set('--m-outer-glow', m.outerGlowColor || m.color);
-    set('--m-shadow-color', m.shadowColor); set('--m-text-color', m.textColor); set('--m-text-grad', _mcGradCSS(m.textGrad));
+// ── Drawing a member's look ──
+const _lum = h => { const [r, g, b] = _rgb(h).map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, _contrast = (a, b) => { const x = _lum(a), y = _lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+function _mcFrame(el, m, k = 1) {      // where the photo sits inside its box; k scales the offsets for the framing box
+    const p = m.pic || { x: 0, y: 0, zoom: 1 }; el.style.backgroundPosition = `calc(50% + ${(p.x * k).toFixed(1)}px) calc(15% + ${(p.y * k).toFixed(1)}px)`;
+    if (p.zoom === 1) el.style.backgroundSize = 'cover'; else _mcDim(m.img || m.imgSing, s => { el.style.backgroundSize = (!s || s.w >= s.h) ? `auto ${p.zoom * 100}%` : `${p.zoom * 100}% auto`; });
+}
+function applyLook(row, m) {
+    const set = (k, v) => v ? row.style.setProperty(k, v) : row.style.removeProperty(k), data = (k, v) => v ? row.dataset[k] = v : delete row.dataset[k], q = m.glow ?? 100, glow = c => q >= 100 ? c : `color-mix(in srgb, ${c} ${q}%, transparent)`;
+    set('--m-inner-glow', glow(m.innerGlowColor || m.color)); set('--m-outer-glow', glow(m.outerGlowColor || m.color));
+    set('--m-shadow-color', q < 100 ? glow(m.shadowColor || m.color) : m.shadowColor); set('--m-text-color', m.textColor); set('--m-text-grad', _mcGradCSS(m.textGrad));
     row.classList.toggle('has-text-color', !!m.textColor); row.classList.toggle('has-text-grad', !!m.textGrad); row.classList.toggle('has-logo-img', !!(m.logo && m.img));
-    const bar = row.querySelector('.bar-fill'); bar.style.background = _mcGradCSS(m.fillGrad) || m.fillColor || '';      // unset: follows the member colour
-    set('--ink', inkFor((m.fillGrad && m.fillGrad.c1) || m.fillColor || m.color)); $$('.m-position', row).forEach(el => el.textContent = m.pos || '');
+    const fill = _mcGradCSS(m.fillGrad) || m.fillColor || '', pat = MC_PATTERNS[m.barPattern] && MC_PATTERNS[m.barPattern][1], bar = row.querySelector('.bar-fill'); bar.style.background = pat ? `${pat}, ${fill || 'var(--c)'}` : fill;      // unset: follows the member colour
+    set('--ink', inkFor((m.fillGrad && m.fillGrad.c1) || m.fillColor || m.color)); $$('.m-position', row).forEach(el => el.textContent = m.pos || ''); $$('.m-badge', row).forEach(el => el.textContent = m.badge || '');
+    set('--nf', m.font); set('--ns', m.nameSize && m.nameSize !== 100 ? m.nameSize / 100 : ''); set('--no', m.outline); row.classList.toggle('n-italic', !!m.italic); row.classList.toggle('n-outline', !!m.outline);
+    const ink = row.style.getPropertyValue('--ink'), tc = m.textGrad ? [m.textGrad.c1, m.textGrad.c2] : m.textColor ? [m.textColor] : []; row.classList.toggle('t-clash', !(m.outline && _contrast(m.outline, m.color) > 3) && tc.some(c => _contrast(c, m.color) < 3.2)); row.classList.toggle('o-clash', !!m.outline && _contrast(m.outline, ink) < 3);
+    data('shape', m.shape); data('fx', m.photoFx); set('--tint', m.photoFx === 'tint' ? Math.round(_toHsl(..._rgb(m.color))[0] - 38) + 'deg' : ''); row.classList.toggle('flip', !!m.flip); set('--bw', m.borderW ? m.borderW / 100 : ''); set('--bc', m.borderColor); row.classList.toggle('has-border', !!m.borderW);
+    _mcFrame(row.querySelector('.m-avatar'), m);
+}
+function applyMemberCustom(m) {
+    const row = $('row-' + m.id), d = _domCache[m.id]; if (!row) return; applyLook(row, m);
     const cd = chartDisplayData.find(x => x.id === m.id); if (cd) { cd.color = m.pieColor || m.color; if (myChart) drawChart(); }
-    const av = row.querySelector('.m-avatar'), p = m.pic || { x: 0, y: 0, zoom: 1 };
-    av.style.backgroundPosition = `calc(50% + ${p.x}px) calc(15% + ${p.y}px)`;
-    if (p.zoom === 1) av.style.backgroundSize = 'cover';
-    else _mcDim(m.img || m.imgSing, s => { av.style.backgroundSize = (!s || s.w >= s.h) ? `auto ${p.zoom * 100}%` : `${p.zoom * 100}% auto`; });
-    if (d) { d.src = null; d.mc = null; }        // let the frame loop re-pick photo and colour
+    if (d) { d.src = null; d.mc = null; d.sig = null; }        // let the frame loop re-pick photo and colour
 }
-let mcSel = 0;
-const MC_COLORS = [['color', 'Member colour', true], ['fillColor', 'Bar'], ['textColor', 'Text'], ['innerGlowColor', 'Inner glow'], ['outerGlowColor', 'Outer glow'], ['pieColor', 'Chart slice'], ['shadowColor', 'Text glow']];
-function openMemberCustom(uid) {
-    const list = mcList(); if (!list.length) return;
+
+// ── Undo inside the window ──
+let _mcUndo = [], _mcLast = ['', 0];
+const _mcState = () => mcList().map(m => ({ id: m.id, name: m.name, color: m.color, hotkey: m.hotkey, pos: m.pos, img: m.img, ...structuredClone(_mcPick(m)) }));
+function mcSnap(tag) {      // dragging one control is one step
+    const t = Date.now(), same = tag && _mcLast[0] === tag && t - _mcLast[1] < 900; _mcLast = [tag, t]; if (same) return; _mcUndo.push(_mcState()); if (_mcUndo.length > 40) _mcUndo.shift(); _mcUndoBtn();
+}
+const _mcUndoBtn = () => { const b = $('mc-undo'); if (b) b.disabled = !_mcUndo.length; };
+function mcUndo() {
+    const s = _mcUndo.pop(); if (!s) return; _mcLast = ['', 0]; const by = new Map(mcList().map(m => [m.id, m]));
+    s.forEach(o => { const m = by.get(o.id); if (!m) return; MC_FIELDS.forEach(k => delete m[k]); Object.assign(m, o); }); _mcOrder(s.map(o => o.id)); mcSync(); mcBuild();
+}
+function _mcOrder(ids) {
+    const at = m => { const i = ids.indexOf(m.id); return i < 0 ? 1e6 : i; };
+    if (appVisible()) members.sort((a, b) => at(a) - at(b)); else { const box = $('member-builder'); ids.forEach(id => { const r = _mcRow({ id }); if (r) box.append(r); }); }
+}
+// After anything that isn't just a look: names, keys, colours, photos and order
+function mcSync() {
+    if (!appVisible()) { mcListRaw().forEach(m => { const r = _mcRow(m); r.querySelector('.mb-name').value = m.name; r.querySelector('.mb-color').value = m.color; _setRowPhoto(r, m.img); const k = r.querySelector('.mb-key-btn'); if (k) _setKey(k, m.hotkey || ''); }); updateStrip(); mcMarks(); return; }
+    const by = new Map(members.map(m => [m.id, m])); timelineClips.forEach(c => { const m = by.get(c.memberId); if (m) { c.name = m.name; if (!c.isAdlib) c.color = m.color; } }); _editTick++; rebuildStage(); members.forEach(applyMemberCustom);
+}
+const mcListRaw = () => $$('#member-builder .mb-row').map(r => setupDrafts[+r.dataset.uid]).filter(Boolean);
+const mcMarks = () => $$('#member-builder .mb-row').forEach(r => { const d = setupDrafts[+r.dataset.uid], b = r.querySelector('.mb-cust-btn'); if (b) b.classList.toggle('has-look', !!d && (!!d.pos || MC_FIELDS.some(k => d[k] !== undefined))); });
+
+// ── The window ──
+let mcSel = 0, mcTab = 'profile', mcSing = true, mcAll = false, mcCopy = null;
+const MC_TABS = { profile: 'Profile', photo: 'Photo', colour: 'Colour', bar: 'Bar', name: 'Name' };
+function openMemberCustom(uid, tab) {
+    const list = mcList(); if (!list.length) return; mcCopy = null; if (tab) mcTab = tab;
     mcSel = list.some(x => x.id === uid) ? uid : list.some(x => x.id === mcSel) ? mcSel : list[0].id;
-    mcBuild(); openDialog('mc-modal');
+    mcBuild(); openDialog('mc-modal'); const on = $('mc-modal').querySelector('.mc-face.on'); if (on) { on.scrollIntoView({ block: 'nearest', inline: 'center' }); on.focus(); }
 }
-function mcGradEditor(m, key, label) {
-    const g = m[key], opt = (v, t) => `<option value="${v}"${(g ? g.type : '') === v ? ' selected' : ''}>${t}</option>`;
-    return `<h3>${label}</h3><div class="mc-grid"><label class="mc-field">Type<div><select onchange="mcGrad('${key}', 'type', this.value)">${opt('', 'Solid colour')}${opt('linear', 'Linear gradient')}${opt('radial', 'Radial gradient')}</select></div></label>
-        ${!g ? '' : `<label class="mc-field">Colours<div><input type="color" aria-label="First colour" value="${g.c1}" oninput="mcGrad('${key}', 'c1', this.value)"><input type="color" aria-label="Second colour" value="${g.c2}" oninput="mcGrad('${key}', 'c2', this.value)"></div></label>
-        ${g.type === 'linear' ? `<label class="mc-field"><span>Angle <b id="mc-ang-${key}">${g.angle ?? 90}°</b></span><div><input type="range" min="0" max="360" value="${g.angle ?? 90}" oninput="mcGrad('${key}', 'angle', +this.value)"></div></label>` : ''}`}</div>`;
+const _face = m => `<span class="mc-av" style="--c:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</span>`;
+const _mcColor = (v, on, label, dis) => `<input type="color" aria-label="${label}" value="${v}" oninput="${on}" onchange="mcBuild()"${dis ? ' disabled' : ''}>`;
+const _mcRange = (id, label, min, max, step, v, txt, on) => `<label class="mc-field"><span>${label} <b id="mc-v-${id}">${txt}</b></span><div><input type="range" min="${min}" max="${max}" step="${step}" value="${v}" oninput="${on}"></div></label>`;
+const _mcSeg = (label, opts, cur, fn) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button aria-pressed="${v === cur}" onclick="${fn}('${v}')">${t}</button>`).join('')}</div>`;
+const _mcNote = t => `<p class="builder-note mc-note">${t}</p>`;
+function mcGradRows(key, g) {
+    return `<div class="mc-gradrow"><span class="mc-gradbar" id="mc-gb-${key}" style="background:${_mcGradCSS(g)}"></span>${_mcColor(g.c1, `mcGrad('${key}', 'c1', this.value)`, 'First colour')}<button class="btn ghost icon" onclick="mcGradSwap('${key}')" title="Swap the colours" aria-label="Swap the colours">${icon('swap')}</button>${_mcColor(g.c2, `mcGrad('${key}', 'c2', this.value)`, 'Second colour')}</div>
+        <div class="mc-grid">${`<div class="mc-field"><span>Shape</span>${_mcSeg('Gradient shape', [['linear', 'Straight'], ['radial', 'Round']], g.type, `mcGradType.bind(null,'${key}')`)}</div>`}${g.type === 'linear' ? _mcRange('ang-' + key, 'Angle', 0, 360, 5, g.angle ?? 90, (g.angle ?? 90) + '°', `mcGrad('${key}', 'angle', +this.value)`) : ''}</div>`;
+}
+const MC_PAGES = {
+    profile(m, list) {
+        const same = list.filter(x => !x.logo), i = same.indexOf(m), roles = ['Leader', 'Main vocal', 'Lead vocal', 'Main rapper', 'Main dancer', 'Center', 'Visual', 'Maknae'], has = (m.pos || '').split(/\s*,\s*/).filter(Boolean);
+        return `<div class="mc-grid${m.logo ? '' : ' mc-id'}"><label class="mc-field">Name<div><input type="text" maxlength="60" value="${esc(m.name)}" onchange="mcIdentity('name', this)"></div></label>${m.logo ? '' : `<label class="mc-field">Key<div><input type="text" maxlength="1" value="${esc(m.hotkey)}" onchange="mcIdentity('hotkey', this)"></div></label>`}</div>
+        ${m.logo ? '' : `<h3>Position</h3><input class="mc-wide" type="text" id="mc-pos" aria-label="Position" placeholder="Main vocal" maxlength="60" value="${esc(m.pos)}" oninput="mcSet('pos', this.value)"><div class="mc-tags">${roles.map(r => `<button aria-pressed="${has.includes(r)}" onclick="mcRole('${r}')">${r}</button>`).join('')}</div>
+        <h3>Badge next to the name</h3>${[25, 26, 28].includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no room for badges, so it won’t show until you switch bar style.`) : ''}<div class="mc-tags mc-emoji"><input type="text" id="mc-badge" aria-label="Badge" maxlength="8" placeholder="Any" value="${esc(m.badge || '')}" oninput="mcSet('badge', this.value.trim())">${['👑', '⭐', '💖', '🎤', '🔥', '🐰', '🐱', '🐶', '🐻', '🦊', '🌸', '🍓'].map(b => `<button aria-pressed="${m.badge === b}" onclick="mcSet('badge', '${m.badge === b ? '' : b}');mcBuild()">${b}</button>`).join('')}</div>
+        <h3>Order</h3><div class="mc-two"><button class="btn" onclick="mcMove(-1)"${i ? '' : ' disabled'}>Move earlier</button><button class="btn" onclick="mcMove(1)"${i < same.length - 1 ? '' : ' disabled'}>Move later</button></div>${_mcNote(`Number ${i + 1} of ${same.length}. ${appVisible() && autoSort ? 'You’ll see this order once “Sort by time sung” is off.' : 'Used when members aren’t sorted by time sung.'}`)}`}
+        <div class="mc-actions"><button class="btn" onclick="exportMembers()">Export all members</button></div>`;
+    },
+    photo(m) {
+        const p = m.pic || { x: 0, y: 0, zoom: 1 }, src = m.img || m.imgSing, slot = (k, label) => `<div class="mc-slot"><label class="mc-drop" ondragover="event.preventDefault()" ondrop="mcDrop(event, '${k}')"${m[k] ? ` style="background-image:url('${m[k]}')"` : ''}>${m[k] ? '' : icon('photo')}<input type="file" accept="image/*" aria-label="${label}" onchange="mcPhoto('${k}', this)"></label><span>${label}</span>${m[k] ? `<button class="v-btn" onclick="mcSet('${k}', '')">Remove</button>` : ''}</div>`;
+        return `<div class="mc-slots">${slot('img', m.logo ? 'Logo' : 'Photo')}${m.logo ? '' : slot('imgSing', 'While singing')}</div>${m.logo ? '' : `
+        ${!src ? _mcNote('Add a photo to frame it and use the filters.') : `<h3>Framing</h3><div class="mc-frame"><div id="mc-framebox" tabindex="0" role="application" aria-label="Drag to move the photo. Arrow keys move it, plus and minus zoom." style="background-image:url('${src}')"></div><div>${_mcNote('Drag the photo to move it. Scroll to zoom.')}${_mcRange('zoom', 'Zoom', 0.5, 3, 0.05, p.zoom, (+p.zoom).toFixed(2) + 'x', "mcPic('zoom', +this.value)")}<div class="mc-two"><button class="btn" aria-pressed="${!!m.flip}" onclick="mcSet('flip', ${m.flip ? "''" : 'true'});mcBuild()">Mirror</button><button class="btn" onclick="mcCentre()">Reset</button></div></div></div>
+        <h3>Filter</h3><div class="mc-picks">${Object.entries(MC_FX).map(([k, n]) => `<button class="mc-pick" aria-pressed="${(m.photoFx || '') === k}" onclick="mcPut('photoFx', '${k}')"><span class="mc-th" data-fx="${k}" style="--c:${m.color};background-image:url('${src}')"></span>${n}</button>`).join('')}</div>`}
+        <h3>Shape</h3>${LC.pop && m.img ? _mcNote('Pop-out photos are on, so the photo covers most of its shape. You can turn that off in Positions and colour modes.') : ''}${MC_KEEP_SHAPE.includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} shapes its own photos, so the shape and border won’t show until you switch bar style.`) : ''}<div class="mc-picks">${Object.entries(MC_SHAPES).map(([k, n]) => `<button class="mc-pick" aria-pressed="${(m.shape || '') === k}" onclick="mcPut('shape', '${k}')"><span class="mc-sh" data-shape="${k}" style="--c:${m.color}"></span>${n}</button>`).join('')}</div>
+        <h3>Border</h3><div class="mc-line">${_mcColor(m.borderColor || m.color, "mcBorder(this.value)", 'Border colour')}${_mcRange('borderW', 'Width', 0, 12, 1, m.borderW || 0, m.borderW ? m.borderW : 'None', "mcNum('borderW', +this.value)")}</div>`}`;
+    },
+    colour(m) {
+        return `<h3>Member colour</h3><div class="mc-main">${_mcColor(m.color, "mcSet('color', this.value)", 'Member colour')}<div class="mc-sw">${MC_SWATCHES.map(c => `<button style="background:${c}" aria-label="${c}" aria-pressed="${c === m.color}" onclick="mcSet('color', '${c}');mcBuild()"></button>`).join('')}</div></div><div id="mc-fromphoto"></div>
+        ${m.logo ? '' : `<h3>Quick looks</h3><div class="mc-looks">${Object.keys(MC_LOOKS).map(k => `<button onclick="mcLook('${k}')"><span class="sv lds-1" style="--row-height:44px"></span>${k}</button>`).join('')}</div><label class="switch">Use on everyone, in their own colours<input type="checkbox"${mcAll ? ' checked' : ''} onchange="mcAll = this.checked"></label>`}
+        <h3>Separate colours</h3>${Object.entries(MC_COLORS).filter(([k]) => k !== 'fillColor' && k !== 'textColor').map(([k, n]) => `<div class="mc-crow"><span>${n}</span>${m[k] ? `<button class="v-btn" onclick="mcSet('${k}', '')">Use member colour</button>` : '<em>Member colour</em>'}${_mcColor(m[k] || m.color, `mcSet('${k}', this.value)`, n)}</div>`).join('')}${_mcRange('glow', 'Glow strength', 0, 100, 5, m.glow ?? 100, (m.glow ?? 100) + '%', "mcNum('glow', +this.value, 100)")}
+        <h3>Colours for the whole group</h3><div class="mc-pals">${Object.entries(MC_PALETTES).map(([k, p]) => `<button onclick="mcPalette('${k}')"><span>${p.slice(0, 6).map(c => `<i style="background:${c}"></i>`).join('')}</span>${k}</button>`).join('')}</div>`;
+    },
+    bar(m) {
+        const kind = m.fillGrad ? 'grad' : m.fillColor ? 'own' : ''; return `${MC_NO_BAR.includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no bar to paint, so these won’t show until you switch bar style.`) : ''}<h3>Colour</h3>${_mcSeg('Bar colour', [['', 'Member colour'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcFill')}
+        ${kind === 'own' ? `<div class="mc-crow"><span>Bar colour</span>${_mcColor(m.fillColor, "mcSet('fillColor', this.value)", 'Bar colour')}</div>` : kind === 'grad' ? mcGradRows('fillGrad', m.fillGrad) : ''}
+        <h3>Pattern</h3><div class="mc-picks mc-pats">${Object.entries(MC_PATTERNS).map(([k, [n, css]]) => `<button class="mc-pick" aria-pressed="${(m.barPattern || '') === k}" onclick="mcPut('barPattern', '${k}')"><span style="--h:110px;--c:${m.color};background:${esc((css ? css + ', ' : '') + (_mcGradCSS(m.fillGrad) || m.fillColor || m.color))}"></span>${n}</button>`).join('')}</div>`;
+    },
+    name(m) {
+        const kind = m.textGrad ? 'grad' : m.textColor ? 'own' : ''; return `<h3>Colour</h3>${_mcSeg('Name colour', [['', 'Automatic'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcText')}
+        ${kind === 'own' ? `<div class="mc-crow"><span>Name colour</span>${_mcColor(m.textColor, "mcSet('textColor', this.value)", 'Name colour')}</div>` : kind === 'grad' ? mcGradRows('textGrad', m.textGrad) : ''}
+        <h3>Font</h3><select class="mc-wide" aria-label="Font" style="${m.font ? `font-family:${esc(m.font)}` : ''}" onchange="mcPut('font', this.value)"><option value="">Same as everyone</option>${FONT_LIST.map(f => `<option value="${esc(f.stack)}" style="font-family:${esc(f.stack)}"${m.font === f.stack ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
+        <div class="mc-grid mc-gap">${_mcRange('nameSize', 'Size', 60, 130, 5, m.nameSize || 100, (m.nameSize || 100) + '%', "mcNum('nameSize', +this.value, 100)")}</div><label class="switch">Italic<input type="checkbox"${m.italic ? ' checked' : ''} onchange="mcPut('italic', this.checked || '')"></label>
+        <label class="switch">Outline<input type="checkbox"${m.outline ? ' checked' : ''} onchange="mcPut('outline', this.checked ? '#111114' : '')"></label>${m.outline ? `<div class="mc-crow"><span>Outline colour</span>${_mcColor(m.outline, "mcSet('outline', this.value)", 'Outline colour')}</div>` : ''}`;
+    }
+};
+const MC_COPY = { colours: 'Glow and chart colours', bar: 'Bar', name: 'Name style', photo: 'Photo shape, border and filter' };
+function mcCopyPage(m, list) {
+    const others = list.filter(x => x !== m && !x.logo); return `<h3>What to copy from ${esc(m.name)}</h3>${Object.entries(MC_COPY).map(([k, n]) => `<label class="switch">${n}<input type="checkbox"${mcCopy.what.has(k) ? ' checked' : ''} onchange="mcCopyTick('what', '${k}', this.checked)"></label>`).join('')}<label class="switch">Keep everyone’s own colours<input type="checkbox"${mcCopy.own ? ' checked' : ''} onchange="mcCopy.own = this.checked"></label>
+        <h3>Who gets it</h3><div class="mc-tags">${others.map(x => `<button aria-pressed="${mcCopy.who.has(x.id)}" onclick="mcCopyTick('who', ${x.id}, ${!mcCopy.who.has(x.id)});mcBuild()">${esc(x.name)}</button>`).join('')}</div>`;
 }
 function mcBuild() {
-    const list = mcList(); if (!list.some(x => x.id === mcSel)) mcSel = list[0].id;
-    const m = list.find(x => x.id === mcSel), p = m.pic || { x: 0, y: 0, zoom: 1 };
-    const photo = (k, label) => `<div class="mc-field">${label}<div><label class="v-btn">${m[k] ? 'Replace' : 'Choose'}<input type="file" accept="image/*" hidden onchange="mcPhoto('${k}', this)"></label>${m[k] ? `<button class="v-btn" onclick="mcSet('${k}', '')">Remove</button>` : ''}</div></div>`;
-    const color = ([k, label, always]) => `<div class="mc-field">${label}<div><input type="color" aria-label="${label}" value="${m[k] || (k === 'textColor' ? '#ffffff' : m.color)}" oninput="mcSet('${k}', this.value)" onchange="mcBuild()">${always || !m[k] ? '' : `<button class="v-btn" onclick="mcSet('${k}', '')">Default</button>`}</div></div>`;
-    const frame = (f, label, min, max, step, txt) => `<label class="mc-field"><span>${label} <b id="mc-pic-${f}">${txt}</b></span><div><input type="range" min="${min}" max="${max}" step="${step}" value="${p[f]}" oninput="mcPic('${f}', +this.value)"></div></label>`;
-    rebuildDialog($('mc-modal'), dlgShell('Customise members', `
-        <div class="mc-chips">${list.map(x => `<button class="mc-chip${x.id === mcSel ? ' on' : ''}" style="--c:${x.color}" onclick="mcPick(${x.id})"><i></i>${esc(x.name)}</button>`).join('')}</div>
-        <h3>Name</h3><div class="mc-grid"><label class="mc-field">Name<div><input type="text" maxlength="60" value="${esc(m.name)}" onchange="mcIdentity('name', this)"></div></label>
-        ${m.logo ? '' : `<label class="mc-field">Key<div><input type="text" maxlength="1" value="${esc(m.hotkey)}" onchange="mcIdentity('hotkey', this)"></div></label><label class="mc-field">Position<div><input type="text" placeholder="Main vocal" maxlength="60" value="${esc(m.pos)}" oninput="mcSet('pos', this.value)"></div></label>`}</div>
-        <h3>Photos</h3><div class="mc-grid">${photo('img', m.logo ? 'Logo' : 'Photo')}${m.logo ? '' : photo('imgSing', 'Photo while singing')}</div>
-        ${m.logo ? '' : `<div class="mc-grid" style="margin-top:12px">${frame('x', 'Left / right', -60, 60, 1, p.x + 'px')}${frame('y', 'Up / down', -60, 60, 1, p.y + 'px')}${frame('zoom', 'Zoom', 0.5, 3, 0.05, (+p.zoom).toFixed(2) + 'x')}</div>`}
-        <h3>Colours</h3><div class="mc-grid">${MC_COLORS.map(color).join('')}</div>
-        ${mcGradEditor(m, 'fillGrad', 'Bar gradient')}${mcGradEditor(m, 'textGrad', 'Name gradient')}
-        <div class="mc-actions"><button class="btn" onclick="mcApplyAll()">Copy bar, glow, gradients and framing to everyone</button><button class="btn" onclick="mcReset()">Reset this member's customisation</button><button class="btn" onclick="exportMembers()">Export all members</button></div>`));
+    const list = mcList(); if (!list.length) return; if (!list.some(x => x.id === mcSel)) mcSel = list[0].id; const m = list.find(x => x.id === mcSel), tabs = Object.entries(MC_TABS).filter(([k]) => !m.logo || k !== 'bar'), tab = tabs.some(([k]) => k === mcTab) ? mcTab : 'profile', d = $('mc-modal'), sx = (d.querySelector('.mc-faces') || {}).scrollLeft || 0, key = [m.id, tab, !!mcCopy].join(), y = d._key === key && d.querySelector('.dlg-body') ? d.querySelector('.dlg-body').scrollTop : 0, act = document.activeElement, back = act && d.contains(act) ? [act.getAttribute('onclick'), act.getAttribute('aria-label')] : null; d._key = key;
+    d.innerHTML = `<div class="dlg-head"><h2>Customise members</h2><div class="mc-hbtns"><button class="btn ghost icon" id="mc-undo" onclick="mcUndo()" title="Undo (Ctrl Z)" aria-label="Undo">${icon('undo')}</button><button class="btn ghost icon" data-close aria-label="Close">${icon('x')}</button></div></div>
+        <div class="mc-top"><div class="mc-faces">${list.map(x => `<button class="mc-face${x.id === mcSel ? ' on' : ''}" aria-pressed="${x.id === mcSel}" aria-label="${esc(x.name)}" onclick="mcPick(${x.id})">${_face(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>
+        ${m.logo ? '' : `<div class="mc-stage"><div class="sv" id="mc-prev"></div><label class="switch">Singing<input type="checkbox"${mcSing ? ' checked' : ''} onchange="mcSing = this.checked; mcPreview()"></label></div>`}
+        ${mcCopy ? '' : `<div class="seg mc-tabs" role="group" aria-label="What to change">${tabs.map(([k, n]) => `<button aria-pressed="${k === tab}" onclick="mcTab = '${k}'; mcBuild()">${n}</button>`).join('')}</div>`}</div>
+        <div class="dlg-body">${mcCopy ? mcCopyPage(m, list) : MC_PAGES[tab](m, list)}</div>
+        ${m.logo ? '' : `<div class="dlg-foot">${mcCopy ? `<button class="btn" onclick="mcCopy = null; mcBuild()">Cancel</button><button class="btn primary" onclick="mcCopyGo()"${mcCopy.who.size && mcCopy.what.size ? '' : ' disabled'}>Copy look</button>` : `<button class="btn" onclick="mcReset()">Reset look</button><button class="btn" onclick="mcCopyOpen()"${list.filter(x => !x.logo).length > 1 ? '' : ' disabled'}>Copy look to others</button>`}</div>`}`;
+    d.querySelector('.dlg-body').scrollTop = y; d.querySelector('.mc-faces').scrollLeft = sx; _mcUndoBtn(); mcPreview(); if (!mcCopy && tab === 'photo') _mcFrameBox(m); if (!mcCopy && tab === 'colour') { _mcFromPhoto(m); mcLookThumbs(m); }
+    if (back && d.open) { const e = [...d.querySelectorAll('button, input, select')].find(x => (back[0] || back[1]) && x.getAttribute('onclick') === back[0] && x.getAttribute('aria-label') === back[1] && !x.disabled) || d.querySelector('.seg [aria-pressed="true"], .mc-face.on'); if (e) e.focus({ preventScroll: true }); }
 }
-function mcPick(id) { mcSel = id; mcBuild(); $('mc-modal').querySelector('.dlg-body').scrollTop = 0; }
+// The member's own row in the current bar style. Whole-stage layouts have no single row, so those show Classic.
+function _mcRowHtml(m, on) { return `<div class="member-row has-data${on ? ' active' : ''}" style="--m-color:${m.color};--fill:.7">${rowInner({ ...m, img: (on && m.imgSing) || m.img, hotkey: '' }, '1', '17.4')}</div>`; }
+function mcPreview() {
+    const m = mcFind(mcSel), box = $('mc-prev'); if (!m || !box) return; const n = freeMode() ? 1 : ldsStyle, c = CARD_RATIO[n], slot = c ? Math.min(104, 150 / c) : 0;
+    box.className = `sv lds-${n}${c ? ' cards' : ''}`; box.style.cssText = `--row-height:${c ? 90 : 76}px;--slot:${slot}px;--card-h:${slot * c || 0}px;--name-fit:${slot ? Math.min(16, slot * 0.86 / nameEm(m.name, m.font || getComputedStyle($('viewport')).fontFamily)) : 16}px;height:${c ? slot * c : 76}px`; const f = $('viewport').style.getPropertyValue('--stage-font'); if (f) box.style.setProperty('--stage-font', f);
+    box.innerHTML = _mcRowHtml(m, mcSing); applyLook(box.firstChild, m);
+}
+function mcLookThumbs(m) { $$('.mc-looks button').forEach(b => { const s = b.firstChild, x = { id: m.id, name: m.name, color: m.color, img: m.img, pic: m.pic, ...MC_LOOKS[b.lastChild.textContent](m.color) }; s.innerHTML = _mcRowHtml(x, false); applyLook(s.firstChild, x); }); }
+// Anything that only changes how a member looks
+function mcTouch(m) {
+    applyMemberCustom(m); mcPreview(); if (!appVisible()) mcMarks(); const f = $('mc-modal').querySelector('.mc-face.on .mc-av'); if (f) { f.style.setProperty('--c', m.color); f.style.setProperty('--ink', inkFor(m.color)); }
+    if (freeMode() || ldsCardsMode()) relayout();
+}
+function mcPick(id) { mcSel = id; if (mcCopy) mcCopy = null; mcBuild(); }
 // Rename or re-key without losing any recorded lines
 function mcIdentity(k, input) {
     const m = mcFind(mcSel); if (!m) return;
     let v = input.value.trim().toUpperCase();
     if (k === 'name' && !v) v = m.name;
     if (k === 'hotkey' && v && (!KEY_OK.test(v) || mcList().some(x => x !== m && x.hotkey === v))) { toast(KEY_OK.test(v) ? `${v} is already used by another member.` : 'Keys can only be letters and numbers.'); v = m.hotkey || ''; }
-    m[k] = v; input.value = v;
+    if (v !== m[k]) mcSnap(''); m[k] = v; input.value = v;
     if (!appVisible()) { const r = _mcRow(m); if (k === 'name') r.querySelector('.mb-name').value = v; else _setKey(r.querySelector('.mb-key-btn'), v); }
     else { if (k === 'name') timelineClips.forEach(c => { if (c.memberId === m.id) c.name = v; }); rebuildStage(); }
-    const chip = $('mc-modal').querySelector('.mc-chip.on'); if (chip) chip.lastChild.textContent = m.name;
+    const f = $('mc-modal').querySelector('.mc-face.on'); if (f) f.lastChild.textContent = m.name; mcPreview();
 }
 function mcSet(k, v) {
-    const m = mcFind(mcSel); if (!m) return;
+    const m = mcFind(mcSel); if (!m) return; mcSnap(k + m.id);
     if (v === '' && k !== 'pos' && k !== 'img') delete m[k]; else m[k] = v;
     if (!appVisible()) {
         const r = _mcRow(m); if (k === 'color') { r.querySelector('.mb-color').value = v; updateStrip(); } if (k === 'img') _setRowPhoto(r, v);
     } else if (k === 'color') {      // recorded lines follow the member's colour; ad-libs stay yellow
         timelineClips.forEach(c => { if (c.memberId === m.id && !c.isAdlib) c.color = v; }); renderTimeline(); _editTick++; buildPads(); renderLyrics();
     }
-    applyMemberCustom(m);
-    if (v === '' && k !== 'pos') mcBuild();
+    mcTouch(m); if (v === '' && k !== 'pos' && k !== 'badge') mcBuild();
 }
+function mcPut(k, v) { mcSet(k, v); mcBuild(); }
+function mcNum(k, v, def = 0) { const m = mcFind(mcSel); if (!m) return; mcSnap(k + m.id); if (v === def) delete m[k]; else m[k] = v; if (k === 'borderW' && v && !m.borderColor) m.borderColor = m.color; mcTouch(m); $('mc-v-' + k).textContent = k === 'borderW' ? v || 'None' : v + '%'; }
+function mcBorder(v) { const m = mcFind(mcSel); if (!m) return; mcSnap('border' + m.id); m.borderColor = v; if (!m.borderW) m.borderW = 5; mcTouch(m); }
+function mcFill(v) { const m = mcFind(mcSel); if (!m) return; mcSnap(''); const c = (m.fillGrad && m.fillGrad.c1) || m.fillColor || m.color; delete m.fillGrad; delete m.fillColor; if (v === 'own') m.fillColor = c; if (v === 'grad') m.fillGrad = { type: 'linear', c1: c, c2: _hexMix(c, '#ffffff', 0.7), angle: 90 }; mcTouch(m); mcBuild(); }
+function mcText(v) { const m = mcFind(mcSel); if (!m) return; mcSnap(''); const c = (m.textGrad && m.textGrad.c1) || m.textColor || '#ffffff'; delete m.textGrad; delete m.textColor; if (v === 'own') m.textColor = c; if (v === 'grad') m.textGrad = { type: 'linear', c1: c, c2: m.color, angle: 90 }; mcTouch(m); mcBuild(); }
 function mcGrad(key, f, v) {
-    const m = mcFind(mcSel); if (!m) return;
-    if (f === 'type') { if (!v) delete m[key]; else m[key] = Object.assign({ c1: key === 'textGrad' ? (m.textColor || '#ffffff') : (m.fillColor || m.color), c2: '#ffffff', angle: 90 }, m[key], { type: v }); }
-    else if (m[key]) m[key][f] = v;
-    applyMemberCustom(m);
-    if (f === 'type') mcBuild(); else if (f === 'angle') $('mc-ang-' + key).textContent = v + '°';
+    const m = mcFind(mcSel); if (!m || !m[key]) return; mcSnap(key + f + m.id); m[key] = { ...m[key], [f]: v }; mcTouch(m);
+    if (f === 'angle') $('mc-v-ang-' + key).textContent = v + '°'; const b = $('mc-gb-' + key); if (b) b.style.background = _mcGradCSS(m[key]);
 }
+function mcGradType(key, v) { mcGrad(key, 'type', v); mcBuild(); }
+function mcGradSwap(key) { const m = mcFind(mcSel); if (!m || !m[key]) return; mcSnap(''); m[key] = { ...m[key], c1: m[key].c2, c2: m[key].c1 }; mcTouch(m); mcBuild(); }
+function mcRole(r) { const m = mcFind(mcSel), has = (m.pos || '').split(/\s*,\s*/).filter(Boolean), v = (has.includes(r) ? has.filter(x => x !== r) : [...has, r]).join(', '); if (v.length > 60) { toast('Positions can have 60 characters.'); return; } mcSet('pos', v); mcBuild(); }
+function mcMove(d) {
+    const ids = mcList().filter(m => !m.logo).map(m => m.id), i = ids.indexOf(mcSel), j = i + d; if (i < 0 || j < 0 || j >= ids.length) return; mcSnap(''); [ids[i], ids[j]] = [ids[j], ids[i]];
+    _mcOrder([...ids, ...mcList().filter(m => m.logo).map(m => m.id)]); if (appVisible()) rebuildStage(); else updateStrip(); mcBuild();
+}
+
+// ── Photos ──
 function mcPic(f, v) {
-    const m = mcFind(mcSel); if (!m) return;
-    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = v; applyMemberCustom(m);
-    $('mc-pic-' + f).textContent = f === 'zoom' ? v.toFixed(2) + 'x' : v + 'px';
+    const m = mcFind(mcSel); if (!m) return; mcSnap('pic' + m.id);
+    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = f === 'zoom' ? Math.max(0.5, Math.min(3, Math.round(v * 100) / 100)) : Math.max(-300, Math.min(300, Math.round(v * 10) / 10)); mcTouch(m); _mcFrameDraw(m);
+}
+function mcCentre() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); delete m.pic; delete m.flip; mcTouch(m); mcBuild(); }
+// Offsets are pixels of the photo on stage, so the box scales them to its own size
+const _mcBoxK = m => { const a = appVisible() && $('row-' + m.id) && $('row-' + m.id).querySelector('.m-avatar').clientWidth; return 150 / (a > 8 ? a : 90); };
+function _mcFrameDraw(m) { const b = $('mc-framebox'); if (!b) return; _mcFrame(b, m, _mcBoxK(m)); b.classList.toggle('flip', !!m.flip); const z = (m.pic && m.pic.zoom) || 1, t = $('mc-v-zoom'); if (t) { t.textContent = z.toFixed(2) + 'x'; t.closest('label').querySelector('input').value = z; } }
+function _mcFrameBox(m) {
+    const b = $('mc-framebox'); if (!b) return; _mcFrameDraw(m); const get = () => (mcFind(mcSel).pic || { x: 0, y: 0, zoom: 1 }); let st = null;
+    b.onpointerdown = e => { if (e.button) return; e.preventDefault(); b.focus(); b.setPointerCapture(e.pointerId); st = [e.clientX, e.clientY, get().x, get().y]; };
+    b.onpointermove = e => { if (!st) return; const k = _mcBoxK(m), dir = m.flip ? -1 : 1; mcPic('x', st[2] + (e.clientX - st[0]) / k * dir); mcPic('y', st[3] + (e.clientY - st[1]) / k); }; b.onpointerup = b.onpointercancel = () => { st = null; };
+    b.onwheel = e => { e.preventDefault(); mcPic('zoom', get().zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); };
+    b.onkeydown = e => { const s = e.shiftKey ? 10 : 2, mv = { ArrowLeft: ['x', -s], ArrowRight: ['x', s], ArrowUp: ['y', -s], ArrowDown: ['y', s] }[e.key]; if (mv) { e.preventDefault(); mcPic(mv[0], get()[mv[0]] + mv[1] * (mv[0] === 'x' && m.flip ? -1 : 1)); } else if ('+=-'.includes(e.key)) { e.preventDefault(); mcPic('zoom', get().zoom + (e.key === '-' ? -0.05 : 0.05)); } };
 }
 function readImage(file, cb) {
     if (!file) return;
     const r = new FileReader(); r.onload = () => cb(r.result); r.onerror = () => toast("Couldn't read that image."); r.readAsDataURL(file);
 }
-function mcPhoto(k, input) { const id = mcSel; readImage(input.files[0], src => { mcSel = id; mcSet(k, src); mcBuild(); }); }
-function mcApplyAll() {
-    const src = mcFind(mcSel); if (!src) return;
-    mcList().forEach(o => {
-        if (o === src || o.logo) return;
-        ['innerGlowColor', 'outerGlowColor', 'fillColor', 'textColor', 'pieColor', 'shadowColor', 'fillGrad', 'textGrad', 'pic'].forEach(k => { if (src[k]) o[k] = structuredClone(src[k]); else delete o[k]; });
-        applyMemberCustom(o);
-    });
-    toast('Copied to everyone.');
+function _mcTake(k, file) { const id = mcSel; readImage(file, src => { mcSel = id; mcSet(k, src); mcBuild(); }); }
+function mcPhoto(k, input) { _mcTake(k, input.files[0]); }
+function mcDrop(e, k) { e.preventDefault(); e.stopPropagation(); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) _mcTake(k, f); else toast('Drop an image file here.'); }
+// The strongest colours in a photo. Skin and hair tones count for less, so outfits and backdrops win.
+function _photoColors(src, cb) {
+    const im = new Image(); im.onerror = () => cb([]); im.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 56; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 56, 56); const D = g.getImageData(0, 0, 56, 56).data, B = Array.from({ length: 18 }, () => [0, 0, 0, 0]);
+        for (let i = 0; i < D.length; i += 4) { const [h, s, l] = _toHsl(D[i], D[i + 1], D[i + 2]); if (D[i + 3] < 128 || s < 0.18 || l < 0.12 || l > 0.93) continue; const w = s * (1 - Math.abs(2 * l - 1) * 0.6) * (h > 8 && h < 45 && s < 0.7 ? 0.2 : 1), b = B[Math.floor(h / 20) % 18]; b[0] += w; b[1] += D[i] * w; b[2] += D[i + 1] * w; b[3] += D[i + 2] * w; }
+        const top = B.filter(b => b[0] > 12).sort((a, b) => b[0] - a[0]).slice(0, 5); cb(top.map(b => { const [h, s, l] = _toHsl(b[1] / b[0], b[2] / b[0], b[3] / b[0]); return _fromHsl(h, Math.max(s, 0.6), Math.max(0.45, Math.min(0.68, l))); }));
+    }; im.src = src;
 }
-function mcReset() { const m = mcFind(mcSel); if (!m) return; MC_FIELDS.forEach(k => delete m[k]); m.pos = ''; applyMemberCustom(m); mcBuild(); }
+const _toHsl = (r, g, b) => { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2; return [d ? ((M === r ? (g - b) / d : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360 : 0, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l]; };
+const _fromHsl = (h, s, l) => '#' + [0, 8, 4].map(n => { const k = (n + h / 30) % 12, v = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0'); }).join('');
+function _mcFromPhoto(m) { const src = m.img || m.imgSing; if (!src) return; _photoColors(src, L => { const b = $('mc-fromphoto'); if (!b || mcSel !== m.id || !L.length) return; b.innerHTML = `<div class="mc-crow"><span>From the photo</span><div class="mc-sw">${L.map(c => `<button style="background:${c}" aria-label="${c}, from the photo" aria-pressed="${c === m.color}" onclick="mcSet('color', '${c}');mcBuild()"></button>`).join('')}</div></div>`; }); }
 
+// ── Whole looks ──
+const _LOOK = Object.values(MC_GROUPS).flat();
+function mcLook(name) {
+    mcSnap(''); const who = mcAll ? mcList().filter(m => !m.logo) : [mcFind(mcSel)]; who.forEach(m => { _LOOK.forEach(k => delete m[k]); Object.assign(m, MC_LOOKS[name](m.color)); applyMemberCustom(m); }); mcTouch(mcFind(mcSel)); mcBuild(); if (mcAll) toast(`${name} is on every member.`, 'Undo', mcUndo);
+}
+function mcPalette(name) {
+    mcSnap(''); const P = MC_PALETTES[name], list = mcList().filter(m => !m.logo); list.forEach((m, i) => { const c = P[i % P.length], from = m.color; m.color = i < P.length ? c : _hexMix(c, '#ffffff', 0.35); _LOOK.forEach(k => { if (m[k]) m[k] = _recolour(m[k], from, m.color); }); }); mcSync(); mcBuild(); toast(`${name} colours are on.`, 'Undo', mcUndo);
+}
+// Shades of one member's colour become the same shades of another's; anything else, like gold or white, is left alone
+function _recolour(v, from, to) {
+    if (v && typeof v === 'object') return { ...v, c1: _recolour(v.c1, from, to), c2: _recolour(v.c2, from, to) }; if (typeof v !== 'string' || !_MX_HEX.test(v)) return v; if (v.toLowerCase() === from.toLowerCase()) return to;
+    const a = _toHsl(..._rgb(v)), f = _toHsl(..._rgb(from)), t = _toHsl(..._rgb(to)), d = Math.abs((a[0] - f[0] + 540) % 360 - 180); return a[1] < 0.15 || f[1] < 0.15 || d > 14 ? v : _fromHsl(t[0], a[1] * Math.min(1, t[1] / Math.max(0.2, f[1])), a[2]);
+}
+function mcCopyOpen() { mcCopy = { what: new Set(Object.keys(MC_COPY)), who: new Set(mcList().filter(x => x.id !== mcSel && !x.logo).map(x => x.id)), own: true }; mcBuild(); }
+function mcCopyTick(set, k, on) { mcCopy[set][on ? 'add' : 'delete'](k); const b = $('mc-modal').querySelector('.dlg-foot .primary'); if (b) b.disabled = !mcCopy.who.size || !mcCopy.what.size; }
+function mcCopyGo() {
+    const src = mcFind(mcSel), { what, who, own } = mcCopy; mcSnap(''); let n = 0;
+    mcList().forEach(o => { if (!who.has(o.id)) return; n++; what.forEach(g => MC_GROUPS[g].forEach(k => { if (src[k] === undefined) delete o[k]; else { const v = structuredClone(src[k]); o[k] = own ? _recolour(v, src.color, o.color) : v; } })); applyMemberCustom(o); });
+    mcCopy = null; if (!appVisible()) mcMarks(); mcBuild(); toast(`Look copied to ${n} member${n === 1 ? '' : 's'}.`, 'Undo', mcUndo);
+}
+function mcReset() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); _LOOK.forEach(k => delete m[k]); delete m.pic; delete m.flip; mcTouch(m); mcBuild(); toast(`${m.name}’s look is reset.`, 'Undo', mcUndo); }
+$('mc-modal').addEventListener('keydown', e => {
+    const t = e.target, typing = t.matches('input[type=text]'); if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); mcUndo(); return; }
+    if (t.closest('.mc-faces') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); const L = mcList(), i = L.findIndex(x => x.id === mcSel); mcPick(L[(i + (e.key === 'ArrowLeft' ? -1 : 1) + L.length) % L.length].id); const on = $('mc-modal').querySelector('.mc-face.on'); on.focus(); on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+});
+$('mc-modal').addEventListener('close', () => { _mcUndo = []; mcCopy = null; });
+// Right-click a member on stage to change them
+$('viewport').addEventListener('contextmenu', e => { const r = e.target.closest('.member-row'); if (!r || e.pointerType === 'touch') return; e.preventDefault(); openMemberCustom(+r.id.slice(4)); });
 
 // ════════════════════════════════════════════════════════════
 // 8b. EXPORT: draws every frame of the picture and encodes it to a file
@@ -3731,7 +3962,7 @@ function exSummary() {
 const _toData = async r => { const b = await r.blob(); return new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); };
 // An SVG can't reach the page's fonts, so the ones on stage are embedded, limited to the characters in use
 async function _fontCss(text) {
-    const fams = new Set(['Figtree', 'JetBrains Mono', ...(getComputedStyle($('viewport')).fontFamily.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
+    const fams = new Set(['Figtree', 'JetBrains Mono', ...members.map(m => m.font || '').concat(getComputedStyle($('viewport')).fontFamily, lyFont()).flatMap(f => f.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
     const inRange = u => !u || u.split(',').some(p => { const [a, b] = p.trim().replace(/^U\+/i, '').split('-'), lo = parseInt(a.replace(/\?/g, '0'), 16), hi = parseInt(b || a.replace(/\?/g, 'F'), 16); for (const c of codes) if (c >= lo && c <= hi) return true; return false; });
     await Promise.all($$('link[rel=stylesheet]').map(async l => {
         try {
@@ -3760,7 +3991,7 @@ function _stageCss() {
     const walk = src => _cssBlocks(src).forEach(([s, body]) => {
         if (/^@keyframes/.test(s)) return;
         if (/^@media/.test(s)) { if (matchMedia(s.slice(6).trim()).matches) walk(body); return; }      // decided by this window, not by the size of the picture
-        const m = s.match(/\.lds-(\d+)/g); if (m && !m.includes('.lds-' + ldsStyle)) return;
+        const m = s.replace(/:not\([^()]*\)/g, '').match(/\.lds-(\d+)/g); if (m && !m.includes('.lds-' + ldsStyle)) return;
         if (/^(dialog|#(topbar|inspector|drawer|transport|setup|editor|st-|tl-|lyrics-panel|ly-list)|\.(mb-|save-|ly-row|dlg|setup|vocal|track))/.test(s)) return;
         out += `${s}{${body}}\n`;
     });
@@ -3807,7 +4038,7 @@ function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (doc
 function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
     const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
+    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
     const base = await sceneCss(text, fw, fh);
     const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
@@ -4237,7 +4468,7 @@ function exportMembers() {
 
 // Files can be hand-edited or come from anywhere: keep only known, well-formed fields.
 const _MX_HEX = /^#[0-9a-fA-F]{6}$/, _IMG_OK = s => typeof s === 'string' && /^data:image\/[a-z0-9.+-]+[;,][^'"()\\<>\s]*$/i.test(s);
-const _MX_COLOR_KEYS = ['innerGlowColor', 'outerGlowColor', 'fillColor', 'textColor', 'pieColor', 'shadowColor'];
+const _MX_COLOR_KEYS = ['innerGlowColor', 'outerGlowColor', 'fillColor', 'textColor', 'pieColor', 'shadowColor', 'borderColor', 'outline'];
 const _mxNum = (v, d) => { v = Number(v); return isFinite(v) ? v : d; };
 const _mxText = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
 function _mxGrad(g) {
@@ -4252,6 +4483,9 @@ function _mxClean(raw) {
     if (_IMG_OK(raw.imgSing)) o.imgSing = raw.imgSing;
     _MX_COLOR_KEYS.forEach(k => { if (_MX_HEX.test(raw[k])) o[k] = raw[k]; });
     if (raw.pic && typeof raw.pic === 'object') o.pic = { x: _mxNum(raw.pic.x, 0), y: _mxNum(raw.pic.y, 0), zoom: Math.max(0.1, _mxNum(raw.pic.zoom, 1)) };
+    const has = (o, k) => typeof k === 'string' && k !== '' && Object.hasOwn(o, k), num = (k, lo, hi) => { if (raw[k] != null && isFinite(Number(raw[k]))) o[k] = Math.max(lo, Math.min(hi, Number(raw[k]))); };
+    if (has(MC_SHAPES, raw.shape)) o.shape = raw.shape; if (has(MC_FX, raw.photoFx)) o.photoFx = raw.photoFx; if (has(MC_PATTERNS, raw.barPattern)) o.barPattern = raw.barPattern; if (_fontOk(raw.font)) o.font = raw.font;
+    const badge = _mxText(raw.badge, 8); if (badge) o.badge = badge; if (raw.flip === true) o.flip = true; if (raw.italic === true) o.italic = true; num('glow', 0, 100); num('nameSize', 60, 130); num('borderW', 0, 12);
     const fg = _mxGrad(raw.fillGrad), tg = _mxGrad(raw.textGrad); if (fg) o.fillGrad = fg; if (tg) o.textGrad = tg;
     return o;
 }
@@ -4486,7 +4720,7 @@ function addMemberRow(data) {
     if (data.img) _setRowPhoto(row, data.img);
     const d = setupDrafts[uid] = { id: uid, pos: data.pos || '' }; MC_FIELDS.forEach(k => { if (data[k] !== undefined) d[k] = data[k]; });
     const lg = box.querySelector('.mb-logo'); if (lg && !logo) box.insertBefore(row, lg); else box.append(row);
-    updateStrip();
+    updateStrip(); mcMarks();
     return row;
 }
 function fillBuilder(list) {

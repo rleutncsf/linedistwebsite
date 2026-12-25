@@ -43,8 +43,8 @@ All: everybody
 
 **Look**
 - 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
-- 8 colour themes and a choice of fonts.
-- Colours, gradients and photos for each member.
+- 8 colour themes, a choice of fonts, and a separate font for the lyrics.
+- A look for each member, with a live preview: photo framing, shape, border and filter, bar pattern, name font and outline, glow and an emoji badge. Start from a quick look, then copy it to the others in their own colours. Right-click a member to open it.
 - 22 moving backgrounds, such as a lightstick ocean, aurora, fireworks and a city at night.
 - 19 equalizers that follow the song, under, behind or beside the bars. Both take the colours of whoever is singing, so audio-only videos don't look empty.
 - Optional percentages, share chart and member positions.
