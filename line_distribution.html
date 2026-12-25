@@ -1080,6 +1080,8 @@ kbd { font-family: var(--mono); }
 .mc-gradrow { display: flex; align-items: center; gap: 8px; margin: 12px 0; } .mc-gradbar { flex: 1; height: 36px; border-radius: var(--r); order: -1; } #mc-modal h3 { margin: 22px 0 10px; } #mc-modal h3:first-child { margin-top: 0; } .mc-grid > .mc-field .seg { width: 100%; }
 .mb-cust-btn { position: relative; } .mb-cust-btn.has-look::after { content: ''; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 @media (max-width: 760px) { dialog#mc-modal { margin: auto 0 0; width: 100vw; max-width: none; height: min(74dvh, 640px); border-radius: 14px 14px 0 0; } .mc-top { padding: 8px 16px; gap: 8px; } .mc-stage { padding: 8px 12px 2px; } }
+
+.font-add { position: relative; width: 100%; margin: 8px 0 6px; } .font-add input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 0; } .font-add:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; } #font-list { margin-top: 2px; } .font-own { display: flex; align-items: center; } .font-own .font-btn-opt { flex: 1; min-width: 0; }
 </style>
 </head>
 <body class="vstyle-right">
@@ -1383,7 +1385,7 @@ kbd { font-family: var(--mono); }
 
 <dialog id="font-dialog" aria-labelledby="font-h">
     <div class="dlg-head"><h2 id="font-h">Font</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div style="padding:14px 20px 0"><input id="font-search" type="search" placeholder="Search fonts" aria-label="Search fonts" autocomplete="off" spellcheck="false" oninput="_buildFontList(this.value)"></div>
+    <div style="padding:14px 20px 0"><input id="font-search" type="search" placeholder="Search fonts" aria-label="Search fonts" autocomplete="off" spellcheck="false" oninput="_buildFontList(this.value)"><label class="btn font-add">Add a font file<input type="file" accept=".woff2,.woff,.ttf,.otf" onchange="addFontFile(this)"></label><p class="builder-note">Your own fonts stay in this browser and are never uploaded.</p></div>
     <div class="dlg-body"><div id="font-list"></div></div>
 </dialog>
 
@@ -1503,14 +1505,20 @@ const PREFS_KEY = 'KPOP_PREFS';
 const prefs = Object.assign({ karaoke: false, theme: 'dark', font: '', style: 1, columns: 'auto', video: 'right', lyrics: true, lyricsPos: 'bottom', lyricsSize: 100, volume: 0.6, sort: true, inspector: innerWidth > 1000 }, readJSON(PREFS_KEY, {}));
 function setPref(k, v) { prefs[k] = v; safeStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
 
+// Popovers join the top layer, so toasts stay visible above an open window. They also have to live inside it, or their buttons can't be pressed.
+const _toastBox = $('toasts');
+function _showToasts() {
+    const open = $$('dialog[open]'), at = document.activeElement, host = (at && at.closest('dialog[open]')) || open[open.length - 1] || document.body; if (_toastBox.parentNode !== host) host.append(_toastBox);
+    try { if (_toastBox.matches(':popover-open')) _toastBox.hidePopover(); _toastBox.showPopover(); } catch (e) {}
+}
+document.addEventListener('close', e => { if (e.target.contains(_toastBox)) _showToasts(); }, true);
 function toast(msg, action, fn) {
-    const box = $('toasts'), el = document.createElement('div');
+    const box = _toastBox, el = document.createElement('div');
     el.className = 'toast'; el.textContent = msg;
     if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { el.remove(); fn(); }; el.append(b); }
     while (box.children.length > 1) box.firstChild.remove();
     box.append(el);
-    // Popovers join the top layer, so toasts stay visible above an open dialog
-    try { if (box.matches(':popover-open')) box.hidePopover(); box.showPopover(); } catch (e) {}
+    _showToasts();
     setTimeout(() => el.remove(), action ? 7000 : 4000);
 }
 
@@ -3346,11 +3354,47 @@ const FONT_LIST = [
     { name: 'Work Sans',         stack: "'Work Sans', sans-serif" },
     { name: 'Yanone Kaffeesatz', stack: "'Yanone Kaffeesatz', sans-serif" },
 ];
+// Your own font files: kept in this browser only, never uploaded. Names are remembered separately so menus know them straight away.
+const _ownStack = n => `'${n}', sans-serif`, _ownFiles = new Map();       // name -> { file, weight, face, data }
+(prefs.ownFonts || []).filter(n => typeof n === 'string' && /^[\p{L}\p{N} -]{1,40}$/u.test(n)).reverse().forEach(n => FONT_LIST.unshift({ name: n, stack: _ownStack(n), own: true }));
+const _saveOwn = () => setPref('ownFonts', FONT_LIST.filter(f => f.own).map(f => f.name));
+async function _useFont(name, file, weight) {
+    const buf = await file.arrayBuffer(), make = async w => { const f = new FontFace(name, buf.slice(0), { weight: w }); await f.load(); return f; };
+    if (!weight) {      // does the file hold several weights? If so, light and heavy text have different widths
+        const t = new FontFace('own font test', buf.slice(0), { weight: '1 1000' }); await t.load(); document.fonts.add(t); const g = document.createElement('canvas').getContext('2d'), wide = w => { g.font = w + ' 100px "own font test"'; return g.measureText('Hamburgefonstiv 0123').width; }, many = Math.abs(wide(400) - wide(800)) > 1; document.fonts.delete(t);
+        weight = many ? '1 1000' : /bold|black|heavy/i.test(file.name || '') ? '700' : '400';
+    }
+    const face = await make(weight), old = _ownFiles.get(name); if (old) document.fonts.delete(old.face); document.fonts.add(face); _ownFiles.set(name, { file, weight, face }); return weight;
+}
+function _fontsChanged() { _emMap.clear(); _lyDrawn = ''; relayout(); }
+async function addFontFile(input) {
+    const file = input.files[0]; input.value = ''; if (!file) return; if (file.size > 30e6) { toast('That font file is over 30 MB. Choose a smaller one.'); return; }
+    let name = file.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 36) || 'My font'; if (FONT_LIST.some(f => !f.own && f.name.toLowerCase() === name.toLowerCase())) name += ' 2';
+    try { const weight = await _useFont(name, file); FONT_LIST.some(f => f.own && f.name === name) || FONT_LIST.unshift({ name, stack: _ownStack(name), own: true }); let kept = true; try { await kvPut('font:' + name, { file, weight }); } catch (e) { kept = false; } _saveOwn();
+        if (_fontFor === 'lyrics') setLyricsOpt('lyricsFont', _ownStack(name)); else selectFont(_ownStack(name)); _fontsChanged(); $('font-search').value = ''; _buildFontList(''); $('font-list').scrollIntoView(); toast(kept ? `${name} is added and in use.${file.size > 2e6 ? ' It’s a large file, so exporting videos with it will take much longer.' : ''}` : `${name} is in use, but this browser had no room to keep it. Add it again next time.`);
+    } catch (e) { toast("That file couldn't be read as a font. Use a WOFF2, WOFF, TTF or OTF file."); }
+}
+async function loadOwnFonts() {
+    for (const f of FONT_LIST.filter(f => f.own)) { let rec = null, read = true; try { rec = await kvGet('font:' + f.name); } catch (e) { read = false; } try { if (rec) await _useFont(f.name, rec.file, rec.weight); else if (read) _dropFont(f.name); } catch (e) {} }
+    if (_ownFiles.size) _fontsChanged();
+}
+function _dropFont(name) {
+    const st = _ownStack(name), i = FONT_LIST.findIndex(f => f.own && f.name === name), rec = _ownFiles.get(name); if (i >= 0) FONT_LIST.splice(i, 1); if (rec) document.fonts.delete(rec.face); _ownFiles.delete(name); _saveOwn();
+    const used = { stage: prefs.font === st, lyrics: prefs.lyricsFont === st, who: members.filter(m => m.font === st) }; if (used.stage) selectFont(''); if (used.lyrics) setLyricsOpt('lyricsFont', ''); used.who.forEach(m => { delete m.font; applyMemberCustom(m); }); _fontsChanged(); return { rec, used, st };
+}
+function removeFont(name) {
+    const { rec, used, st } = _dropFont(name); kvDel('font:' + name).catch(() => {}); _buildFontList($('font-search').value);
+    toast(`${name} removed`, 'Undo', async () => { if (!rec) return; await _useFont(name, rec.file, rec.weight); FONT_LIST.unshift({ name, stack: st, own: true }); _saveOwn(); kvPut('font:' + name, { file: rec.file, weight: rec.weight }).catch(() => {}); if (used.stage) selectFont(st); if (used.lyrics) setLyricsOpt('lyricsFont', st); used.who.forEach(m => { m.font = st; applyMemberCustom(m); }); _fontsChanged(); _buildFontList($('font-search').value); });
+}
+// The font files a picture or video needs, written into it
+async function _ownFontCss(fams) {
+    return (await Promise.all([..._ownFiles].filter(([n]) => fams.has(n.toLowerCase())).map(async ([n, r]) => `@font-face{font-family:'${n}';font-weight:${r.weight};src:url(${r.data = r.data || await _toData(new Response(r.file))})}`))).join('');
+}
 let _fontFor = 'stage';       // which text the font window is choosing for: the bars or the lyrics
 function _buildFontList(query) {
     const q = (query || '').trim().toLowerCase(), ly = _fontFor === 'lyrics', cur = ly ? prefs.lyricsFont || '' : prefs.font, opt = (v, name, font) => `<button class="font-btn-opt" style="font-family:${esc(font)}" aria-pressed="${cur === v}" data-font="${esc(v)}">${esc(name)}</button>`;
     const extra = ly ? [['', 'Automatic (each lyric style’s own)', 'var(--ui)'], ['stage', 'Same as the bars', prefs.font || "'Inter', sans-serif"]].filter(x => x[1].toLowerCase().includes(q)) : [], hits = FONT_LIST.filter(f => f.name.toLowerCase().includes(q));
-    $('font-list').innerHTML = [...extra.map(x => opt(...x)), ...hits.map(f => opt(f.stack, f.name, f.stack))].join('') || `<p class="empty">No font matches “${esc(query)}”.</p>`;
+    $('font-list').innerHTML = [...extra.map(x => opt(...x)), ...hits.map(f => f.own ? `<div class="font-own">${opt(f.stack, f.name, f.stack)}<button class="btn ghost icon" onclick="removeFont('${f.name}')" title="Remove" aria-label="Remove ${esc(f.name)}">${icon('x')}</button></div>` : opt(f.stack, f.name, f.stack))].join('') || `<p class="empty">No font matches “${esc(query)}”.</p>`;
 }
 $('font-list').addEventListener('click', e => { const b = e.target.closest('[data-font]'); if (!b) return; if (_fontFor === 'lyrics') setLyricsOpt('lyricsFont', b.dataset.font); else selectFont(b.dataset.font); $('font-dialog').close(); });
 function openFonts(which = 'stage') { _fontFor = which; $('font-h').textContent = which === 'lyrics' ? 'Lyrics font' : 'Font'; $('font-search').value = ''; _buildFontList(''); openDialog('font-dialog'); const on = $('font-list').querySelector('[aria-pressed="true"]'); if (on) on.scrollIntoView({ block: 'center' }); }
@@ -3811,6 +3855,7 @@ function mcBuild() {
         ${mcCopy ? '' : `<div class="seg mc-tabs" role="group" aria-label="What to change">${tabs.map(([k, n]) => `<button aria-pressed="${k === tab}" onclick="mcTab = '${k}'; mcBuild()">${n}</button>`).join('')}</div>`}</div>
         <div class="dlg-body">${mcCopy ? mcCopyPage(m, list) : MC_PAGES[tab](m, list)}</div>
         ${m.logo ? '' : `<div class="dlg-foot">${mcCopy ? `<button class="btn" onclick="mcCopy = null; mcBuild()">Cancel</button><button class="btn primary" onclick="mcCopyGo()"${mcCopy.who.size && mcCopy.what.size ? '' : ' disabled'}>Copy look</button>` : `<button class="btn" onclick="mcReset()">Reset look</button><button class="btn" onclick="mcCopyOpen()"${list.filter(x => !x.logo).length > 1 ? '' : ' disabled'}>Copy look to others</button>`}</div>`}`;
+    if (_toastBox.children.length && !_toastBox.isConnected) _showToasts();
     d.querySelector('.dlg-body').scrollTop = y; d.querySelector('.mc-faces').scrollLeft = sx; _mcUndoBtn(); mcPreview(); if (!mcCopy && tab === 'photo') _mcFrameBox(m); if (!mcCopy && tab === 'colour') { _mcFromPhoto(m); mcLookThumbs(m); }
     if (back && d.open) { const e = [...d.querySelectorAll('button, input, select')].find(x => (back[0] || back[1]) && x.getAttribute('onclick') === back[0] && x.getAttribute('aria-label') === back[1] && !x.disabled) || d.querySelector('.seg [aria-pressed="true"], .mc-face.on'); if (e) e.focus({ preventScroll: true }); }
 }
@@ -3974,7 +4019,7 @@ async function _fontCss(text) {
             }
         } catch (e) {}
     }));
-    return (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _toData(await fetch(u))})}`; } catch (x) { return ''; } }))).join('\n');
+    return await _ownFontCss(fams) + (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _toData(await fetch(u))})}`; } catch (x) { return ''; } }))).join('\n');
 }
 // Works on the CSS as written: browsers lose "font" and "background" shorthands that hold variables when asked for a rule's text
 function _cssBlocks(src) {
@@ -4814,7 +4859,7 @@ addEventListener('popstate', () => {
 addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
-selectTheme(prefs.theme); selectFont(prefs.font); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
+selectTheme(prefs.theme); selectFont(prefs.font); loadOwnFonts(); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
 setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); setViz(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
