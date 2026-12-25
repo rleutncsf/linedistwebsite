@@ -42,7 +42,7 @@ All: everybody
 ```
 
 **Look**
-- 38 layouts: rows, cards, and 10 that use the whole stage, such as Spotlight, Formation, Mosaic and Orbit.
+- 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
 - 8 colour themes and a choice of fonts.
 - Colours, gradients and photos for each member.
 - 22 moving backgrounds, such as a lightstick ocean, aurora, fireworks and a city at night.
