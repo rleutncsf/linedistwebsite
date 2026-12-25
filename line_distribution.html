@@ -164,7 +164,7 @@ select { cursor: pointer; }
 /* ============================================================
    4. APP SHELL
    ============================================================ */
-#app { position: fixed; inset: 0; display: grid; grid-template: "top top" auto "stage side" minmax(0, 1fr) "drawer side" auto "transport transport" auto / minmax(0, 1fr) auto; }
+#app { position: fixed; inset: 0; display: grid; grid-template: "top top" auto "lyt side" auto "stage side" minmax(0, 1fr) "lyr side" auto "drawer side" auto "transport transport" auto / minmax(0, 1fr) auto; }
 #topbar { grid-area: top; display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--bg); z-index: 3; }
 #title-input { flex: 1; min-width: 60px; border-color: transparent; background: transparent; font-weight: 700; font-size: 16px; }
 #title-input:hover { border-color: var(--border); }
@@ -267,6 +267,43 @@ body.vstyle-dim #app.has-video #inline-video-wrap::after { content: ''; position
 body.vstyle-dim #bg-video { object-fit: cover; }
 body:is(.vstyle-dim, .vstyle-none) #app.has-video.show-chart #chart-container-wrap { flex: 1 1 0; z-index: 1; }
 
+
+/* ============================================================
+   5b. LYRICS
+   ============================================================ */
+#lyrics-stage { grid-area: lyr; display: none; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: .35em; min-height: calc(4.6em * var(--ly-size, 1)); padding: 10px 24px 14px; text-align: center; font: 700 calc(clamp(18px, 2.9vh, 34px) * var(--ly-size, 1))/1.25 var(--ui); background: var(--bg); overflow: hidden; }
+#app.show-lyrics #lyrics-stage { display: flex; }
+#app.lyrics-top #lyrics-stage { grid-area: lyt; }
+#ly-now { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .3em 1.6em; min-height: 2em; max-width: 100%; }
+.ly-line { min-width: 0; max-width: 100%; animation: rise .22s var(--ease); }
+.ly-line p { text-wrap: balance; overflow-wrap: anywhere; }
+.ly-line p span { background-clip: text; -webkit-background-clip: text; }
+.ly-names { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-bottom: .2em; }
+.ly-names i { font: 700 max(11px, .42em)/1 var(--ui); font-style: normal; padding: .32em .6em; border-radius: 4px; text-transform: uppercase; }
+#ly-next { font-size: .6em; font-weight: 500; color: var(--text3); min-height: 1.25em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#lyrics-panel { border-top: 1px solid var(--border); display: flex; flex-direction: column; height: clamp(200px, 38vh, 400px); }
+#lyrics-panel > .drawer-head { padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+#ly-sync-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg4); flex-wrap: wrap; font-size: 13px; }
+#ly-sync-bar span { flex: 1; min-width: 180px; }
+#ly-list { flex: 1; min-height: 0; overflow-y: auto; position: relative; scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+#ly-list .empty { padding: 20px 12px; }
+.ly-row { display: grid; grid-template-columns: 36px 78px 78px minmax(140px, 1fr) minmax(0, auto) 36px; gap: 6px; align-items: center; padding: 5px 12px; border-bottom: 1px solid var(--border); border-left: 3px solid transparent; }
+.ly-row.on { background: var(--bg4); border-left-color: var(--text); }
+.ly-row.due { background: color-mix(in srgb, var(--rec) 16%, var(--bg2)); border-left-color: var(--rec); }
+.ly-row input { width: 100%; }
+.ly-t { font-family: var(--mono) !important; font-size: 12px !important; padding: 0 6px !important; }
+.ly-who { display: flex; flex-wrap: wrap; gap: 4px; max-width: 44vw; }
+.ly-chip { min-height: 28px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--border2); border-bottom: 3px solid var(--c); background: transparent; color: var(--text2); font: 600 12px/1 var(--ui); cursor: pointer; }
+.ly-chip.all { --c: var(--text4); --ink: var(--bg); }
+.ly-chip:hover { background: var(--bg4); }
+.ly-chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--ink); }
+#lyrics-text { width: 100%; height: 240px; margin-top: 12px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border2); border-radius: var(--r); background: var(--input-bg); color: var(--text); font: 500 14px/1.5 var(--ui); }
+#lyrics-dialog pre { margin: 8px 0 0; font: 500 12px/1.6 var(--mono); color: var(--text3); white-space: pre-wrap; }
+@media (max-width: 1100px) { .ly-row { grid-template-columns: 36px 78px 78px minmax(0, 1fr) 36px; } .ly-who { grid-column: 2 / -1; grid-row: 2; max-width: none; } }
+@media (max-width: 760px) { .ly-row { grid-template-columns: 36px 74px minmax(0, 1fr) 36px; } .ly-e { display: none; } #lyrics-panel > .drawer-head { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #lyrics-panel > .drawer-head > * { flex-shrink: 0; } #lyrics-panel > .drawer-head > :last-child { position: sticky; right: -12px; background: var(--bg2); } #lyrics-stage { padding: 8px 12px; } }
+@media (pointer: coarse) { .ly-chip { min-height: 36px; } }
+body[data-theme="light"] { --ly-mix: 52%; }
 /* ============================================================
    6. BAR STYLES
    Every row has the same flat markup:
@@ -656,6 +693,7 @@ kbd { font-family: var(--mono); }
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/></symbol>
     <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
     <symbol id="i-tracks" viewBox="0 0 24 24"><path d="M4 6.500h9M10 12h10M6 17.500h8"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-4 3.500V16H4zM8 9h8M8 12.500h5"/></symbol>
     <symbol id="i-pads" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
     <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500L20 17M8 15.500L20 7"/></symbol>
@@ -725,6 +763,8 @@ kbd { font-family: var(--mono); }
         </div>
     </div>
 
+    <div id="lyrics-stage"><div id="ly-now"></div><div id="ly-next"></div></div>
+
     <aside id="inspector" aria-label="Settings">
         <section>
             <h2>Look</h2>
@@ -750,6 +790,13 @@ kbd { font-family: var(--mono); }
             <label class="field" id="max-field"><span>Seconds for a full bar</span><input type="number" id="max-input" min="1" max="1000" step="1" value="80" oninput="setMax()"></label>
         </section>
         <section>
+            <h2>Lyrics</h2>
+            <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
+            <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option></select></label>
+            <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
+            <button class="btn" onclick="toggleLyrics(true)">Edit lyrics</button>
+        </section>
+        <section>
             <h2>Edit</h2>
             <button class="btn" onclick="openMemberCustom()">Customise members</button>
             <button class="btn" onclick="openLC()">Positions and colour modes</button>
@@ -762,6 +809,21 @@ kbd { font-family: var(--mono); }
             <div class="drawer-head"><div class="seg" style="min-width:180px"><button id="tap-vocal-btn" onclick="setTapMode('vocal')">Lines</button><button id="tap-adlib-btn" onclick="setTapMode('adlib')">Ad-libs</button></div>
                 <span class="hint">Tap once when they start, again when they stop.</span><span class="grow"></span><button class="btn ghost icon" onclick="setTapMode(null)" aria-label="Close tap pads"><svg class="i"><use href="#i-x"/></svg></button></div>
             <div id="tap-pads"></div>
+        </div>
+        <div id="lyrics-panel" class="hidden">
+            <div class="drawer-head"><strong>Lyrics</strong><span class="grow"></span>
+                <button class="v-btn" onclick="openLyricsDialog()">Paste or open file</button>
+                <button class="v-btn" onclick="lyAdd()">Add line</button>
+                <button class="v-btn ly-needs" id="ly-sync-btn" aria-pressed="false" onclick="setLySync(!lySync)">Time lines</button>
+                <button class="v-btn ly-needs" onclick="clipsToLyrics()" title="Fill in lines that have no member from who was recorded singing">Match singers</button>
+                <button class="v-btn ly-needs" onclick="lyricsToClips()" title="Count each member's seconds from the lyrics they are assigned">Count seconds from lyrics</button>
+                <button class="v-btn ly-needs" onclick="lyShift(-0.1)" title="Move every line 0.1 seconds earlier">−0.1s</button>
+                <button class="v-btn ly-needs" onclick="lyShift(0.1)" title="Move every line 0.1 seconds later">+0.1s</button>
+                <button class="v-btn ly-needs" onclick="lyClear()">Clear</button>
+                <button class="btn ghost icon" onclick="toggleLyrics(false)" aria-label="Close lyrics"><svg class="i"><use href="#i-x"/></svg></button></div>
+            <div id="ly-sync-bar" class="hidden"><span>Press Enter as each line starts. Press . when a line ends early, Backspace to undo.</span>
+                <button class="btn" onclick="togglePlay()">Play / pause</button><button class="btn" onclick="lyBreak()">Line ended</button><button class="btn primary" onclick="lyStamp()">Next line starts</button></div>
+            <div id="ly-list"></div>
         </div>
         <div id="timeline-wrapper" class="hidden">
             <div id="timeline-toolbar" class="drawer-head"><strong>Timeline</strong><span class="hint">Drag a clip to move it, drag its ends to trim, right-click to delete.</span><span class="grow"></span>
@@ -787,6 +849,7 @@ kbd { font-family: var(--mono); }
             <span class="vr"></span>
             <button class="btn" id="tap-btn" onclick="setTapMode(tapMode ? null : 'vocal')" aria-pressed="false" title="Tap pads"><svg class="i"><use href="#i-pads"/></svg><span class="txt">Tap pads</span></button>
             <button class="btn" id="tl-toggle-btn" onclick="toggleTimelineUI()" aria-pressed="false" title="Timeline"><svg class="i"><use href="#i-tracks"/></svg><span class="txt">Timeline</span></button>
+            <button class="btn" id="ly-btn" onclick="toggleLyrics()" aria-pressed="false" title="Timed lyrics"><svg class="i"><use href="#i-lyrics"/></svg><span class="txt">Lyrics</span></button>
             <button class="btn" id="studio-btn" onclick="openStudio()" title="Recording studio (`)"><svg class="i"><use href="#i-cut"/></svg><span class="txt">Studio</span></button>
             <button class="btn" id="rec-btn" onclick="toggleScreenRecord()" title="Record this tab to a video file. Controls hide while recording."><svg class="i solid"><use href="#i-dot"/></svg><span class="txt" id="rec-label">Record</span></button>
         </div>
@@ -826,6 +889,9 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>]</kbd><span>Pause and set a checkpoint</span></div>
         <div class="help-row"><kbd>\</kbd><span>Stop and return to the start</span></div>
         <div class="help-row"><kbd>← →</kbd><span>Skip 5 seconds</span></div>
+        <h3>Lyrics</h3>
+        <div class="help-row"><kbd>Enter</kbd><span>While timing lines: the next line starts now</span></div>
+        <div class="help-row"><kbd>.</kbd><span>While timing lines: the current line ends now</span></div>
         <h3>Display</h3>
         <div class="help-row"><kbd>H</kbd><span>Hide or show the controls. If a member uses H, use the button at the top right.</span></div>
         <div class="help-row"><kbd>Enter</kbd><span>Show or hide percentages</span></div>
@@ -842,6 +908,19 @@ kbd { font-family: var(--mono); }
     <div class="dlg-head"><h2 id="font-h">Font</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div style="padding:14px 20px 0"><input id="font-search" type="search" placeholder="Search fonts" aria-label="Search fonts" autocomplete="off" spellcheck="false" oninput="_buildFontList(this.value)"></div>
     <div class="dlg-body"><div id="font-list"></div></div>
+</dialog>
+
+<dialog id="lyrics-dialog" aria-labelledby="ly-h">
+    <div class="dlg-head"><h2 id="ly-h">Add lyrics</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+        <p>One line per row. LRC, SRT and VTT times are kept. Write names in front to assign them:</p>
+        <pre>Minji, Hanni: we sing this together
+[0:12.50] Danielle: this one is timed
+All: everybody</pre>
+        <textarea id="lyrics-text" aria-label="Lyrics" spellcheck="false"></textarea>
+        <label class="switch" id="lyrics-append-row">Keep the lyrics I already have<input type="checkbox" id="lyrics-append"></label>
+    </div>
+    <div class="dlg-foot"><button class="btn" onclick="$('lyrics-upload').click()">Open file</button><button class="btn primary" onclick="commitLyrics()">Add lyrics</button></div>
 </dialog>
 
 <dialog id="save-manager-dialog" aria-labelledby="save-h">
@@ -869,6 +948,7 @@ kbd { font-family: var(--mono); }
 <input type="file" id="audio-upload" accept="audio/*" hidden onchange="handleAudio(this)">
 <input type="file" id="dist-import-file" accept=".json,application/json" multiple hidden onchange="importDistributions(this)">
 <input type="file" id="members-import-file" accept=".json,application/json" hidden onchange="importMembers(this)">
+<input type="file" id="lyrics-upload" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden onchange="readLyricsFile(this)">
 <div id="toasts" role="status" popover="manual"></div>
 
 <script>
@@ -893,7 +973,7 @@ const safeStorage = {
 const readJSON = (k, d) => { try { return JSON.parse(safeStorage.getItem(k)) || d; } catch (e) { return d; } };
 
 const PREFS_KEY = 'KPOP_PREFS';
-const prefs = Object.assign({ theme: 'dark', font: '', style: 1, columns: 'auto', video: 'right', volume: 0.6, sort: true, inspector: innerWidth > 1000 }, readJSON(PREFS_KEY, {}));
+const prefs = Object.assign({ theme: 'dark', font: '', style: 1, columns: 'auto', video: 'right', lyrics: true, lyricsPos: 'bottom', lyricsSize: 100, volume: 0.6, sort: true, inspector: innerWidth > 1000 }, readJSON(PREFS_KEY, {}));
 function setPref(k, v) { prefs[k] = v; safeStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
 
 function toast(msg, action, fn) {
@@ -945,7 +1025,7 @@ let _domCache = {}, _passingBlocks = new Set();
 let _videoFinished = false;            // the song played through to its end
 let _loadedAtEnd = false;              // a saved distribution is showing its final totals; Play starts from 0
 let _pausedTimelineSnapshot = null;    // checkpoint restored by Space
-let _savedSig = '[]';                  // clips as last saved, for the "unsaved changes" guard
+let _savedSig = '[][]';                 // clips as last saved, for the "unsaved changes" guard
 let videoStyle = 'right';
 
 const ADLIB_COLOR = '#ffe600';
@@ -964,8 +1044,9 @@ const byRank = (a, b) => (a.logo ? 1 : 0) - (b.logo ? 1 : 0) || b.time - a.time;
 const isLive = c => members.some(m => m.activeClipId === c.id);
 const clipLen = c => isLive(c) ? Math.max(0, now() - c.start) : c.duration;
 const songEnd = () => timelineClips.reduce((e, c) => Math.max(e, c.start + clipLen(c)), 0);
-const songLength = () => { const m = media(); return (m && isFinite(m.duration) && m.duration) || Math.max(60, songEnd(), now()); };
+const songLength = () => { const m = media(); return (m && isFinite(m.duration) && m.duration) || Math.max(60, songEnd(), now(), ...lyrics.map(l => l.start == null ? 0 : l.end || l.start + 5)); };
 const clipsSig = () => JSON.stringify(timelineClips);
+const sessionSig = () => clipsSig() + JSON.stringify(lyrics);
 
 // ════════════════════════════════════════════════════════════
 // 3. TRANSPORT: one play / pause / stop / seek path for every button and key
@@ -1024,7 +1105,7 @@ function restartOrPlay() {
     stopVid();
     if (_pausedTimelineSnapshot && JSON.stringify(_pausedTimelineSnapshot) !== clipsSig()) {
         stSnapshot();
-        timelineClips = _pausedTimelineSnapshot.map(c => ({ ...c })); renderTimeline();
+        timelineClips = _pausedTimelineSnapshot.map(c => ({ ...c })); renderTimeline(); _editTick++;
         toast('Back to your last checkpoint', 'Undo', stUndo);
     }
 }
@@ -1140,6 +1221,7 @@ function deleteLastTimelineClip() {
 function toggleTimelineUI() {
     const hidden = $('timeline-wrapper').classList.toggle('hidden');
     $('tl-toggle-btn').setAttribute('aria-pressed', !hidden);
+    if (!hidden) toggleLyrics(false);
 }
 function _sizeClip(clip) {
     const el = $(clip.id); if (!el) return;
@@ -1247,12 +1329,15 @@ const stCv = () => $('st-cv'), stScroll = () => $('st-scroll');
 const stDur = () => Math.max(songLength(), songEnd()) + 10;
 
 // A clip still being recorded is flagged, so undoing past it keeps its final length instead of a half-finished one
-function stSnapshot() { stUndoStack.push(timelineClips.map(c => ({ ...c, _live: isLive(c) }))); if (stUndoStack.length > 80) stUndoStack.shift(); }
+// Lyric edits keep their own entries: undoing one never touches what has been recorded since.
+function lySnapshot() { stUndoStack.push({ clips: null, lyrics: structuredClone(lyrics) }); if (stUndoStack.length > 80) stUndoStack.shift(); }
+function stSnapshot() { stUndoStack.push({ clips: timelineClips.map(c => ({ ...c, _live: isLive(c) })), lyrics: structuredClone(lyrics) }); if (stUndoStack.length > 80) stUndoStack.shift(); }
 function stUndo() {
-    if (members.some(m => m.activeClipId)) { toast('Finish the line being recorded first.'); return; }
     if (!stUndoStack.length) { toast('Nothing to undo.'); return; }
-    const cur = timelineClips;
-    timelineClips = stUndoStack.pop().map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0);
+    if (stUndoStack[stUndoStack.length - 1].clips && members.some(m => m.activeClipId)) { toast('Finish the line being recorded first.'); return; }
+    const cur = timelineClips, state = stUndoStack.pop();
+    lyrics = state.lyrics; renderLyrics(); if (!state.clips) return;
+    timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0);
     stSel = null; stSync();
 }
 // Redraw after an edit. An edit also moves the checkpoint, so Space can't bring deleted clips back.
@@ -1382,6 +1467,202 @@ function stFrame() {
     });
     $('st-time').textContent = fmtTime(t0, true);
     stRaf = requestAnimationFrame(stFrame);
+}
+
+// ════════════════════════════════════════════════════════════
+// 6b. TIMED LYRICS
+// A line is { id, start, end, text, who }. start is null until it is timed; end is null when it simply
+// runs until the next line. who holds any number of member ids.
+// ════════════════════════════════════════════════════════════
+let lyrics = [], lySync = false, _lyDrawn = '', _lyRow = '';
+const lyId = () => 'l-' + Date.now() + Math.random().toString(36).slice(2, 7);
+const LY_MAX = 8;                          // longest an open-ended line stays up when nothing follows it soon
+function lyEnd(l) {
+    if (l.end != null && l.end > l.start) return l.end;
+    return lyrics.reduce((e, x) => x.start != null && x.start > l.start ? Math.min(e, x.start) : e, l.start + LY_MAX);
+}
+const lyColors = who => who.map(findMember).filter(Boolean).map(m => m.color);
+function parseTime(s) {
+    const m = String(s).trim().match(/^(?:(\d+):)?(?:(\d+):)?(\d+(?:[.,]\d+)?)$/); if (!m) return null;
+    const p = [m[1], m[2], m[3].replace(',', '.')].filter(x => x !== undefined).map(Number); return p.reduce((a, b) => a * 60 + b, 0);
+}
+
+// ── Reading pasted text, .lrc, .srt and .vtt ──
+// Singers can be written as "Minji, Hanni: text", "[Minji/Hanni] text", or a "[Minji]" line that covers what follows it.
+function _lyNames(s) {
+    const parts = s.split(/\s*(?:,|&|\+|\/|、|\band\b)\s*/i).map(x => x.trim().toUpperCase()).filter(Boolean), out = [];
+    for (const p of parts) {
+        if (/^(ALL|EVERYONE)$/.test(p)) { singers().forEach(m => out.push(m.id)); continue; }
+        const m = singers().find(x => x.name.toUpperCase() === p); if (!m) return null; out.push(m.id);
+    }
+    return out.length ? [...new Set(out)] : null;
+}
+function parseLyrics(raw) {
+    const text = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), out = [];
+    let carry = [];
+    const add = (start, end, line) => {
+        let t = line.replace(/<[^>]*>/g, '').trim(), who = null, m;
+        if ((m = t.match(/^\[([^\]]+)\]\s*(.*)$/))) {
+            const names = _lyNames(m[1]) || _lyNames(m[1].split(/[:：]/).slice(1).join(':'));
+            if (names && m[2]) { who = names; t = m[2]; }
+            else if (!m[2]) { carry = names || []; return; }                 // "[Minji]" or "[Chorus]" on its own
+        }
+        if (!who && (m = t.match(/^([^:：]{1,120})[:：]\s*(.+)$/))) { const names = _lyNames(m[1]); if (names) { who = names; t = m[2]; } }
+        if (t) out.push({ id: lyId(), start, end, text: t.slice(0, 300), who: who || [...carry] });
+    };
+    if (/-->/.test(text)) {
+        text.split(/\n\s*\n/).forEach(b => {
+            const rows = b.split('\n'), i = rows.findIndex(r => r.includes('-->')); if (i < 0) return;
+            const [a, z] = rows[i].split('-->').map(x => parseTime(x.trim().split(/\s/)[0]));
+            if (a != null) add(a, z, rows.slice(i + 1).join(' '));
+        });
+        return out;
+    }
+    const off = +((text.match(/^\[offset:\s*([+-]?\d+)\s*\]/im) || [])[1] || 0) / 1000, breaks = [];
+    text.split('\n').forEach(line => {
+        const stamps = []; let rest = line.trim(), m;
+        while ((m = rest.match(/^\[(\d+:\d{1,2}(?:[.:]\d+)?)\]\s*/))) { stamps.push(Math.max(0, parseTime(m[1].replace(/^(\d+:\d+):/, '$1.')) - off)); rest = rest.slice(m[0].length); }
+        if (/^\[(ar|ti|al|au|by|re|ve|offset|length|la|tool|#):?.*\]$/i.test(rest) && !stamps.length && /:/.test(rest)) return;
+        if (!stamps.length) return rest && add(null, null, rest);
+        if (!rest) return breaks.push(...stamps);                              // an empty timed line ends the one before it
+        stamps.forEach(s => add(s, null, rest));
+    });
+    if (out.every(l => l.start != null)) out.sort((a, b) => a.start - b.start);
+    breaks.forEach(b => { const prev = out.filter(l => l.start != null && l.start < b).pop(); if (prev && !out.some(l => l.start > prev.start && l.start < b)) prev.end = b; });
+    return out;
+}
+function openLyricsDialog() { $('lyrics-text').value = ''; $('lyrics-append').checked = false; $('lyrics-append-row').classList.toggle('hidden', !lyrics.length); openDialog('lyrics-dialog'); $('lyrics-text').focus(); }
+async function readLyricsFile(input) { const f = input.files[0]; input.value = ''; if (!f) return; try { $('lyrics-text').value = await f.text(); } catch (e) { toast("Couldn't read that file."); } }
+function commitLyrics() {
+    const add = parseLyrics($('lyrics-text').value); if (!add.length) { toast('Paste some lyrics first.'); return; }
+    lySnapshot(); lyrics = ($('lyrics-append').checked ? [...lyrics, ...add] : add).slice(0, 1000);
+    $('lyrics-dialog').close(); renderLyrics();
+    const timed = add.filter(l => l.start != null).length;
+    toast(`Added ${add.length} line${add.length === 1 ? '' : 's'}. ${timed === add.length ? 'All of them are timed.' : 'Use Time lines to set when each one starts.'}`);
+}
+
+// ── The panel ──
+function toggleLyrics(force) {
+    const open = force === undefined ? $('lyrics-panel').classList.contains('hidden') : force;
+    $('lyrics-panel').classList.toggle('hidden', !open); $('ly-btn').setAttribute('aria-pressed', open);
+    if (open) { if (!$('timeline-wrapper').classList.contains('hidden')) toggleTimelineUI(); renderLyrics(); } else setLySync(false);
+}
+function renderLyrics() {
+    _lyDrawn = _lyRow = '';
+    $('app').classList.toggle('show-lyrics', prefs.lyrics && lyrics.length > 0);
+    const has = lyrics.length > 0; $$('.ly-needs').forEach(b => b.disabled = !has);
+    if ($('lyrics-panel').classList.contains('hidden')) return;
+    const f = document.activeElement, keep = f && f.closest && f.closest('.ly-row') && [f.closest('.ly-row').id, f.className], y = $('ly-list').scrollTop;
+    $('ly-list').innerHTML = lyrics.map((l, i) => `<div class="ly-row" id="${l.id}">
+        <button class="btn ghost icon ly-go" onclick="lyGo('${l.id}')" title="${l.start == null ? 'Set the start to the current time' : 'Go to this line'}" aria-label="${l.start == null ? 'Set start to now' : 'Go to line ' + (i + 1)}">${l.start == null ? icon('dot', true) : icon('play', true)}</button>
+        <input type="text" class="ly-t" aria-label="Start" title="Start, for example 0:12.50" placeholder="Start" value="${l.start == null ? '' : fmtTime(l.start, true)}" onchange="lyTime('${l.id}', 'start', this)">
+        <input type="text" class="ly-t ly-e" aria-label="End" title="End. Leave empty to run until the next line." placeholder="Next" value="${l.end == null ? '' : fmtTime(l.end, true)}" onchange="lyTime('${l.id}', 'end', this)">
+        <input type="text" class="ly-x" aria-label="Lyric" placeholder="Lyric" maxlength="300" value="${esc(l.text)}" onchange="lyText('${l.id}', this)" onkeydown="if(event.key==='Enter')lyNext('${l.id}')">
+        <div class="ly-who" role="group" aria-label="Who sings this">${singers().map(m => `<button class="ly-chip" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${l.who.includes(m.id)}" onclick="lyWho('${l.id}', ${m.id})">${esc(m.name)}</button>`).join('')}${singers().length > 1 ? `<button class="ly-chip all" aria-pressed="${l.who.length === singers().length}" onclick="lyWho('${l.id}', 'all')">All</button>` : ''}</div>
+        <button class="btn ghost icon" onclick="lyDel('${l.id}')" title="Remove line" aria-label="Remove line ${i + 1}">${icon('x')}</button></div>`).join('')
+        || `<p class="empty">No lyrics yet. Paste them in, open an LRC or SRT file, or add lines one at a time.</p>`;
+    $('ly-list').scrollTop = y;
+    if (keep) { const r = $(keep[0]), el = r && r.getElementsByClassName(keep[1])[0]; if (el) el.focus({ preventScroll: true }); }
+    updateLyrics(now());
+}
+const lyFind = id => lyrics.find(l => l.id === id);
+function lyEdit(fn) { lySnapshot(); fn(); renderLyrics(); }
+function lyGo(id) { const l = lyFind(id); if (l.start == null) lyEdit(() => { l.start = now(); }); else seekTo(l.start); }
+function lyTime(id, k, input) {
+    const l = lyFind(id), v = input.value.trim(), t = v ? parseTime(v) : null;
+    if (v && t == null) { toast('Write times like 0:12.50.'); renderLyrics(); return; }
+    if (t != null && ((k === 'end' && l.start != null && t <= l.start) || (k === 'start' && l.end != null && t >= l.end))) { toast('A line has to end after it starts.'); renderLyrics(); return; }
+    lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); });
+}
+function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { lySnapshot(); l.text = input.value; _lyDrawn = ''; } }
+function lyNext(id) { const n = lyrics[lyrics.findIndex(l => l.id === id) + 1]; if (n) $(n.id).querySelector('.ly-x').focus(); else document.activeElement.blur(); }
+function lyWho(id, who) {
+    const l = lyFind(id), all = singers().map(m => m.id);
+    lyEdit(() => { l.who = who === 'all' ? (l.who.length === all.length ? [] : all) : l.who.includes(who) ? l.who.filter(x => x !== who) : all.filter(x => x === who || l.who.includes(x)); });
+}
+function lyDel(id) { lyEdit(() => { lyrics = lyrics.filter(l => l.id !== id); }); }
+function lyAdd() {
+    const l = { id: lyId(), start: lyrics.some(x => x.start == null) ? null : now(), end: null, text: '', who: [] };
+    lyEdit(() => { lyrics.push(l); if (l.start != null) lyrics.sort((a, b) => a.start - b.start); });
+    const x = $(l.id).querySelector('.ly-x'); x.scrollIntoView({ block: 'nearest' }); x.focus();
+}
+function lyShift(d) { lyEdit(() => lyrics.forEach(l => { if (l.start == null) return; const len = l.end == null ? null : l.end - l.start; l.start = Math.max(0, l.start + d); if (len != null) l.end = l.start + len; })); }
+function lyClear() { lyEdit(() => { lyrics = []; }); setLySync(false); toast('Lyrics removed', 'Undo', stUndo); }
+
+// ── Time lines: play the song and press Enter as each line starts ──
+function setLySync(on) {
+    if (on && !lyrics.length) return;
+    if (on && lyrics.every(l => l.start != null)) {
+        showConfirm('Every line already has a time. Time them all again from the start?', 'Time again', () => { lyEdit(() => lyrics.forEach(l => { l.start = l.end = null; })); stopVid(); setLySync(true); });
+        return;
+    }
+    lySync = on; $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
+    if (on) toast('Press Play, then Enter each time a line starts.');
+}
+function lyStamp() {
+    const n = lyrics.find(l => l.start == null); if (!n) return setLySync(false);
+    if (!isPlaying) { toast('Press Play first, then Enter as each line starts.'); return; }
+    lyEdit(() => { n.start = now(); });
+    if (lyrics.every(l => l.start != null)) { setLySync(false); toast('All lines are timed.'); }
+}
+const _lyLast = () => lyrics.filter(l => l.start != null).reduce((a, l) => !a || l.start >= a.start ? l : a, null);
+function lyBreak() { const l = _lyLast(); if (l && l.end == null && now() > l.start) lyEdit(() => { l.end = now(); }); }
+
+// ── Lyrics and the line timeline feed each other ──
+function lyricsToClips() {
+    const src = lyrics.filter(l => l.start != null && l.who.length); if (!src.length) { toast('Give lines a time and at least one member first.'); return; }
+    const run = () => {
+        if (isPlaying) pauseVid();
+        stSnapshot(); const made = [];
+        src.forEach(l => l.who.forEach(id => { const m = findMember(id), end = lyEnd(l); if (m) made.push({ id: newClipId() + made.length, memberId: id, start: l.start, duration: end - l.start, color: m.color, name: m.name, isAdlib: false }); }));
+        // The same member over overlapping lines is still one voice, so those seconds count once
+        made.sort((a, b) => a.memberId - b.memberId || a.start - b.start);
+        const merged = []; made.forEach(c => { const p = merged[merged.length - 1]; if (p && p.memberId === c.memberId && c.start < p.start + p.duration - 1e-6) p.duration = Math.max(p.duration, c.start + c.duration - p.start); else merged.push(c); });
+        timelineClips = [...timelineClips.filter(c => c.isAdlib), ...merged]; stSync();
+        toast('Everyone’s seconds now come from the lyrics', 'Undo', stUndo);
+    };
+    if (timelineClips.some(c => !c.isAdlib)) showConfirm('Replace the recorded lines with times from the lyrics? Ad-libs stay.', 'Replace', run); else run();
+}
+function clipsToLyrics() {
+    const todo = lyrics.filter(l => l.start != null && !l.who.length); let hit = 0;
+    if (!todo.length) { toast('Every timed line already has a member.'); return; }
+    lySnapshot();
+    todo.forEach(l => {
+        const end = lyEnd(l), sum = {};
+        timelineClips.forEach(c => { const o = Math.min(end, c.start + clipLen(c)) - Math.max(l.start, c.start); if (o > 0) sum[c.memberId] = (sum[c.memberId] || 0) + o; });
+        l.who = singers().map(m => m.id).filter(id => sum[id] >= Math.min(1, (end - l.start) * 0.35)); if (l.who.length) hit++;
+    });
+    renderLyrics(); toast(hit ? `Matched ${hit} line${hit === 1 ? '' : 's'} to who was singing.` : 'Nobody was recorded singing during those lines.');
+}
+
+// ── On stage ──
+function updateLyrics(t) {
+    if (!lyrics.length) return;
+    const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
+    const sig = on.map(l => l.id).join() + '|' + (next ? next.id : '');
+    if (sig !== _lyDrawn) {
+        _lyDrawn = sig;
+        const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
+        $('ly-now').innerHTML = on.slice(0, 3).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p><span style="${paint(l)}">${esc(l.text)}</span></p></div>`).join('');
+        $('ly-next').textContent = next && (on.length || next.start - t < 6) ? next.text : '';
+    }
+    if ($('lyrics-panel').classList.contains('hidden')) return;
+    const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
+    _lyRow = rs;
+    $$('.ly-row').forEach(r => { r.classList.toggle('on', on.some(l => l.id === r.id)); r.classList.toggle('due', r.id === mark); });
+    const el = $(mark || (on[0] || {}).id), list = $('ly-list');
+    if (el && (isPlaying || lySync) && !list.contains(document.activeElement)) list.scrollTop = el.offsetTop - list.clientHeight / 2 + el.offsetHeight / 2;
+}
+function setLyricsOpt(k, v) {
+    setPref(k, v); $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
+    const app = $('app'); app.classList.toggle('lyrics-top', prefs.lyricsPos === 'top'); app.style.setProperty('--ly-size', prefs.lyricsSize / 100);
+    app.classList.toggle('show-lyrics', prefs.lyrics && lyrics.length > 0);
+}
+function _lyClean(a, idMap) {
+    return (Array.isArray(a) ? a : []).slice(0, 1000).filter(l => l && typeof l === 'object').map(l => {
+        const num = v => v == null || !isFinite(Number(v)) || Number(v) < 0 ? null : Number(v), start = num(l.start), end = num(l.end);
+        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
+    });
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1854,7 +2135,7 @@ function mcSet(k, v) {
     if (!appVisible()) {
         const r = _mcRow(m); if (k === 'color') { r.querySelector('.mb-color').value = v; updateStrip(); } if (k === 'img') _setRowPhoto(r, v);
     } else if (k === 'color') {      // recorded lines follow the member's colour; ad-libs stay yellow
-        timelineClips.forEach(c => { if (c.memberId === m.id && !c.isAdlib) c.color = v; }); renderTimeline(); _editTick++; buildPads();
+        timelineClips.forEach(c => { if (c.memberId === m.id && !c.isAdlib) c.color = v; }); renderTimeline(); _editTick++; buildPads(); renderLyrics();
     }
     applyMemberCustom(m);
     if (v === '' && k !== 'pos') mcBuild();
@@ -1930,7 +2211,7 @@ function renderSaveList() {
 const currentTitle = () => $('title-input').value.trim().toUpperCase();
 function currentGroup(title) {
     const secs = {}; timelineClips.forEach(c => secs[c.memberId] = (secs[c.memberId] || 0) + clipLen(c));
-    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })),
+    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics),
         members: members.map(m => ({ id: m.id, name: m.name, pos: m.pos || '', hotkey: m.hotkey || '', color: m.color, img: m.img || '', time: secs[m.id] || 0, ..._mcPick(m) })) };
 }
 function openSaveManager() { $('save-group-title-input').value = currentTitle(); renderSaveList(); openDialog('save-manager-dialog'); }
@@ -1939,7 +2220,7 @@ function commitGroupSave() {
     if (!title) { toast('Give it a name first.'); $('save-group-title-input').focus(); return; }
     const all = [..._sgLoadAll()], i = all.findIndex(g => g.title.toUpperCase() === title);
     const write = async () => {
-        const g = structuredClone(currentGroup(title)), sig = clipsSig(); if (i >= 0) all[i] = g; else all.push(g);
+        const g = structuredClone(currentGroup(title)), sig = sessionSig(); if (i >= 0) all[i] = g; else all.push(g);
         $('title-input').value = title;
         if (await _sgStore(all)) { _savedSig = sig; toast('Saved'); }
         else toast("Your browser wouldn't store this. Use Export current to keep a copy.");
@@ -1948,17 +2229,17 @@ function commitGroupSave() {
     _openedTitle = title;
 }
 let _openedTitle = '';
-const isDirty = () => appVisible() && timelineClips.length > 0 && clipsSig() !== _savedSig;
+const isDirty = () => appVisible() && (timelineClips.length > 0 || lyrics.length > 0) && sessionSig() !== _savedSig;
 function handleSlotClick(i) {
     const g = _sgLoadAll()[i]; if (!g) return;
-    if (isDirty()) showConfirm(`Open “${g.title}”? The lines you haven't saved will be lost.`, 'Open', () => openGroup(g)); else openGroup(g);
+    if (isDirty()) showConfirm(`Open “${g.title}”? Anything you haven't saved will be lost.`, 'Open', () => openGroup(g)); else openGroup(g);
 }
 function openGroup(g) {
     const clean = _sgClean(g); if (!clean) { toast("That save is damaged and can't be opened."); return; }
     resetSession();
     const used = clean.members.map(m => m.hotkey).filter(Boolean);
     members = clean.members.map(m => { if (!m.logo && !m.hotkey) { m.hotkey = nextFreeKey(used); if (m.hotkey) used.push(m.hotkey); } return newMember(m); });
-    timelineClips = clean.timeline; _savedSig = clipsSig(); _openedTitle = clean.title;
+    timelineClips = clean.timeline; lyrics = clean.lyrics; _savedSig = sessionSig(); _openedTitle = clean.title;
     $('title-input').value = clean.title;
     enterApp();
     if (timelineClips.length) { seekTo(0); playheadPx = (songEnd() + 0.05) * pxPerSec; _loadedAtEnd = true; }   // show the final totals
@@ -2019,7 +2300,7 @@ function _sgClean(g) {
         let id = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); if (!id.startsWith('c-') || ids.has(id)) id = newClipId() + timeline.length; ids.add(id);
         timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib });
     });
-    return { title, members: mem, timeline, stamp: _mxNum(g.stamp, Date.now()) };
+    return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), stamp: _mxNum(g.stamp, Date.now()) };
 }
 async function importMembers(input) {
     const f = input.files[0]; input.value = ''; if (!f) return;
@@ -2070,7 +2351,7 @@ async function toggleScreenRecord() {
 const newMember = m => ({ pos: '', hotkey: '', img: '', ...m, time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null });
 function resetSession() {
     _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
-    members = []; timelineClips = []; stUndoStack = []; stSel = null; _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; _savedSig = '[]'; _openedTitle = '';
+    members = []; timelineClips = []; stUndoStack = []; stSel = null; _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; _savedSig = '[][]'; lyrics = []; setLySync(false); renderLyrics(); _openedTitle = '';
     playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
     pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on'); cardsColumns = 0;
 }
@@ -2087,7 +2368,7 @@ function rebuildStage() {
         applyMemberCustom(m);
     });
     $('viewport').classList.toggle('keys-on', keyBadgesVisible);
-    renderTimeline(); buildPads(); if (stOpen) stBuildHeads(); if (myChart) initChart(); relayout();
+    renderTimeline(); buildPads(); renderLyrics(); if (stOpen) stBuildHeads(); if (myChart) initChart(); relayout();
 }
 function enterApp() {
     $('setup').classList.add('hidden'); $('app').classList.remove('hidden');     // shown first, so everything below can measure real sizes
@@ -2104,9 +2385,9 @@ function startEngine() {
     enterApp();
 }
 function wipeAll() {
-    showConfirm(isDirty() ? "Start a new group? The lines you haven't saved will be lost." : 'Start a new group?', 'New group', () => {
+    showConfirm(isDirty() ? "Start a new group? Anything you haven't saved will be lost." : 'Start a new group?', 'New group', () => {
         if (_mediaRecorder && _mediaRecorder.state !== 'inactive') _mediaRecorder.stop();
-        resetSession(); _unloadMedia(); setTapMode(null);
+        resetSession(); _unloadMedia(); setTapMode(null); toggleLyrics(false);
         if (myChart) { myChart.destroy(); myChart = null; }
         $('viewport').innerHTML = $('track-list').innerHTML = ''; $('title-input').value = '';
         $('timeline-wrapper').classList.add('hidden'); $('tl-toggle-btn').setAttribute('aria-pressed', false);
@@ -2128,7 +2409,7 @@ function loop() {
         else if (!clock.paused) playheadPx = clock.currentTime * pxPerSec;
         if (clock === video && hasSrc(audio) && !audio.ended && !video.seeking && !audio.seeking && Math.abs(audio.currentTime - video.currentTime) > 0.2 && video.currentTime < (audio.duration || 0)) audio.currentTime = video.currentTime;
     }
-    updatePlayheadUI();
+    updatePlayheadUI(); updateLyrics(now());
     const t = now(), sum = {}, singing = {}, adlib = {}, passing = new Set();
     for (const c of timelineClips) {
         if (t < c.start) continue;
@@ -2276,6 +2557,12 @@ addEventListener('keydown', e => {
         if (k === 'Delete' || k === 'Backspace') { done(); stDelete(); return; }
         if (k === '/') { done(); stSplit(); return; }
     } else {
+        if (lySync) {
+            if (k === 'Enter') { done(); lyStamp(); return; }
+            if (k === '.') { done(); lyBreak(); return; }
+            if (k === 'Backspace') { done(); stUndo(); return; }
+            if (k === 'Escape') { done(); setLySync(false); return; }
+        }
         if (k === 'Escape') { if (_countdownTimer) pauseVid(); else if (document.body.classList.contains('ui-hidden')) toggleUI(false); return; }
         if (k === '`') { done(); openStudio(); return; }
         if (k === ' ') { done(); restartOrPlay(); return; }
@@ -2298,14 +2585,14 @@ addEventListener('popstate', () => {
     if (_leaving) return;
     if (document.querySelector('dialog[open]')) { closeDialogs(); _pushState(); }
     else if (stOpen) { closeStudio(); _pushState(); }
-    else if (isDirty()) { _pushState(); showConfirm("Leave? The lines you haven't saved will be lost.", 'Leave', () => { _savedSig = clipsSig(); _leaving = true; history.go(-2); }); }
+    else if (isDirty()) { _pushState(); showConfirm("Leave? Anything you haven't saved will be lost.", 'Leave', () => { _savedSig = sessionSig(); _leaving = true; history.go(-2); }); }
     else { _leaving = true; history.back(); }
 });
 addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMax(); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot();
 </script>
