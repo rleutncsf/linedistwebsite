@@ -27,8 +27,10 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Give each line to one member or several.
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
+- Join lines together or split them, keeping their singers, subtitles and word times.
 - Show them in 18 styles: as a group chat, live comments, notifications, a social feed, a scrolling lyric sheet or voice notes, or with animated words such as a bouncing ball, neon and typewriter.
 - Place them above, below, beside or instead of the bars.
+- Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
 
 To assign members while pasting, write their names in front:
@@ -83,18 +85,20 @@ Press **?** in the app for the full list.
 | Key | While recording | In the video editor |
 | --- | --- | --- |
 | Member's key | Start or stop their line | Arm them; they record when you press Play |
-| Space | Return to the start, or play from there | Play or pause |
-| `[` `]` `\` | Play, pause, stop | Play, pause, stop |
-| ← → | Skip 5 seconds | One frame, or one second with Shift |
+| Space | Play or pause | Play or pause |
+| Home | Go to the start | Go to the start |
+| R | Retake: back to the start, dropping lines recorded since the last pause | |
+| ← → | Skip 5 seconds, or 1 with Shift | One frame, or 1 second with Shift |
 | ↑ ↓ | | Previous or next cut |
 | Delete | Remove the last recorded clip | Remove the selection |
 | `/` | | Split at the playhead |
 | Ctrl Z | Undo | Undo; Ctrl Shift Z to redo |
 | Ctrl C, V, D | | Copy, paste, duplicate |
+| P, K | Show percentages, key labels | Show percentages, key labels |
 | H | Hide the controls | |
 | `` ` `` | Open the video editor | Back to recording |
 
-On a Mac, use Cmd in place of Ctrl.
+If a member uses P, K, R or H as their key, hold Shift for the shortcut. On a Mac, use Cmd in place of Ctrl.
 
 ## Good to know
 
