@@ -1006,6 +1006,18 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 #ly-mix { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; min-width: 0; padding-bottom: 6px; } #ly-mix.hidden { display: none; } #ly-mix .field { min-width: 0; } #ly-mix select { width: 100%; min-width: 0; } .ly-mixes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; } .ly-mixes .btn { flex: 1 1 auto; } .ly-mixes .btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .style-grid .ly-opt.wide { grid-column: 1 / -1; } .lyd .lyx[data-ly="led"] .ly-line { font-size: .82em; } .lyd .lyx-screen:is([data-ly="player"], [data-ly="diary"]) { width: 100%; }
 
+/* ---- Changing places (section 6c moves the rows itself, so CSS must not) ---- */
+.sv.js-move:not(.free) .member-row { transition: opacity .4s; }
+.m-mark { display: none; } .sv.sv .member-row > .m-mark:is(.up, .down) { display: block; position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: calc(var(--h) * .12); }
+.m-mark.flash::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: var(--f, 0); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 58%, transparent), color-mix(in srgb, var(--c) 20%, transparent)); box-shadow: 0 0 calc(var(--h) * .25) var(--c), inset 0 0 0 calc(var(--h) * .025) color-mix(in srgb, var(--c) 40%, #fff); }
+.m-mark.sweep::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: var(--a, 0); background: linear-gradient(105deg, transparent calc(var(--x, 0%) - 16%), color-mix(in srgb, var(--c) 45%, transparent) calc(var(--x, 0%) - 7%), rgba(255, 255, 255, .75) var(--x, 0%), transparent calc(var(--x, 0%) + 7%)); }
+.m-mark.arrow::after { content: attr(data-n); position: absolute; left: 0; top: 0; padding: .22em .5em; border-radius: 99px; font: 800 clamp(10px, calc(var(--h) * .17), 26px)/1 var(--ui); background: #1fbf6b; color: #04150b; box-shadow: 0 0 0 .14em var(--bg); opacity: var(--a, 0); transform: scale(var(--z, 1)); transform-origin: 20% 20%; } .m-mark.arrow.down::after { background: color-mix(in srgb, var(--text) 28%, var(--bg)); color: var(--text); }
+.m-mark i { display: none; } .m-mark.crown i { --cr: clamp(16px, calc(var(--h) * .34), 56px); display: block; position: absolute; left: calc(var(--h) * .52); top: 0; width: var(--cr); height: calc(var(--cr) * .72); margin-left: calc(var(--cr) * -.5); opacity: var(--a, 0); background: linear-gradient(#ffe88f, #f5a800); clip-path: polygon(0 18%, 26% 48%, 50% 0, 74% 48%, 100% 18%, 88% 100%, 12% 100%); transform: translateY(-30%) scale(var(--z, 1)) rotate(-8deg); } .sv:is(.cards, .free) .m-mark.crown i { left: 50%; }
+
+/* Picker */
+#move-btn { font-weight: 600; } .mv-set { display: grid; gap: 10px; margin-bottom: 14px; } .mv-set output { color: var(--text2); float: right; } .mv-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .mv-opt:hover { border-color: var(--text3); } .mv-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .mv-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
+.mvd { display: block; position: relative; height: 122px; overflow: hidden; pointer-events: none; } .mvr { position: absolute; left: 14px; right: 14px; top: 12px; height: 21px; display: flex; align-items: center; gap: 7px; } .mvr .lav { width: 21px; height: 21px; } .mvr .lav i { font-size: 10px; } .mvr > i { height: 9px; border-radius: 3px; background: var(--c); }
+
 /* ============================================================
    7. DIALOGS, TOASTS, STUDIO
    ============================================================ */
@@ -1332,6 +1344,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <section>
             <h2>Show</h2>
             <label class="switch">Sort by time sung<input type="checkbox" id="sort-chk" onchange="setSort(this.checked)"></label>
+            <button class="btn" id="move-row" onclick="openMoves()" title="How members change places">Sorting animation: <span id="move-btn"></span></button>
             <label class="switch" title="P">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
@@ -1583,6 +1596,7 @@ All: everybody</pre>
 
 <dialog id="confirm-dialog"><p id="confirm-msg"></p><div class="dlg-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="confirm-yes"></button></div></dialog>
 <dialog id="lystyle-dialog" class="side" aria-label="Lyric style"></dialog>
+<dialog id="move-dialog" class="side" aria-label="Sorting animation"></dialog>
 <dialog id="thumb-dialog" aria-label="Thumbnail maker"></dialog>
 <dialog id="thumb-save" aria-labelledby="ths-h">
     <div class="dlg-head"><h2 id="ths-h">Save picture</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -3587,6 +3601,88 @@ function lyRecBuild() {
 }
 
 // ════════════════════════════════════════════════════════════
+// 6c. CHANGING PLACES: how members move when the order changes
+// A move is a pure function of p, how far along it is (0 to 1), so the stage, the picker and the exported video agree.
+// "Smooth glide" is left to CSS. The others return a pose: q share of the way travelled, or at: an exact place;
+// x, y pixels aside; s, sx, sy scale; r, rx, ry degrees; o opacity; b blur in pixels; tr colour trail; top: above the others.
+// ════════════════════════════════════════════════════════════
+const _mIO = x => x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, _mBump = x => Math.sin(Math.PI * Math.max(0, Math.min(1, x))), _mSeg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+const _mBounce = x => { const n = 7.5625, d = 2.75; return x < 1 / d ? n * x * x : x < 2 / d ? n * (x -= 1.5 / d) * x + 0.75 : x < 2.5 / d ? n * (x -= 2.25 / d) * x + 0.9375 : n * (x -= 2.625 / d) * x + 0.984375; };
+// Going past the place looks lively over a short way and wild over a long one, so it is held to part of a member's size
+const _mPast = (q, c, k) => q <= 1 ? q : 1 + (q - 1) * Math.min(1, c.h * k / Math.max(1, (q - 1) * Math.hypot(c.to[0] - c.from[0], c.to[1] - c.from[1])));
+// c: from, to [x, y]; up moving up; n places moved; i new place; w, h size of one member; wide a row rather than a card; path places between
+const MOVES = {
+    glide: ['Smooth glide', 0.75, p => ({ q: 1 - (1 - p) ** 4 })],
+    snap: ['Quick snap', 0.32, (p, c) => ({ q: _mPast(_back(p), c, 0.25) })],
+    bounce: ['Bounce', 0.9, p => ({ q: _mBounce(p) })],
+    spring: ['Spring', 1.1, (p, c) => ({ q: p >= 1 ? 1 : _mPast(1 - 2 ** (-8 * p) * Math.cos(p * 17), c, 0.5) })],
+    jelly: ['Jelly', 0.85, (p, c) => { const v = _mBump(p / 0.5) * (p < 0.5), a = p < 0.5 ? 0 : Math.sin((p - 0.5) * 25) * Math.exp(-(p - 0.5) * 8), v2 = v * 0.4 - a * 0.32, side = Math.abs(c.to[0] - c.from[0]) > Math.abs(c.to[1] - c.from[1]); return { q: _out(_mSeg(p, 0, 0.5)), sx: 1 + (side ? v2 : -v2 * (c.wide ? 0.15 : 0.6)), sy: 1 + (side ? -v2 * 0.6 : v2) }; }],
+    leap: ['Leapfrog', 0.75, (p, c) => { const m = _mBump(p); return c.up ? { q: _mIO(p), s: 1 + m * (c.wide ? 0.09 : 0.24), y: c.wide ? 0 : -m * c.h * 0.22, x: c.wide ? m * c.h * 0.3 : 0, top: 1 } : { q: _mIO(p), s: 1 - m * 0.12, o: 1 - m * 0.45 }; }],
+    lift: ['Lift and drop', 1, (p, c) => { if (c.up) { const l = _out(_mSeg(p, 0, 0.25)) * (1 - _mSeg(p, 0.76, 0.88) ** 2), j = _mSeg(p, 0.88, 1); return { q: _mIO(_mSeg(p, 0.18, 0.78)), s: 1 + l * (c.wide ? 0.08 : 0.2) - _mBump(j) * 0.03, y: -l * c.h * 0.12, r: c.wide ? 0 : -l * 4, top: 1 }; } const j = _mSeg(p, 0.86, 1); return { q: _mIO(_mSeg(p, 0.24, 0.7)), y: Math.sin(j * Math.PI * 2) * (1 - j) * c.h * 0.12 }; }],
+    arc: ['Swing around', 0.85, (p, c) => { const m = _mBump(p), d = c.up ? 1 : -1; return c.wide ? { q: _mIO(p), x: d * m * c.h * 0.85, s: 1 - m * 0.1, top: c.up } : { q: _mIO(p), y: -d * m * c.h * 0.5, s: 1 - m * 0.14, top: c.up }; }],
+    roll: ['Somersault', 0.85, (p, c) => { const a = (c.up ? 1 : -1) * 360 * _mIO(p); return { q: _mIO(p), ...(c.wide ? { rx: a } : { r: -a }), s: 1 - _mBump(p) * 0.08, top: c.up }; }],
+    whirl: ['Whirl', 0.9, (p, c) => ({ q: _mIO(p), r: (c.up ? -1 : 1) * 360 * _mIO(p), s: 1 - _mBump(p) * (c.wide ? 0.72 : 0.5), top: c.up })],
+    flip: ['Flip over', 0.7, (p, c) => { const a = p < 0.5 ? 90 * (p * 2) ** 2 : -90 * (2 - p * 2) ** 2, d = c.up ? 1 : -1; return { q: p < 0.5 ? 0 : 1, ...(c.wide ? { rx: a * d } : { ry: a * d }) }; }],
+    pop: ['Shrink and pop', 0.7, p => ({ q: p < 0.4 ? 0 : 1, s: p < 0.4 ? 1 - (p / 0.4) ** 2 : Math.max(0, _back(_mSeg(p, 0.4, 1))) })],
+    fade: ['Crossfade', 0.7, p => ({ q: p < 0.5 ? 0 : 1, o: Math.abs(1 - 2 * p), s: 1 - 0.05 * _mBump(p) })],
+    slide: ['Slide out and in', 0.9, (p, c) => { const out = p < 0.45, a = out ? (p / 0.45) ** 3 : (1 - _mSeg(p, 0.45, 1)) ** 3, d = c.up ? 1 : -1; return { q: out ? 0 : 1, ...(c.wide ? { x: d * a * c.w * 1.05 } : { y: -d * a * c.h * 0.9 }), o: 1 - a * (c.wide ? 0.5 : 1), top: c.up }; }],
+    steps: ['One place at a time', c => 0.2 + 0.17 * c.n, (p, c) => { const k = p * c.n, a = Math.min(c.n - 1, Math.floor(k)), f = _out(_mSeg(k - a, 0, 0.75)), A = c.path[a], B = c.path[a + 1]; return p >= 1 ? { q: 1 } : { at: [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f], s: 1 + _mBump((k - a) / 0.75) * (c.up ? 0.045 : -0.03), top: c.up }; }],
+    cascade: ['Cascade', c => 0.55 + Math.min(12, c.i) * 0.06, (p, c) => { const d = Math.min(12, c.i) * 0.06, f = _mSeg(p * (0.55 + d), d, d + 0.55); return { q: _mPast(_back(f), c, 0.25), s: 1 - _mBump(f) * 0.05 }; }],
+    deal: ['Shuffle and deal', c => 0.95 + Math.min(12, c.i) * 0.05, (p, c) => { const D = 0.95 + Math.min(12, c.i) * 0.05, t = p * D, a = _mIO(_mSeg(t, 0, 0.4)), late = 0.45 + Math.min(12, c.i) * 0.05, b = _out(_mSeg(t, late, late + 0.5)), m = a * (1 - b), k = b ? [c.mid[0] + (c.to[0] - c.mid[0]) * b, c.mid[1] + (c.to[1] - c.mid[1]) * b] : [c.from[0] + (c.mid[0] - c.from[0]) * a, c.from[1] + (c.mid[1] - c.from[1]) * a]; return p >= 1 ? { q: 1 } : { at: k, r: (_h(c.i, 3) - 0.5) * (c.wide ? 5 : 26) * m, s: 1 - 0.14 * m }; }],
+    trail: ['Colour trail', 0.8, (p, c) => ({ q: 1 - (1 - p) ** 4, tr: (1 - p) ** 2 * Math.min(1, p * 8), top: c.up })],
+    rush: ['Rush', 0.5, (p, c) => ({ q: _mIO(p), b: _mBump(p) * Math.min(9, c.h * 0.07), ...(Math.abs(c.to[0] - c.from[0]) > Math.abs(c.to[1] - c.from[1]) ? { sx: 1 + _mBump(p) * 0.25 } : { sy: 1 + _mBump(p) * 0.3 }), top: c.up })],
+    glitch: ['Glitch', 0.6, (p, c) => { const k = Math.floor(p * 13), hit = p > 0.04 && p < 0.92, j = _h(k, c.i + 2); return { q: p > 0.92 ? 1 : p < 0.04 ? 0 : _h(k, c.i) < p ? 1 : 0, x: hit ? (j - 0.5) * c.h * 0.55 : 0, sx: hit ? 1 + (_h(k, c.i + 5) - 0.5) * 0.12 : 1, sy: hit && j > 0.7 ? 0.35 : 1, o: hit && _h(k, c.i + 8) > 0.75 ? 0.25 : 1 }; }]
+};
+const MARKS = { none: 'Nothing', arrow: 'Arrows', flash: 'Flash of colour', sweep: 'Sweep of light', crown: 'Crown for a new leader', all: 'Arrows, flash and crown' };
+Object.entries({ moveStyle: 'glide', movePace: 100, moveMark: 'none' }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+const MOVE_KEYS = ['moveStyle', 'movePace', 'moveMark'], moveNow = () => Object.hasOwn(MOVES, prefs.moveStyle) && !_still.matches ? prefs.moveStyle : 'glide', _mvPace = () => Math.max(25, Math.min(300, +prefs.movePace || 100)) / 100;
+const _mvLen = (id, c) => typeof MOVES[id][1] === 'function' ? MOVES[id][1](c) : MOVES[id][1];
+function movePose(id, p, c) { const k = MOVES[id][2](Math.max(0, Math.min(1, p)), c), q = k.q ?? 1, at = k.at || [c.from[0] + (c.to[0] - c.from[0]) * q, c.from[1] + (c.to[1] - c.from[1]) * q]; return { ...k, X: at[0], Y: at[1] }; }
+// The pose as CSS: [what goes after the place in "transform", filter]
+function poseCss(k, c) {
+    const f = v => +v.toFixed(3), T = []; if (k.x || k.y) T.push(`translate(${f(k.x || 0)}px,${f(k.y || 0)}px)`); if (k.rx || k.ry) T.push(`perspective(${f(Math.max(c.w, c.h * 4))}px)`); if (k.rx) T.push(`rotateX(${f(k.rx)}deg)`); if (k.ry) T.push(`rotateY(${f(k.ry)}deg)`); if (k.r) T.push(`rotate(${f(k.r)}deg)`);
+    const s = k.s ?? 1, sx = s * (k.sx ?? 1), sy = s * (k.sy ?? 1); if (sx !== 1 || sy !== 1) T.push(`scale(${f(Math.max(0, sx))},${f(Math.max(0, sy))})`); const F = []; if (k.o !== undefined && k.o < 0.999) F.push(`opacity(${f(Math.max(0, k.o))})`); if (k.b > 0.05) F.push(`blur(${f(k.b)}px)`);
+    if (k.tr > 0.01) { const dx = c.from[0] - c.to[0], dy = c.from[1] - c.to[1], l = Math.hypot(dx, dy) || 1, d = k.tr * Math.min(l, c.h * 1.5); [0.3, 0.28].forEach((a, i) => F.push(`drop-shadow(${f(dx / l * d * (i ? 0.62 : 0.34))}px ${f(dy / l * d * (i ? 0.62 : 0.34))}px 0 color-mix(in srgb, var(--c) ${Math.round(a * 140 * Math.min(1, k.tr * 3))}%, transparent))`)); }
+    return [T.join(' '), F.join(' ')];
+}
+let _mvSnap = false;
+const settleMoves = () => { _mvSnap = true; };       // the next frame shows everyone in place
+// One member, one frame. at: where they belong; place(i): any place in the order; returns the pose, or null when they are simply there
+function stepMove(d, i, at, dt, g) {
+    const was = d.mi; d.mi = i; if (dt === undefined || was === undefined || _mvSnap) { d.mv = null; return null; }
+    if (was !== i) {
+        const here = d.mv ? [d.mv.X, d.mv.Y] : g.from || g.place(was), id = moveNow(), n = Math.abs(i - was), path = []; for (let k = 0; k <= n; k++) path.push(k ? g.place(was + Math.sign(i - was) * k) : here);
+        d.mv = { id, t: 0, X: here[0], Y: here[1], c: { from: here, to: at, up: i < was, n, i, w: g.w, h: g.h, wide: g.w > g.h * 1.8, path, mid: g.mid } }; d.mv.len = _mvLen(id, d.mv.c);
+    }
+    const m = d.mv; if (!m) return null; m.t += dt * _mvPace(); if (m.t >= m.len) { d.mv = null; return null; } m.c.to = at; const k = movePose(m.id, m.t / m.len, m.c); m.X = k.X; m.Y = k.Y; k.css = poseCss(k, m.c); return k;
+}
+const _mvFilter = (d, v) => { if ((d.fx || '') !== v) d.row.style.filter = d.fx = v; };
+// What marks an overtake: only while the song plays, so jumping around in it stays quiet
+function stepMark(d, r, dt, on) {
+    const was = d.mr; d.mr = r; const el = d.mark; if (!el) return; if (dt === undefined || _mvSnap || prefs.moveMark === 'none') { if (d.mk) { d.mk = null; el.className = 'm-mark'; el.style.cssText = ''; } return; }
+    if (on && was !== undefined && r !== was && (isPlaying || _rendering)) { const up = r < was, same = d.mk && d.mk.up === up && d.mk.t < 1.2; d.mk = { up, n: Math.abs(r - was) + (same ? d.mk.n : 0), t: same ? Math.min(d.mk.t, 0.2) : 0, first: up && !r }; el.dataset.n = (up ? '▲' : '▼') + d.mk.n; const k = prefs.moveMark, has = x => k === x || k === 'all' && x !== 'sweep'; el.className = `m-mark${up ? ' up' : ' down'}${has('arrow') ? ' arrow' : ''}${up && has('flash') ? ' flash' : ''}${up && has('sweep') ? ' sweep' : ''}${d.mk.first && has('crown') ? ' crown' : ''}`; }
+    const m = d.mk; if (!m) return; m.t += dt; if (m.t > 2) { d.mk = null; el.className = 'm-mark'; el.style.cssText = ''; return; } const f = v => +v.toFixed(3); el.style.setProperty('--a', f(Math.min(1, m.t * 7) * (1 - _mSeg(m.t, 1.5, 2)))); el.style.setProperty('--z', f(_back(Math.min(1, m.t / 0.3)))); el.style.setProperty('--f', f(Math.min(1, m.t * 12) * (1 - _mSeg(m.t, 0.1, 0.9)) ** 2)); el.style.setProperty('--x', f(-30 + 160 * _mSeg(m.t, 0.05, 0.8)) + '%');
+}
+
+// ── Choosing one ──
+function setMove(k, v) {
+    setPref(k, v); const id = Object.hasOwn(MOVES, prefs.moveStyle) ? prefs.moveStyle : 'glide'; $('viewport').classList.toggle('js-move', !_still.matches && (moveNow() !== 'glide' || prefs.movePace !== 100)); $('move-btn').textContent = MOVES[id][0]; $('move-row').classList.toggle('hidden', !autoSort);
+    Object.values(_domCache).forEach(d => { d.mv = null; d.x = null; if (d.fx) _mvFilter(d, ''); }); $$('#move-dialog .mv-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === id)); const o = $('mv-pace-out'); if (o) o.textContent = prefs.movePace + '%';
+}
+let _mvRaf = 0;
+function openMoves() {
+    const S = singers(), five = Array.from({ length: 4 }, (_, i) => S[i % Math.max(1, S.length)] || { name: 'Member', color: crystalColors[i] }).map((m, i) => ({ name: m.name, color: S.length > i ? m.color : crystalColors[(i + 4) % crystalColors.length], img: S.length > i ? m.img : '' })), d = $('move-dialog');
+    d.innerHTML = dlgShell('Sorting animation', `<div class="mv-set"><label class="field"><span>Speed <output id="mv-pace-out">${prefs.movePace}%</output></span><input type="range" min="40" max="200" step="10" value="${prefs.movePace}" oninput="setMove('movePace', +this.value)"></label><label class="field"><span>When someone overtakes</span><select onchange="setMove('moveMark', this.value)">${Object.entries(MARKS).map(([k, n]) => `<option value="${k}"${prefs.moveMark === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>${autoSort ? '' : '<p class="builder-note">Turn on “Sort by time sung” to see members change places.</p>'}</div>
+        <div class="style-grid">${Object.entries(MOVES).map(([k, [n]]) => `<button class="mv-opt" data-v="${k}" aria-pressed="${prefs.moveStyle === k}" onclick="setMove('moveStyle', '${k}')"><span class="mvd">${five.map((m, i) => `<span class="mvr" style="--c:${m.color}">${lyAvatar([m])}<i></i></span>`).join('')}</span><span class="lbl">${n}</span></button>`).join('')}</div>`); openDialog('move-dialog');
+    // The same people swap in the same way every time round
+    const orders = [[0, 1, 2, 3], [2, 0, 1, 3], [2, 3, 0, 1], [1, 2, 3, 0], [0, 2, 3, 1]], t0 = performance.now(), beat = 1.9, tick = () => {
+        if (!d.open) return; _mvRaf = requestAnimationFrame(tick); const t = (performance.now() - t0) / 1000 * _mvPace() + beat * 0.7, k = Math.floor(t / beat), A = orders[k % 5], B = orders[(k + 1) % 5], u = t - k * beat;
+        $$('.mv-opt', d).forEach(b => { const box = b.getBoundingClientRect(); if (box.bottom < 0 || box.top > innerHeight) return; const id = b.dataset.v, w = b.clientWidth - 28; [...b.firstChild.children].forEach((r, i) => { const a = A.indexOf(i), z = B.indexOf(i), Y = n => n * 25, c = { from: [0, Y(a)], to: [0, Y(z)], up: z < a, n: Math.abs(z - a), i: z, w, h: 25, wide: true, mid: [0, 37], path: Array.from({ length: Math.abs(z - a) + 1 }, (_, j) => [0, Y(a + Math.sign(z - a) * j)]) }; const q = a === z || _still.matches ? null : movePose(id, u / _mvLen(id, c), c), s = q ? poseCss(q, c) : ['', '']; r.style.transform = `translate(${q ? q.X.toFixed(2) : 0}px,${(q ? q.Y : Y(z)).toFixed(2)}px) ${s[0]}`; r.style.filter = s[1]; r.style.zIndex = q && q.top ? 9 : 4 - z; const W = [78, 60, 43, 27]; r.lastChild.style.width = (W[a] + (W[z] - W[a]) * _mIO(_mSeg(u, 0, 0.6))).toFixed(1) + '%'; }); });
+    };
+    cancelAnimationFrame(_mvRaf); tick(); const on = d.querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus({ preventScroll: true }); }
+}
+
+// ════════════════════════════════════════════════════════════
 // 7. APPEARANCE + STAGE LAYOUT
 // ════════════════════════════════════════════════════════════
 const THEMES = { dark: ['Dark', '#0f0f13', '#f3f1ec'], light: ['Light', '#f4f3ef', '#17171b'], midnight: ['Midnight', '#070c1c', '#63d8ff'], rose: ['Rose', '#17060f', '#ff7ab8'], amber: ['Amber', '#130c02', '#ffb52e'], forest: ['Forest', '#06120a', '#6fe08a'], slate: ['Slate', '#0d0d17', '#b09aff'], cherry: ['Cherry', '#150405', '#ff6464'] };
@@ -3704,20 +3800,25 @@ function _rowPosition(idx, total) {
 }
 function placeRows(order, dt) {
     order = order || (autoSort ? [...members].sort(byRank) : members);
-    if (freeMode()) return placeFree(order, dt);
+    if (autoSort) order.forEach((m, i) => { const d = _domCache[m.id]; if (d) stepMark(d, i, dt, !m.logo && m.time > 0); });
+    if (freeMode()) { placeFree(order, dt); _mvSnap = false; return; }
+    const js = $('viewport').classList.contains('js-move'), place = k => { const p = _rowPosition(k, order.length); return [p.tx, p.ty]; }, cards = ldsCardsMode(), w = cards ? ldsCardsGeo.slot : _vpWidth / _cols, h = cards ? ldsCardsGeo.rowH : currentLineHeight, a = place(0), b = place(order.length - 1), g = { place, w, h, mid: cards ? [Math.round((_vpWidth - w) / 2), Math.round(b[1] / 2)] : [Math.round(b[0] / 2), Math.round((Math.ceil(order.length / _cols) - 1) / 2 * h)] };
     order.forEach((m, i) => {
         const d = _domCache[m.id]; if (!d) return;
-        const { tx, ty } = _rowPosition(i, order.length);
+        const { tx, ty } = _rowPosition(i, order.length), k = js ? stepMove(d, i, [tx, ty], dt, g) : null;
+        if (k) { d.row.style.transform = `translate3d(${k.X.toFixed(2)}px,${k.Y.toFixed(2)}px,0) ${k.css[0]}`; _mvFilter(d, k.css[1]); d.x = null; const z = String(k.top ? 200 - i : members.length - i); if (d.z !== z) d.row.style.zIndex = d.z = z; return; }
+        if (d.fx) _mvFilter(d, '');
         if (d.x !== tx || d.y !== ty) { d.row.style.transform = `translate3d(${tx}px,${ty}px,0)`; d.x = tx; d.y = ty; }
         const z = m.active ? '100' : String(members.length - i);
         if (d.z !== z) d.row.style.zIndex = d.z = z;
     });
+    _mvSnap = false;
 }
 // Any change in available space (window, drawer, side panel, splitter, clean mode) lands here
 new ResizeObserver(() => { cancelAnimationFrame(_relayoutRaf); _relayoutRaf = requestAnimationFrame(() => {
     $('stage').style.setProperty('--split', (_split || (colCount() > 1 ? 60 : 50)) + '%'); relayout(); }); }).observe(mainArea);
 
-function setSort(on) { autoSort = on; $('sort-chk').checked = on; setPref('sort', on); }
+function setSort(on) { autoSort = on; $('sort-chk').checked = on; setPref('sort', on); $('move-row').classList.toggle('hidden', !on); }
 function setMax() {
     const on = $('max-chk').checked, v = parseFloat($('max-input').value);
     showMax = on && v > 0; manualMax = showMax ? Math.min(v, 1000) : 0;
@@ -4035,14 +4136,16 @@ function placeFree(order, dt) {
     const top = logos.length ? H * 0.13 : 0, total = list.reduce((a, m) => a + (_dispLerp[m.id] ?? m.time), 0), front = frontNow(), rank = [...list].sort(byRank);
     const L = list.map(m => { const d = _domCache[m.id], v = _dispLerp[m.id] ?? m.time; return { f: +(d && d.fill || 0), s: total > 0 ? v / total : 1 / list.length, front: front.has(m.id), sing: !!(d && d.act), r: rank.indexOf(m) } }), out = FREE[ldsStyle](L, W, H - top, now()), snap = _freeSnap || dt === undefined;
     Object.entries(out.vars || {}).forEach(([k, v]) => vp.style.setProperty('--' + k, v.toFixed(2) + 'px')); vp.classList.toggle('tall', H - top > W * (ldsStyle === 33 ? 1 : 1.1));
+    // Layouts made of separate boxes move the chosen way too; joined ones, such as Pie, only ever ease
+    const js = vp.classList.contains('js-move') && !out.stack && ![33, 34, 37, 39, 55, 57].includes(ldsStyle) && !snap; list.forEach((m, i) => { const b = out[i]; b[1] += top; b[4] = b[4] || b[2] * 0.88; }); const place = k => out[Math.max(0, Math.min(out.length - 1, k))].slice(0, 2);
     list.forEach((m, i) => {
-        const d = _domCache[m.id]; if (!d) return; const b = out[i]; b[1] += top; b[4] = b[4] || b[2] * 0.88;
-        d.g = snap || !d.g ? b : d.g.map((v, k) => _approach(v, b[k], 7, dt, 0.05)); const sig = d.g.join() + L[i].front + L[i].sing; if (d.sig === sig) return; d.sig = sig; d.x = null;
-        d.row.classList.toggle('front', L[i].front); d.row.classList.toggle('odd', i % 2 === 1); d.row.classList.toggle('lead', L[i].r === 0); _freeBox(d.row, d.g, (nameEm(m.name, m.font || _freeFont) + (m.badge ? 1.3 : 0)) * Math.max(1, (m.nameSize || 100) / 100), out.stack ? i + 1 : L[i].front ? (ldsStyle === 34 ? 1 : 60) : 40 - L[i].r, out.font);
+        const d = _domCache[m.id]; if (!d) return; const b = out[i]; const r = [32, 33, 34, 35].includes(ldsStyle) ? L[i].r : i, k = js && d.g ? stepMove(d, r, b, dt, { from: d.g.slice(0, 2), place: r === i ? place : n => { const j = L.findIndex(l => l.r === n); return place(j < 0 ? i : j); }, w: b[2], h: b[3], mid: [(W - b[2]) / 2, top + (H - top - b[3]) / 2] }) : (d.mv = null, d.mi = undefined, null);
+        d.g = snap || !d.g ? b : d.g.map((v, k) => _approach(v, b[k], 7, dt, 0.05)); if (k) { d.g[0] = k.X; d.g[1] = k.Y; } _mvFilter(d, k ? k.css[1] : ''); const sig = d.g.join() + L[i].front + L[i].sing + (k ? k.css[0] : ''); if (d.sig === sig) return; d.sig = sig; d.x = null;
+        d.row.classList.toggle('front', L[i].front); d.row.classList.toggle('odd', i % 2 === 1); d.row.classList.toggle('lead', L[i].r === 0); _freeBox(d.row, d.g, (nameEm(m.name, m.font || _freeFont) + (m.badge ? 1.3 : 0)) * Math.max(1, (m.nameSize || 100) / 100), out.stack ? i + 1 : L[i].front ? (ldsStyle === 34 ? 1 : 60) : 40 - L[i].r, out.font); if (k) { if (k.css[0]) d.row.style.transform += ' ' + k.css[0]; if (k.top) d.row.style.zIndex = 70; }
     });
     logos.forEach((m, i) => { const d = _domCache[m.id]; if (d) { d.x = null; _freeBox(d.row, [i * W / logos.length, 0, W / logos.length, top], nameEm(m.name, _freeFont), 0); d.row.style.setProperty('--name', top * 0.5 + 'px'); } }); _freeSnap = false;
 }
-function clearFree() { Object.values(_domCache).forEach(d => { if (!d.g && !d.sig) return; d.g = d.sig = null; d.x = d.y = d.z = null; ['width', 'height', '--h', '--w', '--y', '--name', '--dx', '--lx', '--ly', 'clip-path'].forEach(k => d.row.style.removeProperty(k)); d.row.classList.remove('front', 'odd', 'lead'); }); $('viewport').classList.remove('tall'); }
+function clearFree() { Object.values(_domCache).forEach(d => { d.mv = null; d.mi = undefined; if (d.fx) _mvFilter(d, ''); if (!d.g && !d.sig) return; d.g = d.sig = null; d.x = d.y = d.z = null; ['width', 'height', '--h', '--w', '--y', '--name', '--dx', '--lx', '--ly', 'clip-path'].forEach(k => d.row.style.removeProperty(k)); d.row.classList.remove('front', 'odd', 'lead'); }); $('viewport').classList.remove('tall'); }
 // The same layouts at thumbnail size, for the picker
 function freeDemo(el, n) {
     const W = el.clientWidth - 16, H = el.clientHeight - 10, rows = [...el.children], fills = [1, 0.7, 0.5, 0.34, 0.2], sum = 2.74, L = rows.map((r, i) => ({ f: fills[i], s: fills[i] / sum, front: i === 1, sing: i === 1, r: i })), out = FREE[n](L, W, H, 2);
@@ -5107,7 +5210,7 @@ async function startExport() {
         output.addVideoTrack(vs, { frameRate: fps }); if (as) output.addAudioTrack(as);
         output.setMetadataTags && output.setMetadataTags({ title: $('title-input').value.trim() || 'Line distribution' });
         await output.start();
-        playheadPx = a * pxPerSec; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; renderTick(0);
+        playheadPx = a * pxPerSec; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; settleMoves(); renderTick(0);
         $('frame').getAnimations({ subtree: true }).forEach(x => { if (x instanceof CSSTransition) x.finish(); });      // start settled, not halfway through a move
         painter = await makePainter(W, H); footage = await openFootage(MB, times); let sec = 0, seen = 0;
         const addSound = async s => { const len = Math.min(48000, sound.length - s * 48000); if (len <= 0) return; const b = new AudioBuffer({ numberOfChannels: 2, length: len, sampleRate: 48000 }); for (let c = 0; c < 2; c++) b.copyToChannel(sound.getChannelData(c).subarray(s * 48000, s * 48000 + len), c); await as.add(b); };
@@ -5258,13 +5361,13 @@ function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.str
 function saveLook() {
     askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
         const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? $('max-input').value : null, lc: structuredClone(LC) };
-        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
+        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
         _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
     });
 }
 function useLook(i) {
     const l = _looks[i]; LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
-    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
+    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); MOVE_KEYS.forEach(k => setMove(k, l[k] ?? { moveStyle: 'glide', movePace: 100, moveMark: 'none' }[k])); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
     Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
     setPref('columns', l.columns); cardsColumns = l.cards || 0;
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
@@ -5311,7 +5414,7 @@ async function momentPicture() {
     const back = now(), [fw, fh] = FRAMES[edit.aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), was = stOpen; let painter;
     if (_rendering) throw new Error('One moment, still drawing.'); if (!was) openStudio(true);
     beginRender(); try {
-        renderTick(0); painter = await makePainter(W, H); await painter.layer(0); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = mediaClips().find(c => c.el === video);
+        settleMoves(); renderTick(0); painter = await makePainter(W, H); await painter.layer(0); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = mediaClips().find(c => c.el === video);
         painter.compose(cv.getContext('2d'), c && now() >= c.at - 0.001 && now() <= c.at + c.dur ? { w: video.videoWidth, h: video.videoHeight, draw: (g, ...r) => g.drawImage(video, ...r) } : null); return cv;
     } finally { if (painter) painter.stop(); endRender(back); if (!was) closeStudio(); }
 }
@@ -5825,12 +5928,12 @@ function resetSession() {
 function rebuildStage() {
     $('viewport').innerHTML = members.map(m => `
         <div class="member-row${m.logo ? ' is-logo' : ''}${m.muted ? ' is-muted' : ''}" id="row-${m.id}" onpointerdown="rowTap(event, ${m.id})" style="--m-color:${m.color}">${rowInner(m)}
-            <span class="mic-icon" id="mic-${m.id}" title="Mute" onpointerdown="muteTgl(event, ${m.id})">${m.muted ? MUTE_SVG : MIC_SVG}</span></div>`).join('');
+            <span class="mic-icon" id="mic-${m.id}" title="Mute" onpointerdown="muteTgl(event, ${m.id})">${m.muted ? MUTE_SVG : MIC_SVG}</span><span class="m-mark"><i></i></span></div>`).join('');
     $('track-list').innerHTML = singers().map(m => `<div class="track" id="track-${m.id}"><div class="track-label"><span>${esc(m.name)}</span></div></div>`).join('');
     _domCache = {};
     members.forEach(m => {
         const row = $('row-' + m.id), q = c => row.querySelector(c);
-        const d = _domCache[m.id] = { row, box: q('.time-box'), pct: q('.m-pct'), rank: q('.m-rank'), avatar: q('.m-avatar'), pop: q('.m-avatar-pop'), leadImg: q('.bar-lead-avatar img') };
+        const d = _domCache[m.id] = { row, box: q('.time-box'), pct: q('.m-pct'), rank: q('.m-rank'), avatar: q('.m-avatar'), pop: q('.m-avatar-pop'), leadImg: q('.bar-lead-avatar img'), mark: q('.m-mark') };
         if (pctRevealed) { d.pct.classList.add('pct-revealed'); }
         applyMemberCustom(m);
     });
@@ -6079,7 +6182,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); loadOwnFonts(); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>

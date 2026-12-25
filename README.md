@@ -45,6 +45,7 @@ All: everybody
 
 **Look**
 - 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
+- 20 sorting animations for when members change places, such as Leapfrog, Somersault, Shuffle and deal, and Glitch, with a speed setting. Overtakes can be marked with arrows, a flash, a sweep of light or a crown for the new leader. A few joined-up layouts, such as Pie, keep their own movement.
 - 8 colour themes, a choice of fonts, and a separate font for the lyrics. You can add your own font files; they stay in your browser. Large ones make exporting slower.
 - A look for each member, with a live preview: photo framing, shape, border and filter, bar pattern, name font and outline, glow and an emoji badge. Start from a quick look, then copy it to the others in their own colours. Right-click a member to open it.
 - 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
