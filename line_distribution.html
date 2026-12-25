@@ -1060,9 +1060,9 @@ kbd { font-family: var(--mono); }
         <section>
             <h2>Show</h2>
             <label class="switch">Sort by time sung<input type="checkbox" id="sort-chk" onchange="setSort(this.checked)"></label>
-            <label class="switch">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
+            <label class="switch" title="P">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
-            <label class="switch">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
+            <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
             <label class="switch">Fixed bar maximum<input type="checkbox" id="max-chk" onchange="setMax()"></label>
             <label class="field" id="max-field"><span>Seconds for a full bar</span><input type="number" id="max-input" min="1" max="1000" step="1" value="80" oninput="setMax()"></label>
         </section>
@@ -1121,7 +1121,8 @@ kbd { font-family: var(--mono); }
         <div id="timeline-wrapper" class="hidden">
             <div id="timeline-toolbar" class="drawer-head"><strong>Timeline</strong><span class="hint">Drag a clip to move it, drag its ends to trim, right-click to delete.</span><span class="grow"></span>
                 <button class="v-btn" onclick="stUndo()">Undo</button>
-                <button class="v-btn" onclick="saveCurrentTimeline()" title="Space restarts from this checkpoint">Set checkpoint</button>
+                <button class="v-btn" onclick="saveCurrentTimeline()" title="A retake keeps everything up to here">Set checkpoint</button>
+                <button class="v-btn" onclick="retake()" title="Back to the start, dropping lines recorded since your last pause or checkpoint (R)">Retake</button>
                 <button class="v-btn" onclick="resetTimers()">Clear</button></div>
             <div id="tl-viewport"><div id="tl-content"><div id="track-list"></div><div id="playhead"></div></div></div>
         </div>
@@ -1133,7 +1134,7 @@ kbd { font-family: var(--mono); }
             <button class="btn ghost" onclick="skipVid(-10)" title="Back 10 seconds">−10</button>
             <button class="btn ghost" onclick="skipVid(-5)" title="Back 5 seconds (←)">−5</button>
             <button class="btn primary" id="play-btn" onclick="togglePlay()" aria-label="Play" title="Play"><svg class="i solid"><use href="#i-play"/></svg></button>
-            <button class="btn ghost icon" onclick="stopVid()" aria-label="Stop" title="Stop and return to the start (\)"><svg class="i solid"><use href="#i-stop"/></svg></button>
+            <button class="btn ghost icon" onclick="stopVid()" aria-label="Stop" title="Stop and return to the start (Home)"><svg class="i solid"><use href="#i-stop"/></svg></button>
             <button class="btn ghost" onclick="skipVid(5)" title="Forward 5 seconds (→)">+5</button>
             <button class="btn ghost" onclick="skipVid(10)" title="Forward 10 seconds">+10</button>
             <div id="time-readout"></div>
@@ -1174,36 +1175,34 @@ kbd { font-family: var(--mono); }
 <dialog id="help-dialog" aria-labelledby="help-h">
     <div class="dlg-head"><h2 id="help-h">Help and shortcuts</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="dlg-body">
+        <h3>Everywhere</h3>
+        <div class="help-row"><kbd>Space</kbd><span>Play or pause. A video gets a 3-second countdown from the start.</span></div>
+        <div class="help-row"><kbd>Home</kbd><span>Go to the start</span></div>
+        <div class="help-row"><kbd>← →</kbd><span>Skip 5 seconds. In the video editor, one frame.</span></div>
+        <div class="help-row"><kbd>Shift ← →</kbd><span>Skip 1 second</span></div>
+        <div class="help-row"><kbd>Ctrl Z</kbd><span>Undo. Ctrl Shift Z redoes.</span></div>
+        <div class="help-row"><kbd>`</kbd><span>Switch between recording and the video editor</span></div>
+        <div class="help-row"><kbd data-key="P">P</kbd><span>Show or hide percentages</span></div>
+        <div class="help-row"><kbd data-key="K">K</kbd><span>Show or hide key labels</span></div>
+        <div class="help-row"><kbd>?</kbd><span>Open this help</span></div>
+        <div class="help-row"><kbd>Esc</kbd><span>Close or cancel what you’re doing</span></div>
         <h3>Recording lines</h3>
         <div class="help-row"><kbd>1 2 3 …</kbd><span>Start or stop a member. You can also click their row or use the tap pads.</span></div>
-        <div class="help-row"><kbd>Ctrl Z</kbd><span>Undo the last change to the timeline</span></div>
+        <div class="help-row"><kbd data-key="R">R</kbd><span>Retake: back to the start, dropping lines recorded since your last pause or checkpoint</span></div>
         <div class="help-row"><kbd>Delete</kbd><span>Remove the clip recorded last</span></div>
-        <h3>Playback</h3>
-        <div class="help-row"><kbd>Space</kbd><span>Return to the start, keeping lines up to your last pause or checkpoint. At the start, plays.</span></div>
-        <div class="help-row"><kbd>[</kbd><span>Play. A video gets a 3-second countdown from the start; press again to skip it.</span></div>
-        <div class="help-row"><kbd>]</kbd><span>Pause and set a checkpoint</span></div>
-        <div class="help-row"><kbd>\</kbd><span>Stop and return to the start</span></div>
-        <div class="help-row"><kbd>← →</kbd><span>Skip 5 seconds</span></div>
-        <h3>Lyrics</h3>
-        <div class="help-row"><kbd>Enter</kbd><span>While timing lines: the next line starts now</span></div>
-        <div class="help-row"><kbd>.</kbd><span>While timing lines: the current line ends now</span></div>
-        <div class="help-row"><kbd>Backspace</kbd><span>At the start of a lyric line: join it to the line above</span></div>
-        <h3>Display</h3>
-        <div class="help-row"><kbd>H</kbd><span>Hide or show the controls. If a member uses H, use the button at the top right.</span></div>
-        <div class="help-row"><kbd>Enter</kbd><span>Show or hide percentages</span></div>
-        <div class="help-row"><kbd>=</kbd><span>Show or hide key labels</span></div>
-        <div class="help-row"><kbd>`</kbd><span>Switch between recording and the video editor</span></div>
-        <div class="help-row"><kbd>Enter</kbd><span>While timing words for karaoke: the next word starts now</span></div>
+        <div class="help-row"><kbd data-key="H">H</kbd><span>Hide or show the controls</span></div>
+        <p>If a member uses one of these letters, hold Shift for the shortcut.</p>
+        <h3>Timing lyrics</h3>
+        <div class="help-row"><kbd>Enter</kbd><span>The next line starts now. When timing words for karaoke, the next word.</span></div>
+        <div class="help-row"><kbd>.</kbd><span>The current line ends now</span></div>
+        <div class="help-row"><kbd>Backspace</kbd><span>Undo the last line you timed. When typing at the start of a line, join it to the line above.</span></div>
         <h3>Video editor</h3>
-        <div class="help-row"><kbd>Space</kbd><span>Play or pause</span></div>
-        <div class="help-row"><kbd>← →</kbd><span>One frame back or forward. Hold Shift for one second.</span></div>
         <div class="help-row"><kbd>↑ ↓</kbd><span>Previous or next cut</span></div>
-        <div class="help-row"><kbd>Home End</kbd><span>Start or end of the video</span></div>
+        <div class="help-row"><kbd>End</kbd><span>End of the video</span></div>
         <div class="help-row"><kbd>/</kbd><span>Split at the playhead</span></div>
         <div class="help-row"><kbd>Delete</kbd><span>Remove the selection</span></div>
         <div class="help-row"><kbd>Ctrl C, V, D</kbd><span>Copy, paste at the playhead, duplicate</span></div>
         <div class="help-row"><kbd>Ctrl A</kbd><span>Select everything</span></div>
-        <div class="help-row"><kbd>Ctrl Shift Z</kbd><span>Redo</span></div>
         <div class="help-row"><kbd>Ctrl + scroll</kbd><span>Zoom the timeline</span></div>
         <p>Double-click an empty spot on a track to add text, a lyric or a line. Drag a line onto another member to give it to them. Press a member's key to arm them, then Play to record over what is there.</p>
         <p>Drag the Video or Audio track to line them up with each other. To move the whole song and everything on it, select all and drag.</p>
@@ -1388,7 +1387,7 @@ let _dispLerp = {}, _pctLerp = {}, _adlibGlow = {};
 let _domCache = {}, _passingBlocks = new Set();
 let _videoFinished = false;            // the song played through to its end
 let _loadedAtEnd = false;              // a saved distribution is showing its final totals; Play starts from 0
-let _pausedTimelineSnapshot = null;    // checkpoint restored by Space
+let _pausedTimelineSnapshot = null;    // checkpoint restored by a retake
 let _savedSig = '';                // clips as last saved, for the "unsaved changes" guard
 let videoStyle = 'right';
 
@@ -1422,7 +1421,7 @@ let _countdownTimer = null;
 
 function syncTransport() {
     const b = $('play-btn'), on = isPlaying || !!_countdownTimer, name = on ? 'pause' : 'play', label = on ? 'Pause' : 'Play';
-    b.innerHTML = icon(name, true); b.setAttribute('aria-label', label); b.title = label + (on ? ' (])' : ' ([)');
+    b.innerHTML = icon(name, true); b.setAttribute('aria-label', label); b.title = label + ' (Space)';
     $('st-play-btn').innerHTML = icon(name, true); $('st-play-btn').setAttribute('aria-label', label);
 }
 function togglePlay() { (isPlaying || _countdownTimer) ? pauseVid() : playVid(); }
@@ -1479,9 +1478,8 @@ function seekTo(t) {
 }
 function skipVid(secs) { seekTo(now() + secs); }
 
-// Space: back to the top, keeping only what the last checkpoint holds
-function restartOrPlay() {
-    if (!isPlaying && !_countdownTimer && (now() < 0.05 || _videoFinished || _loadedAtEnd)) { playVid(); return; }
+// R: back to the top, keeping only what the last checkpoint holds
+function retake() {
     stopVid();
     if (_pausedTimelineSnapshot && JSON.stringify(_pausedTimelineSnapshot) !== clipsSig()) {
         stSnapshot();
@@ -1492,7 +1490,7 @@ function restartOrPlay() {
 function setCheckpoint() { _pausedTimelineSnapshot = timelineClips.map(c => ({ ...c })); }
 function saveCurrentTimeline() {
     _pausedTimelineSnapshot = timelineClips.map(c => ({ ...c, duration: clipLen(c) }));
-    toast('Checkpoint set. Space returns here.');
+    toast(`Checkpoint set. Retake (${appKey('R')}) keeps everything up to here.`);
 }
 
 function startCountdown(seconds, onDone) {
@@ -1748,7 +1746,7 @@ function _travel(from, to, none) {
 }
 function stUndo() { _travel(stUndoStack, stRedoStack, 'Nothing to undo.'); }
 function stRedo() { _travel(stRedoStack, stUndoStack, 'Nothing to redo.'); }
-// Redraw after an edit. An edit also moves the checkpoint, so Space can't bring deleted clips back.
+// Redraw after an edit. An edit also moves the checkpoint, so a retake can't bring deleted clips back.
 function stSync() { renderTimeline(); setCheckpoint(); _editTick++; }
 
 // ── Open and close ──
@@ -4241,7 +4239,7 @@ function renderTick(dt, clock) {
 const KEY_OK = /^[\p{L}\p{N}]$/u;        // everything else is an app shortcut
 let _mbCount = 0, _listeningRow = null;
 const usedKeys = () => $$('.mb-key-btn[data-key]').map(b => b.dataset.key).filter(Boolean);
-const nextFreeKey = used => [...'1234567890QWERTYUIOPASDFGJKLZXCVBNM'].find(k => !used.includes(k)) || '';
+const nextFreeKey = used => [...'1234567890QWETYUIOASDFGJLZXCVBNMRPKH'].find(k => !used.includes(k)) || '';
 function _setKey(btn, k) { btn.dataset.key = k; btn.textContent = k || 'Set'; btn.classList.toggle('key-set', !!k); btn.classList.remove('listening', 'taken'); }
 function _stopListening() { if (_listeningRow) { _setKey(_listeningRow, _listeningRow.dataset.key); _listeningRow = null; } }
 function _keyBtnClick(btn) {
@@ -4310,7 +4308,10 @@ function updateStrip() {
 // ════════════════════════════════════════════════════════════
 // 11. KEYBOARD, BACK BUTTON, BOOT
 // ════════════════════════════════════════════════════════════
-function openHelp() { openDialog('help-dialog'); }
+// Letter shortcuts give way to a member who uses that letter; with Shift they always work
+const APP_KEYS = { R: () => !stOpen && retake(), H: () => !stOpen && toggleUI(), P: () => togglePercentReveal(), K: () => toggleKeyBadges() };
+const appKey = c => members.some(m => m.hotkey === c) ? 'Shift ' + c : c;
+function openHelp() { $$('#help-dialog kbd[data-key]').forEach(b => b.textContent = appKey(b.dataset.key)); openDialog('help-dialog'); }
 addEventListener('keydown', e => {
     const t = e.target, typing = t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !['checkbox', 'range', 'button'].includes(t.type));
     if (typing) { if (e.key === 'Escape' || (e.key === 'Enter' && t.id === 'title-input')) t.blur(); return; }
@@ -4336,12 +4337,11 @@ addEventListener('keydown', e => {
         if (k === 'ArrowUp' || k === 'ArrowDown') { done(); stJumpEdge(k === 'ArrowUp' ? -1 : 1); return; }
         if (k === 'Home' || k === 'End') { done(); seekTo(k === 'Home' ? rangeIn() : rangeOut()); return; }
     }
-    if ((k === 'ArrowLeft' || k === 'ArrowRight') && t.type !== 'range') { done(); skipVid(k === 'ArrowLeft' ? -5 : 5); return; }
+    if ((k === 'ArrowLeft' || k === 'ArrowRight') && t.type !== 'range') { done(); skipVid((k === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 1 : 5)); return; }
     if (e.repeat) { if (k === ' ') done(); return; }                          // holding a key must not toggle a member over and over
     if (stOpen) {
         if (k === 'Escape' && stSel.size) { done(); stSel.clear(); return; }
         if (k === 'Escape' || k === '`') { done(); closeStudio(); return; }
-        if (k === ' ') { done(); togglePlay(); return; }
         if (k === 'Delete' || k === 'Backspace') { done(); stDelete(); return; }
         if (k === '/') { done(); stSplit(); return; }
     } else {
@@ -4353,17 +4353,18 @@ addEventListener('keydown', e => {
         }
         if (k === 'Escape') { if (_countdownTimer) pauseVid(); else if (document.body.classList.contains('ui-hidden')) toggleUI(false); return; }
         if (k === '`') { done(); openStudio(); return; }
-        if (k === ' ') { done(); restartOrPlay(); return; }
-        if (k === 'Enter') { done(); togglePercentReveal(); return; }
+        if (k === 'Home') { done(); stopVid(); return; }
         if (k === '=') { done(); toggleKeyBadges(); return; }
         if (k === 'Delete' || k === 'Backspace') { done(); deleteLastTimelineClip(); return; }
     }
-    if (k === '[') { done(); playVid(); return; }
+    if (k === ' ') { done(); togglePlay(); return; }
+    if (k === '[') { done(); playVid(); return; }             // [ ] \ = are the first version's keys, kept for anyone used to them
     if (k === ']') { done(); pauseVid(); return; }
     if (k === '\\') { done(); stopVid(); return; }
+    const app = APP_KEYS[k.toUpperCase()]; if (app && e.shiftKey) { done(); app(); return; }
     const hit = members.find(m => m.hotkey && m.hotkey === k.toUpperCase());
     if (hit) { done(); stOpen ? stTgl(hit.id) : tgl(hit.id); return; }
-    if (k.toLowerCase() === 'h' && !stOpen) toggleUI();
+    if (app) { done(); app(); }
 });
 
 // Back closes whatever is open first, and asks before leaving a distribution
