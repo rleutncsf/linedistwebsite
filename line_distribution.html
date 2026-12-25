@@ -822,6 +822,18 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 .ly-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .ly-opt:hover { border-color: var(--text3); } .ly-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .lyd { display: flex; height: 128px; overflow: hidden; pointer-events: none; font: 700 15px/1.25 var(--ui); align-items: center; } .lyd .lyx-screen { height: 100%; font-size: 10px; font-weight: 500; line-height: 1.28; } .lyd .lyx:not(.lyx-screen) { padding: 0 8px; } .lyd .lyx[data-ly="big"] { height: 100%; padding: 0; } .lyd .ly-names i { font-size: 8px; } .lyd .lclock { font-size: 2.2em; } .lyd .lsearch { width: 100%; font-size: 12px; } .ly-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
 
+/* ---- Subtitles: romanization and translation ---- */
+.lsubs { display: block; font-size: calc(var(--ly-sub, 60) * 1% + 0px); font-weight: 500; line-height: 1.3; margin-top: .18em; color: var(--text2); letter-spacing: 0; text-transform: none; } .lsubs > span { display: block; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; text-wrap: balance; overflow-wrap: anywhere; } .lsubs .rw { font-weight: inherit; }
+.lsubs .s-tr { color: var(--text3); } .lsubs .s-rom { font-weight: 600; }
+.lmsg .lsubs, .lcom .lsubs, .lcomic .lsubs { color: inherit; } .lsubs { position: relative; } :is(.lmsg, .lcom, .lcomic) .lsubs .s-tr { color: inherit; opacity: .74; } .lcom .lsubs { color: #fff; } .lcomic .lsubs { color: #222; } .lmsg .lsubs, .lcom .lsubs, .lnote .lsubs, .lpost .lsubs, .lvoice .lsubs { font-size: calc((var(--ly-sub, 60) + 18) * 1%); margin-top: .12em; }
+.lsearch .lsubs { padding: 0 1.6em .55em 3em; margin-top: -.2em; } .lrow .lsubs { font-size: calc(var(--ly-sub, 60) * .95%); margin-top: .1em; } .lrow .lsubs .rw { color: inherit; }
+#lyrics-stage { --subs: 0; } #lyrics-stage:not(.big-box, .screen) { min-height: calc((4.6em + var(--subs) * .85em) * var(--ly-size, 1)); } #ly-now.lyx:not(.lyx-screen) { min-height: calc(2.9em + var(--subs) * .8em); }
+.ly-row .ly-subrow { grid-column: 4 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ly-subrow input { font-size: 13px !important; min-height: 32px; } 
+#lysub-text { width: 100%; height: 260px; margin-top: 10px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border2); border-radius: var(--r); background: var(--input-bg); color: var(--text); font: 500 14px/1.5 var(--ui); white-space: pre; overflow: auto; } #lysub-count { display: block; margin-top: 6px; font-size: 13px; color: var(--text3); } #lysub-count.warn { color: var(--text); font-weight: 600; }
+@media (max-width: 1100px) { .ly-row .ly-subrow { grid-column: 2 / -1; grid-row: 3; } } @media (max-width: 760px) { .ly-row .ly-subrow { grid-template-columns: 1fr; } }
+.lyx[data-ly="big"] .lsubs { margin-top: .55em; } .lyx[data-ly="live"] .lbody { margin-top: 2.1em; }
+#lyrics-stage.has-subs #ly-next { margin-top: .45em; opacity: .6; } #lyrics-stage.has-subs #ly-next:not(:empty)::before { content: 'Next: '; }
+
 /* ============================================================
    7. DIALOGS, TOASTS, STUDIO
    ============================================================ */
@@ -1064,6 +1076,12 @@ kbd { font-family: var(--mono); }
             <label class="field ly-chat-row" data-for="chat"><span>Chat name</span><input type="text" id="ly-chat" maxlength="40" placeholder="Song title" oninput="setLyricsOpt('lyricsChat', this.value)"></label>
             <label class="field ly-chat-row" data-for="chat"><span>Bubble colours</span><select id="ly-bubble" onchange="setLyricsOpt('lyricsBubble', this.value)"><option value="member">Member colours</option><option value="plain">Blue and grey</option></select></label>
             <label class="switch ly-chat-row" data-for="chat">Reactions<input type="checkbox" id="ly-react" onchange="setLyricsOpt('lyricsReact', this.checked)"></label>
+            <label class="field ly-sub-row"><span>Main line</span><select id="ly-main" onchange="setLyricsOpt('lyricsMain', this.value)"><option value="text">Original lyrics</option><option value="rom">Romanization</option><option value="tr">Translation</option></select></label>
+            <label class="switch ly-sub-row" data-k="text">Original lyrics underneath<input type="checkbox" id="ly-s-text" onchange="setLyricsOpt('lyricsOrig', this.checked)"></label>
+            <label class="switch ly-sub-row" data-k="rom">Romanization underneath<input type="checkbox" id="ly-s-rom" onchange="setLyricsOpt('lyricsRom', this.checked)"></label>
+            <label class="switch ly-sub-row" data-k="tr">Translation underneath<input type="checkbox" id="ly-s-tr" onchange="setLyricsOpt('lyricsTr', this.checked)"></label>
+            <label class="field ly-sub-row"><span>Subtitle size</span><input type="range" id="ly-subsize" min="40" max="100" step="5" oninput="setLyricsOpt('lyricsSubSize', +this.value)"></label>
+            <button class="btn" onclick="openSubs()">Romanization and translation</button>
             <button class="btn" onclick="toggleLyrics(true)">Edit lyrics</button>
         </section>
         <section>
@@ -1087,6 +1105,8 @@ kbd { font-family: var(--mono); }
                 <button class="v-btn" onclick="openLyricsDialog()">Paste or open file</button>
                 <button class="v-btn" onclick="lyAdd()">Add line</button>
                 <button class="v-btn ly-needs" id="ly-sync-btn" aria-pressed="false" onclick="setLySync(!lySync)">Time lines</button>
+                <button class="v-btn ly-needs" onclick="openSubs()" title="Add a romanization or a translation to every line">Add subtitles</button>
+                <button class="v-btn ly-needs" id="ly-subrow-btn" aria-pressed="false" onclick="toggleSubRows()" title="Edit the romanization and translation of each line">Edit subtitles</button>
                 <button class="v-btn ly-needs" onclick="clipsToLyrics()" title="Fill in lines that have no member from who was recorded singing">Match singers</button>
                 <button class="v-btn ly-needs" onclick="lyricsToClips()" title="Count each member's seconds from the lyrics they are assigned">Count seconds from lyrics</button>
                 <button class="v-btn ly-needs" onclick="lyShift(-0.1)" title="Move every line 0.1 seconds earlier">−0.1s</button>
@@ -1187,6 +1207,8 @@ kbd { font-family: var(--mono); }
         <p>Drag the Video or Audio track to line them up with each other. To move the whole song and everything on it, select all and drag.</p>
         <h3>Lyric styles</h3>
         <p>Lyrics can appear as a group chat, live comments, notifications and more, or with animated words. Pick a style and a position under Lyrics in the settings panel. Styles that follow each word use the word times from karaoke, or estimate them.</p>
+        <h3>Romanization and translation</h3>
+        <p>Add subtitles puts either one, or both, under every lyric. Korean can be romanized for you; paste anything else. If your lyrics already have them between the lines, say so when you paste.</p>
         <h3>Backgrounds and equalizers</h3>
         <p>Pick them in the settings panel. They follow the song and take the colours of whoever is singing. With audio only, put the equalizer beside the bars to fill the space a video would use.</p>
         <h3>Saving</h3>
@@ -1240,9 +1262,23 @@ kbd { font-family: var(--mono); }
 [0:12.50] Danielle: this one is timed
 All: everybody</pre>
         <textarea id="lyrics-text" aria-label="Lyrics" spellcheck="false"></textarea>
+        <label class="field" style="margin-top:10px"><span>Each lyric line is followed by</span><select id="lyrics-follow"><option value="">Nothing, just the next lyric</option><option value="rom">Its romanization</option><option value="tr">Its translation</option><option value="rom tr">Its romanization, then its translation</option><option value="tr rom">Its translation, then its romanization</option></select></label>
         <label class="switch" id="lyrics-append-row">Keep the lyrics I already have<input type="checkbox" id="lyrics-append"></label>
     </div>
     <div class="dlg-foot"><button class="btn" onclick="$('lyrics-upload').click()">Open file</button><button class="btn primary" onclick="commitLyrics()">Add lyrics</button></div>
+</dialog>
+
+<dialog id="lysub-dialog" aria-labelledby="lysub-h">
+    <div class="dlg-head"><h2 id="lysub-h">Subtitles</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+        <div class="seg" id="lysub-kind"><button data-k="rom" onclick="lySubTab('rom')">Romanization</button><button data-k="tr" onclick="lySubTab('tr')">Translation</button></div>
+        <p id="lysub-note" style="margin-top:12px"></p>
+        <button class="btn" id="lysub-auto" onclick="romanizeAll()">Romanize Korean lines</button>
+        <textarea id="lysub-text" aria-label="Subtitles, one row per lyric line" spellcheck="false" wrap="off" oninput="lySubCount()"></textarea>
+        <output id="lysub-count"></output>
+        <p class="builder-note" style="margin-top:8px">One row for each lyric line, in the same order. An LRC or SRT file with times is matched by time.</p>
+    </div>
+    <div class="dlg-foot"><button class="btn primary" onclick="commitSubs()">Save subtitles</button></div>
 </dialog>
 
 <dialog id="save-manager-dialog" aria-labelledby="save-h">
@@ -2114,11 +2150,12 @@ function renderProps() {
         ${_rng('Size', x.size, 2, 30, 0.5, '', "propSet('size', +this.value)")}${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}
         <div class="field"><span>Position</span><div class="seg">${[['Top', .12], ['Middle', .5], ['Bottom', .88]].map(([n, v]) => `<button aria-pressed="${x.y === v && x.x === .5}" onclick="lySnapshot();propSet('x', .5);propSet('y', ${v})">${n}</button>`).join('')}</div></div>
         <label class="switch">Colour<input type="color" value="${x.color}" onclick="lySnapshot()" oninput="propSet('color', this.value)"></label><label class="switch">Dark background<input type="checkbox"${x.plate ? ' checked' : ''} onchange="lySnapshot();propSet('plate', this.checked)"></label>${btns}`;
-    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>${times}<div class="field"><span>Sung by</span></div>${who}${_wordRun ? `<button class="btn primary" onclick="stampWord()">Next word starts (Enter)</button><button class="btn" onclick="endWords()">Stop</button>` : `<button class="btn" onclick="timeWords('${x.id}')" title="For karaoke: press Enter as each word starts">Time the words</button>${x.words ? '<button class="btn ghost" onclick="lySnapshot();propSet(\'words\', undefined)">Forget word times</button>' : ''}`}${btns}`;
+    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea><label class="field"><span>Romanization</span><input type="text" maxlength="300" value="${esc(x.rom || '')}" onfocus="lySnapshot()" oninput="propSub('rom', this.value)"></label>${!x.rom && _hasHangul(x.text) ? `<button class="btn" onclick="lySnapshot();propSub('rom', romanizeKorean(selItems()[0].ref.text));_propSig=''">Romanize this line</button>` : ''}<label class="field"><span>Translation</span><input type="text" maxlength="300" value="${esc(x.tr || '')}" onfocus="lySnapshot()" oninput="propSub('tr', this.value)"></label>${times}<div class="field"><span>Sung by</span></div>${who}${_wordRun ? `<button class="btn primary" onclick="stampWord()">Next word starts (Enter)</button><button class="btn" onclick="endWords()">Stop</button>` : `<button class="btn" onclick="timeWords('${x.id}')" title="For karaoke: press Enter as each word starts">Time the words</button>${x.words ? '<button class="btn ghost" onclick="lySnapshot();propSet(\'words\', undefined)">Forget word times</button>' : ''}`}${btns}`;
     else h = `<h2>${x.isAdlib ? 'Ad-lib' : 'Line'}</h2>${times}<div class="field"><span>Sung by</span></div>${who}<label class="switch">Ad-lib<input type="checkbox"${x.isAdlib ? ' checked' : ''} onchange="propAdlib(this.checked)"></label>${btns}`;
     box.innerHTML = h;
     if (_focusProp && one) { const f = box.querySelector('textarea'); if (f) { f.focus(); f.select(); } } _focusProp = false;
 }
+function propSub(k, v) { const i = selItems()[0]; if (!i) return; if (v.trim()) i.ref[k] = v; else delete i.ref[k]; setLyricsOpt('lyrics', prefs.lyrics); }
 function propSet(k, v) { const i = selItems()[0]; if (!i) return; i.ref[k] = v; _lyDrawn = ''; }
 function propTime(k, input) {
     const i = selItems()[0], t = parseTime(input.value); if (!i) return; _propSig = '';
@@ -2189,7 +2226,7 @@ function _lyNames(s) {
     }
     return out.length ? [...new Set(out)] : null;
 }
-function parseLyrics(raw) {
+function parseLyrics(raw, kinds = []) {
     const text = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'), out = [];
     let carry = [];
     const add = (start, end, line) => {
@@ -2207,7 +2244,8 @@ function parseLyrics(raw) {
         text.split(/\n\s*\n/).forEach(b => {
             const rows = b.split('\n'), i = rows.findIndex(r => r.includes('-->')); if (i < 0) return;
             const [a, z] = rows[i].split('-->').map(x => parseTime(x.trim().split(/\s/)[0]));
-            if (a != null) add(a, z, rows.slice(i + 1).join(' '));
+            if (a == null) return; const body = rows.slice(i + 1).filter(r => r.trim()); if (!kinds.length || body.length < 2) return add(a, z, body.join(' '));
+            const had = out.length; add(a, z, body[0]); if (out.length > had) kinds.forEach((k, n) => { const v = (body[n + 1] || '').replace(/<[^>]*>/g, '').trim(); if (v) out[out.length - 1][k] = v.slice(0, 300); });
         });
         return out;
     }
@@ -2221,15 +2259,16 @@ function parseLyrics(raw) {
         stamps.forEach(s => add(s, null, rest));
     });
     if (out.every(l => l.start != null)) out.sort((a, b) => a.start - b.start);
+    if (kinds.length) out.splice(0, out.length, ...foldSubs(out, kinds));
     breaks.forEach(b => { const prev = out.filter(l => l.start != null && l.start < b).pop(); if (prev && !out.some(l => l.start > prev.start && l.start < b)) prev.end = b; });
     return out;
 }
-function openLyricsDialog() { $('lyrics-text').value = ''; $('lyrics-append').checked = false; $('lyrics-append-row').classList.toggle('hidden', !lyrics.length); openDialog('lyrics-dialog'); $('lyrics-text').focus(); }
+function openLyricsDialog() { $('lyrics-text').value = ''; $('lyrics-append').checked = false; $('lyrics-follow').value = ''; $('lyrics-append-row').classList.toggle('hidden', !lyrics.length); openDialog('lyrics-dialog'); $('lyrics-text').focus(); }
 async function readLyricsFile(input) { const f = input.files[0]; input.value = ''; if (!f) return; try { $('lyrics-text').value = await f.text(); } catch (e) { toast("Couldn't read that file."); } }
 function commitLyrics() {
-    const add = parseLyrics($('lyrics-text').value); if (!add.length) { toast('Paste some lyrics first.'); return; }
+    const add = parseLyrics($('lyrics-text').value, $('lyrics-follow').value.split(' ').filter(Boolean)); if (!add.length) { toast('Paste some lyrics first.'); return; }
     lySnapshot(); lyrics = ($('lyrics-append').checked ? [...lyrics, ...add] : add).slice(0, 1000);
-    $('lyrics-dialog').close(); renderLyrics();
+    $('lyrics-dialog').close(); renderLyrics(); setLyricsOpt('lyrics', prefs.lyrics);
     const timed = add.filter(l => l.start != null).length;
     toast(`Added ${add.length} line${add.length === 1 ? '' : 's'}. ${timed === add.length ? 'All of them are timed.' : 'Use Time lines to set when each one starts.'}`);
 }
@@ -2244,7 +2283,7 @@ function toggleLyrics(force) {
 function renderLyrics() {
     _lyDrawn = _lyRow = '';
     if ($('app').classList.contains('show-lyrics') !== (prefs.lyrics && lyrics.length > 0)) placeLyrics();
-    const has = lyrics.length > 0; $$('.ly-needs').forEach(b => b.disabled = !has);
+    $('ly-subrow-btn').setAttribute('aria-pressed', _subRowsOpen); const has = lyrics.length > 0; $$('.ly-needs').forEach(b => b.disabled = !has);
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const f = document.activeElement, keep = f && f.closest && f.closest('.ly-row') && [f.closest('.ly-row').id, f.className], y = $('ly-list').scrollTop;
     $('ly-list').innerHTML = lyrics.map((l, i) => `<div class="ly-row" id="${l.id}">
@@ -2253,7 +2292,7 @@ function renderLyrics() {
         <input type="text" class="ly-t ly-e" aria-label="End" title="End. Leave empty to run until the next line." placeholder="Next" value="${l.end == null ? '' : fmtTime(l.end, true)}" onchange="lyTime('${l.id}', 'end', this)">
         <input type="text" class="ly-x" aria-label="Lyric" placeholder="Lyric" maxlength="300" value="${esc(l.text)}" onchange="lyText('${l.id}', this)" onkeydown="if(event.key==='Enter')lyNext('${l.id}')">
         <div class="ly-who" role="group" aria-label="Who sings this">${singers().map(m => `<button class="ly-chip" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${l.who.includes(m.id)}" onclick="lyWho('${l.id}', ${m.id})">${esc(m.name)}</button>`).join('')}${singers().length > 1 ? `<button class="ly-chip all" aria-pressed="${l.who.length === singers().length}" onclick="lyWho('${l.id}', 'all')">All</button>` : ''}</div>
-        <button class="btn ghost icon" onclick="lyDel('${l.id}')" title="Remove line" aria-label="Remove line ${i + 1}">${icon('x')}</button></div>`).join('')
+        <button class="btn ghost icon" onclick="lyDel('${l.id}')" title="Remove line" aria-label="Remove line ${i + 1}">${icon('x')}</button>${_subRowsOpen ? `<div class="ly-subrow"><input type="text" class="ly-rom" maxlength="300" placeholder="Romanization" aria-label="Romanization of line ${i + 1}" value="${esc(l.rom || '')}" onchange="lySubText('${l.id}', 'rom', this)"><input type="text" class="ly-trn" maxlength="300" placeholder="Translation" aria-label="Translation of line ${i + 1}" value="${esc(l.tr || '')}" onchange="lySubText('${l.id}', 'tr', this)"></div>` : ''}</div>`).join('')
         || `<p class="empty">No lyrics yet. Paste them in, open an LRC or SRT file, or add lines one at a time.</p>`;
     $('ly-list').scrollTop = y;
     if (keep) { const r = $(keep[0]), el = r && r.getElementsByClassName(keep[1])[0]; if (el) el.focus({ preventScroll: true }); }
@@ -2334,14 +2373,14 @@ function updateLyrics(t) {
     if (!lyrics.length) return;
     const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
     const kar = prefs.karaoke, sig = on.map(l => l.id).join() + '|' + (next ? next.id : '') + kar;
-    if (prefs.lyricsStyle !== 'classic') { const nx = next && (on.length || next.start - t < 6) ? next.text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
+    if (prefs.lyricsStyle !== 'classic') { const nx = next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
     else if (sig !== _lyDrawn) {
         _lyDrawn = sig;
         const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
-        $('ly-now').innerHTML = on.slice(0, 3).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p></div>`).join('');
-        $('ly-next').textContent = next && (on.length || next.start - t < 6) ? next.text : '';
+        $('ly-now').innerHTML = on.slice(0, 3).map(lyView).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p>${lySubHtml(l)}</div>`).join('');
+        $('ly-next').textContent = next && (on.length || next.start - t < 6) ? lyView(next).text : '';
     }
-    if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = on[n], run = _wordRun && _wordRun.l === l ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); });
+    if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = lyView(on[n]), run = _wordRun && _wordRun.l.id === l.id ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); lySubStep(el, l, w, t, true); });
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
     _lyRow = rs;
@@ -2357,13 +2396,15 @@ function karaokeHtml(l) {
 function setLyricsOpt(k, v) {
     setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
     const app = $('app'); $('lystyle-btn').textContent = LY_STYLES[prefs.lyricsStyle][0]; $('ly-me').innerHTML = `<option value="-1">Nobody</option>` + singers().map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join(''); $('ly-me').value = prefs.lyricsMe < singers().length ? prefs.lyricsMe : -1; $('ly-bubble').value = prefs.lyricsBubble; $('ly-react').checked = prefs.lyricsReact; if (document.activeElement !== $('ly-chat')) $('ly-chat').value = prefs.lyricsChat; $$('.ly-chat-row').forEach(e => e.classList.toggle('hidden', !e.dataset.for.split(' ').includes(prefs.lyricsStyle)));
-    app.style.setProperty('--ly-size', prefs.lyricsSize / 100);
+    const subs = lyHasSubs(), main = prefs.lyricsMain; $$('.ly-sub-row').forEach(e => e.classList.toggle('hidden', !subs || e.dataset.k === main || (e.dataset.k === 'text' && main === 'text'))); $('ly-main').value = main; $('ly-s-text').checked = prefs.lyricsOrig; $('ly-s-rom').checked = prefs.lyricsRom; $('ly-s-tr').checked = prefs.lyricsTr; $('ly-subsize').value = prefs.lyricsSubSize;
+    $('lyrics-stage').style.setProperty('--ly-sub', prefs.lyricsSubSize); $('lyrics-stage').classList.toggle('has-subs', subs); $('lyrics-stage').style.setProperty('--subs', lyrics.reduce((n, l) => Math.max(n, (lyView(l).subs || []).length), 0));
+    $('lyrics-stage').style.setProperty('--ly-size', prefs.lyricsSize / 100);
     placeLyrics();
 }
 function _lyClean(a, idMap) {
     return (Array.isArray(a) ? a : []).slice(0, 1000).filter(l => l && typeof l === 'object').map(l => {
         const num = v => v == null || !isFinite(Number(v)) || Number(v) < 0 ? null : Number(v), start = num(l.start), end = num(l.end);
-        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), ...(Array.isArray(l.words) && l.words.length <= 300 && l.words.every((w, i, a) => typeof w === 'number' && w >= 0 && w < 600 && (!i || w >= a[i - 1])) ? { words: [...l.words] } : {}), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
+        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), ...Object.fromEntries(['rom', 'tr'].filter(k => typeof l[k] === 'string' && l[k].trim()).map(k => [k, _mxText(l[k], 300)])), ...(Array.isArray(l.words) && l.words.length <= 300 && l.words.every((w, i, a) => typeof w === 'number' && w >= 0 && w < 600 && (!i || w >= a[i - 1])) ? { words: [...l.words] } : {}), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
     });
 }
 
@@ -2615,7 +2656,7 @@ function lyWordsHtml(l, chars) {
 const lyAvatar = (M, cls = '') => `<span class="lav ${cls}${M.length > 1 ? ' multi' : ''}">${(M.length ? M : [{ color: '#77777f', name: '♪' }]).slice(0, 3).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`;
 const lyChips = M => `<div class="ly-names">${M.map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div>`;
 // How far each word is sung, 0 to 1; follows the Enter key while words are being timed
-const _sung = (l, W, i, t) => _wordRun && _wordRun.l === l ? (i < _wordRun.at.length ? 1 : 0) : Math.max(0, Math.min(1, (t - l.start - W[i][0]) / (W[i][1] - W[i][0])));
+const _sung = (l, W, i, t) => _wordRun && _wordRun.l.id === l.id ? (i < _wordRun.at.length ? 1 : 0) : Math.max(0, Math.min(1, (t - l.start - W[i][0]) / (W[i][1] - W[i][0])));
 
 // ── Words ──
 const LY_WORDS = {
@@ -2662,7 +2703,7 @@ function _screen(root, lines, t, id, o) {
     if (root._sig !== sig) {
         root._sig = sig; const name = prefs.lyricsChat || o.name || 'Group chat';
         const head = id === 'chat' ? `<div class="lhead">${lyAvatar(S.slice(0, 3))}<b>${esc(name)}</b></div>` : id === 'live' ? `<div class="llive"><b>LIVE</b><span></span></div><div class="lhearts">${'<i>♥</i>'.repeat(9)}</div>` : id === 'notify' ? '<div class="lclock"></div>' : '';
-        root.innerHTML = `${head}<div class="lbody"><div class="llist">${(id === 'notify' ? [...show].reverse() : show).map((l, i, a) => LY_SCREENS[id](l, i, a, o)).join('')}</div></div>`;
+        root.innerHTML = `${head}<div class="lbody"><div class="llist">${(id === 'notify' ? [...show].reverse() : show).map((l, i, a) => lyWithSubs(LY_SCREENS[id](l, i, a, o), l, id)).join('')}</div></div>`;
         const list = root._list = root.querySelector('.llist'), kids = [...list.children]; root._show = id === 'notify' ? [...show].reverse() : show; root._kids = kids;
         root._ext = kids.map((k, i) => (kids[i + 1] ? kids[i + 1].offsetTop : list.scrollHeight) - k.offsetTop); root._top = kids.map(k => k.offsetTop); root._hgt = kids.map(k => k.offsetHeight); root._bodyH = list.parentElement.clientHeight; kids.forEach((k, i) => { k._w = [...k.querySelectorAll('.lw')]; k._wt = show.length && !root._show[i].typing ? lyWordTimes(root._show[i].src) : []; });
         root._dotH = parseFloat(getComputedStyle(root).fontSize) * 2.6;
@@ -2671,14 +2712,14 @@ function _screen(root, lines, t, id, o) {
     const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.src !== cur ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
     if (sheet) {
         const c = Math.max(0, items.findIndex(l => l.src === cur)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
-        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); }); return;
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); return;
     }
     // Everything already there slides to make room for what has just arrived
     let push = 0; items.forEach((l, i) => {
         const k = kids[i], born = l.typing ? Math.max(l.start - 1.3, cur ? cur.start + 0.45 : -9) : l.start, p = _out(_pr(t - born, id === 'notify' ? 0.42 : 0.3)), had = id === 'chat' && !l.typing && l.who.length && items[i - 1] && l.start - items[i - 1].start > 0.45 ? Math.min(root._ext[i], root._dotH) : 0; push += (1 - p) * (root._ext[i] - had);
         if (id === 'notify') { const age = i; _put(k, 'opacity', +(p * Math.max(0, 1 - age * 0.2)).toFixed(3)); _put(k, 'transform', i ? `scale(${(1 - Math.min(0.12, i * 0.025)).toFixed(3)})` : `translateY(${((1 - _back(p)) * -40).toFixed(1)}%) scale(${(0.9 + 0.1 * p).toFixed(3)})`); const s = t - l.start, a = k.querySelector('.lago'), txt = s < 4 ? 'now' : s < 60 ? Math.floor(s) + 's ago' : Math.floor(s / 60) + 'm ago'; if (a.textContent !== txt) a.textContent = txt; }
         else { _put(k, 'opacity', +Math.min(1, p * 2).toFixed(3)); _put(k, 'transform', `translateY(${((1 - p) * 0.8).toFixed(3)}em) scale(${(0.8 + 0.2 * (l.typing ? p : _back(p))).toFixed(3)})`); }
-        words(k, l);
+        words(k, l); if (l.subs && !l.typing) lySubStep(k, l.src, k._wt, t, l.src === cur);
         if (l.typing) k.querySelectorAll('.ldots i').forEach((d, j) => _put(d, 'transform', `translateY(${(Math.max(0, Math.sin(t * 9 - j * 0.9)) * -0.28).toFixed(3)}em)`));
         const mark = k.querySelector('.lmark'); if (mark) { const q = _pr(t - l.start - 0.9 - _h(l.n) * 0.7, 0.28); _put(mark, 'opacity', Math.min(1, q * 3)); _put(mark, 'transform', `scale(${_back(q).toFixed(3)})`); } const read = k.querySelector('.lread'); if (read) _put(read, 'opacity', _pr(t - l.start - 0.5, 0.3));
         if (id === 'post') { const u = _out(_pr(t - l.start, 6)); k.querySelectorAll('.lacts i').forEach((x, j) => { const v = Math.floor((300 + _h(l.n, j) * 9400) * u / (j ? 4 : 1)), s = v > 999 ? (v / 1000).toFixed(1) + 'K' : String(v); if (x.textContent !== s) x.textContent = s; }); }
@@ -2696,15 +2737,15 @@ function lyShow(root, lines, t, id, o = {}) {
     if (!o.keep) { root._sig = null; root._em = 0; }
     if (lyScreen(id)) return _screen(root, lines, t, id, o);
     const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = lines.find(l => l.start > t), sig = [on.map(l => l.id).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
-    if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${html(l, next)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
-    on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, root.clientHeight || 100], on.length); });
+    if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${lyWithSubs(html(l, next), l, id)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
+    on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, (root.clientHeight || 100) * (l.subs && l.subs.length ? 0.72 : 1)], on.length); if (l.subs) { lySubStep(e, l, e._t, t, true); const s = e._sub || (e._sub = e.querySelector('.lsubs')); if (s) _put(s, 'opacity', _pr(t - l.start - 0.08, 0.3)); } });
 }
 
 // ── On stage ──
 let _lyT = null;
 function drawLyricStyle(t) {
     const root = $('ly-now'), keep = _lyDrawn !== ''; if (keep && _lyT === t && root._sig && root._cw === root.clientWidth + 'x' + root.clientHeight) return; _lyT = t; if (!root.clientWidth) return; root._cw = root.clientWidth + 'x' + root.clientHeight;
-    lyShow(root, lyrics.filter(l => l.start != null).sort((a, b) => a.start - b.start), t, prefs.lyricsStyle, { keep, name: $('title-input').value.trim() }); _lyDrawn = 'x';
+    lyShow(root, lyrics.filter(l => l.start != null).sort((a, b) => a.start - b.start).map(lyView), t, prefs.lyricsStyle, { keep, name: $('title-input').value.trim() }); _lyDrawn = 'x';
 }
 // Puts the lyrics where they were asked to be: a strip, next to the bars, or in the bars' place
 function placeLyrics() {
@@ -2721,10 +2762,89 @@ function setLyricStyle(id) {
 let _lyPick = 0;
 function openLyricStyles() {
     const S = singers(), d = $('lystyle-dialog'), who = i => S.length ? [S[i % S.length].id] : [], real = lyrics.filter(l => l.start != null && l.text.trim() && l.who.length).slice(0, 5), say = ['Are you still up?', 'Always, for you', 'Meet me where the lights are', 'On my way', 'Sing it with me now'];
-    const demo = say.map((x, i) => ({ id: 'd' + i, text: real[i] ? real[i].text : x, who: real[i] ? real[i].who : i === 4 ? S.slice(0, 2).map(m => m.id) : who(i), start: 0.5 + i * 2.3, end: 2.6 + i * 2.3 })), opt = v => `<button class="ly-opt" data-v="${v}" aria-pressed="${prefs.lyricsStyle === v}" onclick="setLyricStyle('${v}')"><span class="lyd"><span class="lyx"></span></span><span class="lbl">${LY_STYLES[v][0]}</span></button>`, ids = Object.keys(LY_STYLES);
+    const demo = say.map((x, i) => lyView({ id: 'd' + i, text: real[i] ? real[i].text : x, rom: real[i] && real[i].rom, tr: real[i] && real[i].tr, who: real[i] ? real[i].who : i === 4 ? S.slice(0, 2).map(m => m.id) : who(i), start: 0.5 + i * 2.3, end: 2.6 + i * 2.3 })), opt = v => `<button class="ly-opt" data-v="${v}" aria-pressed="${prefs.lyricsStyle === v}" onclick="setLyricStyle('${v}')"><span class="lyd"><span class="lyx"></span></span><span class="lbl">${LY_STYLES[v][0]}</span></button>`, ids = Object.keys(LY_STYLES);
     d.innerHTML = dlgShell('Lyric style', `<div class="style-grid"><h3>Screens</h3>${ids.filter(lyScreen).map(opt).join('')}<h3>Words</h3>${ids.filter(v => !lyScreen(v)).map(opt).join('')}</div>`); openDialog('lystyle-dialog');
     const t0 = performance.now(), tick = () => { if (!d.open) return; _lyPick = requestAnimationFrame(tick); const t = _still.matches ? 8 : (performance.now() - t0) / 1000 % 12.6; $$('.ly-opt', d).forEach(b => { const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; lyShow(b.querySelector('.lyx'), demo, t, b.dataset.v, { keep: true, name: $('title-input').value.trim() }); }); };
     cancelAnimationFrame(_lyPick); tick(); const on = d.querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus({ preventScroll: true }); }
+}
+
+// ════════════════════════════════════════════════════════════
+// 5b-3. SUBTITLES: a romanization (l.rom) and a translation (l.tr) for any line
+// ════════════════════════════════════════════════════════════
+Object.entries({ lyricsMain: 'text', lyricsOrig: true, lyricsRom: true, lyricsTr: true, lyricsSubSize: 65 }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+LY_KEYS.push('lyricsMain', 'lyricsOrig', 'lyricsRom', 'lyricsTr', 'lyricsSubSize');
+const lyHasSubs = () => lyrics.some(l => l.rom || l.tr);
+// Revised Romanization, the South Korean standard, including the sound changes between syllables
+const _RR_L = 'g kk n d tt r m b pp s ss _ j jj ch k t p h'.split(' '), _RR_V = 'a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i'.split(' '), _RR_T = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+const _RR_LINK = { ㄱ: ['', 'g'], ㄲ: ['', 'kk'], ㄳ: ['k', 's'], ㄴ: ['', 'n'], ㄵ: ['n', 'j'], ㄶ: ['', 'n'], ㄷ: ['', 'd'], ㄹ: ['', 'r'], ㄺ: ['l', 'g'], ㄻ: ['l', 'm'], ㄼ: ['l', 'b'], ㄽ: ['l', 's'], ㄾ: ['l', 't'], ㄿ: ['l', 'p'], ㅀ: ['', 'r'], ㅁ: ['', 'm'], ㅂ: ['', 'b'], ㅄ: ['p', 's'], ㅅ: ['', 's'], ㅆ: ['', 'ss'], ㅇ: ['ng', ''], ㅈ: ['', 'j'], ㅊ: ['', 'ch'], ㅋ: ['', 'k'], ㅌ: ['', 't'], ㅍ: ['', 'p'], ㅎ: ['', ''] };
+const _RR_END = { ㄱ: 'k', ㄲ: 'k', ㄳ: 'k', ㄺ: 'k', ㅋ: 'k', ㄴ: 'n', ㄵ: 'n', ㄶ: 'n', ㄷ: 't', ㅅ: 't', ㅆ: 't', ㅈ: 't', ㅊ: 't', ㅌ: 't', ㅎ: 't', ㄹ: 'l', ㄼ: 'l', ㄽ: 'l', ㄾ: 'l', ㅀ: 'l', ㅁ: 'm', ㄻ: 'm', ㅂ: 'p', ㅄ: 'p', ㅍ: 'p', ㄿ: 'p', ㅇ: 'ng' };
+function _rrJoin(T, L, V) {       // an ending consonant meeting the next syllable: [what stays, what the next one starts with]
+    const on = _RR_L[L] === '_' ? '' : _RR_L[L], end = _RR_END[T], i = V === 20;
+    if (L === 11) { const [a, b] = _RR_LINK[T]; return [a, i && T === 'ㄷ' ? 'j' : i && (T === 'ㅌ' || T === 'ㄾ') ? 'ch' : b]; }
+    if (T === 'ㅎ' || T === 'ㄶ' || T === 'ㅀ') { const rest = T === 'ㅎ' ? '' : end, hard = { g: 'k', d: 't', j: 'ch' }[on]; if (hard) return [rest, hard]; if (on === 's') return [rest, 's']; if (on === 'n') return T === 'ㅀ' ? ['l', 'l'] : ['n', 'n']; }
+    if (on === 'h') { if (T === 'ㄵ') return ['n', 'ch']; if (T === 'ㄺ') return ['l', 'k']; if (T === 'ㄼ') return ['l', 'p']; if (T === 'ㅈ' || (T === 'ㄷ' && (i || V === 6))) return ['', 'ch']; if (end === 'k' || end === 't' || end === 'p') return ['', end]; }
+    if (on === 'n' || on === 'm') { const n = { k: 'ng', t: 'n', p: 'm' }[end]; if (n) return [n, on]; if (end === 'l' && on === 'n') return ['l', 'l']; }
+    if (on === 'r') return { k: ['ng', 'n'], t: ['n', 'n'], p: ['m', 'n'], n: ['l', 'l'], l: ['l', 'l'], m: ['m', 'n'], ng: ['ng', 'n'] }[end];
+    return [end, on];
+}
+const romanizeKorean = s => String(s).normalize('NFC').replace(/[가-힣]+/g, w => {
+    const c = [...w].map(x => { const n = x.charCodeAt(0) - 0xAC00; return [Math.floor(n / 588), Math.floor(n % 588 / 28), _RR_T[n % 28]]; }); let out = '', on = _RR_L[c[0][0]].replace('_', '');
+    c.forEach(([, V, T], i) => { const nx = c[i + 1]; out += on + _RR_V[V]; if (!nx) { out += T ? _RR_END[T] : ''; return; } const [a, b] = T ? _rrJoin(T, nx[0], nx[1]) : ['', _RR_L[nx[0]].replace('_', '')]; out += a; on = b; }); return out;
+});
+const _hasHangul = s => /[가-힣]/.test(s);
+function romanizeAll() {
+    if ($('lysub-dialog').open && _subKind === 'rom' && $('lysub-text').value !== _subSaved('rom')) { lySnapshot(); _subApply('rom', $('lysub-text').value); }      // keep what was typed, fill in the rest
+    const todo = lyrics.filter(l => !l.rom && _hasHangul(l.text)); if (!todo.length) { toast(lyrics.some(l => _hasHangul(l.text)) ? 'Every Korean line already has a romanization.' : 'There are no Korean lines to romanize.'); return; }
+    lyEdit(() => todo.forEach(l => { l.rom = romanizeKorean(l.text).slice(0, 300); })); setLyricsOpt('lyricsRom', true); if ($('lysub-dialog').open) { delete _subDraft.rom; lySubFill(); } toast(`Romanized ${todo.length} line${todo.length === 1 ? '' : 's'}`, 'Undo', stUndo);
+}
+
+// ── What a line shows: the text that is animated, and what goes under it ──
+function lyView(l) {
+    const main = (prefs.lyricsMain !== 'text' && l[prefs.lyricsMain]) || l.text, subs = [['lyricsOrig', 'text'], ['lyricsRom', 'rom'], ['lyricsTr', 'tr']].filter(([p, k]) => l[k] && l[k] !== main && (k === 'text' ? main !== l.text && prefs[p] : prefs[p]));
+    if (main === l.text && !subs.length) return l; const v = Object.create(l); v.text = main; v.subs = subs.map(([, k]) => [k, l[k]]); return v;
+}
+function lySubHtml(l) {
+    if (!l.subs || !l.subs.length || l.typing) return ''; const n = lyTokens(l.text).length;
+    return `<span class="lsubs">${l.subs.map(([k, s]) => { const w = k === 'tr' ? [] : lyTokens(s); return `<span class="s-${k}">${w.length === n && n > 1 ? s.split(/(\s+)/).map(p => /^\s*$/.test(p) ? (p && ' ') : lyTokens(p).map(x => `<b class="rw">${esc(x)}</b>`).join('')).join('') : esc(s)}</span>`; }).join('')}</span>`;
+}
+// Puts the subtitles inside a style's own markup: in the bubble, under the words, below the search bar
+const lyWithSubs = (html, l, id) => { const s = lySubHtml(l); return !s ? html : id === 'search' ? html.replace('<div class="lsug"', s + '<div class="lsug"') : id === 'sheet' ? html.replace(/<\/p>$/, s + '</p>') : html.replace('</p>', '</p>' + s); };
+// With karaoke on, a romanization that has the same words lights up along with them
+function lySubStep(el, l, W, t, live) { const R = el._rw || (el._rw = [...el.querySelectorAll('.lsubs > span')].map(s => [...s.querySelectorAll('.rw')])); R.forEach(w => w.forEach((b, i) => _put(b, 'opacity', prefs.karaoke && live && W[i] ? +(0.5 + 0.5 * _sung(l, W, i, t)).toFixed(3) : 1))); }
+
+// ── Adding them ──
+let _subKind = 'rom', _subDraft = {};          // _subDraft keeps what was typed under the other tab until Save
+const _subSaved = k => lyrics.some(l => l[k]) ? lyrics.map(l => l[k] || '').join('\n') : '';
+function openSubs(kind) { if (!lyrics.length) { toast('Add the lyrics first.', 'Add lyrics', openLyricsDialog); return; } if (kind) _subKind = kind; _subDraft = {}; lySubFill(); openDialog('lysub-dialog'); }
+function lySubTab(k) { _subDraft[_subKind] = $('lysub-text').value; _subKind = k; lySubFill(); }
+function lySubFill() {
+    const rom = _subKind === 'rom'; $$('#lysub-kind button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === _subKind)); $('lysub-auto').classList.toggle('hidden', !rom); $('lysub-note').textContent = rom ? 'Korean can be romanized for you. For Japanese, Chinese and other languages, paste it here.' : 'Paste a translation here. The app doesn’t translate for you.';
+    $('lysub-text').value = _subDraft[_subKind] ?? _subSaved(_subKind); $('lysub-text').placeholder = lyrics.slice(0, 6).map(l => `${rom ? 'Romanization' : 'Translation'} of “${l.text.slice(0, 40)}”`).join('\n'); lySubCount();
+}
+// One row per lyric. Timed files are matched by time instead.
+function _subRows(raw) {
+    const text = raw.replace(/\r\n?/g, '\n'); if (/^\s*\[\d+:\d/m.test(text) || /-->/.test(text)) { const p = parseLyrics(text).filter(l => l.start != null); if (p.length) return { timed: p }; }
+    const rows = text.split('\n').map(r => r.trim()), full = rows.filter(Boolean); if (full.length && rows.length < lyrics.length && raw === _subSaved(_subKind)) while (rows.length < lyrics.length) rows.push('');
+    return { rows: rows.length === lyrics.length ? rows : full };       // blank rows only count when they keep every line in step
+}
+function lySubCount() { const r = _subRows($('lysub-text').value), n = r.timed ? r.timed.length : r.rows.some(Boolean) ? r.rows.length : 0; $('lysub-count').textContent = r.timed ? `${n} timed line${n === 1 ? '' : 's'}, matched to the lyrics by time` : `${n} of ${lyrics.length} lines`; $('lysub-count').classList.toggle('warn', !r.timed && n > 0 && n !== lyrics.length); }
+function _subApply(k, raw) {
+    const r = _subRows(raw); let n = 0;
+    lyrics.forEach((l, i) => { let v = ''; if (r.timed) { const c = l.start == null ? null : r.timed.reduce((a, x) => !a || Math.abs(x.start - l.start) < Math.abs(a.start - l.start) ? x : a, null); if (c && Math.abs(c.start - l.start) < 0.6) v = c.text; } else v = r.rows[i] || ''; if (v) { l[k] = v.slice(0, 300); n++; } else delete l[k]; }); return n;
+}
+const _subDirty = () => { _subDraft[_subKind] = $('lysub-text').value; return ['rom', 'tr'].filter(k => _subDraft[k] !== undefined && _subDraft[k] !== _subSaved(k)); };
+function commitSubs() {
+    const ks = _subDirty(); if (!ks.length) { $('lysub-dialog').close(); return; }
+    lySnapshot(); const said = ks.map(k => { const n = _subApply(k, _subDraft[k]), name = k === 'rom' ? 'Romanization' : 'Translation', miss = lyrics.length - n; setLyricsOpt(k === 'rom' ? 'lyricsRom' : 'lyricsTr', true); return !n ? `${name} removed.` : miss ? `${name} added to ${n} lines. ${miss} ${miss === 1 ? 'line has' : 'lines have'} none, so check they still match up.` : `${name} added to every line.`; });
+    _subDraft = {}; $('lysub-dialog').close(); renderLyrics(); toast(said.join(' '), 'Undo', stUndo);
+}
+function lySubText(id, k, input) { const l = lyFind(id), v = input.value.trim(); if (l && (l[k] || '') !== v) { lySnapshot(); if (v) l[k] = v; else delete l[k]; _lyDrawn = ''; setLyricsOpt('lyrics', prefs.lyrics); } }
+let _subRowsOpen = false;
+function toggleSubRows() { _subRowsOpen = !_subRowsOpen; renderLyrics(); }
+// Lyrics pasted with each line followed by its romanization, its translation, or both
+function foldSubs(list, kinds) {
+    if (!kinds.length) return list; const out = [], same = list.every(l => l.start != null) && list.some((l, i) => i && l.start === list[i - 1].start); let k = 0;
+    list.forEach((l, i) => { const p = out[out.length - 1]; if (p && (same ? l.start === p.start && k < kinds.length : k < kinds.length)) { p[kinds[k++]] = l.text; if (p.end == null && l.end != null) p.end = l.end; } else { out.push(l); k = 0; } }); return out;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -3452,7 +3572,7 @@ function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (doc
 function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
     const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
+    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
     const base = await sceneCss(text, fw, fh);
     const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
