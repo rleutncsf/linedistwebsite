@@ -27,6 +27,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Give each line to one member or several.
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
+- Show them in 18 styles: as a group chat, live comments, notifications, a social feed, a scrolling lyric sheet or voice notes, or with animated words such as a bouncing ball, neon and typewriter.
+- Place them above, below, beside or instead of the bars.
 - Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
 
 To assign members while pasting, write their names in front:
@@ -38,8 +40,11 @@ All: everybody
 ```
 
 **Look**
-- 28 bar styles, 8 colour themes and a choice of fonts.
+- 38 layouts: rows, cards, and 10 that use the whole stage, such as Spotlight, Formation, Mosaic and Orbit.
+- 8 colour themes and a choice of fonts.
 - Colours, gradients and photos for each member.
+- 22 moving backgrounds, such as a lightstick ocean, aurora, fireworks and a city at night.
+- 19 equalizers that follow the song, under, behind or beside the bars. Both take the colours of whoever is singing, so audio-only videos don't look empty.
 - Optional percentages, share chart and member positions.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
