@@ -3609,8 +3609,30 @@ function removeFont(name) {
     toast(`${name} removed`, 'Undo', async () => { if (!rec) return; await _useFont(name, rec.file, rec.weight); FONT_LIST.unshift({ name, stack: st, own: true }); _saveOwn(); kvPut('font:' + name, { file: rec.file, weight: rec.weight }).catch(() => {}); if (used.stage) selectFont(st); if (used.lyrics) setLyricsOpt('lyricsFont', st); used.who.forEach(m => { m.font = st; applyMemberCustom(m); }); _fontsChanged(); _buildFontList($('font-search').value); });
 }
 // The font files a picture or video needs, written into it
-async function _ownFontCss(fams) {
-    return (await Promise.all([..._ownFiles].filter(([n]) => fams.has(n.toLowerCase())).map(async ([n, r]) => `@font-face{font-family:'${n}';font-weight:${r.weight};src:url(${r.data = r.data || await _toData(new Response(r.file))})}`))).join('');
+// A font file can hold thousands of characters. Unpacking them all for every frame of a video is slow, so only the ones in use go along.
+const WOFF_URL = 'https://cdn.jsdelivr.net/npm/woff2-encoder@2.0.0/dist/decompress.js', HB_URL = 'https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/harfbuzz-subset.wasm';      // both MIT
+let _hb = null;
+async function _trimFont(file, codes) {
+    let d = new Uint8Array(await file.arrayBuffer()); const kind = String.fromCharCode(...d.subarray(0, 4)); if (kind === 'wOFF' || kind === 'ttcf') return null;
+    if (kind === 'wOF2') d = await (await import(WOFF_URL)).default(d);
+    _hb = _hb || fetch(HB_URL).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(b => WebAssembly.compile(b)); const x = (await WebAssembly.instantiate(await _hb, {})).exports; if (x._initialize) x._initialize();
+    const p = x.malloc(d.length); if (!p) return null; new Uint8Array(x.memory.buffer).set(d, p);
+    const face = x.hb_face_create(x.hb_blob_create(p, d.length, 2, 0, 0), 0), want = x.hb_subset_input_create_or_fail(), chars = x.hb_subset_input_unicode_set(want), feats = x.hb_subset_input_set(want, 6);
+    const tag = t => [...t].reduce((n, c) => n * 256 + c.charCodeAt(0), 0);
+    x.hb_set_add(feats, tag('tnum')); codes.forEach(c => x.hb_set_add(chars, c));       // the stage lines its numbers up; kerning and ligatures are kept anyway
+    ['wdth', 'GRAD', 'ROND', 'SOFT', 'WONK', 'CASL', 'CRSV', 'MONO', 'XTRA', 'XOPQ', 'YOPQ', 'YTLC', 'YTUC', 'YTAS', 'YTDE', 'YTFI'].forEach(a => x.hb_subset_input_pin_axis_to_default(want, face, tag(a)));      // nothing on the page can change these
+    const out = x.hb_subset_or_fail(face, want); if (!out) return null; const b = x.hb_face_reference_blob(out), at = x.hb_blob_get_data(b, 0), n = x.hb_blob_get_length(b);
+    return n ? new Uint8Array(x.memory.buffer).slice(at, at + n) : null;
+}
+async function _ownFontData(r, codes) {
+    if (r.file.size > 100e3) try {
+        const key = [...codes].sort((a, b) => a - b).join(); if (r.trim && r.trim.key === key) return r.trim.data;
+        const t = await _trimFont(r.file, codes); if (t) { r.trim = { key, data: await _toData(new Response(new Blob([t], { type: 'font/ttf' }))) }; return r.trim.data; }
+    } catch (e) { _hb = null; console.warn('Using the whole font file instead:', e); }
+    return r.data = r.data || await _toData(new Response(r.file));
+}
+async function _ownFontCss(fams, codes) {
+    return (await Promise.all([..._ownFiles].filter(([n]) => fams.has(n.toLowerCase())).map(async ([n, r]) => `@font-face{font-family:'${n}';font-weight:${r.weight};src:url(${await _ownFontData(r, codes)})}`))).join('');
 }
 let _fontFor = 'stage';       // which text the font window is choosing for: the bars or the lyrics
 function _buildFontList(query) {
@@ -4227,6 +4249,8 @@ function exSummary() {
 
 // ── One picture ──
 const _toData = async r => { const b = await r.blob(); return new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); };
+// Labelled as a font here: some arrive as "text/html; charset=utf-8", and the space in that makes the browser skip the font
+const _fontFile = async u => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return _toData(new Response(new Blob([await r.arrayBuffer()], { type: 'font/woff2' }))); };
 // An SVG can't reach the page's fonts, so the ones on stage are embedded, limited to the characters in use
 async function _fontCss(text) {
     const fams = new Set(['Figtree', 'JetBrains Mono', ...members.map(m => m.font || '').concat(getComputedStyle($('viewport')).fontFamily, lyFont()).flatMap(f => f.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
@@ -4241,7 +4265,7 @@ async function _fontCss(text) {
             }
         } catch (e) {}
     }));
-    return await _ownFontCss(fams) + (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _toData(await fetch(u))})}`; } catch (x) { return ''; } }))).join('\n');
+    return await _ownFontCss(fams, codes) + (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _fontFile(u)})}`; } catch (x) { return ''; } }))).join('\n');
 }
 // Works on the CSS as written: browsers lose "font" and "background" shorthands that hold variables when asked for a rule's text
 function _cssBlocks(src) {
@@ -4253,25 +4277,60 @@ function _cssBlocks(src) {
     }
     return out;
 }
-function _stageCss() {
+// The class names and ids in a piece of the page, and whether a selector could match with only those. Anything unclear counts as a match.
+const _names = (root, set = new Set()) => { [root, ...root.querySelectorAll('*')].forEach(e => { if (e.id) set.add('#' + e.id); e.classList.forEach(c => set.add('.' + c)); }); return set; };
+function _canMatch(sel, names) {
+    let s = sel.replace(/\[[^\]]*\]/g, ''), was; do { was = s; s = s.replace(/:[\w-]+\([^()]*\)/g, ''); } while (s !== was); if (/[()\\]/.test(s)) return true;
+    return s.split(',').some(p => (p.match(/[.#][\w-]+/g) || []).every(n => names.has(n)));
+}
+function _stageCss(names) {
     let out = '';
     const walk = src => _cssBlocks(src).forEach(([s, body]) => {
         if (/^@keyframes/.test(s)) return;
         if (/^@media/.test(s)) { if (matchMedia(s.slice(6).trim()).matches) walk(body); return; }      // decided by this window, not by the size of the picture
         const m = s.replace(/:not\([^()]*\)/g, '').match(/\.lds-(\d+)/g); if (m && !m.includes('.lds-' + ldsStyle)) return;
         if (/^(dialog|#(topbar|inspector|drawer|transport|setup|editor|st-|tl-|lyrics-panel|ly-list)|\.(mb-|save-|ly-row|dlg|setup|vocal|track))/.test(s)) return;
+        if (names && !_canMatch(s, names)) return;
         out += `${s}{${body}}\n`;
     });
     $$('style').forEach(e => walk(e.textContent.replace(/\/\*[\s\S]*?\*\//g, '')));
     return out;
 }
-// Photos straight from a phone can be many megabytes. Frames carry copies no bigger than the picture needs.
-async function _smallPhotos(list = [...members.flatMap(m => [m.img, m.imgSing]), ...Object.values(usedAssets())]) {
-    const map = new Map();
-    await Promise.all([...new Set(list.filter(Boolean))].map(async src => {
-        try { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 640 / Math.max(i.naturalWidth, i.naturalHeight)); if (src.length < 120e3) return; const c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const s = c.toDataURL('image/webp', 0.88); if (s.length < src.length) map.set(src, s); } catch (e) {}
-    }));
-    return map;
+// Photos straight from a phone can be many megabytes. The picture carries copies with room to spare for the size they are shown at.
+// A photo that grows gets a larger copy and keeps it. Elements are matched one to one between the stage and its copy.
+const PHOTO_STEPS = [640, 1024, 1536, 2048, 3072];
+function photoSizer(k) {
+    let named = 0; const made = new Map(), short = new Map(), long = new Map(), find = r => $$('img, [style*="background-image"]', r);
+    const load = src => { let e = made.get(src); if (!e) { e = { step: 0, url: src }; made.set(src, e); e.ready = (async () => { try { const i = new Image(); i.src = src; await i.decode(); e.im = i; e.side = Math.max(i.naturalWidth, i.naturalHeight); } catch (x) {} })(); } return e; };
+    const fit = (e, need) => {
+        if (!e.im || need <= e.step) return; const step = PHOTO_STEPS.find(s => s >= need) || Infinity; e.step = step; if (step >= e.side) { e.url = e.im.src; return; }
+        const c = document.createElement('canvas'), q = step / e.side; c.width = Math.max(1, Math.round(e.im.naturalWidth * q)); c.height = Math.max(1, Math.round(e.im.naturalHeight * q));
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(e.im, 0, 0, c.width, c.height); e.url = c.toDataURL('image/webp', 0.95);
+    };
+    // While rendering, the stage points at its photos by short addresses, as reading megabytes of text for every frame is slow
+    const brief = el => {
+        const v = el.style.backgroundImage; if (!v.startsWith('url("data:image/')) return; const src = v.slice(5, -2); let u = short.get(src);
+        if (!u) try { const [head, body] = src.split(','); if (!/;base64$/.test(head)) return; u = URL.createObjectURL(new Blob([Uint8Array.from(atob(body), c => c.charCodeAt(0))], { type: head.slice(5, -7) })); short.set(src, u); long.set(u, src); } catch (e) { return; }
+        el.style.backgroundImage = `url("${u}")`;
+    };
+    const run = async (live, copy) => {
+        const to = find(copy), jobs = [];
+        find(live).forEach((el, n) => {
+            const img = el.tagName === 'IMG', bg = img ? '' : el.style.backgroundImage, src = img ? el.getAttribute('src') || '' : bg.startsWith('url("') ? bg.slice(5, -2) : '';
+            if (!/^(data:image\/|blob:)/.test(src)) return; const b = el.getBoundingClientRect();
+            if (!b.width || !b.height) { if (img) to[n].removeAttribute('src'); else to[n].style.backgroundImage = 'none'; return; }
+            const e = load(long.get(src) || src), zoom = img ? 1 : Math.max(1, ...(getComputedStyle(el).backgroundSize.match(/[\d.]+(?=%)/g) || []).map(v => v / 100));
+            jobs.push([e, b.width * zoom, b.height * zoom, to[n], img]);
+        });
+        await Promise.all(jobs.map(j => j[0].ready)); const s = k();
+        // The photo covers its box, so its long side can be longer than the box
+        jobs.forEach(([e, w, h]) => { if (e.im) fit(e, Math.max(w / e.im.naturalWidth, h / e.im.naturalHeight) * e.side * s * 1.5); });
+        jobs.forEach(([e, , , t, img]) => { if (img) t.setAttribute('src', e.url); else { e.name = e.name || '--photo' + ++named; t.style.backgroundImage = `var(${e.name})`; } });
+    };
+    run.css = () => { const l = [...made.values()].filter(e => e.name); return l.length ? `svg{${l.map(e => `${e.name}:url("${e.url}")`).join(';')}}` : ''; };
+    run.brief = f => find(f).forEach(el => { if (el.tagName !== 'IMG') brief(el); });
+    run.stop = f => { find(f).forEach(el => { const s = el.tagName !== 'IMG' && long.get(el.style.backgroundImage.slice(5, -2)); if (s) el.style.backgroundImage = `url("${s}")`; }); short.forEach(u => URL.revokeObjectURL(u)); };
+    return run;
 }
 // CSS motion (rows changing places, sheens, fades) is paused and moved along by hand, one frame at a time
 function _stepMotion(clock, dt) {
@@ -4292,11 +4351,15 @@ function _stepMotion(clock, dt) {
     seen.forEach(e => { css += `${e.sel}{${[...e.p].map(p => `${p}:${e.cs.getPropertyValue(p)}!important`).join(';')}}`; });
     return css;
 }
-async function sceneCss(text, fw, fh) {
-    return esc(await _fontCss(text) + _stageCss() + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
+async function sceneCss(text, fw, fh, names) {
+    return esc(await _fontCss(text) + _stageCss(names) + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
 }
-async function sceneImage(html, css, W, H, fw, fh) {
-    const body = document.body, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"><style>${css}</style><div id="app" class="${esc($('app').className)}"><div id="monitor">${html}</div></div></body></foreignObject></svg>`;
+// Draws one or more moments of the stage into a single picture, one below the other. Reading the styles, fonts and photos
+// takes longer than drawing the stage itself, and this way they are read once for all of them.
+async function sceneImage(shots, css, W, H, fw, fh) {
+    const body = document.body, at = `class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"`, app = esc($('app').className);
+    const moves = shots.map((s, i) => s.motion ? esc(s.motion.replaceAll('[data-ax=', `[data-shot="${i}"] [data-ax=`)) : '').join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H * shots.length}"><style>${css}${moves}</style>${shots.map((s, i) => `<svg y="${i * H}" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" data-shot="${i}" ${at}><div id="app" class="${app}"><div id="monitor">${s.html}</div></div></body></foreignObject></svg>`).join('')}</svg>`;
     const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); } return im;
 }
@@ -4305,22 +4368,33 @@ function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (doc
 function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
     await vizReady();
-    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
-    const base = await sceneCss(text, fw, fh);
-    const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
+    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), size = photoSizer(() => W / f.getBoundingClientRect().width);
+    let text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
+    // Fonts are embedded for the characters in use and styles for the parts on stage. A frame that brings a new one gets them again.
+    let known = new Set(), names = new Set(), base = ''; for (let e = f; e; e = e.parentElement) { if (e.id) names.add('#' + e.id); e.classList.forEach(c => names.add('.' + c)); }
+    const cover = async (s, el) => { let more = ''; const had = names.size; _names(el, names); for (const c of new Set(s)) if (!known.has(c)) more += c; if (!more && base && names.size === had) return; text += more + more.toUpperCase() + more.toLowerCase(); known = new Set([...known, ...text]); base = await sceneCss(text, fw, fh, names); };
+    await cover(text + f.textContent + String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32)), f);
+    const still = document.createElement('canvas'); still.width = W; still.height = H; const sg = still.getContext('2d'); let last = null, held = null, cur = null, wait = [];
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
     return {
-        // Everything except the footage. Skips the drawing when nothing has changed since the last frame.
-        async layer(dt) {
-            const motion = _stepMotion(clock, dt), copy = f.cloneNode(true), live = $$('img', f);
-            $$('img', copy).forEach((i, n) => { if (!live[n].getClientRects().length) i.removeAttribute('src'); }); $$('.mic-icon, video', copy).forEach(e => e.remove());
-            let html = new XMLSerializer().serializeToString(copy).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''); photos.forEach((s, big) => { html = html.split(big).join(s); });
-            if (motion + html === last) return; last = motion + html;
-            const im = await sceneImage(html, base + esc(motion), W, H, fw, fh);
-            lg.clearRect(0, 0, W, H); lg.drawImage(im, 0, 0, W, H);
+        // The stage as it is now, without the footage. It is drawn later, together with others. Returns the last one when nothing has changed.
+        async take(dt) {
+            size.brief(f); const motion = _stepMotion(clock, dt), copy = f.cloneNode(true);
+            await size(f, copy); $$('.mic-icon, video', copy).forEach(e => e.remove());
+            const html = new XMLSerializer().serializeToString(copy).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''); await cover(copy.textContent + $$('[data-i]', copy).map(e => e.dataset.i).join(''), copy);
+            if (last && last.html === html && last.motion === motion) return last;
+            last = { html, motion, used: 0 }; wait.push(last); return last;
         },
-        compose(g, footage) {
+        async draw() { const l = wait; wait = []; if (!l.length) return; const im = await sceneImage(l, base + esc(size.css()), W, H, fw, fh); l.forEach((s, i) => { s.im = im; s.y = i * H; }); },
+        // One that stays up for longer is drawn once and reused
+        paint(g, s) {
+            if (s.used++ && held !== s) { sg.clearRect(0, 0, W, H); sg.drawImage(s.im, 0, s.y, W, H, 0, 0, W, H); held = s; }
+            if (held === s) g.drawImage(still, 0, 0); else g.drawImage(s.im, 0, s.y, W, H, 0, 0, W, H);
+        },
+        async layer(dt) { cur = await this.take(dt); await this.draw(); },
+        compose(g, footage) { this.under(g, footage); this.paint(g, cur); },
+        // What lies behind the stage right now: background, footage, equalizer, chart
+        under(g, footage) {
             g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); composeViz(g, k, rect, 'bg'); if (/behind|full/.test(prefs.eqPlace)) composeViz(g, k, rect, 'eq');
             if (footage && footage.w && !footage.off && video.getClientRects().length) {
                 const [x, y, w, h] = rect(video), cover = getComputedStyle(video).objectFit === 'cover', s = (cover ? Math.max : Math.min)(w / footage.w, h / footage.h), dw = footage.w * s, dh = footage.h * s;
@@ -4328,9 +4402,8 @@ async function makePainter(W, H) {
             }
             if (!/behind|full/.test(prefs.eqPlace)) composeViz(g, k, rect, 'eq');
             const c = $('distributionChart'); if (sdvVisible && c.width && c.getClientRects().length) g.drawImage(c, ...rect(c));
-            g.drawImage(layer, 0, 0);
         },
-        stop() { clock.forEach((_, a) => { try { a.play(); } catch (e) {} }); $$('[data-ax]', f).forEach(e => delete e.dataset.ax); }
+        stop() { size.stop(f); clock.forEach((_, a) => { try { a.play(); } catch (e) {} }); $$('[data-ax]', f).forEach(e => delete e.dataset.ax); }
     };
 }
 
@@ -4385,7 +4458,7 @@ async function startExport() {
         if (document.fonts) await document.fonts.ready;
         const cv = $('ex-cv'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { alpha: false });
         output = new MB.Output({ format: mp4 ? new MB.Mp4OutputFormat({ fastStart: 'in-memory' }) : new MB.WebMOutputFormat(), target: new MB.BufferTarget() });
-        const vs = new MB.CanvasSource(cv, { codec: vc, bitrate: size.bitrate, keyFrameInterval: 2 }), as = ac && new MB.AudioBufferSource({ codec: ac, bitrate: 192e3 });
+        const vs = new MB.VideoSampleSource({ codec: vc, bitrate: size.bitrate, keyFrameInterval: 2 }), as = ac && new MB.AudioBufferSource({ codec: ac, bitrate: 192e3 });
         output.addVideoTrack(vs, { frameRate: fps }); if (as) output.addAudioTrack(as);
         output.setMetadataTags && output.setMetadataTags({ title: $('title-input').value.trim() || 'Line distribution' });
         await output.start();
@@ -4394,15 +4467,25 @@ async function startExport() {
         painter = await makePainter(W, H); footage = await openFootage(MB, times); let sec = 0, seen = 0;
         const addSound = async s => { const len = Math.min(48000, sound.length - s * 48000); if (len <= 0) return; const b = new AudioBuffer({ numberOfChannels: 2, length: len, sampleRate: 48000 }); for (let c = 0; c < 2; c++) b.copyToChannel(sound.getChannelData(c).subarray(s * 48000, s * 48000 + len), c); await as.add(b); };
         const run0 = performance.now();
-        for (let i = 0; i < n; i++) {
-            check();
-            playheadPx = times[i] * pxPerSec; renderTick(1 / fps, a + i / fps);
-            if (footage) await footage.step(i);
-            await painter.layer(1000 / fps); painter.compose(g, footage);
-            while (as && sec <= i / fps) await addSound(sec++);
-            await vs.add(i / fps, 1 / fps);
+        // A few frames at a time: first the stage is stepped and noted down, then all of them are drawn and encoded
+        const many = W * H > 4e6 ? 4 : 8, sheets = Array.from({ length: Math.min(many, n) }, () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { alpha: false }); });
+        for (let i = 0; i < n;) {
+            const shots = [];
+            for (let j = 0; j < many && i + j < n; j++) {
+                check(); const q = i + j; playheadPx = times[q] * pxPerSec; renderTick(1 / fps, a + q / fps);
+                if (footage) await footage.step(q);
+                shots.push(await painter.take(1000 / fps)); painter.under(sheets[j], footage);
+            }
+            await painter.draw();
+            for (let j = 0; j < shots.length; j++, i++) {
+                check(); painter.paint(sheets[j], shots[j]);
+                while (as && sec <= i / fps) await addSound(sec++);
+                const one = new MB.VideoSample(sheets[j].canvas, { timestamp: i / fps, duration: 1 / fps }); try { await vs.add(one); } finally { one.close(); }
+            }
+            i--; g.drawImage(sheets[shots.length - 1].canvas, 0, 0);
             const nowT = performance.now();
             if (nowT - seen > 200) { seen = nowT; const p = (i + 1) / n, left = (nowT - run0) / p * (1 - p) / 1000; $('ex-bar').style.width = p * 100 + '%'; document.title = `${Math.floor(p * 100)}% exporting`; say(`${Math.floor(p * 100)}%${i > fps ? `, about ${left < 60 ? Math.max(1, Math.round(left)) + ' seconds' : Math.round(left / 60) + ' min'} left` : ''}`); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); }
+            i++;
         }
         while (as && sec * 48000 < sound.length) await addSound(sec++);
         say('Finishing the file'); await output.finalize(); check();
@@ -4574,9 +4657,9 @@ async function drawPicture() {
 function savePicture() { if (_picBlob) _download(_picBlob, _slug(_pic.mode === 'moment' ? currentTitle() || 'line distribution' : _pic.x.text) + (_pic.mode === 'moment' ? '-' + now().toFixed(1).replace('.', '-') + 's' : '-ranking') + '.png'); }
 async function cardPicture(x, list, aspect) {
     const [fw, fh] = FRAMES[aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-    const photos = await _smallPhotos(list.map(m => m.img)), text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', css = await sceneCss(text, fw, fh); let html = cardHtml(x, list); photos.forEach((s, big) => { html = html.split(big).join(s); });
+    const text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', html = cardHtml(x, list), css = await sceneCss(text + html.replace(/<[^>]*>/g, ''), fw, fh);
     const holder = document.createElement('div'); holder.innerHTML = html;
-    const im = await sceneImage(`<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>`, css, W, H, fw, fh);
+    const im = await sceneImage([{ html: `<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>` }], css, W, H, fw, fh);
     g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); return cv;
 }
 async function momentPicture() {
