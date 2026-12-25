@@ -2699,27 +2699,29 @@ function _screen(root, lines, t, id, o) {
     const at = lines.reduce((k, l, i) => l.start <= t ? i : k, -1), up = lines[at + 1], S = singers(), sheet = id === 'sheet', cur = lines[at], pad = id === 'chat' && up && up.who.length && up.start - t < 1.3 && (!cur || t - cur.start > 0.45);
     o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = document.body.dataset.theme === 'light';
     const from = Math.max(0, at - (sheet ? 4 : 9)), show = lines.slice(from, sheet ? at + 9 : at + 1).map((l, i) => Object.assign(Object.create(l), { n: from + i, src: l })); if (pad) show.push(Object.assign(Object.create(up), { n: at + 1, src: up, typing: true }));
-    const sig = [id, at, from, !!pad, root.clientWidth, root.clientHeight].join();
+    const order = id === 'notify' ? [...show].reverse() : show;
+    const sig = [id, at, from, !!pad, root.clientWidth, root.clientHeight, ...show.map(l => l.id + ':' + l.start + ':' + l.end)].join();
     if (root._sig !== sig) {
         root._sig = sig; const name = prefs.lyricsChat || o.name || 'Group chat';
         const head = id === 'chat' ? `<div class="lhead">${lyAvatar(S.slice(0, 3))}<b>${esc(name)}</b></div>` : id === 'live' ? `<div class="llive"><b>LIVE</b><span></span></div><div class="lhearts">${'<i>♥</i>'.repeat(9)}</div>` : id === 'notify' ? '<div class="lclock"></div>' : '';
-        root.innerHTML = `${head}<div class="lbody"><div class="llist">${(id === 'notify' ? [...show].reverse() : show).map((l, i, a) => lyWithSubs(LY_SCREENS[id](l, i, a, o), l, id)).join('')}</div></div>`;
-        const list = root._list = root.querySelector('.llist'), kids = [...list.children]; root._show = id === 'notify' ? [...show].reverse() : show; root._kids = kids;
-        root._ext = kids.map((k, i) => (kids[i + 1] ? kids[i + 1].offsetTop : list.scrollHeight) - k.offsetTop); root._top = kids.map(k => k.offsetTop); root._hgt = kids.map(k => k.offsetHeight); root._bodyH = list.parentElement.clientHeight; kids.forEach((k, i) => { k._w = [...k.querySelectorAll('.lw')]; k._wt = show.length && !root._show[i].typing ? lyWordTimes(root._show[i].src) : []; });
+        root.innerHTML = `${head}<div class="lbody"><div class="llist">${order.map((l, i, a) => lyWithSubs(LY_SCREENS[id](l, i, a, o), l, id)).join('')}</div></div>`;
+        const list = root._list = root.querySelector('.llist'), kids = [...list.children]; root._kids = kids;
+        root._ext = kids.map((k, i) => (kids[i + 1] ? kids[i + 1].offsetTop : list.scrollHeight) - k.offsetTop); root._top = kids.map(k => k.offsetTop); root._hgt = kids.map(k => k.offsetHeight); root._bodyH = list.parentElement.clientHeight; kids.forEach((k, i) => { k._w = [...k.querySelectorAll('.lw')]; k._wt = show.length && !order[i].typing ? lyWordTimes(order[i].src) : []; });
         root._dotH = parseFloat(getComputedStyle(root).fontSize) * 2.6;
     }
-    const kids = root._kids, items = root._show, list = root._list, em = parseFloat(root._em || (root._em = getComputedStyle(root).fontSize));
-    const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.src !== cur ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
+    // Lines are matched by their place, never by object: lyView makes new ones for every frame
+    const kids = root._kids, items = order, list = root._list, em = parseFloat(root._em || (root._em = getComputedStyle(root).fontSize));
+    const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.n !== at ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
     if (sheet) {
-        const c = Math.max(0, items.findIndex(l => l.src === cur)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
-        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); return;
+        const c = Math.max(0, items.findIndex(l => l.n === at)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), over = at < 0 ? 0 : lyEnd(cur), rest = at >= 0 && (!up || up.start - over > 1) ? _out(_pr(t - over, 0.6)) : 0, mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); return;
     }
     // Everything already there slides to make room for what has just arrived
     let push = 0; items.forEach((l, i) => {
         const k = kids[i], born = l.typing ? Math.max(l.start - 1.3, cur ? cur.start + 0.45 : -9) : l.start, p = _out(_pr(t - born, id === 'notify' ? 0.42 : 0.3)), had = id === 'chat' && !l.typing && l.who.length && items[i - 1] && l.start - items[i - 1].start > 0.45 ? Math.min(root._ext[i], root._dotH) : 0; push += (1 - p) * (root._ext[i] - had);
         if (id === 'notify') { const age = i; _put(k, 'opacity', +(p * Math.max(0, 1 - age * 0.2)).toFixed(3)); _put(k, 'transform', i ? `scale(${(1 - Math.min(0.12, i * 0.025)).toFixed(3)})` : `translateY(${((1 - _back(p)) * -40).toFixed(1)}%) scale(${(0.9 + 0.1 * p).toFixed(3)})`); const s = t - l.start, a = k.querySelector('.lago'), txt = s < 4 ? 'now' : s < 60 ? Math.floor(s) + 's ago' : Math.floor(s / 60) + 'm ago'; if (a.textContent !== txt) a.textContent = txt; }
         else { _put(k, 'opacity', +Math.min(1, p * 2).toFixed(3)); _put(k, 'transform', `translateY(${((1 - p) * 0.8).toFixed(3)}em) scale(${(0.8 + 0.2 * (l.typing ? p : _back(p))).toFixed(3)})`); }
-        words(k, l); if (l.subs && !l.typing) lySubStep(k, l.src, k._wt, t, l.src === cur);
+        words(k, l); if (l.subs && !l.typing) lySubStep(k, l.src, k._wt, t, l.n === at);
         if (l.typing) k.querySelectorAll('.ldots i').forEach((d, j) => _put(d, 'transform', `translateY(${(Math.max(0, Math.sin(t * 9 - j * 0.9)) * -0.28).toFixed(3)}em)`));
         const mark = k.querySelector('.lmark'); if (mark) { const q = _pr(t - l.start - 0.9 - _h(l.n) * 0.7, 0.28); _put(mark, 'opacity', Math.min(1, q * 3)); _put(mark, 'transform', `scale(${_back(q).toFixed(3)})`); } const read = k.querySelector('.lread'); if (read) _put(read, 'opacity', _pr(t - l.start - 0.5, 0.3));
         if (id === 'post') { const u = _out(_pr(t - l.start, 6)); k.querySelectorAll('.lacts i').forEach((x, j) => { const v = Math.floor((300 + _h(l.n, j) * 9400) * u / (j ? 4 : 1)), s = v > 999 ? (v / 1000).toFixed(1) + 'K' : String(v); if (x.textContent !== s) x.textContent = s; }); }
@@ -2736,7 +2738,7 @@ function lyShow(root, lines, t, id, o = {}) {
     if (root._style !== id) { root._style = id; root._sig = null; root.dataset.ly = id; root.classList.add('lyx'); root.classList.toggle('lyx-screen', lyScreen(id)); }
     if (!o.keep) { root._sig = null; root._em = 0; }
     if (lyScreen(id)) return _screen(root, lines, t, id, o);
-    const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = lines.find(l => l.start > t), sig = [on.map(l => l.id).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
+    const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = lines.find(l => l.start > t), sig = [on.map(l => l.id + ':' + l.start + ':' + lyEnd(l)).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
     if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${lyWithSubs(html(l, next), l, id)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
     on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, (root.clientHeight || 100) * (l.subs && l.subs.length ? 0.72 : 1)], on.length); if (l.subs) { lySubStep(e, l, e._t, t, true); const s = e._sub || (e._sub = e.querySelector('.lsubs')); if (s) _put(s, 'opacity', _pr(t - l.start - 0.08, 0.3)); } });
 }
