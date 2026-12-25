@@ -68,6 +68,17 @@ All: everybody
 - Keep the tab open and in front until it finishes.
 - Save the final ranking, or any moment, as a PNG picture.
 
+**Thumbnails**
+- Choose **Make a thumbnail** in the editor, or after an export. It starts from your song, members, photos and results.
+- 22 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
+- Bars can show made-up placements as a teaser. Shuffle them, or set each member's place and bar length. Your real results don't change.
+- Move, resize and turn anything. Add text, photos, members, charts, shapes and your own pictures, and change their fonts, colours, outlines, shadows and glow.
+- Sizes for YouTube, vertical, square and more, or your own. Check how it looks small before you save.
+- Save as JPG, PNG or WebP, up to three times the size, and keep it under YouTube's 2 MB limit.
+- Keep your own designs as templates, and export them to share.
+
+![Eighteen of the thumbnail templates, shown with drawn faces](docs/thumbnails.jpg)
+
 **Comparing**
 - Put two saved distributions side by side.
 - Add up several songs for album totals. Members are matched by name.
