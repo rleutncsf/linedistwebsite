@@ -1093,6 +1093,40 @@ kbd { font-family: var(--mono); }
 .lyrec-bar { position: relative; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; } .lyrec-bar i { position: absolute; top: 0; bottom: 0; background: var(--c); border-radius: 2px; } .lyrec-bar i.ad { background: var(--adlib, #ffe600); top: 60%; } .lyrec-bar i.old { opacity: .42; }
 .lyrec-s { font-variant-numeric: tabular-nums; min-width: 84px; text-align: right; } .lyrec-s s { color: var(--text3); font-weight: 500; }
 .lyrec-todo { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--border2); border-radius: 10px; font-size: 14px; } .lyrec-todo span { flex: 1; } .lyrec-shift { margin-top: 22px; } #lyrec-body .seg button { min-height: 34px; } #lyrec-body .builder-note { margin: 8px 0 0; }
+
+/* ============================================================
+   5g. THUMBNAIL MAKER
+   ============================================================ */
+dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
+.th-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 20px; border-bottom: 1px solid var(--border); background: var(--bg2); } .th-bar h2 { font-size: 17px; font-weight: 700; margin-right: 8px; } .th-bar select { max-width: 260px; }
+.th-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 316px minmax(0, 1fr) 320px; } .th-left, .th-right { display: flex; flex-direction: column; min-height: 0; background: var(--bg2); } .th-left { border-right: 1px solid var(--border); } .th-right { border-left: 1px solid var(--border); }
+.th-tabs { margin: 12px 12px 0; } .th-tabs button { padding: 0 4px; } .th-page { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 28px; }
+.th-page h3 { font-size: 14px; font-weight: 700; margin: 22px 0 10px; } .th-page h3:first-child, .th-page .th-first { margin-top: 0; } .th-page .builder-note { margin: 10px 0; } .th-page .field + .field, .th-page .mc-field, .th-page .field, .th-page .seg { margin-top: 10px; } .th-page > .field:first-child, .th-two > *, .th-four > * { margin-top: 0 !important; } .th-page .switch { margin-top: 4px; }
+.th-words { display: grid; gap: 8px; margin-bottom: 12px; } .th-words .field { grid-template-columns: 76px 1fr; align-items: center; margin: 0 !important; } .th-words input { width: 100%; }
+.th-tpls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .th-tpls.tall { grid-template-columns: repeat(3, 1fr); } .th-tplw { position: relative; min-width: 0; } .th-tplw > .btn { position: absolute; right: 4px; bottom: 1px; width: 28px; min-height: 28px; }
+.th-tpl { width: 100%; padding: 0; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); color: var(--text); cursor: pointer; text-align: left; font: 600 12px/1.2 var(--ui); } .th-tpl:hover { border-color: var(--border2); } .th-tpl[aria-pressed="true"] { border-color: var(--accent); } .th-tpl canvas { display: block; width: 100%; background: var(--bg3); } .th-tpl span { display: block; padding: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .th-row .btn { flex: 1 1 auto; } h3 + .th-row { margin-top: 0; }
+.th-pals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; } .th-pals button, .th-fonts button { min-width: 0; padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text2); font: 600 11px/1.2 var(--ui); cursor: pointer; } .th-pals button[aria-pressed="true"], .th-fonts button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); box-shadow: 0 0 0 1px var(--accent); } .th-pals span { display: flex; height: 26px; border-radius: 4px; overflow: hidden; margin-bottom: 6px; } .th-pals i { flex: 1; } .th-pals i:first-child { flex: 2; }
+.th-fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .th-fonts button { display: grid; gap: 3px; padding: 8px; overflow: hidden; } .th-fonts b { font-size: 20px; line-height: 1.15; font-weight: 700; color: var(--text); } .th-fonts small { font-size: 12px; }
+.th-faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; } .th-faces button { min-width: 0; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 8px; background: none; color: var(--text2); font: 500 11px/1.2 var(--ui); cursor: pointer; } .th-faces button:hover { background: var(--bg3); } .th-faces span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.th-shapes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .th-shapes button { padding: 6px 0; border: 1px solid var(--border); border-radius: 8px; background: none; cursor: pointer; } .th-shapes button:hover { background: var(--bg3); } .th-shapes img { display: block; margin: auto; width: 33px; }
+.th-layers { display: grid; gap: 4px; } .th-layer { display: flex; align-items: center; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text); font: inherit; min-width: 0; } .th-layer.on { border-color: var(--accent); background: var(--bg3); } .th-layer.off .th-pick { opacity: .5; } .th-layer.above { box-shadow: 0 -3px 0 -1px var(--accent); } .th-layer.below { box-shadow: 0 3px 0 -1px var(--accent); }
+.th-pick { flex: 1; min-width: 0; padding: 8px 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; display: grid; gap: 2px; } .th-pick b, .th-bgrow b { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .th-pick small { color: var(--text3); font-size: 12px; } .th-bgrow { margin-top: 10px; padding: 12px 10px; cursor: pointer; text-align: left; }
+.th-work { position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; align-content: center; gap: 12px; overflow: hidden; background: var(--bg); } .th-board { position: relative; background: repeating-conic-gradient(#8884 0 25%, #8882 0 50%) 0 0/20px 20px; box-shadow: 0 0 0 1px var(--border2); } #th-cv { display: block; width: 100%; height: 100%; } #th-over { position: absolute; inset: 0; touch-action: none; outline: none; cursor: default; } #th-over:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.th-box { position: absolute; box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px #1477ff; cursor: move; } .th-box.lock { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px #888; pointer-events: none; } .th-box i { position: absolute; width: 14px; height: 14px; margin: -7px; background: #fff; border: 2px solid #1477ff; border-radius: 50%; } .th-box i::before { content: ''; position: absolute; inset: -9px; } .th-box .nw, .th-box .sw { left: 0; } .th-box .ne, .th-box .se { left: 100%; } .th-box .nw, .th-box .ne { top: 0; } .th-box .sw, .th-box .se { top: 100%; } .th-box .nw, .th-box .se { cursor: nwse-resize; } .th-box .ne, .th-box .sw { cursor: nesw-resize; }
+.th-box :is(.n, .s) { left: 50%; width: 22px; height: 8px; margin: -4px -11px; border-radius: 4px; cursor: ns-resize; } .th-box :is(.e, .w) { top: 50%; width: 8px; height: 22px; margin: -11px -4px; border-radius: 4px; cursor: ew-resize; } .th-box .n { top: 0; } .th-box .s { top: 100%; } .th-box .w { left: 0; } .th-box .e { left: 100%; } .th-box .rot { left: 50%; top: calc(100% + 26px); cursor: grab; background: #1477ff; border-color: #fff; }
+.th-guide { position: absolute; background: #ff2f8e; pointer-events: none; } .th-guide.x { top: 0; bottom: 0; width: 1px; } .th-guide.y { left: 0; right: 0; height: 1px; }
+#th-tests { display: flex; align-items: flex-end; justify-content: center; max-width: 100%; } #th-tests figure { margin: 0; padding: 12px; } #th-tests .dark { background: #0f0f0f; color: #f1f1f1; } #th-tests .light { background: #fff; color: #0f0f0f; } #th-tests span { position: relative; display: block; } #th-tests canvas { width: 100%; height: 100%; border-radius: 8px; display: block; } #th-tests i { position: absolute; right: 5px; bottom: 5px; padding: 2px 4px; border-radius: 4px; background: rgba(0, 0, 0, .8); color: #fff; font: 500 11px/1.1 var(--ui); font-style: normal; } #th-tests figcaption { margin-top: 6px; max-width: 200px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .th-tools { display: flex; gap: 6px; margin-bottom: 8px; } .th-align { flex-wrap: wrap; gap: 4px; margin-bottom: 14px; } .th-align .v-btn { padding: 0 8px; flex: 1 1 auto; }
+.th-sec { border-top: 1px solid var(--border); } .th-sec summary { padding: 12px 0; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; } .th-sec summary::-webkit-details-marker { display: none; } .th-sec summary::after { content: ''; width: 7px; height: 7px; margin: 4px 5px; border: solid var(--text3); border-width: 0 2px 2px 0; transform: rotate(45deg); } .th-sec[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); } .th-sec > div { padding-bottom: 16px; } .th-sec > div > :first-child { margin-top: 0; }
+.th-sec textarea { width: 100%; padding: 8px 10px; background: var(--input-bg); color: var(--text); border: 1px solid var(--border2); border-radius: var(--r); font: 500 14px/1.4 var(--ui); resize: vertical; } .th-tokens { margin: 6px 0 10px; } .th-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 10px; } .th-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; } .th-four input { width: 100%; padding: 0 6px; } .th-two .field, .th-four .field { min-width: 0; }
+.th-color { margin-top: 6px; } .th-color + .mc-field, .th-color + .field { margin-top: 12px; } .th-link { display: grid; gap: 8px; padding: 10px 0 12px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text3); } .th-link > div { display: flex; flex-wrap: wrap; gap: 6px; } .th-link > div button { width: 28px; height: 28px; padding: 0; border: 1px solid var(--border2); border-radius: 6px; cursor: pointer; } .th-link > div button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+#thumb-save #ths-img { display: block; max-width: 100%; max-height: 38dvh; margin: 0 auto 14px; border-radius: 6px; } #ths-opts { display: grid; gap: 12px; } #ths-note { margin-top: 12px; color: var(--text3); font-size: 13px; }
+@media (max-width: 1180px) { .th-main { grid-template-columns: 280px minmax(0, 1fr) 280px; } }
+@media (max-width: 900px) {
+    .th-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 40dvh) minmax(0, 1fr); } .th-work { grid-row: 1; } .th-left { grid-row: 2; border: 0; border-top: 1px solid var(--border); } .th-right { display: none; } .th-bar { padding: 6px 8px; gap: 4px; } .th-bar h2, #th-small { display: none; } .th-bar select { flex: 0 1 150px; min-width: 60px; } .th-tpls { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .th-tpls.tall { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); } #th-tests { display: none; } .th-box i { width: 18px; height: 18px; margin: -9px; }
+}
+.th-bar .grow { flex: 1; } .th-words select { width: 100%; } .th-fake { display: grid; gap: 4px; margin: 10px 0; } .th-fake > div { display: grid; grid-template-columns: 30px 84px 1fr; gap: 8px; align-items: center; font-size: 13px; } .th-fake span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .th-fake .v-btn { padding: 0; } .th-fake .i { width: 14px; height: 14px; }
 </style>
 </head>
 <body class="vstyle-right">
@@ -1121,6 +1155,14 @@ kbd { font-family: var(--mono); }
     <symbol id="i-pads" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
     <symbol id="i-join" viewBox="0 0 24 24"><path d="M5 4.5h14M5 19.500h14M12 7.500v8M8.500 12.500l3.500 3.500 3.500-3.500"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5.500 5.500 0 0 0 0 11h3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16M9.500 5.900A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-2.600 3.300M6 7.600A16 16 0 0 0 2.500 12S6 18.500 12 18.500a9 9 0 0 0 4-.9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v8.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M6 11h12v8.500H6zM8.500 11V7a3.500 3.500 0 0 1 6.800-1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10.500v10.500H9zM15 9V4.500H4.500V15H9"/></symbol>
+    <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M12 19V6M6.500 11.500L12 6l5.500 5.500"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 5v13M6.500 12.500L12 18l5.500-5.500"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h15l-4-4M20 15H5l4 4"/></symbol>
     <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.500"/><circle cx="6" cy="17" r="2.500"/><path d="M8 8.500L20 17M8 15.500L20 7"/></symbol>
@@ -1270,6 +1312,7 @@ kbd { font-family: var(--mono); }
             <h2>Edit</h2>
             <button class="btn" onclick="openMemberCustom()">Customise members</button>
             <button class="btn" onclick="saveGroupTpl()">Save as a group</button>
+            <button class="btn" onclick="openThumb()">Make a thumbnail</button>
             <button class="btn" onclick="openPicture()">Save a picture</button>
             <button class="btn" onclick="openLC()">Positions and colour modes</button>
             <button class="btn danger" onclick="resetTimers()">Reset timers</button>
@@ -1413,7 +1456,7 @@ kbd { font-family: var(--mono); }
             <div class="ed-two"><button class="btn" onclick="$('export-dialog').close();closeStudio();toggleScreenRecord()">Record the screen instead</button><button class="btn primary" onclick="startExport()">Export</button></div></div>
         <div id="ex-run" class="hidden"><canvas id="ex-cv"></canvas><div id="ex-track"><div id="ex-bar"></div></div><p id="ex-status" role="status"></p><p>Keep this tab open and in front until it is done.</p><button class="btn" onclick="cancelExport()">Cancel</button></div>
         <div id="ex-done" class="hidden"><video id="ex-video" controls playsinline></video><p id="ex-info"></p>
-            <div class="ed-two"><button class="btn" onclick="exView('set');exSummary()">Export again</button><button class="btn primary" id="ex-save">Download again</button></div></div>
+            <div class="ed-two"><button class="btn" onclick="exView('set');exSummary()">Export again</button><button class="btn" onclick="openThumb()">Make a thumbnail</button><button class="btn primary" id="ex-save">Download again</button></div></div>
     </div>
 </dialog>
 
@@ -1488,6 +1531,12 @@ All: everybody</pre>
 
 <dialog id="confirm-dialog"><p id="confirm-msg"></p><div class="dlg-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="confirm-yes"></button></div></dialog>
 <dialog id="lystyle-dialog" class="side" aria-label="Lyric style"></dialog>
+<dialog id="thumb-dialog" aria-label="Thumbnail maker"></dialog>
+<dialog id="thumb-save" aria-labelledby="ths-h">
+    <div class="dlg-head"><h2 id="ths-h">Save picture</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body"><img id="ths-img" alt="The finished thumbnail"><div id="ths-opts"></div><p id="ths-note" role="status"></p></div>
+    <div class="dlg-foot"><button class="btn" id="ths-copy" onclick="thCopyPic()">Copy</button><button class="btn primary" id="ths-save" onclick="thDownload()">Download</button></div>
+</dialog>
 <dialog id="viz-dialog" class="side" aria-label="Background and equalizer"></dialog>
 <dialog id="style-dialog" class="side" aria-label="Bar style"></dialog>
 <dialog id="mc-modal" class="side" aria-label="Customise members"></dialog>
@@ -1499,6 +1548,8 @@ All: everybody</pre>
 <input type="file" id="dist-import-file" accept=".json,application/json" multiple hidden onchange="importDistributions(this)">
 <input type="file" id="members-import-file" accept=".json,application/json" hidden onchange="importMembers(this)">
 <input type="file" id="lyrics-upload" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden onchange="readLyricsFile(this)">
+<input type="file" id="thumb-file" accept="image/*" hidden onchange="const f = this.files[0]; this.value = ''; if (f) thPicture(f, _thPickFor)">
+<input type="file" id="thumb-import" accept=".json,application/json" hidden onchange="thImport(this)">
 <input type="file" id="image-upload" accept="image/*" hidden onchange="addImage(this)">
 <div id="toasts" role="status" popover="manual"></div>
 
@@ -1606,7 +1657,7 @@ const mediaClips = () => [[video, 'vAt', 'v-video', 'video'], [audio, 'aAt', 'v-
 const mediaEnd = () => mediaClips().reduce((e, c) => isFinite(c.dur) ? Math.max(e, c.at + c.dur) : e, 0);      // 0 while nothing is loaded or lengths aren't known
 const songLength = () => (mediaEnd() > 0 && contentEnd()) || Math.max(60, songEnd(), now(), ...edit.titles.map(x => x.end), ...lyrics.map(l => l.start == null ? 0 : l.end || l.start + 5));
 const clipsSig = () => JSON.stringify(timelineClips);
-const sessionSig = () => clipsSig() + JSON.stringify([lyrics, edit]);
+const sessionSig = () => clipsSig() + JSON.stringify([lyrics, edit, thumb]);
 
 // ════════════════════════════════════════════════════════════
 // 3. TRANSPORT: one play / pause / stop / seek path for every button and key
@@ -2113,7 +2164,7 @@ function addImage(input) {
         } catch (e) { toast("Couldn't read that image."); }
     });
 }
-const usedAssets = () => Object.fromEntries(edit.titles.filter(x => x.type === 'img' && assets[x.src]).map(x => [x.src, assets[x.src]]));
+const usedAssets = () => Object.fromEntries(edit.titles.filter(x => x.type === 'img' && assets[x.src]).map(x => [x.src, assets[x.src]]).concat(Object.entries(thAssets(thumb))));
 function setIn(t) { lySnapshot(); edit.in = Math.max(0, Math.min(t, rangeOut() - 0.1)); }
 function setOut(t) { lySnapshot(); edit.out = t == null ? null : Math.max(t, rangeIn() + 0.1); }
 
@@ -3609,8 +3660,30 @@ function removeFont(name) {
     toast(`${name} removed`, 'Undo', async () => { if (!rec) return; await _useFont(name, rec.file, rec.weight); FONT_LIST.unshift({ name, stack: st, own: true }); _saveOwn(); kvPut('font:' + name, { file: rec.file, weight: rec.weight }).catch(() => {}); if (used.stage) selectFont(st); if (used.lyrics) setLyricsOpt('lyricsFont', st); used.who.forEach(m => { m.font = st; applyMemberCustom(m); }); _fontsChanged(); _buildFontList($('font-search').value); });
 }
 // The font files a picture or video needs, written into it
-async function _ownFontCss(fams) {
-    return (await Promise.all([..._ownFiles].filter(([n]) => fams.has(n.toLowerCase())).map(async ([n, r]) => `@font-face{font-family:'${n}';font-weight:${r.weight};src:url(${r.data = r.data || await _toData(new Response(r.file))})}`))).join('');
+// A font file can hold thousands of characters. Unpacking them all for every frame of a video is slow, so only the ones in use go along.
+const WOFF_URL = 'https://cdn.jsdelivr.net/npm/woff2-encoder@2.0.0/dist/decompress.js', HB_URL = 'https://cdn.jsdelivr.net/npm/harfbuzzjs@1.6.4/dist/harfbuzz-subset.wasm';      // both MIT
+let _hb = null;
+async function _trimFont(file, codes) {
+    let d = new Uint8Array(await file.arrayBuffer()); const kind = String.fromCharCode(...d.subarray(0, 4)); if (kind === 'wOFF' || kind === 'ttcf') return null;
+    if (kind === 'wOF2') d = await (await import(WOFF_URL)).default(d);
+    _hb = _hb || fetch(HB_URL).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).then(b => WebAssembly.compile(b)); const x = (await WebAssembly.instantiate(await _hb, {})).exports; if (x._initialize) x._initialize();
+    const p = x.malloc(d.length); if (!p) return null; new Uint8Array(x.memory.buffer).set(d, p);
+    const face = x.hb_face_create(x.hb_blob_create(p, d.length, 2, 0, 0), 0), want = x.hb_subset_input_create_or_fail(), chars = x.hb_subset_input_unicode_set(want), feats = x.hb_subset_input_set(want, 6);
+    const tag = t => [...t].reduce((n, c) => n * 256 + c.charCodeAt(0), 0);
+    x.hb_set_add(feats, tag('tnum')); codes.forEach(c => x.hb_set_add(chars, c));       // the stage lines its numbers up; kerning and ligatures are kept anyway
+    ['wdth', 'GRAD', 'ROND', 'SOFT', 'WONK', 'CASL', 'CRSV', 'MONO', 'XTRA', 'XOPQ', 'YOPQ', 'YTLC', 'YTUC', 'YTAS', 'YTDE', 'YTFI'].forEach(a => x.hb_subset_input_pin_axis_to_default(want, face, tag(a)));      // nothing on the page can change these
+    const out = x.hb_subset_or_fail(face, want); if (!out) return null; const b = x.hb_face_reference_blob(out), at = x.hb_blob_get_data(b, 0), n = x.hb_blob_get_length(b);
+    return n ? new Uint8Array(x.memory.buffer).slice(at, at + n) : null;
+}
+async function _ownFontData(r, codes) {
+    if (r.file.size > 100e3) try {
+        const key = [...codes].sort((a, b) => a - b).join(); if (r.trim && r.trim.key === key) return r.trim.data;
+        const t = await _trimFont(r.file, codes); if (t) { r.trim = { key, data: await _toData(new Response(new Blob([t], { type: 'font/ttf' }))) }; return r.trim.data; }
+    } catch (e) { _hb = null; console.warn('Using the whole font file instead:', e); }
+    return r.data = r.data || await _toData(new Response(r.file));
+}
+async function _ownFontCss(fams, codes) {
+    return (await Promise.all([..._ownFiles].filter(([n]) => fams.has(n.toLowerCase())).map(async ([n, r]) => `@font-face{font-family:'${n}';font-weight:${r.weight};src:url(${await _ownFontData(r, codes)})}`))).join('');
 }
 let _fontFor = 'stage';       // which text the font window is choosing for: the bars or the lyrics
 function _buildFontList(query) {
@@ -4198,6 +4271,415 @@ $('mc-modal').addEventListener('close', () => { _mcUndo = []; mcCopy = null; });
 $('viewport').addEventListener('contextmenu', e => { const r = e.target.closest('.member-row'); if (!r || e.pointerType === 'touch') return; e.preventDefault(); openMemberCustom(+r.id.slice(4)); });
 
 // ════════════════════════════════════════════════════════════
+// THUMBNAILS, part 1: the design and how it is drawn
+// A thumbnail is plain data: a size, a background and a list of layers. The editor, the small previews and the saved file
+// are all drawn by thDraw, so what you see is what you get. Lengths are in pixels of the design's own size.
+// ════════════════════════════════════════════════════════════
+let thumb = null;                       // the design of the open song, or null until one is made
+const TH_SIZES = { yt: ['YouTube', 1280, 720], tall: ['Shorts, Reels, TikTok', 1080, 1920], square: ['Square post', 1080, 1080], port: ['Portrait post', 1080, 1350], story: ['Pinterest', 1000, 1500], head: ['Channel banner', 2048, 1152], wide: ['X header', 1500, 500] };
+const TH_LINE = 'Line Distribution';
+// A colour is "#rrggbb", "$a" to follow the design's own colours, "@2" for whoever is 2nd, "@star" for the featured member, or "@me" for the member shown
+const TH_COLOR = /^(#[0-9a-f]{6}|\$(a|b|bg|ink)|@me|@star|@[1-9]\d?)$/i;
+const TH_BASE = { name: '', x: 0, y: 0, w: 300, h: 200, rot: 0, op: 100, blend: 'source-over', flip: false, hide: false, lock: false, sh: { on: false, c: '#000000', x: 0, y: 8, b: 20, o: 60 }, gl: { s: 0, c: '$a' }, ol: { w: 0, c: '#ffffff' } };
+const TH_PAINT = { k: 'solid', c1: '$a', c2: '$b', a: 90 };
+const TH_DEF = {
+    text: { text: 'Your text', font: '$1', weight: 900, italic: false, caps: false, align: 'center', mode: 'fill', size: 90, lines: 2, lh: 100, ls: 0, curve: 0, fill: { ...TH_PAINT, c1: '$ink', c2: '$a' }, st: { w: 0, c: '#000000' }, st2: { w: 0, c: '#ffffff' }, ext: { n: 0, c: '#000000', a: 45 }, pl: { on: false, c: '$a', o: 100, p: 18, r: 12, sk: 0 } },
+    photo: { who: '1', src: '', sing: false, fit: 'cover', shape: 'circle', r: 24, zoom: 100, px: 0, py: -60, fx: 'none', bri: 100, con: 100, sat: 100, blur: 0, tint: 0, ct: '@me', bd: { w: 0, c: '@me' }, fade: { s: 'none', n: 40 } },
+    group: { lay: 'row', n: 0, ord: 'rank', shape: 'circle', r: 24, gap: 6, big: 0, slant: 12, zoom: 100, py: -60, fx: 'none', bd: { w: 0, c: '@me' }, crown: false, num: false, names: 'none', font: '$2', ns: 100, nc: '#ffffff' },
+    chart: { style: 'bars', data: 'real', fake: '', seed: 1, skip: '', bc: '@me', ring: 'all', rc: '@me', num: false, n: 0, ord: 'rank', photos: true, names: true, val: 'sec', r: 50, gap: 30, thick: 34, track: true, font: '$2', c: '$ink', crown: false },
+    shape: { shape: 'rect', r: 0, sk: 0, fill: { ...TH_PAINT }, bd: { w: 0, c: '#ffffff' } }
+};
+const TH_BG = { k: 'grad', c1: '$bg', c2: '$a', c3: '$b', a: 135, scene: 'glow', t: 8, lv: 80, src: '', who: '1', zoom: 100, px: 0, py: 0, fx: 'none', sat: 100, blur: 0, dark: 0, vig: 0, grain: 0, pat: 'none', pc: '#ffffff', po: 12, ps: 100 };
+const TH_DOC = { v: 1, w: 1280, h: 720, song: '', group: '', line: TH_LINE, star: '1', f1: "'Anton', sans-serif", f2: "'Poppins', sans-serif", pal: { a: '@1', b: '@2', bg: '#0f0f16', ink: '#ffffff' } };
+const TH_OPTS = {
+    mode: ['fill', 'wrap', 'free'], align: ['left', 'center', 'right'], blend: ['source-over', 'multiply', 'screen', 'overlay', 'soft-light', 'lighten', 'darken', 'color-dodge', 'difference', 'luminosity'], fit: ['cover', 'whole'], fx: ['none', 'bw', 'sepia', 'vivid', 'soft', 'duo', 'member', 'poster'],
+    lay: ['row', 'overlap', 'grid', 'ring', 'panels', 'stairs'], ord: ['rank', 'asc', 'mid', 'list'], names: ['none', 'plain', 'pill', 'inside'], data: ['real', 'fake'], ring: ['all', 'first', 'none'], style: ['bars', 'columns', 'podium', 'donut', 'strip'], val: ['sec', 'pct', 'hide', 'none'],
+    pat: ['none', 'dots', 'lines', 'grid', 'rays', 'halftone', 'checks', 'plus'], shape: ['none', 'circle', 'rect', 'round', 'arch', 'hex', 'diamond', 'star', 'heart', 'flower', 'burst', 'slant', 'triangle', 'arrow', 'bubble', 'ribbon', 'line', 'blob', 'crown', 'wave']
+};
+let _tc = { doc: TH_DOC, people: [], hi: false };          // what is being drawn right now
+
+// Everyone who sings, most time first, with their photos
+function thPeople() {
+    const r = rankNow(), left = singers().slice(), sum = r.reduce((a, x) => a + x.sec, 0);
+    const list = r.map((x, i) => { const k = left.findIndex(m => m.name === x.name && m.color === x.color), m = left.splice(k, 1)[0]; return { ...x, id: m.id, i: singers().indexOf(m), sing: m.imgSing || '', pct: sum ? x.sec / sum * 100 : 0, m }; });
+    list.empty = !sum; if (!sum) list.sort((a, b) => a.i - b.i); return list;
+}
+const thWho = w => { if (w === '*') w = _tc.doc.star || '1'; const L = _tc.people; return w[0] === 'm' ? L.find(p => p.id === +w.slice(1)) || null : L[(+w || 1) - 1] || null; };
+function thColor(c, me, deep) {
+    if (c === '@me') return me ? me.color : thColor('$a'); if (c[0] === '#') return c; if (deep > 3) return '#888888';
+    if (c === '@star') return (thWho('*') || { color: crystalColors[0] }).color;
+    if (c[0] === '@') { const p = _tc.people[+c.slice(1) - 1]; return p ? p.color : crystalColors[(+c.slice(1) - 1) % crystalColors.length]; }
+    return thColor(_tc.doc.pal[c.slice(1)] || '#888888', me, (deep || 0) + 1);
+}
+const thRgba = (c, a) => _css(_rgb(c), a), thFont = f => f === '$1' ? _tc.doc.f1 : f === '$2' ? _tc.doc.f2 : f;
+// {song}, {group}, {1} and so on are filled in while drawing, so a design keeps working for the next song
+function thText(s) {
+    const d = _tc.doc, L = _tc.people, sum = L.reduce((a, p) => a + p.sec, 0), sec = v => v >= 60 ? fmtTime(v) : v.toFixed(1) + 's';
+    return s.replace(/\{(song|group|line|star|n|total|(\d{1,2})([s%]?))\}/g, (all, k, n, u) => k === 'song' ? thSong(d) : k === 'group' ? thGroup(d) : k === 'line' ? d.line : k === 'star' ? (thWho('*') || { name: '' }).name : k === 'n' ? L.length : k === 'total' ? fmtTime(sum) : !L[n - 1] ? '' : u === 's' ? sec(L[n - 1].sec) : u === '%' ? L[n - 1].pct.toFixed(1) + '%' : L[n - 1].name);
+}
+// "GROUP - Song" in the title box fills in both
+const _thSplit = () => { const t = $('title-input').value.trim(), m = t.match(/^(.+?)\s+[-–—:|]\s+(.+)$/); return m ? [m[2], m[1]] : [t, '']; };
+const thSong = d => d.song || _thSplit()[0] || 'Song title', thGroup = d => d.group || _thSplit()[1];
+
+// ── Pictures ──
+const _thImgs = new Map();
+function thImg(src) {
+    let e = _thImgs.get(src); if (e) return e; e = { im: null, fx: new Map() }; _thImgs.set(src, e);
+    e.ready = (async () => { try { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 2400 / Math.max(i.naturalWidth, i.naturalHeight, 1)), c = _cv(i.naturalWidth * k || 600, i.naturalHeight * k || 600); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); e.im = c; } catch (x) {} })(); return e;
+}
+const _cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const _thSrcs = d => [d.bg.k === 'picture' ? assets[d.bg.src] : '', ...d.layers.map(l => l.type === 'photo' ? assets[l.src] : ''), ..._tc.people.flatMap(p => [p.img, p.sing])].filter(Boolean);
+// Waits for every photo and font a design needs
+async function thReady(d) {
+    _tc.people = thPeople(); const fonts = new Set([d.f1, d.f2, ...d.layers.map(l => l.font).filter(f => f && f[0] !== '$')]);
+    const text = d.layers.map(l => l.text ? thText(l.text) : '').join('') + _tc.people.map(p => p.name + p.name.toUpperCase()).join('') + '0123456789.:%?s';
+    await Promise.all([..._thSrcs(d).map(s => thImg(s).ready), ...(document.fonts ? [...fonts].flatMap(f => [700, 900].map(w => document.fonts.load(`${w} 40px ${f}`, text).catch(() => {}))) : [])]);
+}
+function thBlur(c, r) {           // shrinking and growing again: soft, quick, and the same in every browser
+    if (r < 1) return c; let from = c; const goal = Math.max(4, c.width / (1 + r * 0.9));
+    while (from.width / 2 >= goal) { const n = _cv(from.width / 2, from.height / 2), g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(from, 0, 0, n.width, n.height); from = n; }
+    if (from.width > goal * 1.02) { const n = _cv(goal, from.height * goal / from.width), g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(from, 0, 0, n.width, n.height); from = n; }
+    while (from.width < c.width) { const n = _cv(Math.min(c.width, from.width * 2), Math.min(c.height, from.height * 2)), g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(from, 0, 0, n.width, n.height); if (n.width === from.width) break; from = n; }
+    return from;
+}
+// Filters work on the pixels themselves, as not every browser can filter a canvas
+function thPic(src, o, me) {
+    const e = src && thImg(src); if (!e || !e.im) return null; const col = thColor(o.ct || '@me', me), dark = thColor('$bg'), side = _tc.hi ? 2400 : 900, fx = o.fx || 'none', bri = o.bri ?? 100, con = o.con ?? 100, sat = o.sat ?? 100, tint = o.tint || 0, blur = o.blur || 0;
+    if (fx === 'none' && bri === 100 && con === 100 && sat === 100 && !tint && !blur) return e.im;
+    const key = [fx, bri, con, sat, tint, blur, tint || fx === 'duo' || fx === 'member' ? col + dark : '', side].join(); let c = e.fx.get(key); if (c) return c; if (e.fx.size > 12) e.fx.delete(e.fx.keys().next().value);
+    const k = Math.min(1, side / Math.max(e.im.width, e.im.height)); c = _cv(e.im.width * k, e.im.height * k); const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(e.im, 0, 0, c.width, c.height);
+    const I = g.getImageData(0, 0, c.width, c.height), p = I.data, S = sat / 100 * (fx === 'bw' || fx === 'duo' || fx === 'member' || fx === 'sepia' ? 0 : fx === 'vivid' ? 1.5 : fx === 'soft' ? 0.75 : 1), C = con / 100 * (fx === 'vivid' ? 1.12 : fx === 'soft' ? 0.88 : fx === 'bw' ? 1.08 : fx === 'duo' ? 1.25 : 1), B = bri / 100 * (fx === 'soft' ? 1.08 : 1), T = tint / 100, [cr, cg, cb] = _rgb(col), [dr, dg, db] = _rgb(dark);
+    for (let i = 0; i < p.length; i += 4) {
+        let r = p[i], v = p[i + 1], b = p[i + 2]; const y = 0.299 * r + 0.587 * v + 0.114 * b; r = y + (r - y) * S; v = y + (v - y) * S; b = y + (b - y) * S;
+        r = ((r * B - 128) * C + 128); v = ((v * B - 128) * C + 128); b = ((b * B - 128) * C + 128);
+        if (fx === 'sepia') { const q = r; r = q * 1.07 + 18; v = q * 0.95 + 6; b = q * 0.76 - 6; } else if (fx === 'duo') { const u = Math.max(0, Math.min(1, r / 255)); r = dr + (255 - dr) * u * u + (cr - dr) * 4 * u * (1 - u) * 0.5; v = dg + (255 - dg) * u * u + (cg - dg) * 4 * u * (1 - u) * 0.5; b = db + (255 - db) * u * u + (cb - db) * 4 * u * (1 - u) * 0.5; }
+        else if (fx === 'member') { const u = Math.max(0, Math.min(1, r / 255)), z = u < 0.5 ? u * 2 : 1, w = u < 0.5 ? 0 : (u - 0.5) * 1.5; r = cr * z + (255 - cr) * w; v = cg * z + (255 - cg) * w; b = cb * z + (255 - cb) * w; } else if (fx === 'poster') { r = Math.round(r / 64) * 64; v = Math.round(v / 64) * 64; b = Math.round(b / 64) * 64; }
+        if (T) { r += (cr - r) * T; v += (cg - v) * T; b += (cb - b) * T; } p[i] = r; p[i + 1] = v; p[i + 2] = b;
+    }
+    g.putImageData(I, 0, 0); if (blur) c = thBlur(c, blur / 100 * 40); e.fx.set(key, c); return c;
+}
+
+// ── Shapes, all centred on 0,0 ──
+function thPath(q, s, w, h, r = 0, sk = 0) {
+    w = Math.max(0.01, w); h = Math.max(0.01, h);
+    const a = w / 2, b = h / 2, poly = P => P.forEach(([x, y], i) => i ? q.lineTo(x * a, y * b) : q.moveTo(x * a, y * b)), burst = (n, inr) => { for (let i = 0; i < n * 2; i++) { const t = i * Math.PI / n - Math.PI / 2, z = i % 2 ? inr : 1; q[i ? 'lineTo' : 'moveTo'](Math.cos(t) * a * z, Math.sin(t) * b * z); } }, rr = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); q.moveTo(x + r, y); q.arcTo(x + w, y, x + w, y + h, r); q.arcTo(x + w, y + h, x, y + h, r); q.arcTo(x, y + h, x, y, r); q.arcTo(x, y, x + w, y, r); };
+    q.beginPath();
+    if (s === 'circle') q.ellipse(0, 0, a, b, 0, 0, 7);
+    else if (s === 'round') rr(-a, -b, w, h, r || Math.min(w, h) * 0.14);
+    else if (s === 'arch') { const t = Math.min(a, h); q.moveTo(-a, b); q.lineTo(-a, -b + t); q.ellipse(0, -b + t, a, t, 0, Math.PI, 0); q.lineTo(a, b); }
+    else if (s === 'hex') poly([[0, -1], [0.92, -0.5], [0.92, 0.5], [0, 1], [-0.92, 0.5], [-0.92, -0.5]]);
+    else if (s === 'diamond') poly([[0, -1], [1, 0], [0, 1], [-1, 0]]);
+    else if (s === 'star') burst(5, 0.45); else if (s === 'burst') burst(16, 0.82);
+    else if (s === 'heart') { q.moveTo(0, b); q.bezierCurveTo(-a * 1.5, -b * 0.05, -a * 0.95, -b * 1.35, 0, -b * 0.52); q.bezierCurveTo(a * 0.95, -b * 1.35, a * 1.5, -b * 0.05, 0, b); }
+    else if (s === 'flower') { for (let i = 0; i <= 80; i++) { const t = i / 80 * Math.PI * 2, z = 0.86 + 0.14 * Math.abs(Math.cos(t * 4)); q[i ? 'lineTo' : 'moveTo'](Math.sin(t) * a * z, -Math.cos(t) * b * z); } }
+    else if (s === 'blob') { for (let i = 0; i <= 90; i++) { const t = i / 90 * Math.PI * 2, z = 0.85 + 0.09 * Math.sin(t * 3 + 1) + 0.06 * Math.sin(t * 2 + 4); q[i ? 'lineTo' : 'moveTo'](Math.cos(t) * a * z, Math.sin(t) * b * z); } }
+    else if (s === 'wave') { const t = Math.min(h * 0.55, w * 0.16); q.moveTo(-a, -b + t * 0.35); q.bezierCurveTo(-a * 0.45, -b - t * 0.35, -a * 0.1, -b + t * 0.95, a * 0.35, -b + t); q.bezierCurveTo(a * 0.65, -b + t * 1.04, a * 0.8, -b + t * 0.7, a, -b + t * 0.45); q.lineTo(a, b); q.lineTo(-a, b); }
+    else if (s === 'triangle') poly([[0, -1], [1, 1], [-1, 1]]); else if (s === 'arrow') poly([[-1, -0.38], [0.2, -0.38], [0.2, -1], [1, 0], [0.2, 1], [0.2, 0.38], [-1, 0.38]]);
+    else if (s === 'crown') poly([[-0.9, 0.9], [-1, -0.55], [-0.48, 0], [0, -1], [0.48, 0], [1, -0.55], [0.9, 0.9]]);
+    else if (s === 'ribbon') poly([[-1, -1], [1, -1], [0.92, 0], [1, 1], [-1, 1], [-0.92, 0]]);
+    else if (s === 'bubble') { const t = h * 0.8; rr(-a, -b, w, t, r || t * 0.3); q.moveTo(-a * 0.5, -b + t - 1); q.lineTo(-a * 0.62, b); q.lineTo(-a * 0.1, -b + t - 1); }
+    else if (s === 'slant') { const d = Math.min(w, h * (sk || 25) / 100); q.moveTo(-a + d, -b); q.lineTo(a, -b); q.lineTo(a - d, b); q.lineTo(-a, b); }
+    else if (sk) { const d = h * sk / 200; q.moveTo(-a + d, -b); q.lineTo(a + d, -b); q.lineTo(a - d, b); q.lineTo(-a - d, b); } else if (s === 'line') rr(-a, -b, w, h, b); else rr(-a, -b, w, h, r);
+    q.closePath();
+}
+function thInk(q, p, w, h, me) {
+    if (p.k === 'members' || p.k === 'stripes') {
+        const L = _tc.people, t = (p.a - 90) * Math.PI / 180, r = Math.abs(w / 2 * Math.cos(t)) + Math.abs(h / 2 * Math.sin(t)), f = q.createLinearGradient(-Math.cos(t) * r, -Math.sin(t) * r, Math.cos(t) * r, Math.sin(t) * r), n = L.length; if (!n) return thColor('$a');
+        L.forEach((m, i) => { if (p.k === 'stripes') { f.addColorStop(i / n, m.color); f.addColorStop((i + 1) / n, m.color); } else f.addColorStop(n > 1 ? i / (n - 1) : 0, m.color); }); return f;
+    }
+    const c1 = thColor(p.c1, me); if (p.k !== 'grad' && p.k !== 'radial') return c1; let f; if (p.k === 'radial') f = q.createRadialGradient(0, 0, 0, 0, 0, Math.hypot(w, h) / 2); else { const t = (p.a - 90) * Math.PI / 180, r = Math.abs(w / 2 * Math.cos(t)) + Math.abs(h / 2 * Math.sin(t)); f = q.createLinearGradient(-Math.cos(t) * r, -Math.sin(t) * r, Math.cos(t) * r, Math.sin(t) * r); }
+    f.addColorStop(0, c1); f.addColorStop(1, thColor(p.c2, me)); return f;
+}
+
+// ── Text ──
+const _thM = _cv(1, 1).getContext('2d'), _thSeg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null, _chars = s => _thSeg ? [..._thSeg.segment(s)].map(x => x.segment) : Array.from(s);
+const _thF = (l, size) => `${l.italic ? 'italic ' : ''}${l.weight} ${size}px ${thFont(l.font)}`;
+// Lines, size and the space they take. "fill" finds the largest size that fits the box, "wrap" keeps the size and breaks lines, "free" only breaks where you do
+function thLay(l) {
+    let s = thText(l.text); if (l.caps) s = s.toUpperCase(); const ls = l.ls / 1000; _thM.font = _thF(l, 100); const wid = t => _thM.measureText(t).width + Math.max(0, _chars(t).length - 1) * ls * 100, lh = l.lh / 100, paras = s.split('\n');
+    const wrap = (max, hard) => paras.flatMap(p => { const out = []; let cur = ''; p.split(' ').forEach(w => { const next = cur ? cur + ' ' + w : w; if (wid(next) <= max || !cur) cur = next; else { out.push(cur); cur = w; } if (hard && wid(cur) > max) { let bit = ''; _chars(cur).forEach(c => { if (bit && wid(bit + c) > max) { out.push(bit); bit = c; } else bit += c; }); cur = bit; } }); out.push(cur); return out; });
+    const pack = (lines, size) => { const w = Math.max(...lines.map(wid)) * size / 100; return { lines, size, tw: w, th: lines.length * lh * size }; };
+    if (l.mode === 'free') return pack(paras, l.size); if (l.mode === 'wrap') return pack(wrap(l.w * 100 / l.size, true), l.size);
+    let best = null; const full = Math.max(...paras.map(wid)), most = Math.max(l.lines, paras.length);
+    for (let n = paras.length; n <= most; n++) { let lo = 0, hi = full; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (wrap(m).length <= n && Math.max(...wrap(m).map(wid)) <= m + 0.01) hi = m; else lo = m; } const L = n === paras.length ? paras : wrap(hi + 0.02), w = Math.max(1, ...L.map(wid)), size = Math.min(l.w * 100 / w, l.h / ((L.length - 1) * lh + 0.86)); if (!best || size > best.size * 1.04) best = { L, size }; }
+    return pack(best.L, best.size);
+}
+function thDrawText(q, l) {
+    const o = thLay(l), { size, lines } = o, lh = l.lh / 100 * size, ls = l.ls / 1000 * size, n = lines.length; if (!lines.join('')) return; const W = l.mode === 'free' ? o.tw : l.w;
+    if (l.pl.on) { const p = l.pl, x = l.align === 'left' ? -W / 2 + o.tw / 2 : l.align === 'right' ? W / 2 - o.tw / 2 : 0; q.save(); q.translate(x, 0); q.globalAlpha = p.o / 100; q.fillStyle = thColor(p.c); thPath(q, 'rect', o.tw + p.p * 2.4, n * lh * 0.98 + p.p, p.r, p.sk); q.fill(); q.restore(); }
+    q.font = _thF(l, size); q.textBaseline = 'alphabetic'; q.textAlign = 'left'; q.lineJoin = 'round'; q.miterLimit = 2; _thM.font = q.font; const m = _thM.measureText('H'), up = (m.actualBoundingBoxAscent || size * 0.72) / 2, own = !ls && !l.curve;
+    const each = fn => lines.forEach((t, i) => {
+        const y = (i - (n - 1) / 2) * lh + up; _thM.font = q.font;
+        if (own) { const w = _thM.measureText(t).width; fn(t, l.align === 'left' ? -W / 2 : l.align === 'right' ? W / 2 - w : -w / 2, y); return; }
+        const C = _chars(t), at = C.map((c, j) => _thM.measureText(C.slice(0, j).join('')).width + j * ls), tw = _thM.measureText(t).width + (C.length - 1) * ls, x0 = l.align === 'left' ? -W / 2 : l.align === 'right' ? W / 2 - tw : -tw / 2;
+        if (!l.curve) { C.forEach((c, j) => fn(c, x0 + at[j], y)); return; }
+        const arc = l.curve / 100 * Math.PI * 1.2, R = o.tw / arc; C.forEach((c, j) => { const cw = _thM.measureText(c).width, a = (x0 + at[j] + cw / 2) / R; q.save(); q.translate(0, R - (R - R * Math.cos(arc / 2)) / 2); q.rotate(a); fn(c, -cw / 2, y - R); q.restore(); });
+    });
+    const s1 = l.st.w, s2 = l.st2.w;
+    if (l.ext.n) { const t = l.ext.a * Math.PI / 180, dx = Math.cos(t), dy = Math.sin(t), step = Math.max(1, l.ext.n / 40); q.fillStyle = q.strokeStyle = thColor(l.ext.c); q.lineWidth = (s1 + s2) * 2; for (let i = l.ext.n; i > 0; i -= step) { q.save(); q.translate(dx * i, dy * i); each((t, x, y) => { if (s1 + s2) q.strokeText(t, x, y); q.fillText(t, x, y); }); q.restore(); } }
+    if (s2) { q.strokeStyle = thColor(l.st2.c); q.lineWidth = (s1 + s2) * 2; each((t, x, y) => q.strokeText(t, x, y)); }
+    if (s1) { q.strokeStyle = thColor(l.st.c); q.lineWidth = s1 * 2; each((t, x, y) => q.strokeText(t, x, y)); }
+    q.fillStyle = thInk(q, l.fill, o.tw, n * lh); each((t, x, y) => q.fillText(t, x, y));
+}
+const thLabel = (q, s, x, y, max, size, font, c, align = 'center') => { q.font = `700 ${size}px ${thFont(font)}`; const w = q.measureText(s).width; if (w > max) { size *= max / w; q.font = `700 ${size}px ${thFont(font)}`; } q.textAlign = align; q.textBaseline = 'middle'; q.fillStyle = c; q.fillText(s, x, y + size * 0.04); return Math.min(w, max); };
+
+// ── Photos ──
+function thPhoto(q, p, src, o, w, h) {
+    const im = thPic(src, o, p), sh = o.shape;
+    if (!im) {          // no photo: the member's colour and initial
+        if (!p) return; const c = thColor('@me', p); thPath(q, sh === 'none' ? 'rect' : sh, w, h, o.r, o.sk); const f = q.createLinearGradient(0, -h / 2, 0, h / 2); f.addColorStop(0, c); f.addColorStop(1, _css(_rgb(c).map(v => v * 0.55), 1)); q.fillStyle = f; q.fill(); q.fillStyle = inkFor(c); q.globalAlpha *= 0.85; const z = Math.min(w, h) * 0.5; q.font = `900 ${z}px ${_tc.doc.f1}`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(Array.from(p.name)[0] || '', 0, z * 0.05); q.globalAlpha /= 0.85;
+    } else {
+        const Z = (o.zoom || 100) / 100, whole = o.fit === 'whole', k = (whole ? Math.min : Math.max)(w / im.width, h / im.height) * Z, iw = im.width * k, ih = im.height * k, dx = -(o.px || 0) / 100 * (Math.max(0, iw - w) / 2 + (whole ? w * 0.25 : 0)), dy = -(whole ? 0 : o.py || 0) / 100 * Math.max(0, ih - h) / 2;
+        q.save(); if (sh !== 'none') { thPath(q, sh, w, h, o.r, o.sk); q.clip(); } else if (!whole) { thPath(q, 'rect', w, h); q.clip(); } q.imageSmoothingQuality = 'high'; q.drawImage(im, dx - iw / 2, dy - ih / 2, iw, ih); q.restore();
+    }
+    if (o.bd && o.bd.w && (sh !== 'none' || o.fit !== 'whole')) { q.save(); thPath(q, sh === 'none' ? 'rect' : sh, w, h, o.r, o.sk); q.clip(); q.strokeStyle = thColor(o.bd.c, p); q.lineWidth = o.bd.w * 2; q.stroke(); q.restore(); }
+}
+function thCrown(q, x, y, s) { q.save(); q.translate(x, y); q.rotate(-0.12); thPath(q, 'crown', s, s * 0.72); q.lineJoin = 'round'; q.strokeStyle = 'rgba(0,0,0,.55)'; q.lineWidth = s * 0.09; q.stroke(); q.fillStyle = '#ffd23f'; q.fill(); q.restore(); }
+// Made-up placements for a teaser: [member, bar length] from the list the person set, then anyone it doesn't mention.
+// The automatic order is shuffled the same way every time, and never gives away who really came first.
+function thFake(l) {
+    const out = l.skip ? thWho(l.skip) : null, all = _tc.people.filter(p => p !== out), set = l.fake.split(',').map(x => x.split(':')).map(([i, v]) => ({ p: all.find(p => String(p.id) === i), len: Math.max(1, Math.min(100, +v || 1)) })).filter(x => x.p), rest = all.filter(p => !set.some(x => x.p === p)); let s = (l.seed * 7919 + 13) % 2147483647;
+    for (let i = rest.length - 1; i > 0; i--) { s = (s * 48271) % 2147483647; const j = s % (i + 1); [rest[i], rest[j]] = [rest[j], rest[i]]; } if (!set.length && rest.length > 1 && rest[0] === all[0]) rest.push(rest.shift());
+    let at = set.length ? set[set.length - 1].len : 100; rest.forEach((p, i) => { if (set.length || i) { s = (s * 48271) % 2147483647; at = Math.max(8, at * (0.86 + s % 100 / 1000)); } set.push({ p, len: Math.round(at) }); }); return set;
+}
+function thPick(l) {         // who is in a group or chart, in order
+    if (l.data === 'fake') return thFake(l).slice(0, l.n || undefined).map((x, i) => ({ ...x, rank: i })); const out = l.skip ? thWho(l.skip) : null, L = _tc.people.filter(p => p !== out) .slice(0, l.n || undefined).map((p, i) => ({ p, rank: i })); if (l.ord === 'asc') L.reverse(); else if (l.ord === 'list') L.sort((a, b) => a.p.i - b.p.i); else if (l.ord === 'mid') { const o = []; L.forEach((x, i) => i % 2 ? o.unshift(x) : o.push(x)); return o; } return L;
+}
+function thDrawGroup(q, l) {
+    const L = thPick(l), n = L.length, { w, h } = l; if (!n) return; const lay = l.lay, gap = l.gap / 100, big = 1 + l.big / 100, tag = l.names === 'plain' || l.names === 'pill' ? 0.2 * l.ns / 100 : 0, sq = !['rect', 'round', 'arch', 'slant', 'none'].includes(l.shape); let cells = [];
+    if (lay === 'panels') {          // full-height slices with slanted edges
+        const d = h * l.slant / 100, g = w * gap * 0.12, cw = (w + g) / n; L.forEach((x, i) => { const a = -w / 2 + i * cw, b = a + cw - g, l0 = i ? d / 2 : 0, r0 = i < n - 1 ? d / 2 : 0; cells.push({ ...x, panel: [[a + l0, -h / 2], [b + r0, -h / 2], [b - r0, h / 2], [a - l0, h / 2]], x: (a + b) / 2, y: 0, w: cw + d, h }); });
+    } else if (lay === 'grid') {
+        let best = null; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min(w / (c + (c - 1) * gap), h / (r * (1 + tag) + (r - 1) * gap)); if (!best || s > best.s * 1.001) best = { c, r, s }; } const { c, r } = best, s = best.s, cw = sq ? s : Math.min(s * 1.6, (w - (c - 1) * gap * s) / c), ch = sq ? s : Math.min(s * 1.6, (h - (r - 1) * gap * s) / r - tag * s), sx = cw + gap * s, sy = ch + (gap + tag) * s;
+        L.forEach((x, i) => { const row = Math.floor(i / c), inRow = row === r - 1 ? n - row * c : c; cells.push({ ...x, x: (i % c - (inRow - 1) / 2) * sx, y: (row - (r - 1) / 2) * sy - tag * s / 2, w: cw, h: ch }); });
+    } else if (lay === 'ring') { const s = Math.min(w, h) / (1 + Math.max(1.4, n / 2.6)) * (1 - gap * 0.6); L.forEach((x, i) => { const t = i / n * Math.PI * 2 - Math.PI / 2; cells.push({ ...x, x: Math.cos(t) * (w - s) / 2, y: Math.sin(t) * (h - s * (1 + tag)) / 2, w: s, h: s }); }); }
+    else {
+        const over = lay === 'overlap', H = h / big / (1 + tag), wide = over ? Math.min(H, w / big / (1 + (n - 1) * 0.42)) : (w / (n + (n - 1) * gap + (big - 1))), s = sq ? Math.min(wide, H) : wide, ch = sq ? s : Math.min(lay === 'stairs' ? H * 0.72 : H, over ? H : s * 3), step = over ? Math.min(n > 1 ? (w - s * big) / (n - 1) : 0, s * (1 - gap * 0.5)) : s * (1 + gap); let at = 0;
+        const P = L.map(x => { const z = x.rank ? 1 : big, cw = s * z; const o = { ...x, x: over ? at : at + cw / 2, y: 0, w: cw, h: ch * z }; at += over ? step : cw + s * gap; return o; }), a = Math.min(...P.map(c => c.x - c.w / 2)), b = Math.max(...P.map(c => c.x + c.w / 2)); P.forEach((c, i) => { c.x -= (a + b) / 2; c.y = h / 2 - c.h / 2 - tag * s; if (lay === 'stairs') c.y -= (h - c.h - tag * s) * (1 - c.rank / Math.max(1, n - 1)); if (big === 1 && lay !== 'stairs') c.y = -tag * s / 2; }); cells = P;
+    }
+    const order = [...cells].sort((a, b) => lay === 'overlap' ? b.rank - a.rank : 0), base = Math.min(...cells.map(c => c.w));
+    order.forEach(c => {
+        const p = c.p, src = p.img; q.save();
+        if (c.panel) { q.beginPath(); c.panel.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.save(); q.clip(); q.translate(c.x, c.y); thPhoto(q, p, src, { ...l, shape: 'rect', r: 0, bd: null }, c.w, c.h); q.restore(); if (l.bd.w) { q.save(); q.clip(); q.strokeStyle = thColor(l.bd.c, p); q.lineWidth = l.bd.w * 2; q.stroke(); q.restore(); } q.translate(c.x, c.y); }
+        else { q.translate(c.x, c.y); thPhoto(q, p, src, l, c.w, c.h); }
+        const w0 = c.panel ? c.w - h * l.slant / 100 : c.w, z = Math.min(w0, c.h) * 0.2 * l.ns / 100, col = thColor(l.nc, p);
+        if (l.names === 'plain') thLabel(q, p.name, 0, c.panel ? c.h / 2 - z : c.h / 2 + base * tag * 0.62, w0 * 1.06, z, l.font, col);
+        else if (l.names === 'pill') { const y = c.h / 2 + (c.panel ? -z * 1.2 : base * tag * 0.5); q.font = `700 ${z}px ${thFont(l.font)}`; const tw = Math.min(q.measureText(p.name).width, w0 * 0.9); q.save(); q.translate(0, y); thPath(q, 'line', tw + z * 1.1, z * 1.5); q.fillStyle = p.color; q.fill(); q.restore(); thLabel(q, p.name, 0, y, w0 * 0.9, z, l.font, inkFor(p.color)); }
+        else if (l.names === 'inside') { q.save(); if (c.panel) { q.translate(-c.x, -c.y); q.beginPath(); c.panel.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.clip(); q.translate(c.x, c.y); } else { thPath(q, l.shape === 'none' ? 'rect' : l.shape, c.w, c.h, l.r); q.clip(); } const f = q.createLinearGradient(0, c.h / 2 - z * 3, 0, c.h / 2); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.8)'); q.fillStyle = f; q.fillRect(-c.w, c.h / 2 - z * 3, c.w * 2, z * 3); q.restore(); thLabel(q, p.name, 0, c.h / 2 - z * (sq ? 1.15 : 0.85), w0 * (sq ? 0.62 : 0.86), z, l.font, col); }
+        const s = Math.min(w0, c.h); if (l.num) { const r = s * 0.15, x = c.panel ? 0 : -w0 / 2 + r * (sq ? 1.3 : 1.35), y = -c.h / 2 + r * (sq ? 1.3 : 1.35); q.beginPath(); q.arc(x, y, r, 0, 7); q.fillStyle = p.color; q.fill(); thLabel(q, String(c.rank + 1), x, y, r * 1.5, r * 1.25, l.font, inkFor(p.color)); }
+        q.restore();
+    });
+    if (l.crown) { const c = cells.find(c => !c.rank); if (c) { const s = Math.min(c.w, c.h) * 0.42; thCrown(q, c.x, c.panel ? -h / 2 + s * 0.6 : c.y - c.h / 2 - s * 0.1, s); } }
+}
+
+// ── Charts ──
+function thDrawChart(q, l) {
+    const L = thPick(l), n = L.length, { w, h } = l; if (!n) return; const fake = l.data === 'fake', none = _tc.people.empty && !fake, val = x => fake ? x.len : none ? 1 - x.rank / Math.max(6, n) * 0.85 : x.p.sec, top = Math.max(0.001, ...L.map(val)), sum = L.reduce((a, x) => a + val(x), 0) || 1, ink = thColor(l.c), long = fake ? L.map(x => x.len / 100 * (_tc.people.empty ? 24 : _tc.people[0].sec)) : [], tx = x => l.val === 'hide' || none ? '?' : l.val === 'pct' ? (fake ? x.len / sum * 100 : x.p.pct).toFixed(1) + '%' : (v => v >= 100 ? fmtTime(v) : v.toFixed(1))(fake ? long[x.rank] : x.p.sec), show = l.val !== 'none';
+    const face = (x, cx, cy, s) => { q.save(); q.translate(cx, cy); thPhoto(q, x.p, x.p.img, { shape: 'circle', py: -60, bd: { w: l.ring === 'all' || (l.ring === 'first' && !x.rank) ? s * (l.ring === 'first' ? 0.07 : 0.045) : 0, c: l.rc } }, s, s); q.restore(); }, box = (x, y, a, b, r, c) => { q.save(); q.translate(x + a / 2, y + b / 2); thPath(q, 'rect', a, b, r); q.fillStyle = c; q.fill(); q.restore(); }, line = thRgba(ink, 0.16);
+    if (l.style === 'bars') {
+        const row = h / (n + (n - 1) * l.gap / 100), nw = l.num ? Math.min(row * 0.7, w * 0.12) : 0, pic = l.photos ? Math.min(row, w * 0.3) : 0, x0 = -w / 2 + nw + (pic ? pic + row * 0.22 : 0), z = Math.min(row * 0.5, w * 0.12), bh = l.names ? row * l.thick / 100 : row * Math.max(l.thick, 40) / 100, vw = show && !l.names ? z * 2.4 : 0, bw = w / 2 - x0 - vw;
+        L.forEach((x, i) => { const y = -h / 2 + i * row * (1 + l.gap / 100), by = l.names ? y + row * 0.94 - bh : y + (row - bh) / 2, r = bh * l.r / 100, ty = (y + by) / 2 + row * 0.02, tz = Math.min(z, (by - y) * 0.95); if (nw) thLabel(q, String(x.rank + 1), -w / 2 + nw * 0.4, y + row / 2, nw * 0.8, row * 0.62, '$1', x.rank ? ink : thColor(l.rc, x.p)); if (pic) face(x, -w / 2 + nw + pic / 2, y + row / 2, pic * (l.ring === 'first' && x.rank ? 0.84 : 1)); if (l.track) box(x0, by, bw, bh, r, line); const f = Math.max(bh * (l.r ? 1 : 0.1), bw * val(x) / top); box(x0, by, f, bh, r, thColor(l.bc, x.p)); if (l.names) thLabel(q, x.p.name, x0, ty, bw * 0.68, tz, l.font, ink, 'left'); if (show) thLabel(q, tx(x), w / 2, l.names ? ty : y + row / 2, bw * 0.3 + vw, l.names ? tz : z, l.font, ink, 'right'); if (l.crown && !x.rank && pic) thCrown(q, -w / 2 + nw + pic * 0.5, y - pic * 0.02, pic * 0.42); });
+    } else if (l.style === 'columns' || l.style === 'podium') {
+        const pod = l.style === 'podium', M = pod ? [...L].sort((a, b) => a.rank - b.rank).slice(0, 3) : L, S = pod ? [M[1], M[0], M[2]].filter(Boolean) : M, k = S.length, cw = w / (k + (k - 1) * l.gap / 100), pic = l.photos ? Math.min(cw * 0.9, h * 0.34) : 0, z = Math.min(cw * 0.24, h * 0.11), under = l.names && !pod ? z * 1.5 : 0, mx = h - pic - under - (pic ? z * 0.4 : 0) - (show && !pod ? z * 1.3 : 0) - (l.names && pod ? z * 1.5 : 0) - (l.crown ? pic * 0.2 : 0);
+        S.forEach((x, i) => { const cx = -w / 2 + cw / 2 + i * cw * (1 + l.gap / 100), f = Math.max(cw * 0.12, mx * (pod ? [1, 0.72, 0.52][x.rank] ?? 0.4 : val(x) / top)), base = h / 2 - under, y = base - f; if (l.track && !pod) box(cx - cw / 2, base - mx, cw, mx, cw * l.r / 200, line); box(cx - cw / 2, y, cw, f, pod ? Math.min(cw, f) * l.r / 400 : Math.min(cw, f) * l.r / 200, thColor(l.bc, x.p)); let up = y - z * 0.3; if (pod) { thLabel(q, String(x.rank + 1), cx, y + Math.min(f * 0.36, cw * 0.42), cw * 0.8, Math.min(f * 0.56, cw * 0.62), '$1', inkFor(x.p.color)); if (show && f > z * 3) thLabel(q, tx(x), cx, base - z * 0.95, cw * 0.86, z, l.font, inkFor(x.p.color)); if (l.names) { thLabel(q, x.p.name, cx, up - z * 0.55, cw * 1.05, z * 1.1, l.font, ink); up -= z * 1.4; } } else { if (l.names) thLabel(q, x.p.name, cx, h / 2 - z * 0.65, cw * 1.08, z, l.font, ink); if (show) { thLabel(q, tx(x), cx, up - z * 0.5, cw * 1.05, z, l.font, ink); up -= z * 1.3; } } if (pic) face(x, cx, up - pic / 2, pic); if (l.crown && !x.rank && pic) thCrown(q, cx, up - pic * 1.02, pic * 0.42); });
+    } else if (l.style === 'donut') {
+        const R = Math.min(w, h) / 2, th = R * Math.max(8, l.thick) / 100, r = R - th / 2 - (l.photos ? R * 0.1 : 0), g = Math.min(l.gap / 100 * 0.12, Math.PI / n * 0.5); let a = -Math.PI / 2; q.lineWidth = th;
+        L.forEach(x => { const d = val(x) / sum * Math.PI * 2, m = a + d / 2; if (d > g) { q.beginPath(); q.arc(0, 0, r, a + g / 2, a + d - g / 2); q.strokeStyle = x.p.color; q.stroke(); } if (l.photos && d > 0.24) face(x, Math.cos(m) * r, Math.sin(m) * r, Math.min(th * 1.35, r * d * 0.9)); else if (show && d > 0.24) thLabel(q, tx(x), Math.cos(m) * r, Math.sin(m) * r, th * 0.86, th * 0.4, l.font, inkFor(x.p.color)); a += d; });
+    } else {
+        const g = w * l.gap / 100 * 0.04, room = w - g * (n - 1); let x0 = -w / 2; const nh = l.names ? h * 0.26 : 0, bh = h - nh; L.forEach((x, i) => { const bw = room * val(x) / sum; if (bw > 1) { box(x0, -h / 2, bw, bh, Math.min(bw, bh) * l.r / 200, x.p.color); if (l.photos && bw > bh * 0.5) face(x, x0 + bw / 2, -h / 2 + bh / 2, Math.min(bw * 0.8, bh * 0.78)); else if (show && bw > bh * 0.4) thLabel(q, tx(x), x0 + bw / 2, -h / 2 + bh / 2, bw * 0.84, bh * 0.36, l.font, inkFor(x.p.color)); if (l.names && bw > nh) thLabel(q, x.p.name, x0 + bw / 2, h / 2 - nh * 0.4, bw * 0.96, nh * 0.7, l.font, ink); } x0 += bw + g; });
+    }
+}
+
+// ── Background ──
+function thPattern(q, b, W, H) {
+    const u = Math.min(W, H) / 18 * b.ps / 100, c = thRgba(thColor(b.pc), b.po / 100); q.save(); q.fillStyle = q.strokeStyle = c; q.beginPath();
+    if (b.pat === 'dots') { for (let y = u / 2, j = 0; y < H + u; y += u, j++) for (let x = j % 2 ? 0 : u / 2; x < W + u; x += u) { q.moveTo(x + u * 0.14, y); q.arc(x, y, u * 0.14, 0, 7); } q.fill(); }
+    else if (b.pat === 'plus') { q.lineWidth = u * 0.1; for (let y = u / 2, j = 0; y < H + u; y += u, j++) for (let x = j % 2 ? 0 : u / 2; x < W + u; x += u) { q.moveTo(x - u * 0.2, y); q.lineTo(x + u * 0.2, y); q.moveTo(x, y - u * 0.2); q.lineTo(x, y + u * 0.2); } q.stroke(); }
+    else if (b.pat === 'lines') { q.lineWidth = u * 0.42; for (let x = -H; x < W + H; x += u * 1.2) { q.moveTo(x, H + u); q.lineTo(x + H + u, -u * 0.2); } q.stroke(); }
+    else if (b.pat === 'grid') { q.lineWidth = Math.max(1, u * 0.045); for (let x = W / 2 % u; x < W; x += u) { q.moveTo(x, 0); q.lineTo(x, H); } for (let y = H / 2 % u; y < H; y += u) { q.moveTo(0, y); q.lineTo(W, y); } q.stroke(); }
+    else if (b.pat === 'rays') { const n = Math.max(4, Math.round(18 / b.ps * 100)), R = Math.hypot(W, H); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, d = Math.PI / n / 2; q.moveTo(W / 2, H / 2); q.lineTo(W / 2 + Math.cos(a - d) * R, H / 2 + Math.sin(a - d) * R); q.lineTo(W / 2 + Math.cos(a + d) * R, H / 2 + Math.sin(a + d) * R); } q.fill(); }
+    else if (b.pat === 'halftone') { const s = u * 0.62; for (let y = 0, j = 0; y < H + s; y += s * 0.86, j++) for (let x = j % 2 ? s / 2 : 0; x < W + s; x += s) { const r = s * 0.62 * Math.pow(Math.max(0, (x / W * 0.45 + y / H * 0.75) - 0.25), 0.9); if (r > s * 0.03) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); } } q.fill(); }
+    else if (b.pat === 'checks') { const s = u * 1.6; for (let y = 0, j = 0; y < H; y += s, j++) for (let x = j % 2 ? s : 0; x < W; x += s * 2) q.rect(x, y, s, s); q.fill(); }
+    q.restore();
+}
+function thDrawBg(q, d, W, H) {
+    const b = d.bg; if (b.k === 'none') return; q.save();
+    if (b.k === 'solid') { q.fillStyle = thColor(b.c1); q.fillRect(0, 0, W, H); }
+    else if (b.k === 'scene') {
+        q.fillStyle = thColor(b.c1); q.fillRect(0, 0, W, H); if (DRAW_BG[b.scene] && !['photo', 'wall', 'picture'].includes(b.scene)) {
+            const seg = b.c2 === '@me' ? _tc.people.map(p => _rgb(p.color)) : [_rgb(thColor(b.c2)), _rgb(thColor(b.c3))], c = u => { const x = Math.max(0, Math.min(1, u)) * (seg.length - 1), i = Math.min(seg.length - 1, Math.floor(x)), j = Math.min(seg.length - 1, i + 1), f = x - i; return [0, 1, 2].map(k => seg[i][k] + (seg[j][k] - seg[i][k]) * f); }; const [r, g, l] = _rgb(thColor(b.c1)); c.light = r * 0.3 + g * 0.59 + l * 0.11 > 140;
+            const s = _cv(W * _tc.k, H * _tc.k), z = s.getContext('2d'); z.scale(_tc.k, _tc.k); z.globalAlpha = b.lv / 100; if (b.zoom !== 100) { z.translate(W / 2, H / 2); z.scale(b.zoom / 100, b.zoom / 100); z.translate(-W / 2, -H / 2); } DRAW_BG[b.scene](z, W, H, b.t, demoBands(b.t), c, b.t); q.drawImage(b.blur ? thBlur(s, b.blur / 100 * 40) : s, 0, 0, W, H);
+        }
+    } else if (b.k === 'picture' || b.k === 'member') {
+        q.fillStyle = thColor(b.c1); q.fillRect(0, 0, W, H); const p = b.k === 'member' ? thWho(b.who) : null; q.translate(W / 2, H / 2); if (b.k === 'member' ? p : assets[b.src]) thPhoto(q, p, p ? p.img : assets[b.src], { ...b, shape: 'rect', ct: '$a', bd: null }, W, H);
+    } else { q.translate(W / 2, H / 2); q.fillStyle = thInk(q, b, W, H); q.fillRect(-W / 2, -H / 2, W, H); }
+    q.restore(); if (b.pat !== 'none') thPattern(q, b, W, H);
+    if (b.dark) { q.fillStyle = `rgba(0,0,0,${b.dark / 100})`; q.fillRect(0, 0, W, H); }
+    if (b.vig) { q.save(); q.scale(W, H); const g = q.createRadialGradient(0.5, 0.5, 0.25, 0.5, 0.5, 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${b.vig / 100})`); q.fillStyle = g; q.fillRect(0, 0, 1, 1); q.restore(); }
+}
+let _thNoise = null;
+function thGrain(q, a, W, H) { if (!_thNoise) { _thNoise = _cv(256, 256); const g = _thNoise.getContext('2d'), I = g.createImageData(256, 256); let s = 7; for (let i = 0; i < I.data.length; i += 4) { s = (s * 48271) % 2147483647; const v = s % 256; I.data[i] = I.data[i + 1] = I.data[i + 2] = v; I.data[i + 3] = 255; } g.putImageData(I, 0, 0); } q.save(); q.globalAlpha = a / 100 * 0.5; q.globalCompositeOperation = 'overlay'; q.fillStyle = q.createPattern(_thNoise, 'repeat'); q.fillRect(0, 0, W, H); q.restore(); }
+
+// ── One layer with its effects, on a sheet of its own ──
+const TH_DRAW = {
+    text: thDrawText, group: thDrawGroup, chart: thDrawChart,
+    photo(q, l) {
+        const p = l.src ? null : thWho(l.who); thPhoto(q, p, l.src ? assets[l.src] : p ? (l.sing && p.sing) || p.img : '', l, l.w, l.h);
+        if (l.fade.s !== 'none' && l.fade.n) { const s = l.fade.s, n = l.fade.n / 100, [x0, y0, x1, y1] = { bottom: [0, l.h / 2, 0, l.h / 2 - l.h * n], top: [0, -l.h / 2, 0, -l.h / 2 + l.h * n], left: [-l.w / 2, 0, -l.w / 2 + l.w * n, 0], right: [l.w / 2, 0, l.w / 2 - l.w * n, 0] }[s] || [0, 0, 0, 1], f = q.createLinearGradient(x0, y0, x1, y1); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = f; q.fillRect(-l.w, -l.h, l.w * 2, l.h * 2); }
+    },
+    shape(q, l) { thPath(q, l.shape, l.w, l.h, l.r, l.sk); q.fillStyle = thInk(q, l.fill, l.w, l.h); if (l.fill.k !== 'none') q.fill(); if (l.bd.w) { q.lineJoin = 'round'; q.strokeStyle = thColor(l.bd.c); q.lineWidth = l.bd.w; q.stroke(); } }
+};
+function thSheet(l, W, H, k) {
+    const s = _cv(W * k, H * k), q = s.getContext('2d'); q.scale(k, k); q.translate(l.x, l.y); q.rotate(l.rot * Math.PI / 180); if (l.flip) q.scale(-1, 1); TH_DRAW[l.type](q, l);
+    const glow = l.gl.s > 0, out = l.type !== 'text' && l.ol.w > 0; if (!l.sh.on && !glow && !out) return s; let src = s; const me = l.type === 'photo' && !l.src ? thWho(l.who) : null;
+    if (out) { const t = _cv(s.width, s.height), g = t.getContext('2d'), m = _cv(s.width, s.height), z = m.getContext('2d'), r = l.ol.w * k, n = Math.max(16, Math.min(48, Math.round(r * 2))); z.drawImage(s, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = thColor(l.ol.c, me); z.fillRect(0, 0, m.width, m.height); for (const f of r > 6 ? [0.5, 1] : [1]) for (let i = 0; i < n; i++) g.drawImage(m, Math.cos(i / n * Math.PI * 2) * r * f, Math.sin(i / n * Math.PI * 2) * r * f); g.drawImage(s, 0, 0); src = t; }
+    const T = _cv(s.width, s.height), g = T.getContext('2d'), far = s.width * 2 + 9999, cast = (c, b, x, y, times) => { g.save(); g.shadowColor = c; g.shadowBlur = b * k; g.shadowOffsetX = far + x * k; g.shadowOffsetY = y * k; for (let i = 0; i < times; i++) g.drawImage(src, -far, 0); g.restore(); };
+    if (l.sh.on) cast(thRgba(thColor(l.sh.c, me), l.sh.o / 100), l.sh.b, l.sh.x, l.sh.y, 1); if (glow) { const c = thColor(l.gl.c, me); cast(c, l.gl.s, 0, 0, 2); cast(c, l.gl.s * 0.4, 0, 0, 1); } g.drawImage(src, 0, 0); return T;
+}
+// Draws a design. "cache" keeps finished layers, so dragging one only redraws that one.
+function thDraw(g, d, k, cache, hi) {
+    const W = d.w, H = d.h; _tc = { doc: d, people: _tc.people, hi: !!hi, k }; const ctx = JSON.stringify([W, H, k, d.pal, d.f1, d.f2, thSong(d), thGroup(d), d.line, _tc.people.map(p => [p.name, p.color, p.sec, p.i, p.img.length, p.sing.length, !!(p.img && thImg(p.img).im)])]), seen = new Set();
+    const get = (id, o, make) => { if (!cache) return make(); const key = ctx + JSON.stringify(o) + (o.src ? !!(assets[o.src] && thImg(assets[o.src]).im) : ''), e = cache.get(id); seen.add(id); if (e && e.key === key) return e.cv; const cv = make(); cache.set(id, { key, cv }); return cv; };
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W * k, H * k); g.drawImage(get('bg', d.bg, () => { const c = _cv(W * k, H * k), q = c.getContext('2d'); q.scale(k, k); thDrawBg(q, d, W, H); return c; }), 0, 0);
+    d.layers.forEach(l => { if (l.hide) return; const { op, blend, name, lock, hide, ...look } = l; g.globalAlpha = op / 100; g.globalCompositeOperation = blend; g.drawImage(get(l.id, look, () => thSheet(l, W, H, k)), 0, 0); });
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.scale(k, k); if (d.bg.grain) thGrain(g, d.bg.grain, W, H); g.restore(); if (cache) [...cache.keys()].forEach(x => { if (!seen.has(x)) cache.delete(x); });
+}
+async function thRender(d, k) { await thReady(d); const c = _cv(d.w * k, d.h * k); thDraw(c.getContext('2d'), d, k, null, true); return c; }
+
+// ── Reading a design from a file or a save: only known fields, only sensible values ──
+function _thClean(def, raw, max = 6000) {
+    const o = {}; raw = raw && typeof raw === 'object' ? raw : {}; Object.entries(def).forEach(([k, d]) => {
+        const v = raw[k]; if (d && typeof d === 'object') { o[k] = _thClean(d, v, max); return; } if (typeof d === 'boolean') { o[k] = typeof v === 'boolean' ? v : d; return; } if (typeof d === 'number') { o[k] = typeof v === 'number' && isFinite(v) ? Math.max(-max, Math.min(max, v)) : d; return; }
+        if (typeof v !== 'string') { o[k] = d; return; } if (TH_COLOR.test(d)) { o[k] = TH_COLOR.test(v) ? v : d; return; } if (TH_OPTS[k]) { o[k] = TH_OPTS[k].includes(v) ? v : d; return; }
+        if (k === 'font' || k === 'f1' || k === 'f2') { o[k] = v === '$1' || v === '$2' || _fontOk(v) ? v : d; return; } o[k] = v.slice(0, k === 'text' ? 600 : 400);
+    }); return o;
+}
+const thLayer = (type, o = {}) => ({ id: 'l' + Math.random().toString(36).slice(2, 9), type, ..._thClean({ ...TH_BASE, ...TH_DEF[type] }, o) });
+function thClean(raw, pics) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.layers)) return null; const d = _thClean(TH_DOC, raw); d.v = 1; d.w = Math.max(200, Math.min(4096, Math.round(d.w))); d.h = Math.max(200, Math.min(4096, Math.round(d.h)));
+    d.bg = _thClean(TH_BG, raw.bg); if (!['solid', 'grad', 'radial', 'members', 'stripes', 'scene', 'picture', 'member', 'none'].includes(d.bg.k)) d.bg.k = 'solid'; if (!Object.hasOwn(BGS, d.bg.scene)) d.bg.scene = 'glow'; if (!pics[d.bg.src]) d.bg.src = '';
+    d.layers = raw.layers.slice(0, 80).filter(l => l && Object.hasOwn(TH_DEF, l.type)).map(l => { const o = thLayer(l.type, l); if (o.type === 'photo' && o.src && !pics[o.src]) return null; ['w', 'h'].forEach(k => o[k] = Math.max(4, o[k])); return o; }).filter(Boolean);
+    if (raw.own && typeof raw.own === 'object') d.own = { pal: raw.own.pal === true, font: raw.own.font === true }; else d.own = { pal: true, font: true }; return d;
+}
+const thAssets = d => d ? Object.fromEntries([d.bg.src, ...d.layers.map(l => l.src)].filter(s => s && assets[s]).map(s => [s, assets[s]])) : {};
+
+// ── Thumbnails, part 2: templates and colour sets ──
+// Every template is arranged for the shape at hand: "tall" for upright and square pictures, otherwise wide
+const TH_PALS = {
+    winner: ['Top two members', '@1', '@2', '#0f0f16', '#ffffff'], light: ['Light', '@1', '@2', '#f6f3ec', '#141418'], neon: ['Neon', '#ff2e88', '#22e0ff', '#0a0618', '#ffffff'], candy: ['Candy', '#ff5fa2', '#8f7bff', '#ffe3f0', '#3a1140'], sunset: ['Sunset', '#ff6a3d', '#ffc145', '#2a0f2e', '#fff3e2'], ocean: ['Ocean', '#19b5fe', '#3ff0c8', '#04182e', '#eefaff'],
+    gold: ['Gold', '#e9b949', '#fff0c2', '#14110a', '#fff8e6'], forest: ['Forest', '#5fd068', '#d8f26e', '#0b1f16', '#f3ffe9'], cherry: ['Cherry', '#ff3355', '#ffb3c1', '#1d050b', '#fff1f3'], mono: ['Black and white', '#ffffff', '#9a9aa2', '#0b0b0d', '#ffffff'], pop: ['Pop', '#ffe600', '#ff2f6d', '#1b32ff', '#ffffff'], mint: ['Mint', '#00a878', '#ff7a59', '#e6fbf3', '#0d2b23']
+};
+const TH_FONTS = { bold: ['Loud', "'Anton', sans-serif", "'Poppins', sans-serif"], block: ['Blocky', "'Black Han Sans', sans-serif", "'Noto Sans KR', sans-serif"], clean: ['Clean', "'Montserrat', sans-serif", "'Inter', sans-serif"], round: ['Rounded', "'Fredoka', sans-serif", "'Quicksand', sans-serif"], elegant: ['Elegant', "'Playfair Display', serif", "'Jost', sans-serif"], tech: ['Techno', "'Russo One', sans-serif", "'Chakra Petch', sans-serif"], tallf: ['Tall', "'Bebas Neue', sans-serif", "'Barlow', sans-serif"], marker: ['Handmade', "'Permanent Marker', sans-serif", "'Nunito', sans-serif"], classic: ['Classic', "'Cinzel', serif", "'Lato', sans-serif"], wide: ['Wide', "'Syne', sans-serif", "'Space Grotesk', sans-serif"] };
+function thBuild(id, W, H) {
+    const P = _tc.people, n = P.length, tall = H > W * 0.82, strip = W > H * 2.4, u = Math.min(W, H) / 720, L = [], bg = {}, f = (t, x, y, w, h, o = {}) => { const l = thLayer(t, { ...o, x: x * W, y: y * H, w: w * W, h: h * H }); L.push(l); return l; }, pick = (a, b) => tall ? a : b;
+    const T = (text, x, y, w, h, o) => f('text', x, y, w, h, { text, ...o }), small = (text, x, y, w, h, o) => T(text, x, y, w, h, { font: '$2', weight: 700, lines: 1, ...o }), Ph = (x, y, w, h, o) => f('photo', x, y, w, h, o), G = (x, y, w, h, o) => f('group', x, y, w, h, o), C = (x, y, w, h, o) => f('chart', x, y, w, h, o), S = (shape, x, y, w, h, o) => f('shape', x, y, w, h, { shape, ...o });
+    const sq = (x, y, s, fn, o) => fn(x, y, s * u * 720 / W, s * u * 720 / H, o), soft = { on: true, c: '#000000', x: 0, y: 6 * u, b: 24 * u, o: 65 }, hard = { on: true, c: '#000000', x: 7 * u, y: 7 * u, b: 0, o: 100 }, tag = (x, y, w, h, o = {}) => small('{line}', x, y, w, h, { pl: { on: true, c: '$a', o: 100, p: 22 * u, r: 60 * u }, fill: { c1: '$bg' }, ...o }), many = n > 6;
+    const make = {
+        title() {
+            Object.assign(bg, { k: 'scene', scene: 'ocean', c1: '$bg', c2: '@me', lv: 85, t: 6, vig: 45 });
+            tag(.5, pick(.13, .13), pick(.44, .24), pick(.028, .052)); T('{song}', .5, pick(.33, .37), .88, pick(.24, .34), { caps: true, sh: soft, lh: 104 }); G(.5, pick(.72, .75), .92, pick(.4, .36), { lay: pick(n > 3 ? 'grid' : 'row', 'row'), gap: 8, bd: { w: 6 * u, c: '@me' }, names: 'plain', sh: soft });
+        },
+        winner() {
+            Object.assign(bg, { k: 'radial', c1: '@1', c2: '$bg', pat: 'rays', po: 9, vig: 40 }); Ph(pick(.5, .73), pick(.36, .5), pick(1, .56), pick(.72, 1), { who: '1', shape: 'rect', r: 0, fade: { s: pick('bottom', 'left'), n: 45 } });
+            const x = pick(.5, .27), al = pick('center', 'left'); small('WHO SANG THE MOST?', x, pick(.665, .2), pick(.8, .44), pick(.045, .075), { align: al, fill: { c1: '$ink' }, sh: soft }); T('{1}', x, pick(.785, .43), pick(.88, .46), pick(.17, .34), { align: al, caps: true, lines: 1, fill: { c1: '@1' }, st: { w: 5 * u, c: '#000000' }, sh: hard });
+            T('{1s}', x, pick(.917, .7), pick(.5, .46), pick(.07, .17), { align: al, lines: 1, sh: soft }); small('{song}', x, pick(.972, .87), pick(.8, .44), pick(.024, .06), { align: al }); sq(pick(.86, .93), pick(.08, .13), .13, S.bind(null, 'crown'), { fill: { c1: '#ffd23f' }, rot: 12, sh: soft });
+        },
+        panels() {
+            Object.assign(bg, { k: 'solid', c1: '$bg' }); G(.5, .5, 1, 1, { lay: 'panels', slant: pick(8, 14), gap: 10, py: -60, ord: 'mid', n: pick(3, 9) });
+            T('{song}', .5, pick(.78, .72), .9, pick(.18, .3), { caps: true, st: { w: 8 * u, c: '#000000' }, sh: hard }); tag(.5, pick(.9, .925), pick(.5, .26), pick(.026, .05));
+        },
+        versus() {
+            Object.assign(bg, { k: 'stripes', c1: '@1', a: pick(180, 100) }); bg.k = 'grad'; bg.c1 = '$bg'; bg.c2 = '$bg';
+            const w = pick(1, .56), h = pick(.52, 1); Ph(pick(.5, .235), pick(.24, .5), w, h, { who: '1', shape: 'rect', r: 0, sk: pick(0, -14), tint: 12 }); Ph(pick(.5, .765), pick(.76, .5), w, h, { who: '2', shape: 'rect', r: 0, sk: pick(0, -14), tint: 12 });
+            S('rect', .5, .5, pick(1.2, .012), pick(.008, 1.3), { fill: { c1: '$ink' }, rot: pick(0, 7), sh: soft }); sq(.5, pick(.5, .46), .3, S.bind(null, 'burst'), { fill: { k: 'grad', c1: '@1', c2: '@2', a: 90 }, bd: { w: 7 * u, c: '#ffffff' }, sh: soft, rot: -8 }); sq(.5, pick(.5, .46), .17, T.bind(null, 'VS'), { lines: 1, st: { w: 4 * u, c: '#000000' }, rot: -8 });
+            T('{1}', pick(.5, .22), pick(.115, .85), pick(.7, .38), pick(.07, .15), { caps: true, lines: 1, fill: { c1: '@1' }, st: { w: 6 * u, c: '#000000' }, sh: soft }); T('{2}', pick(.5, .78), pick(.92, .85), pick(.7, .38), pick(.07, .15), { caps: true, lines: 1, fill: { c1: '@2' }, st: { w: 6 * u, c: '#000000' }, sh: soft }); small('{song}', .5, pick(.04, .06), pick(.8, .5), pick(.026, .055), { pl: { on: true, c: '#000000', o: 75, p: 16 * u, r: 8 * u }, fill: { c1: '#ffffff' } });
+        },
+        ranking() {
+            Object.assign(bg, { k: 'grad', c1: '$bg', c2: '@1', a: 125, dark: 25, pat: 'lines', po: 5 }); const al = pick('center', 'left');
+            tag(pick(.5, .25), pick(.09, .17), pick(.44, .36), pick(.026, .05), { align: al }); T('{song}', pick(.5, .25), pick(.21, .47), pick(.88, .42), pick(.16, .46), { align: al, caps: true, lines: 3, sh: hard }); small('{group}', pick(.5, .25), pick(.325, .82), pick(.7, .42), pick(.034, .08), { align: al, fill: { c1: '$ink' } }); C(pick(.5, .73), pick(.66, .5), pick(.86, .46), pick(.58, .84), { n: 8, thick: 36, gap: many ? 24 : 34, crown: true });
+        },
+        podium() {
+            Object.assign(bg, { k: 'scene', scene: 'beams', c1: '$bg', c2: '@me', t: 3, lv: 75, vig: 40 }); T('{song}', .5, pick(.14, .14), .9, pick(.15, .19), { caps: true, lines: pick(2, 1), sh: soft }); C(.5, pick(.63, .64), pick(.86, .6), pick(.66, .7), { style: 'podium', gap: 4, r: 24, val: 'sec', crown: true, sh: soft }); small('{line}', .5, pick(.255, .29), pick(.5, .24), pick(.028, .045), { fill: { c1: '$ink' }, op: 80 });
+        },
+        guess() {
+            Object.assign(bg, { k: 'solid', c1: '$bg' }); G(.5, .5, 1.02, 1.03, { lay: 'panels', slant: 0, gap: 0, fx: 'bw', ord: 'list', n: pick(3, 0) }); S('rect', .5, .5, 1, 1, { fill: { k: 'grad', c1: '$a', c2: '$b', a: 120 }, blend: 'multiply' }); S('rect', .5, .5, 1, 1, { fill: { c1: '#000000' }, op: 18 });
+            sq(pick(.5, .82), pick(.3, .47), pick(.62, .82), T.bind(null, '?'), { lines: 1, fill: { c1: '$ink' }, rot: 10, ext: { n: 16 * u, c: '#000000', a: 50 } }); T('WHO SINGS THE MOST?', pick(.5, .34), pick(.68, .43), pick(.9, .6), pick(.26, .56), { lines: 3, align: pick('center', 'left'), st: { w: 6 * u, c: '#000000' }, sh: hard }); small('{song}', pick(.5, .34), pick(.88, .85), pick(.8, .6), pick(.04, .085), { align: pick('center', 'left'), pl: { on: true, c: '$ink', p: 18 * u, r: 0, o: 100 }, fill: { c1: '$bg' } });
+        },
+        neon() {
+            Object.assign(bg, { k: 'grad', c1: '$bg', c2: '$bg', pat: 'grid', pc: '$b', po: 26, vig: 70 }); const m = { fill: { c1: '#ffffff' }, gl: { s: 34 * u, c: '$a' } };
+            S('round', .5, .5, .93, pick(.95, .88), { r: 30 * u, fill: { k: 'none' }, bd: { w: 6 * u, c: '#ffffff' }, gl: { s: 26 * u, c: '$b' } }); T('{song}', .5, pick(.3, .37), .8, pick(.24, .34), { caps: true, ...m }); small('{group}', .5, pick(.13, .15), pick(.6, .4), pick(.034, .07), { fill: { c1: '$b' }, gl: { s: 16 * u, c: '$b' }, ls: 120 }); G(.5, pick(.68, .745), .82, pick(.38, .3), { lay: pick('grid', 'row'), gap: 12, bd: { w: 5 * u, c: '#ffffff' }, gl: { s: 20 * u, c: '$a' } });
+        },
+        cover() {
+            Object.assign(bg, { k: 'member', who: '*', c1: '$bg', sat: 90, py: pick(-20, -50), dark: 14, vig: 45 }); T('{song}', .5, pick(.13, .2), .92, pick(.18, .3), { lines: 1, font: "'Playfair Display', serif", sh: soft }); small('{line}', pick(.5, .15), pick(.265, .42), pick(.6, .22), pick(.022, .045), { ls: 180, align: pick('center', 'left') });
+            S('rect', .5, .985, 1, .03, { fill: { k: 'stripes', a: 90 } }); small('{1}, {2}, {3}', pick(.5, .22), pick(.935, .9), pick(.84, .36), pick(.028, .055), { align: pick('center', 'left'), sh: soft }); small('{group}', pick(.5, .22), pick(.89, .815), pick(.7, .36), pick(.036, .075), { align: pick('center', 'left'), sh: soft });
+        },
+        blocks() {
+            const gp = n > 6 ? 10 : 18; Object.assign(bg, { k: pick('members', 'stripes'), a: pick(180, 90) }); G(.5, pick(.58, .62), pick(.92, 1 - gp / 100 / (n * (1 + gp / 100))), pick(.76, .6), { lay: pick('grid', 'row'), ord: 'rank', gap: pick(14, gp), bd: { w: 8 * u, c: '#ffffff' }, names: 'plain', ns: 120, sh: soft }); S('rect', .5, pick(.09, .13), 1, pick(.18, .26), { fill: { c1: '$bg' } }); T('{song}', pick(.5, .37), pick(.075, .13), pick(.9, .66), pick(.09, .16), { lines: 1, caps: true, align: pick('center', 'left') }); small('{line}', pick(.5, .86), pick(.15, .13), pick(.5, .22), pick(.022, .05), { fill: { c1: '$a' }, align: pick('center', 'right') });
+        },
+        sticker() {
+            Object.assign(bg, { k: 'grad', c1: '$a', c2: '$b', a: 135, pat: 'halftone', po: 30 }); G(.5, pick(.35, .37), .94, pick(.48, .56), { lay: 'overlap', ord: 'mid', big: 18, shape: 'round', gap: 0, r: 34 * u, bd: { w: 9 * u, c: '#ffffff' }, sh: { ...hard, o: 45 }, crown: true });
+            T('{song}', .5, pick(.76, .8), .9, pick(.2, .28), { lines: 2, fill: { c1: '#ffffff' }, st: { w: 7 * u, c: '#141418' }, st2: { w: 7 * u, c: '#ffffff' }, ext: { n: 10 * u, c: '#141418', a: 60 }, rot: -2 }); small('{line}', pick(.5, .12), pick(.92, .06), pick(.5, .18), pick(.026, .045), { rot: pick(0, -4), pl: { on: true, c: '#ffe600', p: 16 * u, r: 6 * u, o: 100 }, fill: { c1: '#141418' } });
+        },
+        minimal() {
+            Object.assign(bg, { k: 'solid', c1: '$bg' }); const al = 'left'; small('{group}', .5, pick(.13, .16), .84, pick(.034, .07), { align: al, fill: { c1: '$ink' }, op: 70 }); T('{song}', pick(.5, .44), pick(.3, .43), pick(.84, .72), pick(.26, .42), { align: al, lines: 2, font: '$1' }); small('{line}', .5, pick(.47, .74), .84, pick(.034, .06), { align: al, fill: { c1: '$ink' }, op: 70 }); C(.5, pick(.72, .87), .84, pick(.26, .09), { style: pick('columns', 'strip'), gap: 24, r: 30, val: pick('sec', 'none'), names: !!tall, photos: !!tall });
+        },
+        ring() {
+            Object.assign(bg, { k: 'member', who: '1', c1: '$bg', blur: 70, dark: 45, sat: 130 }); sq(pick(.5, .29), pick(.36, .5), pick(.86, .84), C, { style: 'donut', thick: 17, gap: 30, photos: true, val: 'none' }); sq(pick(.5, .29), pick(.36, .5), pick(.52, .5), Ph, { who: '1', bd: { w: 6 * u, c: '#ffffff' }, sh: soft });
+            const al = pick('center', 'left'), x = pick(.5, .755); T('{song}', x, pick(.76, .43), pick(.88, .42), pick(.18, .42), { align: al, lines: 3, sh: soft }); small('{1} leads with {1%}', x, pick(.885, .74), pick(.8, .42), pick(.036, .065), { align: al, sh: soft }); small('{line}', x, pick(.94, .84), pick(.6, .42), pick(.024, .05), { align: al, op: 80 });
+        },
+        stairs() {
+            Object.assign(bg, { k: 'scene', scene: 'bokeh', c1: '$bg', c2: '@me', lv: 70, t: 4, vig: 35 }); G(.5, pick(.64, .53), .94, pick(.6, .86), { lay: 'stairs', n: pick(5, 0), big: 0, gap: 8, shape: 'arch', bd: { w: 6 * u, c: '@me' }, names: 'inside', num: true, sh: soft }); T('{song}', pick(.5, .735), pick(.18, .165), pick(.9, .47), pick(.18, .15), { align: pick('center', 'right'), caps: true, lines: pick(2, 1), sh: soft }); small('{line}', pick(.5, .82), pick(.06, .06), pick(.6, .3), pick(.026, .045), { align: pick('center', 'right'), op: 80 });
+        },
+        tape() {
+            Object.assign(bg, { k: 'solid', c1: '$a', pat: 'rays', pc: '#ffffff', po: 14 }); sq(pick(.5, .775), pick(.35, .5), pick(.88, .86), Ph, { who: '*', shape: 'blob', bd: { w: 10 * u, c: '#ffffff' }, sh: { ...hard, o: 60 } }); const w = pick(1.2, .72), x = pick(.5, .23); S('rect', x, pick(.72, .42), w, pick(.13, .26), { fill: { c1: '#111114' }, rot: -4 }); T('{song}', pick(.5, .3), pick(.72, .42), pick(.9, .5), pick(.1, .19), { lines: 1, caps: true, rot: -4, fill: { c1: '#ffffff' } }); S('rect', x, pick(.83, .645), w, pick(.06, .12), { fill: { c1: '#ffffff' }, rot: 2 }); small('WHO GOT THE LINES?', pick(.5, .3), pick(.83, .645), pick(.8, .48), pick(.034, .065), { rot: 2, fill: { c1: '#111114' } });
+        },
+        // Close-ups: one member large, with placements made up to tease the result
+        closeup() {
+            Object.assign(bg, { k: 'grad', c1: '@star', c2: '$bg', a: pick(180, 100), dark: 20, pat: 'halftone', po: 10 }); Ph(pick(.5, .69), pick(.34, .5), pick(1, .64), pick(.68, 1), { who: '*', shape: 'rect', r: 0, zoom: 125, py: -40, con: 108, fade: { s: pick('bottom', 'left'), n: pick(35, 28) } });
+            C(pick(.5, .2), pick(.63, .33), pick(.8, .33), pick(.27, .54), { data: 'fake', skip: '*', n: 4, val: 'none', track: false, bc: '#ffffff', c: '#ffffff', ring: 'first', rc: '#ffffff', thick: 26, r: 100, gap: 30, sh: { ...soft, o: 50 } });
+            T('{song}', pick(.5, .265), pick(.855, .775), pick(.9, .47), pick(.11, .19), { lines: 1, align: pick('center', 'left'), caps: true, rot: pick(0, -3), fill: { c1: '#ffffff' }, st: { w: 9 * u, c: '@star' }, st2: { w: 4 * u, c: '#ffffff' }, sh: soft }); small('{line}', pick(.5, .2), pick(.945, .915), pick(.7, .34), pick(.028, .052), { align: pick('center', 'left'), rot: pick(0, -3), pl: { on: true, c: '#ffffff', p: 16 * u, r: 6 * u, o: 100 }, fill: { c1: '#141418' } });
+        },
+        fanedit() {
+            Object.assign(bg, { k: 'grad', c1: '@star', c2: '@star', a: 120, dark: 22, pat: 'lines', po: 5 }); S('circle', pick(.5, .1), pick(.98, .1), pick(1.3, .5), pick(.5, .9), { fill: { c1: '#ffffff' }, op: 8 }); const x = pick(.5, .7), y = pick(.42, .53), w = pick(.8, .4), h = pick(.6, .98);
+            S('arch', x, y + .015, w * 1.09, h * 1.035, { fill: { k: 'none' }, bd: { w: 4 * u, c: '#ffffff' }, op: 75 }); Ph(x, y + .02, w, h, { who: '*', shape: 'arch', zoom: 115, py: -45, bd: { w: 9 * u, c: '#ffffff' }, sh: soft }); S('wave', .5, pick(.86, .9), 1.02, pick(.3, .26), { fill: { c1: '@star' }, sh: { ...soft, y: -4 * u, o: 35 } }); S('wave', .5, pick(.88, .93), 1.02, pick(.27, .22), { fill: { c1: '#000000' }, op: 28 });
+            small('{group}', pick(.5, .245), pick(.79, .27), pick(.8, .4), pick(.04, .075), { caps: true, align: pick('center', 'left') }); T('{song}', pick(.5, .245), pick(.865, .45), pick(.9, .4), pick(.09, .25), { caps: true, align: pick('center', 'left'), lines: 2, fill: { c1: '#ffffff' }, st: { w: 6 * u, c: '@star' }, st2: { w: 4 * u, c: '#ffffff' }, sh: soft });
+            small('LINE', pick(.36, .087), pick(.945, .655), pick(.2, .08), pick(.022, .04), { pl: { on: true, c: '#ffffff', p: 18 * u, r: 60 * u, o: 100 }, fill: { c1: '#141418' } }); small('DISTRIBUTION', pick(.62, .237), pick(.945, .655), pick(.3, .155), pick(.022, .04), { pl: { on: true, c: '#141418', p: 18 * u, r: 60 * u, o: 100 }, fill: { c1: '#ffffff' } }); if (!tall) { small('{star}', .245, .93, .4, .055, { align: 'left', caps: true }); small('{line}', .975, .5, .3, .032, { rot: 90, ls: 200, op: 90 }); }
+        },
+        glass() {
+            Object.assign(bg, { k: 'member', who: '*', c1: '$bg', zoom: 100, py: -45, px: pick(0, 0), vig: 30 }); if (!tall) { bg.k = 'solid'; Ph(.33, .5, .66, 1, { who: '*', shape: 'rect', r: 0, zoom: 118, py: -40, fade: { s: 'right', n: 22 } }); }
+            S('round', pick(.5, .775), pick(.74, .5), pick(.92, .41), pick(.46, .92), { r: 26 * u, fill: { c1: '#0a0a10' }, op: 72 }); S('round', pick(.5, .775), pick(.74, .5), pick(.92, .41), pick(.46, .92), { r: 26 * u, fill: { k: 'none' }, bd: { w: 3 * u, c: '@star' }, gl: { s: 14 * u, c: '@star' } });
+            small('WHO COMES FIRST?', pick(.5, .775), pick(.553, .125), pick(.8, .35), pick(.03, .055), { fill: { c1: '@star' } }); C(pick(.5, .775), pick(.715, .485), pick(.8, .35), pick(.26, .6), { data: 'fake', n: 5, val: 'hide', num: true, rc: '@star', c: '#ffffff', gap: 26, thick: 20 }); T('{song}', pick(.5, .775), pick(.905, .875), pick(.8, .35), pick(.07, .11), { lines: 1, caps: true, fill: { c1: '#ffffff' } }); tag(pick(.5, .2), pick(.06, .91), pick(.4, .28), pick(.024, .045), { fill: { c1: '#141418' }, pl: { on: true, c: '@star', o: 100, p: 20 * u, r: 60 * u } });
+        },
+        eyes() {
+            Object.assign(bg, { k: 'solid', c1: '$bg', pat: 'dots', pc: '@star', po: 16 }); S('rect', .5, pick(.4, .44), 1.1, pick(.34, .52), { fill: { c1: '@star' }, rot: pick(-4, -3) }); Ph(.5, pick(.4, .44), 1.1, pick(.31, .47), { who: '*', shape: 'rect', r: 0, rot: pick(-4, -3), zoom: 105, py: pick(-30, -12), fx: 'bw', con: 115 });
+            T('{song}', .5, pick(.14, .115), .92, pick(.15, .17), { lines: pick(2, 1), caps: true, sh: soft }); C(.5, pick(.74, .865), pick(.9, .92), pick(.3, .23), { style: 'columns', data: 'fake', val: 'none', names: true, photos: true, track: false, gap: 26, r: 40, ring: 'first', rc: '#ffd23f' }); if (tall) tag(.5, .945, .5, .026); else small('Guess who sang the most', .5, .7, .5, .045, { pl: { on: true, c: '#ffffff', p: 16 * u, r: 0, o: 100 }, fill: { c1: '#141418' }, rot: -3 });
+        },
+        poster() {
+            Object.assign(bg, { k: 'solid', c1: '@star', pat: 'plus', po: 14 }); (tall ? [.1, .23, .36, .49, .62] : [.17, .5, .83]).forEach((y, i) => T('{song}', .5, y, pick(1.02, .98), pick(.12, .3), { lines: 1, caps: true, op: i === 1 ? 100 : 24, fill: { c1: '#ffffff' } }));
+            sq(.5, pick(.42, .5), pick(.9, .9), Ph, { who: '*', shape: 'flower', zoom: 112, py: -50, bd: { w: 10 * u, c: '#ffffff' }, sh: soft }); G(pick(.5, .86), pick(.78, .5), pick(.9, .2), pick(.13, .9), { lay: tall ? 'row' : 'grid', ord: 'list', gap: 14, bd: { w: 5 * u, c: '#ffffff' }, sh: soft }); small('{line}', pick(.5, .14), pick(.92, .92), pick(.7, .23), pick(.032, .055), { pl: { on: true, c: '#141418', p: 18 * u, r: 60 * u, o: 100 }, fill: { c1: '#ffffff' } });
+        },
+        scrap() {
+            Object.assign(bg, { k: 'solid', c1: '#efe6d8', pat: 'grid', pc: '#7a6a55', po: 16, grain: 30 }); const pol = (w, x, y, s, rot) => { sq(x, y, s, S.bind(null, 'rect'), { fill: { c1: '#ffffff' }, rot, sh: { ...soft, o: 40 } }); const t = rot * Math.PI / 180, d = s * .055; Ph(x + Math.sin(t) * d * u * 720 / W, y - Math.cos(t) * d * u * 720 / H, s * .86 * u * 720 / W, s * .75 * u * 720 / H, { who: w, shape: 'rect', r: 0, rot, py: -50 }); sq(x + Math.sin(t) * s * .5 * u * 720 / W, y - Math.cos(t) * s * .5 * u * 720 / H, .16, (a, b, c, e, o) => S('rect', a, b, c, e * .28, o), { fill: { c1: '@star' }, op: 75, rot: rot - 6 }); };
+            pol('3', pick(.75, .87), pick(.52, .3), pick(.44, .4), 9); pol('2', pick(.25, .87), pick(.55, .73), pick(.44, .4), -7); pol('*', pick(.5, .6), pick(.29, .5), pick(.74, .8), pick(-3, 4)); const al = pick('center', 'left'); T('{song}', pick(.5, .215), pick(.77, .4), pick(.88, .37), pick(.15, .42), { align: al, lines: 3, fill: { c1: '#2b2320' }, rot: -3 }); small('{line}', pick(.5, .215), pick(.89, .73), pick(.7, .34), pick(.036, .07), { align: al, fill: { c1: '#2b2320' }, rot: -3 }); small('{group}', pick(.5, .215), pick(.94, .83), pick(.6, .34), pick(.03, .055), { align: al, fill: { c1: '#7a6a55' }, rot: -3 });
+        },
+        trio() {
+            Object.assign(bg, { k: 'grad', c1: '$bg', c2: '@star', a: 180, vig: 25 }); Ph(.5, pick(.36, .5), pick(1, .52), pick(.7, 1), { who: '*', shape: 'rect', r: 0, zoom: 110, py: -45, fade: { s: 'bottom', n: 45 } }); if (!tall) { S('rect', .13, .5, .3, 1.2, { fill: { c1: '@star' }, sk: 14, op: 90 }); S('rect', .87, .5, .3, 1.2, { fill: { c1: '@star' }, sk: 14, op: 90 }); }
+            T('{song}', .5, pick(.8, .8), pick(.9, .66), pick(.13, .21), { lines: 1, caps: true, st: { w: 8 * u, c: '#0b0b10' }, sh: hard }); ['1ST?', '2ND?', '3RD?'].forEach((t, i) => { const L = _tc.people.filter(p => p !== thWho('*')), who = L.length ? 'm' + L[(i + 1) % L.length].id : '2'; const X = pick([.2, .5, .8][i], [.12, .88, .88][i]), Y = pick(.64, [.4, .26, .62][i]), z = pick(.24, [.36, .27, .27][i]); sq(X, Y, z, Ph, { who, bd: { w: 7 * u, c: '#ffffff' }, sh: soft }); small(t, X, Y + z * u * 720 / H * .56, pick(.2, .13), pick(.026, .055), { font: '$1', weight: 900, pl: { on: true, c: '#ffffff', p: 12 * u, r: 60 * u, o: 100 }, fill: { c1: '#141418' } }); }); small('{line}', .5, pick(.9, .955), pick(.7, .4), pick(.03, .045), { sh: soft });
+        },
+        blank() { Object.assign(bg, { k: 'solid', c1: '$bg' }); }
+    };
+    (make[id] || make.title)(); if (strip) L.forEach(l => { if (l.type !== 'shape') { l.h = Math.min(l.h, H * 0.98); } });
+    return { bg: _thClean(TH_BG, bg), layers: L.filter(l => l.type !== 'shape' || l.op) };
+}
+const TH_TPL = { title: 'Title and members', closeup: 'Close-up tease', fanedit: 'Fan edit', winner: 'The winner', panels: 'Slices', versus: 'Head to head', ranking: 'Ranking', podium: 'Podium', guess: 'Guess who', neon: 'Neon sign', cover: 'Magazine', blocks: 'Colour blocks', glass: 'Who comes first', eyes: 'Eyes', trio: 'Top three tease', poster: 'Poster', scrap: 'Scrapbook', sticker: 'Stickers', minimal: 'Minimal', ring: 'Share ring', stairs: 'Staircase', tape: 'Tape', blank: 'Blank' };
+const TH_TPL_STYLE = { panels: [0, 'bold'], neon: ['neon', 'tallf'], sticker: ['candy', 'round'], minimal: ['light', 'clean'], closeup: [0, 'clean'], fanedit: [0, 'clean'], glass: [0, 'tallf'], scrap: [0, 'marker'], poster: [0, 'bold'], blocks: [0, 'block'], cover: [0, 'elegant'], tape: [0, 'bold'], podium: [0, 'tallf'], ring: [0, 'clean'], stairs: [0, 'tech'], guess: ['pop', 'bold'] };
+const _thPal = k => { const p = TH_PALS[k] || TH_PALS.winner; return { a: p[1], b: p[2], bg: p[3], ink: p[4] }; };
+function thFrom(id, d) {          // a design from a template, keeping what the person already chose
+    _tc.people = thPeople(); const own = d.own || {}, st = TH_TPL_STYLE[id] || [], n = { ...d, own, tpl: id, pal: own.pal ? d.pal : _thPal(st[0] || 'winner') }; if (!own.font) { const f = TH_FONTS[st[1] || 'bold']; n.f1 = f[1]; n.f2 = f[2]; } return Object.assign(n, thBuild(id, d.w, d.h));
+}
+const thNew = () => ({ ...structuredClone(TH_DOC), own: {} });
+
+// ════════════════════════════════════════════════════════════
 // 8b. EXPORT: draws every frame of the picture and encodes it to a file
 // Nothing is captured from the screen. The stage is stepped frame by frame and each frame is copied to a canvas
 // through an SVG, so every bar style exports exactly as it looks in the preview, however slow the computer is.
@@ -4227,6 +4709,8 @@ function exSummary() {
 
 // ── One picture ──
 const _toData = async r => { const b = await r.blob(); return new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); };
+// Labelled as a font here: some arrive as "text/html; charset=utf-8", and the space in that makes the browser skip the font
+const _fontFile = async u => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return _toData(new Response(new Blob([await r.arrayBuffer()], { type: 'font/woff2' }))); };
 // An SVG can't reach the page's fonts, so the ones on stage are embedded, limited to the characters in use
 async function _fontCss(text) {
     const fams = new Set(['Figtree', 'JetBrains Mono', ...members.map(m => m.font || '').concat(getComputedStyle($('viewport')).fontFamily, lyFont()).flatMap(f => f.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
@@ -4241,7 +4725,7 @@ async function _fontCss(text) {
             }
         } catch (e) {}
     }));
-    return await _ownFontCss(fams) + (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _toData(await fetch(u))})}`; } catch (x) { return ''; } }))).join('\n');
+    return await _ownFontCss(fams, codes) + (await Promise.all([...byUrl].map(async ([u, e]) => { try { const lo = Math.min(...e.w), hi = Math.max(...e.w); return `@font-face{font-family:'${e.fam}';font-weight:${lo === hi ? lo : lo + ' ' + hi};${e.range ? `unicode-range:${e.range};` : ''}src:url(${await _fontFile(u)})}`; } catch (x) { return ''; } }))).join('\n');
 }
 // Works on the CSS as written: browsers lose "font" and "background" shorthands that hold variables when asked for a rule's text
 function _cssBlocks(src) {
@@ -4253,25 +4737,60 @@ function _cssBlocks(src) {
     }
     return out;
 }
-function _stageCss() {
+// The class names and ids in a piece of the page, and whether a selector could match with only those. Anything unclear counts as a match.
+const _names = (root, set = new Set()) => { [root, ...root.querySelectorAll('*')].forEach(e => { if (e.id) set.add('#' + e.id); e.classList.forEach(c => set.add('.' + c)); }); return set; };
+function _canMatch(sel, names) {
+    let s = sel.replace(/\[[^\]]*\]/g, ''), was; do { was = s; s = s.replace(/:[\w-]+\([^()]*\)/g, ''); } while (s !== was); if (/[()\\]/.test(s)) return true;
+    return s.split(',').some(p => (p.match(/[.#][\w-]+/g) || []).every(n => names.has(n)));
+}
+function _stageCss(names) {
     let out = '';
     const walk = src => _cssBlocks(src).forEach(([s, body]) => {
         if (/^@keyframes/.test(s)) return;
         if (/^@media/.test(s)) { if (matchMedia(s.slice(6).trim()).matches) walk(body); return; }      // decided by this window, not by the size of the picture
         const m = s.replace(/:not\([^()]*\)/g, '').match(/\.lds-(\d+)/g); if (m && !m.includes('.lds-' + ldsStyle)) return;
         if (/^(dialog|#(topbar|inspector|drawer|transport|setup|editor|st-|tl-|lyrics-panel|ly-list)|\.(mb-|save-|ly-row|dlg|setup|vocal|track))/.test(s)) return;
+        if (names && !_canMatch(s, names)) return;
         out += `${s}{${body}}\n`;
     });
     $$('style').forEach(e => walk(e.textContent.replace(/\/\*[\s\S]*?\*\//g, '')));
     return out;
 }
-// Photos straight from a phone can be many megabytes. Frames carry copies no bigger than the picture needs.
-async function _smallPhotos(list = [...members.flatMap(m => [m.img, m.imgSing]), ...Object.values(usedAssets())]) {
-    const map = new Map();
-    await Promise.all([...new Set(list.filter(Boolean))].map(async src => {
-        try { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 640 / Math.max(i.naturalWidth, i.naturalHeight)); if (src.length < 120e3) return; const c = document.createElement('canvas'); c.width = Math.max(1, i.naturalWidth * k); c.height = Math.max(1, i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); const s = c.toDataURL('image/webp', 0.88); if (s.length < src.length) map.set(src, s); } catch (e) {}
-    }));
-    return map;
+// Photos straight from a phone can be many megabytes. The picture carries copies with room to spare for the size they are shown at.
+// A photo that grows gets a larger copy and keeps it. Elements are matched one to one between the stage and its copy.
+const PHOTO_STEPS = [640, 1024, 1536, 2048, 3072];
+function photoSizer(k) {
+    let named = 0; const made = new Map(), short = new Map(), long = new Map(), find = r => $$('img, [style*="background-image"]', r);
+    const load = src => { let e = made.get(src); if (!e) { e = { step: 0, url: src }; made.set(src, e); e.ready = (async () => { try { const i = new Image(); i.src = src; await i.decode(); e.im = i; e.side = Math.max(i.naturalWidth, i.naturalHeight); } catch (x) {} })(); } return e; };
+    const fit = (e, need) => {
+        if (!e.im || need <= e.step) return; const step = PHOTO_STEPS.find(s => s >= need) || Infinity; e.step = step; if (step >= e.side) { e.url = e.im.src; return; }
+        const c = document.createElement('canvas'), q = step / e.side; c.width = Math.max(1, Math.round(e.im.naturalWidth * q)); c.height = Math.max(1, Math.round(e.im.naturalHeight * q));
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(e.im, 0, 0, c.width, c.height); e.url = c.toDataURL('image/webp', 0.95);
+    };
+    // While rendering, the stage points at its photos by short addresses, as reading megabytes of text for every frame is slow
+    const brief = el => {
+        const v = el.style.backgroundImage; if (!v.startsWith('url("data:image/')) return; const src = v.slice(5, -2); let u = short.get(src);
+        if (!u) try { const [head, body] = src.split(','); if (!/;base64$/.test(head)) return; u = URL.createObjectURL(new Blob([Uint8Array.from(atob(body), c => c.charCodeAt(0))], { type: head.slice(5, -7) })); short.set(src, u); long.set(u, src); } catch (e) { return; }
+        el.style.backgroundImage = `url("${u}")`;
+    };
+    const run = async (live, copy) => {
+        const to = find(copy), jobs = [];
+        find(live).forEach((el, n) => {
+            const img = el.tagName === 'IMG', bg = img ? '' : el.style.backgroundImage, src = img ? el.getAttribute('src') || '' : bg.startsWith('url("') ? bg.slice(5, -2) : '';
+            if (!/^(data:image\/|blob:)/.test(src)) return; const b = el.getBoundingClientRect();
+            if (!b.width || !b.height) { if (img) to[n].removeAttribute('src'); else to[n].style.backgroundImage = 'none'; return; }
+            const e = load(long.get(src) || src), zoom = img ? 1 : Math.max(1, ...(getComputedStyle(el).backgroundSize.match(/[\d.]+(?=%)/g) || []).map(v => v / 100));
+            jobs.push([e, b.width * zoom, b.height * zoom, to[n], img]);
+        });
+        await Promise.all(jobs.map(j => j[0].ready)); const s = k();
+        // The photo covers its box, so its long side can be longer than the box
+        jobs.forEach(([e, w, h]) => { if (e.im) fit(e, Math.max(w / e.im.naturalWidth, h / e.im.naturalHeight) * e.side * s * 1.5); });
+        jobs.forEach(([e, , , t, img]) => { if (img) t.setAttribute('src', e.url); else { e.name = e.name || '--photo' + ++named; t.style.backgroundImage = `var(${e.name})`; } });
+    };
+    run.css = () => { const l = [...made.values()].filter(e => e.name); return l.length ? `svg{${l.map(e => `${e.name}:url("${e.url}")`).join(';')}}` : ''; };
+    run.brief = f => find(f).forEach(el => { if (el.tagName !== 'IMG') brief(el); });
+    run.stop = f => { find(f).forEach(el => { const s = el.tagName !== 'IMG' && long.get(el.style.backgroundImage.slice(5, -2)); if (s) el.style.backgroundImage = `url("${s}")`; }); short.forEach(u => URL.revokeObjectURL(u)); };
+    return run;
 }
 // CSS motion (rows changing places, sheens, fades) is paused and moved along by hand, one frame at a time
 function _stepMotion(clock, dt) {
@@ -4292,11 +4811,15 @@ function _stepMotion(clock, dt) {
     seen.forEach(e => { css += `${e.sel}{${[...e.p].map(p => `${p}:${e.cs.getPropertyValue(p)}!important`).join(';')}}`; });
     return css;
 }
-async function sceneCss(text, fw, fh) {
-    return esc(await _fontCss(text) + _stageCss() + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
+async function sceneCss(text, fw, fh, names) {
+    return esc(await _fontCss(text) + _stageCss(names) + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
 }
-async function sceneImage(html, css, W, H, fw, fh) {
-    const body = document.body, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"><style>${css}</style><div id="app" class="${esc($('app').className)}"><div id="monitor">${html}</div></div></body></foreignObject></svg>`;
+// Draws one or more moments of the stage into a single picture, one below the other. Reading the styles, fonts and photos
+// takes longer than drawing the stage itself, and this way they are read once for all of them.
+async function sceneImage(shots, css, W, H, fw, fh) {
+    const body = document.body, at = `class="${esc(body.className)}"${body.dataset.theme ? ` data-theme="${esc(body.dataset.theme)}"` : ''} style="${esc(document.documentElement.style.cssText)}"`, app = esc($('app').className);
+    const moves = shots.map((s, i) => s.motion ? esc(s.motion.replaceAll('[data-ax=', `[data-shot="${i}"] [data-ax=`)) : '').join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H * shots.length}"><style>${css}${moves}</style>${shots.map((s, i) => `<svg y="${i * H}" width="${W}" height="${H}" viewBox="0 0 ${fw} ${fh}"><foreignObject width="${fw}" height="${fh}"><body xmlns="http://www.w3.org/1999/xhtml" data-shot="${i}" ${at}><div id="app" class="${app}"><div id="monitor">${s.html}</div></div></body></foreignObject></svg>`).join('')}</svg>`;
     const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); } return im;
 }
@@ -4305,22 +4828,33 @@ function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (doc
 function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
     await vizReady();
-    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
-    const base = await sceneCss(text, fw, fh);
-    const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
+    const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), size = photoSizer(() => W / f.getBoundingClientRect().width);
+    let text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
+    // Fonts are embedded for the characters in use and styles for the parts on stage. A frame that brings a new one gets them again.
+    let known = new Set(), names = new Set(), base = ''; for (let e = f; e; e = e.parentElement) { if (e.id) names.add('#' + e.id); e.classList.forEach(c => names.add('.' + c)); }
+    const cover = async (s, el) => { let more = ''; const had = names.size; _names(el, names); for (const c of new Set(s)) if (!known.has(c)) more += c; if (!more && base && names.size === had) return; text += more + more.toUpperCase() + more.toLowerCase(); known = new Set([...known, ...text]); base = await sceneCss(text, fw, fh, names); };
+    await cover(text + f.textContent + String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32)), f);
+    const still = document.createElement('canvas'); still.width = W; still.height = H; const sg = still.getContext('2d'); let last = null, held = null, cur = null, wait = [];
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
     return {
-        // Everything except the footage. Skips the drawing when nothing has changed since the last frame.
-        async layer(dt) {
-            const motion = _stepMotion(clock, dt), copy = f.cloneNode(true), live = $$('img', f);
-            $$('img', copy).forEach((i, n) => { if (!live[n].getClientRects().length) i.removeAttribute('src'); }); $$('.mic-icon, video', copy).forEach(e => e.remove());
-            let html = new XMLSerializer().serializeToString(copy).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''); photos.forEach((s, big) => { html = html.split(big).join(s); });
-            if (motion + html === last) return; last = motion + html;
-            const im = await sceneImage(html, base + esc(motion), W, H, fw, fh);
-            lg.clearRect(0, 0, W, H); lg.drawImage(im, 0, 0, W, H);
+        // The stage as it is now, without the footage. It is drawn later, together with others. Returns the last one when nothing has changed.
+        async take(dt) {
+            size.brief(f); const motion = _stepMotion(clock, dt), copy = f.cloneNode(true);
+            await size(f, copy); $$('.mic-icon, video', copy).forEach(e => e.remove());
+            const html = new XMLSerializer().serializeToString(copy).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ''); await cover(copy.textContent + $$('[data-i]', copy).map(e => e.dataset.i).join(''), copy);
+            if (last && last.html === html && last.motion === motion) return last;
+            last = { html, motion, used: 0 }; wait.push(last); return last;
         },
-        compose(g, footage) {
+        async draw() { const l = wait; wait = []; if (!l.length) return; const im = await sceneImage(l, base + esc(size.css()), W, H, fw, fh); l.forEach((s, i) => { s.im = im; s.y = i * H; }); },
+        // One that stays up for longer is drawn once and reused
+        paint(g, s) {
+            if (s.used++ && held !== s) { sg.clearRect(0, 0, W, H); sg.drawImage(s.im, 0, s.y, W, H, 0, 0, W, H); held = s; }
+            if (held === s) g.drawImage(still, 0, 0); else g.drawImage(s.im, 0, s.y, W, H, 0, 0, W, H);
+        },
+        async layer(dt) { cur = await this.take(dt); await this.draw(); },
+        compose(g, footage) { this.under(g, footage); this.paint(g, cur); },
+        // What lies behind the stage right now: background, footage, equalizer, chart
+        under(g, footage) {
             g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); composeViz(g, k, rect, 'bg'); if (/behind|full/.test(prefs.eqPlace)) composeViz(g, k, rect, 'eq');
             if (footage && footage.w && !footage.off && video.getClientRects().length) {
                 const [x, y, w, h] = rect(video), cover = getComputedStyle(video).objectFit === 'cover', s = (cover ? Math.max : Math.min)(w / footage.w, h / footage.h), dw = footage.w * s, dh = footage.h * s;
@@ -4328,9 +4862,8 @@ async function makePainter(W, H) {
             }
             if (!/behind|full/.test(prefs.eqPlace)) composeViz(g, k, rect, 'eq');
             const c = $('distributionChart'); if (sdvVisible && c.width && c.getClientRects().length) g.drawImage(c, ...rect(c));
-            g.drawImage(layer, 0, 0);
         },
-        stop() { clock.forEach((_, a) => { try { a.play(); } catch (e) {} }); $$('[data-ax]', f).forEach(e => delete e.dataset.ax); }
+        stop() { size.stop(f); clock.forEach((_, a) => { try { a.play(); } catch (e) {} }); $$('[data-ax]', f).forEach(e => delete e.dataset.ax); }
     };
 }
 
@@ -4385,7 +4918,7 @@ async function startExport() {
         if (document.fonts) await document.fonts.ready;
         const cv = $('ex-cv'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { alpha: false });
         output = new MB.Output({ format: mp4 ? new MB.Mp4OutputFormat({ fastStart: 'in-memory' }) : new MB.WebMOutputFormat(), target: new MB.BufferTarget() });
-        const vs = new MB.CanvasSource(cv, { codec: vc, bitrate: size.bitrate, keyFrameInterval: 2 }), as = ac && new MB.AudioBufferSource({ codec: ac, bitrate: 192e3 });
+        const vs = new MB.VideoSampleSource({ codec: vc, bitrate: size.bitrate, keyFrameInterval: 2 }), as = ac && new MB.AudioBufferSource({ codec: ac, bitrate: 192e3 });
         output.addVideoTrack(vs, { frameRate: fps }); if (as) output.addAudioTrack(as);
         output.setMetadataTags && output.setMetadataTags({ title: $('title-input').value.trim() || 'Line distribution' });
         await output.start();
@@ -4394,15 +4927,25 @@ async function startExport() {
         painter = await makePainter(W, H); footage = await openFootage(MB, times); let sec = 0, seen = 0;
         const addSound = async s => { const len = Math.min(48000, sound.length - s * 48000); if (len <= 0) return; const b = new AudioBuffer({ numberOfChannels: 2, length: len, sampleRate: 48000 }); for (let c = 0; c < 2; c++) b.copyToChannel(sound.getChannelData(c).subarray(s * 48000, s * 48000 + len), c); await as.add(b); };
         const run0 = performance.now();
-        for (let i = 0; i < n; i++) {
-            check();
-            playheadPx = times[i] * pxPerSec; renderTick(1 / fps, a + i / fps);
-            if (footage) await footage.step(i);
-            await painter.layer(1000 / fps); painter.compose(g, footage);
-            while (as && sec <= i / fps) await addSound(sec++);
-            await vs.add(i / fps, 1 / fps);
+        // A few frames at a time: first the stage is stepped and noted down, then all of them are drawn and encoded
+        const many = W * H > 4e6 ? 4 : 8, sheets = Array.from({ length: Math.min(many, n) }, () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { alpha: false }); });
+        for (let i = 0; i < n;) {
+            const shots = [];
+            for (let j = 0; j < many && i + j < n; j++) {
+                check(); const q = i + j; playheadPx = times[q] * pxPerSec; renderTick(1 / fps, a + q / fps);
+                if (footage) await footage.step(q);
+                shots.push(await painter.take(1000 / fps)); painter.under(sheets[j], footage);
+            }
+            await painter.draw();
+            for (let j = 0; j < shots.length; j++, i++) {
+                check(); painter.paint(sheets[j], shots[j]);
+                while (as && sec <= i / fps) await addSound(sec++);
+                const one = new MB.VideoSample(sheets[j].canvas, { timestamp: i / fps, duration: 1 / fps }); try { await vs.add(one); } finally { one.close(); }
+            }
+            i--; g.drawImage(sheets[shots.length - 1].canvas, 0, 0);
             const nowT = performance.now();
             if (nowT - seen > 200) { seen = nowT; const p = (i + 1) / n, left = (nowT - run0) / p * (1 - p) / 1000; $('ex-bar').style.width = p * 100 + '%'; document.title = `${Math.floor(p * 100)}% exporting`; say(`${Math.floor(p * 100)}%${i > fps ? `, about ${left < 60 ? Math.max(1, Math.round(left)) + ' seconds' : Math.round(left / 60) + ' min'} left` : ''}`); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); }
+            i++;
         }
         while (as && sec * 48000 < sound.length) await addSound(sec++);
         say('Finishing the file'); await output.finalize(); check();
@@ -4574,9 +5117,9 @@ async function drawPicture() {
 function savePicture() { if (_picBlob) _download(_picBlob, _slug(_pic.mode === 'moment' ? currentTitle() || 'line distribution' : _pic.x.text) + (_pic.mode === 'moment' ? '-' + now().toFixed(1).replace('.', '-') + 's' : '-ranking') + '.png'); }
 async function cardPicture(x, list, aspect) {
     const [fw, fh] = FRAMES[aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-    const photos = await _smallPhotos(list.map(m => m.img)), text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', css = await sceneCss(text, fw, fh); let html = cardHtml(x, list); photos.forEach((s, big) => { html = html.split(big).join(s); });
+    const text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', html = cardHtml(x, list), css = await sceneCss(text + html.replace(/<[^>]*>/g, ''), fw, fh);
     const holder = document.createElement('div'); holder.innerHTML = html;
-    const im = await sceneImage(`<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>`, css, W, H, fw, fh);
+    const im = await sceneImage([{ html: `<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>` }], css, W, H, fw, fh);
     g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0, W, H); return cv;
 }
 async function momentPicture() {
@@ -4634,6 +5177,273 @@ function findLag(v, a) {
 }
 function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedia); }
 
+// ── Thumbnails, part 3: the editor ──
+let _th = { tab: 'tpl', sel: [], undo: [], redo: [], last: '', open: { main: true }, guides: [], small: false, mine: [], pure: '', k: 1, raf: 0, clip: null };
+const _thCache = new Map(), _thPhone = matchMedia('(max-width: 900px)');
+const TH_NAMES = { text: 'Text', photo: 'Photo', group: 'Members', chart: 'Chart', shape: 'Shape' };
+const thSel = () => thumb ? thumb.layers.filter(l => _th.sel.includes(l.id)) : [], thOne = () => { const s = thSel(); return s.length === 1 ? s[0] : null; };
+
+async function openThumb() {
+    if (!singers().length || !appVisible()) return; if (isPlaying || _countdownTimer) pauseVid(); $$('dialog[open]').forEach(d => d.close());
+    if (!thumb) { thumb = thFrom('title', thNew()); _th.pure = _thPureSig(); _th.tab = 'tpl'; } else _th.pure = '';
+    _th.sel = []; _th.undo = []; _th.redo = []; _th.last = JSON.stringify(thumb); _thCache.clear(); thShell(); openDialog('thumb-dialog'); thSync(); thLoadMine(); await thReady(thumb); _thCache.clear(); thPaint(); thThumbs();
+}
+const _thPureSig = () => JSON.stringify([thumb.bg, thumb.layers.map(({ id, ...l }) => l)]);
+// Every finished change goes through here: it is remembered for undo and redrawn
+function thCommit(rebuild = true) {
+    const j = JSON.stringify(thumb); if (j !== _th.last) { _th.undo.push(_th.last); if (_th.undo.length > 100) _th.undo.shift(); _th.redo = []; _th.last = j; } if (rebuild) thSync(); else { thPaint(); _thButtons(); } thReady(thumb).then(() => thPaint());
+}
+function thUndo(back = true) { const [from, to] = back ? [_th.undo, _th.redo] : [_th.redo, _th.undo]; if (!from.length) return; to.push(_th.last); _th.last = from.pop(); thumb = JSON.parse(_th.last); _th.sel = _th.sel.filter(i => thumb.layers.some(l => l.id === i)); thSync(); thThumbs(); thReady(thumb).then(() => thPaint()); }
+function _thButtons() { $('th-undo').disabled = !_th.undo.length; $('th-redo').disabled = !_th.redo.length; }
+
+function thShell() {
+    const b = (id, fn, i, n) => `<button class="btn ghost icon" id="${id}" onclick="${fn}" title="${n}" aria-label="${n}">${icon(i)}</button>`;
+    $('thumb-dialog').innerHTML = `<div class="th-bar"><h2>Thumbnail</h2><select id="th-size" aria-label="Size" onchange="thSize(this.value)"></select><span class="grow"></span>${b('th-undo', 'thUndo()', 'undo', 'Undo (Ctrl Z)')}${b('th-redo', 'thUndo(false)', 'redo', 'Redo (Ctrl Shift Z)')}<button class="btn" id="th-small" aria-pressed="false" onclick="_th.small = !_th.small; thSync()" title="See how it reads in a list of videos">Small size</button><button class="btn primary" onclick="thSaveOpen()">Save picture</button><button class="btn ghost icon" data-close aria-label="Close">${icon('x')}</button></div>
+        <div class="th-main"><aside class="th-left"><div class="seg th-tabs" id="th-tabs"></div><div class="th-page" id="th-page"></div></aside>
+        <div class="th-work" id="th-work"><div class="th-board" id="th-board"><canvas id="th-cv"></canvas><div id="th-over" tabindex="0" role="application" aria-label="Thumbnail. Click a part to select it, drag to move it, arrow keys to nudge."></div></div><div id="th-tests" class="hidden"></div></div>
+        <aside class="th-right"><div class="th-page" id="th-props"></div></aside></div>`;
+    const o = $('th-over'); o.addEventListener('pointerdown', _thDown); o.addEventListener('dblclick', () => { const l = thOne(); if (l && l.type === 'text') { if (_thPhone.matches) { _th.tab = 'edit'; thSync(); } _th.open.main = true; thProps(); const t = $('th-textbox'); if (t) { t.focus(); t.select(); } } });
+    new ResizeObserver(() => thFit()).observe($('th-work'));
+}
+const _thEsc = JSON.stringify;
+function thSync() {
+    if (!thumb || !$('th-cv')) return; const phone = _thPhone.matches, tabs = [['tpl', 'Templates'], ['style', 'Style'], ['add', 'Add'], ['lay', 'Layers'], ...(phone ? [['edit', 'Edit']] : [])]; if (!phone && _th.tab === 'edit') _th.tab = 'lay';
+    $('th-tabs').innerHTML = tabs.map(([k, n]) => `<button aria-pressed="${_th.tab === k}" onclick="thTab('${k}')">${n}</button>`).join('');
+    const size = Object.entries(TH_SIZES).find(([, s]) => s[1] === thumb.w && s[2] === thumb.h); $('th-size').innerHTML = Object.entries(TH_SIZES).map(([k, [n, w, h]]) => `<option value="${k}"${size && size[0] === k ? ' selected' : ''}>${n} ${w} × ${h}</option>`).join('') + `<option value="own"${size ? '' : ' selected'}>Own size${size ? '' : ` ${thumb.w} × ${thumb.h}`}</option>`;
+    $('th-small').setAttribute('aria-pressed', _th.small); $('th-tests').classList.toggle('hidden', !_th.small); $('thumb-dialog').classList.toggle('no-right', phone); thPage(); if (!phone) thProps(); _thButtons(); thFit(); if (_toastBox.children.length && !_toastBox.isConnected) _showToasts();
+}
+function thTab(k) { _th.tab = k; $('th-page').scrollTop = 0; thSync(); if (k === 'tpl') thThumbs(); }
+
+// ── The canvas ──
+function thFit() {
+    const w = $('th-work'), b = $('th-board'); if (!w || !thumb || !w.clientWidth) return; const t = _th.small && !_thPhone.matches ? $('th-tests').offsetHeight + 12 : 0, k = Math.max(0.02, Math.min((w.clientWidth - 40) / thumb.w, (w.clientHeight - 40 - t) / thumb.h)); b.style.width = thumb.w * k + 'px'; b.style.height = thumb.h * k + 'px'; _th.view = k; thPaint();
+}
+function thPaint() {
+    cancelAnimationFrame(_th.raf); _th.raf = requestAnimationFrame(() => {
+        const c = $('th-cv'); if (!c || !thumb || !$('thumb-dialog').open) return; const k = Math.min(1, _th.view * Math.min(2, devicePixelRatio || 1)), W = Math.round(thumb.w * k), H = Math.round(thumb.h * k); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+        _tc.people = thPeople(); _th.k = k; thDraw(c.getContext('2d'), thumb, k, _thCache); thOver(); if (_th.small) thTests();
+    });
+}
+function thTests() {
+    const box = $('th-tests'), r = thumb.w / thumb.h, one = (h, dark) => `<figure class="${dark ? 'dark' : 'light'}"><span style="width:${Math.round(h * r)}px;height:${h}px"><canvas></canvas>${r > 1.4 && r < 2 ? `<i>${fmtTime(songLength())}</i>` : ''}</span><figcaption>${esc(thSong(thumb))}</figcaption></figure>`, key = [thumb.w, thumb.h, thSong(thumb)].join();
+    if (box.dataset.key !== key) { box.dataset.key = key; box.innerHTML = one(118, true) + one(118, false) + one(68, true) + one(68, false); thFit(); } $$('canvas', box).forEach(c => { const b = c.parentNode, d = Math.min(2, devicePixelRatio || 1); c.width = b.offsetWidth * d; c.height = b.offsetHeight * d; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; let s = $('th-cv'); while (s.width > c.width * 2) { const n = _cv(s.width / 2, s.height / 2); n.getContext('2d').drawImage(s, 0, 0, n.width, n.height); s = n; } g.drawImage(s, 0, 0, c.width, c.height); });
+}
+// How much room a layer takes. Free text takes what it needs.
+function thBox(l) { if (l.type !== 'text' || l.mode === 'fill') return [l.w, l.h]; _tc = { ..._tc, doc: thumb }; const o = thLay(l); return l.mode === 'free' ? [Math.max(20, o.tw), Math.max(20, o.th)] : [l.w, Math.max(20, o.th)]; }
+function thOver() {
+    const o = $('th-over'), k = _th.view, pc = (v, n) => v / n * 100 + '%', multi = _th.sel.length > 1; let h = _th.guides.map(([a, v]) => `<b class="th-guide ${a}" style="${a === 'x' ? 'left' : 'top'}:${pc(v, a === 'x' ? thumb.w : thumb.h)}"></b>`).join('');
+    thSel().forEach(l => { if (l.hide) return; const [w, H] = thBox(l), sides = l.type === 'text' && l.mode === 'free' ? [] : l.type === 'text' && l.mode === 'wrap' ? ['e', 'w'] : ['n', 'e', 's', 'w']; h += `<div class="th-box${l.lock ? ' lock' : ''}" style="left:${pc(l.x, thumb.w)};top:${pc(l.y, thumb.h)};width:${w * k}px;height:${H * k}px;transform:translate(-50%,-50%) rotate(${l.rot}deg)">${multi || l.lock ? '' : ['nw', 'ne', 'se', 'sw', ...sides].map(d => `<i data-h="${d}" class="${d}"></i>`).join('') + '<i data-h="rot" class="rot"></i>'}</div>`; });
+    o.innerHTML = h;
+}
+const _thLocal = (l, x, y) => { const t = -l.rot * Math.PI / 180, dx = x - l.x, dy = y - l.y; return [dx * Math.cos(t) - dy * Math.sin(t), dx * Math.sin(t) + dy * Math.cos(t)]; };
+function thHit(x, y) {          // the top layer with something drawn there, or failing that the top one whose box covers the spot
+    const L = [...thumb.layers].reverse().filter(l => !l.hide && !l.lock), inside = l => { const [a, b] = _thLocal(l, x, y), [w, h] = thBox(l); return Math.abs(a) <= w / 2 && Math.abs(b) <= h / 2; };
+    for (const l of L) { const e = _thCache.get(l.id); if (!e || !(inside(l) || l.type === 'text')) continue; const px = Math.round(x * _th.k), py = Math.round(y * _th.k); if (px < 0 || py < 0 || px >= e.cv.width || py >= e.cv.height) continue; if (e.cv.getContext('2d').getImageData(px, py, 1, 1).data[3] > 90) return l; if (l.type === 'text' && inside(l)) return l; } return L.find(inside) || null;
+}
+function _thDown(e) {
+    if (e.button) return; const o = $('th-over'), r = o.getBoundingClientRect(), pt = e => [(e.clientX - r.left) / r.width * thumb.w, (e.clientY - r.top) / r.height * thumb.h], [x0, y0] = pt(e), handle = e.target.dataset && e.target.dataset.h; o.focus({ preventScroll: true });
+    if (!handle) { const hit = thHit(x0, y0), add = e.shiftKey; if (!hit) { if (!add && _th.sel.length) { _th.sel = []; thSync(); } return; } const had = _th.sel.includes(hit.id); if (add) _th.sel = had ? _th.sel.filter(i => i !== hit.id) : [..._th.sel, hit.id]; else if (!had) _th.sel = [hit.id]; if (add || !had) thSync(); }
+    const S = thSel().filter(l => !l.lock), start = S.map(l => structuredClone(l)); if (!S.length) return; const l = S[0], a = start[0], box = thBox(a); let moved = false; o.setPointerCapture(e.pointerId); e.preventDefault();
+    const move = ev => {
+        const [x, y] = pt(ev), dx = x - x0, dy = y - y0; if (!moved && Math.hypot(dx, dy) * _th.view < 3) return; moved = true; _th.guides = [];
+        if (!handle) { let mx = dx, my = dy; if (ev.shiftKey) Math.abs(dx) > Math.abs(dy) ? my = 0 : mx = 0; if (!ev.altKey) [mx, my] = _thSnap(start, mx, my); S.forEach((q, i) => { q.x = start[i].x + mx; q.y = start[i].y + my; }); }
+        else if (handle === 'rot') { let t = Math.atan2(y - a.y, x - a.x) * 180 / Math.PI + 90; if (ev.shiftKey) t = Math.round(t / 15) * 15; else if (!ev.altKey) [-180, -90, 0, 90, 180].forEach(q => { if (Math.abs(((t - q + 540) % 360) - 180) < 3) t = q; }); l.rot = Math.round((((t + 180) % 360 + 360) % 360 - 180) * 10) / 10; }
+        else _thResize(l, a, box, handle, x, y, ev); thPaint();
+    }, up = () => { o.removeEventListener('pointermove', move); o.removeEventListener('pointerup', up); o.removeEventListener('pointercancel', up); _th.guides = []; if (moved) thCommit(); else thPaint(); };
+    o.addEventListener('pointermove', move); o.addEventListener('pointerup', up); o.addEventListener('pointercancel', up);
+}
+function _thResize(l, a, [bw, bh], h, x, y, ev) {
+    const t = a.rot * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), sx = /e/.test(h) ? 1 : /w/.test(h) ? -1 : 0, sy = /s/.test(h) ? 1 : /n/.test(h) ? -1 : 0, ax = a.x - (sx * bw / 2 * c - sy * bh / 2 * s), ay = a.y - (sx * bw / 2 * s + sy * bh / 2 * c), dx = x - ax, dy = y - ay, lx = dx * c + dy * s, ly = -dx * s + dy * c;
+    let w = sx ? Math.max(12, lx * sx) : bw, hh = sy ? Math.max(12, ly * sy) : bh; const corner = sx && sy, text = a.type === 'text' && a.mode !== 'fill';
+    if (corner && (text || !ev.shiftKey)) { const f = Math.max(0.04, (w / bw + hh / bh) / 2); w = bw * f; hh = bh * f; Object.assign(l, structuredClone(a)); if (text) _thScale(l, f); else { l.w = w; l.h = hh; } } else { l.w = w; if (!text) l.h = hh; if (text) hh = thBox(l)[1]; }
+    l.x = ax + (sx * w / 2 * c - sy * hh / 2 * s); l.y = ay + (sx * w / 2 * s + sy * hh / 2 * c);
+}
+function _thScale(l, f) { l.w *= f; l.h *= f; const go = (o, K) => K.forEach(k => { if (typeof o[k] === 'number') o[k] = Math.round(o[k] * f * 10) / 10; }); go(l, ['size', 'r']); go(l.sh, ['x', 'y', 'b']); go(l.gl, ['s']); go(l.ol, ['w']); if (l.bd) go(l.bd, ['w']); if (l.st) { go(l.st, ['w']); go(l.st2, ['w']); go(l.ext, ['n']); go(l.pl, ['p', 'r']); } }
+function _thSnap(S, dx, dy) {          // edges and middles line up with the picture and with other layers
+    const reach = 7 / _th.view, W = thumb.w, H = thumb.h, m = Math.min(W, H) * 0.05, bx = S.map(l => { const [w, h] = thBox(l), t = l.rot * Math.PI / 180, a = Math.abs(w / 2 * Math.cos(t)) + Math.abs(h / 2 * Math.sin(t)), b = Math.abs(w / 2 * Math.sin(t)) + Math.abs(h / 2 * Math.cos(t)); return [l.x - a, l.x + a, l.y - b, l.y + b]; }), X0 = Math.min(...bx.map(b => b[0])), X1 = Math.max(...bx.map(b => b[1])), Y0 = Math.min(...bx.map(b => b[2])), Y1 = Math.max(...bx.map(b => b[3]));
+    const tx = [0, m, W / 2, W - m, W], ty = [0, m, H / 2, H - m, H]; thumb.layers.forEach(l => { if (l.hide || _th.sel.includes(l.id) || l.rot) return; const [w, h] = thBox(l); tx.push(l.x - w / 2, l.x, l.x + w / 2); ty.push(l.y - h / 2, l.y, l.y + h / 2); });
+    const best = (at, T, axis) => { let b = null; at.forEach(p => T.forEach(t => { const d = t - p; if (Math.abs(d) < reach && (!b || Math.abs(d) < Math.abs(b[0]))) b = [d, t]; })); if (b) { _th.guides.push([axis, b[1]]); return b[0]; } return 0; };
+    return [dx + best([X0 + dx, (X0 + X1) / 2 + dx, X1 + dx], tx, 'x'), dy + best([Y0 + dy, (Y0 + Y1) / 2 + dy, Y1 + dy], ty, 'y')];
+}
+
+// ── Changing things ──
+function thAdd(type, o = {}) {
+    const m = Math.min(thumb.w, thumb.h), size = { text: [thumb.w * 0.7, m * 0.2], photo: [m * 0.45, m * 0.45], group: [thumb.w * 0.85, m * 0.32], chart: [Math.min(thumb.w * 0.8, m * 0.8), m * 0.6], shape: [m * 0.35, m * 0.35] }[type], l = thLayer(type, { x: thumb.w / 2, y: thumb.h / 2, w: size[0], h: size[1], size: m * 0.12, ...o }); thumb.layers.push(l); _th.sel = [l.id]; _th.open.main = true; if (_thPhone.matches) _th.tab = 'edit'; thCommit(); return l;
+}
+function thDelete() { const n = thSel(); if (!n.length) return; thumb.layers = thumb.layers.filter(l => !n.includes(l)); _th.sel = []; thCommit(); }
+function thCopy() { _th.clip = structuredClone(thSel()); }
+function thPaste(L = _th.clip) { if (!L || !L.length) return; const d = Math.min(thumb.w, thumb.h) * 0.03, N = structuredClone(L).map(l => ({ ...l, id: thLayer('shape').id, x: l.x + d, y: l.y + d, lock: false })); thumb.layers.push(...N); _th.sel = N.map(l => l.id); thCommit(); }
+function thOrder(to) { const L = thumb.layers, ids = _th.sel, S = L.filter(l => ids.includes(l.id)); if (!S.length) return; if (to === 'top') thumb.layers = [...L.filter(l => !S.includes(l)), ...S]; else if (to === 'bottom') thumb.layers = [...S, ...L.filter(l => !S.includes(l))]; else { const up = to > 0, I = L.map((l, i) => i).filter(i => S.includes(L[i])); (up ? I.reverse() : I).forEach(i => { const j = i + (up ? 1 : -1); if (j >= 0 && j < L.length && !S.includes(L[j])) [L[i], L[j]] = [L[j], L[i]]; }); } thCommit(); }
+function thAlign(k) { thSel().forEach(l => { const [w, h] = thBox(l), m = Math.min(thumb.w, thumb.h) * 0.05; if (k === 'l') l.x = w / 2 + m; if (k === 'c') l.x = thumb.w / 2; if (k === 'r') l.x = thumb.w - w / 2 - m; if (k === 't') l.y = h / 2 + m; if (k === 'm') l.y = thumb.h / 2; if (k === 'b') l.y = thumb.h - h / 2 - m; if (k === 'f') { l.rot = 0; l.x = thumb.w / 2; l.y = thumb.h / 2; if (l.type === 'photo') l.fit = 'cover'; l.w = thumb.w; l.h = thumb.h; } }); thCommit(); }
+function thTemplate(id) {
+    const go = () => { const t = _th.mine.find(x => 'my:' + x.name === id); if (t) { Object.assign(assets, t.assets); const c = thClean(structuredClone(t.doc), t.assets); thumb = { ...c, song: thumb.song, group: thumb.group, line: thumb.line }; _th.pure = ''; } else { thumb = thFrom(id, thumb); _th.pure = _thPureSig(); } _th.sel = []; thCommit(); };
+    const touched = _th.pure !== _thPureSig(); go(); if (touched) toast('Template changed', 'Undo', () => thUndo());
+}
+function thSize(k) {
+    if (k === 'own') { askName('Width × height, in pixels', `${thumb.w} × ${thumb.h}`, 'Use size', v => { const m = v.match(/(\d{2,5})\D+(\d{2,5})/); if (!m || +m[1] < 200 || +m[2] < 200 || +m[1] > 4096 || +m[2] > 4096) { toast('Type two numbers from 200 to 4096, such as 1600 × 900.'); return; } _thResizeDoc(+m[1], +m[2]); }); thSync(); return; } _thResizeDoc(TH_SIZES[k][1], TH_SIZES[k][2]);
+}
+function _thResizeDoc(W, H) {          // an untouched template is laid out again; anything else is scaled to fit
+    if (W === thumb.w && H === thumb.h) { thSync(); return; } const pure = thumb.tpl && _th.pure === _thPureSig(), w = thumb.w, h = thumb.h; thumb.w = W; thumb.h = H; if (pure) { thumb = thFrom(thumb.tpl, thumb); _th.pure = _thPureSig(); }
+    else thumb.layers.forEach(l => { const fw = l.w >= w * 0.95, fh = l.h >= h * 0.95, x = l.x / w * W, y = l.y / h * H, f = Math.min(Math.min(W, H) / Math.min(w, h), W * 0.96 / Math.max(1, l.w), H * 0.96 / Math.max(1, l.h)), a = l.w, b = l.h; _thScale(l, f); if (fw) l.w = a / w * W; if (fh) l.h = b / h * H; l.x = x; l.y = y; }); thCommit(); thThumbs();
+}
+function thPal(k) { thumb.pal = _thPal(k); thumb.own = { ...thumb.own, pal: true }; thCommit(); thThumbs(); }
+function thFonts(k) { thumb.f1 = TH_FONTS[k][1]; thumb.f2 = TH_FONTS[k][2]; thumb.own = { ...thumb.own, font: true }; thCommit(); thThumbs(); }
+function thSurprise() { const any = L => L[Math.floor(Math.random() * L.length)], d = { ...thumb, own: { pal: true, font: true }, pal: _thPal(any(Object.keys(TH_PALS))) }, f = TH_FONTS[any(Object.keys(TH_FONTS))]; d.f1 = f[1]; d.f2 = f[2]; const pool = Object.keys(TH_TPL).filter(k => k !== 'blank' && k !== thumb.tpl); thumb = thFrom(any(pool), d); _th.pure = _thPureSig(); _th.sel = []; thCommit(); }
+async function thPicture(file, bg) {
+    readImage(file, async src => { try { const e = thImg(src); await e.ready; if (!e.im) throw 0; const k = Math.min(1, 2000 / Math.max(e.im.width, e.im.height)), c = _cv(e.im.width * k, e.im.height * k); c.getContext('2d').drawImage(e.im, 0, 0, c.width, c.height); thUsePicture(c.toDataURL('image/webp', 0.94), c.width / c.height, bg, file.name.replace(/\.\w+$/, '').slice(0, 40)); } catch (x) { toast("Couldn't read that image."); } });
+}
+function thUsePicture(data, ratio, to, name = '') {
+    const id = 'a-' + Date.now() + Math.random().toString(36).slice(2, 6); assets[id] = data; if (to === 'bg') { thumb.bg.k = 'picture'; thumb.bg.src = id; thCommit(); return; } const l = to && thumb.layers.find(l => l.id === to); if (l) { l.src = id; thCommit(); return; }
+    const m = Math.min(thumb.w, thumb.h) * 0.6; thAdd('photo', { src: id, name, fit: 'whole', shape: 'none', w: ratio > 1 ? m * ratio : m, h: ratio > 1 ? m : m / ratio });
+}
+let _thPickFor = '';
+function thPickFile(to = '') { _thPickFor = to; $('thumb-file').click(); }
+async function thShot(kind) {          // the stage as it is now, or the picture in the video
+    try {
+        let c; if (kind === 'video') { if (!hasSrc(video) || !video.videoWidth) { toast('Load a video first.'); return; } c = _cv(video.videoWidth, video.videoHeight); c.getContext('2d').drawImage(video, 0, 0); }
+        else { $('thumb-dialog').close(); try { c = await momentPicture(); } finally { openDialog('thumb-dialog'); thSync(); } } thUsePicture(c.toDataURL('image/webp', 0.94), c.width / c.height, '', kind === 'video' ? 'Video frame' : 'Stage');
+    } catch (e) { toast(e.message || "The picture couldn't be drawn."); }
+}
+
+// ── Left side ──
+const TH_ADD = [['text', 'Headline', { text: 'Your text', mode: 'fill' }], ['text', 'Plain text', { text: 'Your text', mode: 'free', font: '$2', weight: 700 }], ['text', 'Label', { text: 'Line Distribution', mode: 'free', font: '$2', weight: 700, pl: { on: true, c: '$a', r: 40, p: 24, o: 100 }, fill: { c1: '$bg' } }], ['text', '3D text', { text: '{song}', caps: true, st: { w: 5, c: '#141418' }, ext: { n: 14, c: '$a', a: 55 }, fill: { c1: '#ffffff' } }], ['text', 'Neon text', { text: '{song}', caps: true, fill: { c1: '#ffffff' }, gl: { s: 34, c: '$a' } }], ['text', 'Curved text', { text: '{song}', mode: 'free', curve: 45 }], ['text', 'VS', { text: 'VS', w: 260, h: 200, lines: 1, st: { w: 8, c: '#000000' }, rot: -8 }], ['text', 'Question mark', { text: '?', w: 260, h: 380, lines: 1, ext: { n: 12, c: '#000000', a: 50 }, rot: 8 }]];
+const TH_ADD_SHAPES = ['rect', 'round', 'circle', 'line', 'burst', 'star', 'heart', 'arrow', 'bubble', 'ribbon', 'slant', 'crown', 'wave', 'triangle', 'hex', 'diamond', 'flower', 'blob', 'arch'], TH_SHAPE_NAMES = { none: 'No shape', circle: 'Circle', rect: 'Rectangle', round: 'Rounded', arch: 'Arch', hex: 'Hexagon', diamond: 'Diamond', star: 'Star', heart: 'Heart', flower: 'Flower', burst: 'Burst', slant: 'Slanted', triangle: 'Triangle', arrow: 'Arrow', bubble: 'Speech bubble', ribbon: 'Ribbon', line: 'Pill', blob: 'Blob', crown: 'Crown', wave: 'Wave' };
+const _thIcon = s => { const c = _cv(44, 34), q = c.getContext('2d'); q.translate(22, 17); thPath(q, s, s === 'line' ? 34 : s === 'arrow' || s === 'ribbon' || s === 'rect' || s === 'round' || s === 'slant' ? 34 : 26, s === 'line' ? 10 : s === 'ribbon' || s === 'rect' || s === 'round' || s === 'slant' ? 20 : 26, 0); q.fillStyle = getComputedStyle($('thumb-dialog')).color; q.fill(); return c.toDataURL(); };
+function thPage() {
+    const p = $('th-page'), d = thumb, y = p.dataset.tab === _th.tab ? p.scrollTop : 0; p.dataset.tab = _th.tab;
+    const words = `<div class="th-words"><label class="field"><span>Song</span><input type="text" maxlength="100" value="${esc(d.song)}" placeholder="${esc(thSong({ ...d, song: '' }))}" oninput="thWord('song', this.value)" onchange="thCommit(false)"></label><label class="field"><span>Group</span><input type="text" maxlength="100" value="${esc(d.group)}" placeholder="${esc(thGroup({ ...d, group: '' })) || 'Optional'}" oninput="thWord('group', this.value)" onchange="thCommit(false)"></label><label class="field"><span>Small line</span><input type="text" maxlength="100" value="${esc(d.line)}" oninput="thWord('line', this.value)" onchange="thCommit(false)"></label><label class="field"><span>Featured</span><select onchange="thStar(this.value)">${thWhoList().map(([k, n]) => `<option value="${k}"${d.star === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>`;
+    if (_th.tab === 'tpl') {
+        const card = (id, n, mine) => `<div class="th-tplw"><button class="th-tpl" data-id="${esc(id)}" aria-pressed="${d.tpl === id && _th.pure === _thPureSig()}" onclick="thTemplate(this.dataset.id)"><canvas style="aspect-ratio:${d.w}/${d.h}"></canvas><span>${esc(n)}</span></button>${mine ? `<button class="btn ghost icon" data-id="${esc(n)}" onclick="thForget(this.dataset.id)" title="Delete" aria-label="Delete ${esc(n)}">${icon('trash')}</button>` : ''}</div>`;
+        p.innerHTML = `${words}<button class="btn wide" onclick="thSurprise()">Surprise me</button><h3>Templates</h3><div class="th-tpls${d.h > d.w ? ' tall' : ''}">${Object.entries(TH_TPL).map(([k, n]) => card(k, n)).join('')}</div><h3>Yours</h3>${_th.mine.length ? `<div class="th-tpls${d.h > d.w ? ' tall' : ''}">${_th.mine.map(t => card('my:' + t.name, t.name, true)).join('')}</div>` : '<p class="builder-note">Save a design here and use it again for the next song. Names, photos and times change by themselves.</p>'}<div class="th-row"><button class="btn" onclick="thKeep()">Save as template</button><button class="btn" onclick="$('thumb-import').click()">Import</button><button class="btn" onclick="thExportTpl()">Export</button></div>`;
+        if (p.dataset.drawn) thThumbs();
+    } else if (_th.tab === 'style') {
+        const same = v => JSON.stringify(d.pal) === JSON.stringify(_thPal(v)); p.innerHTML = `<p class="builder-note th-first">These apply to everything that uses the design's own colours and fonts.</p><h3>Colours</h3><div class="th-pals">${Object.entries(TH_PALS).map(([k, x]) => `<button aria-pressed="${same(k)}" onclick="thPal('${k}')"><span>${[x[3], x[1], x[2], x[4]].map(c => `<i style="background:${_thShow(c)}"></i>`).join('')}</span>${x[0]}</button>`).join('')}</div>${[['a', 'Main colour'], ['b', 'Second colour'], ['bg', 'Background'], ['ink', 'Text']].map(([k, n]) => thColorRow('pal.' + k, n, d.pal[k], true)).join('')}
+            <h3>Fonts</h3><div class="th-fonts">${Object.entries(TH_FONTS).map(([k, f]) => `<button aria-pressed="${d.f1 === f[1] && d.f2 === f[2]}" onclick="thFonts('${k}')"><b style="font-family:${esc(f[1])}">${f[0]}</b><small style="font-family:${esc(f[2])}">${f[0]}</small></button>`).join('')}</div>${[['f1', 'Headlines'], ['f2', 'Small text']].map(([k, n]) => `<label class="field"><span>${n}</span><select onchange="thDoc('${k}', this.value)">${_thFontList(d[k])}</select></label>`).join('')}`;
+    } else if (_th.tab === 'add') {
+        p.innerHTML = `<h3>Text</h3><div class="th-row">${TH_ADD.map((a, i) => `<button class="btn" onclick="thAddText(${i})">${a[1]}</button>`).join('')}</div><h3>Members</h3><div class="th-row"><button class="btn" onclick="thAdd('group')">Everyone</button><button class="btn" onclick="thAdd('group', { lay: 'panels', w: thumb.w, h: thumb.h })">Slices</button><button class="btn" onclick="thAdd('group', { lay: 'ring', h: thumb.h * .8 })">Circle of members</button></div><div class="th-faces">${thPeople().map(m => `<button onclick="thAdd('photo', { who: 'm${m.id}', bd: { w: ${Math.round(Math.min(d.w, d.h) / 120)}, c: '@me' } })" title="${esc(m.name)}">${_face(m.m)}<span>${esc(m.name)}</span></button>`).join('')}</div>
+            <h3>Line distribution</h3><div class="th-row">${[['bars', 'Bars'], ['columns', 'Columns'], ['podium', 'Podium'], ['donut', 'Ring'], ['strip', 'Strip']].map(([k, n]) => `<button class="btn" onclick="thAdd('chart', { style: '${k}'${k === 'strip' ? ', h: thumb.h * .12, w: thumb.w * .8, photos: false' : ''} })">${n}</button>`).join('')}</div>
+            <h3>Pictures</h3><div class="th-row"><button class="btn" onclick="thPickFile()">${icon('photo')}Your own picture</button><button class="btn" onclick="thShot('stage')">Stage as it is now</button><button class="btn" onclick="thShot('video')"${hasSrc(video) ? '' : ' disabled'}>Frame from the video</button></div>
+            <h3>Shapes</h3><div class="th-shapes">${TH_ADD_SHAPES.map(s => `<button onclick="thAddShape('${s}')" title="${TH_SHAPE_NAMES[s]}" aria-label="${TH_SHAPE_NAMES[s]}"><img alt="" src="${_thIcon(s)}"></button>`).join('')}</div><h3>Emoji</h3><div class="mc-tags mc-emoji">${['👑', '🔥', '💖', '⭐', '✨', '🎤', '🎶', '😱', '👀', '💥', '🏆', '❓', '➡️', '🐰', '🌸', '⚡'].map(e => `<button onclick="thAdd('text', { text: '${e}', mode: 'free', size: Math.min(thumb.w, thumb.h) * .22, weight: 700 })">${e}</button>`).join('')}</div>`;
+    } else if (_th.tab === 'lay') {
+        p.innerHTML = `<div class="th-layers">${[...d.layers].reverse().map(l => `<div class="th-layer${_th.sel.includes(l.id) ? ' on' : ''}${l.hide ? ' off' : ''}" draggable="true" data-id="${l.id}"><button class="th-pick" onclick="thChoose('${l.id}', event)"><b>${esc(thName(l))}</b><small>${TH_NAMES[l.type]}</small></button><button class="btn ghost icon" onclick="thFlag('${l.id}', 'lock')" aria-pressed="${l.lock}" title="${l.lock ? 'Unlock' : 'Lock'}" aria-label="${l.lock ? 'Unlock' : 'Lock'} ${esc(thName(l))}">${icon(l.lock ? 'lock' : 'unlock')}</button><button class="btn ghost icon" onclick="thFlag('${l.id}', 'hide')" aria-pressed="${l.hide}" title="${l.hide ? 'Show' : 'Hide'}" aria-label="${l.hide ? 'Show' : 'Hide'} ${esc(thName(l))}">${icon(l.hide ? 'eyeoff' : 'eye')}</button></div>`).join('') || '<p class="empty">No layers yet. Add some text or photos.</p>'}</div><button class="th-layer th-bgrow${_th.sel.length ? '' : ' on'}" onclick="_th.sel = [];${_thPhone.matches ? "_th.tab = 'edit';" : ''}thSync()"><b>Background</b></button><p class="builder-note">Drag layers to reorder them. The top one is in front.</p>`; _thDragList(p);
+    } else { p.innerHTML = ''; thProps(p); }
+    p.scrollTop = y;
+}
+const thName = l => l.name || (l.type === 'text' ? (thumbText(l).replace(/\s+/g, ' ').trim() || l.text || 'Text').slice(0, 40) : l.type === 'photo' ? l.src ? 'Picture' : (_tc.people.length ? (thWho(l.who) || { name: 'Photo' }).name : 'Photo') : l.type === 'shape' ? TH_SHAPE_NAMES[l.shape] : l.type === 'group' ? 'Members' : { bars: 'Bars', columns: 'Columns', podium: 'Podium', donut: 'Ring', strip: 'Strip' }[l.style]);
+const thumbText = l => { _tc = { ..._tc, doc: thumb, people: _tc.people.length ? _tc.people : thPeople() }; return thText(l.text); };
+const _thShow = c => { _tc = { ..._tc, doc: thumb || TH_DOC }; return thColor(c); };
+function thAddText(i) { const [t, , o] = TH_ADD[i], f = Math.min(thumb.w, thumb.h) / 720, l = structuredClone(o); ['w', 'h'].forEach(k => { if (l[k]) l[k] *= f; }); thAdd(t, l); }
+function thAddShape(s) { const m = Math.min(thumb.w, thumb.h) * 0.35, wide = ['line', 'arrow', 'ribbon', 'slant', 'rect', 'round', 'bubble'].includes(s); thAdd('shape', { shape: s, w: wide ? m * 1.7 : m, h: s === 'line' ? m * 0.25 : m, fill: { k: 'solid', c1: s === 'crown' ? '#ffd23f' : '$a' } }); }
+function thChoose(id, e) { _th.sel = e && (e.shiftKey || e.ctrlKey || e.metaKey) ? _th.sel.includes(id) ? _th.sel.filter(i => i !== id) : [..._th.sel, id] : [id]; thSync(); thPaint(); }
+function thFlag(id, k) { const l = thumb.layers.find(l => l.id === id); l[k] = !l[k]; if (l[k]) _th.sel = _th.sel.filter(i => i !== id); thCommit(); }
+function _thDragList(p) {
+    let from = null; $$('.th-layers .th-layer', p).forEach(r => { r.ondragstart = e => { from = r.dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); }; r.ondragover = e => { if (!from) return; e.preventDefault(); const b = r.getBoundingClientRect(), low = e.clientY > b.top + b.height / 2; r.classList.toggle('above', !low); r.classList.toggle('below', low); }; r.ondragleave = () => r.classList.remove('above', 'below'); r.ondragend = () => { from = null; $$('.above, .below', p).forEach(x => x.classList.remove('above', 'below')); };
+        r.ondrop = e => { e.preventDefault(); if (!from || from === r.dataset.id) return; const low = r.classList.contains('below'), L = thumb.layers, m = L.find(l => l.id === from), rest = L.filter(l => l !== m), i = rest.findIndex(l => l.id === r.dataset.id); rest.splice(low ? i : i + 1, 0, m); thumb.layers = rest; _th.sel = [m.id]; thCommit(); }; });
+}
+function thStar(v) { thumb.star = v; thCommit(); thThumbs(); }
+function thWord(k, v) { thumb[k] = v; thPaint(); }
+function thDoc(path, v) { _thPut(thumb, path, v); if (path[0] === 'p') thumb.own = { ...thumb.own, pal: true }; else if (path[0] === 'f') thumb.own = { ...thumb.own, font: true }; thCommit(); }
+// The little pictures are drawn one after another so the window stays quick
+let _thRun = 0;
+async function thThumbs() {
+    const p = $('th-page'); if (!p || _th.tab !== 'tpl') return; p.dataset.drawn = '1'; const run = ++_thRun; await thReady(thumb);
+    for (const b of $$('.th-tpl', p)) { if (run !== _thRun || !b.isConnected) return; const id = b.dataset.id, mine = _th.mine.find(t => 'my:' + t.name === id), c = b.firstChild; let d; if (mine) { Object.assign(assets, Object.fromEntries(Object.entries(mine.assets).filter(([k]) => !assets[k]))); d = { ...mine.doc, song: thumb.song, group: thumb.group, line: thumb.line }; } else d = thFrom(id, thumb); await thReady(d); if (run !== _thRun || !b.isConnected) return; const k = (d.h > d.w ? 200 : 320) / d.w; c.width = d.w * k; c.height = d.h * k; if (mine) c.style.aspectRatio = `${d.w}/${d.h}`; thDraw(c.getContext('2d'), d, k); await new Promise(r => setTimeout(r)); }
+}
+
+// Made-up placements: a bar length for each member, longest first
+const _thFakeSave = L => L.map(x => x.p.id + ':' + Math.round(x.len)).join(',');
+function _thFakeRows(l) { return `<div class="th-fake">${thFake(l).map((x, i, L) => `<div><button class="v-btn" onclick="thFakeMove(${i})"${i ? '' : ' disabled'} title="Move up" aria-label="Move ${esc(x.p.name)} up">${icon('fwd')}</button><span>${esc(x.p.name)}</span><input type="range" min="1" max="100" value="${x.len}" aria-label="Bar length for ${esc(x.p.name)}" oninput="thFakeLen(${i}, +this.value)" onchange="thCommit(false)"></div>`).join('')}</div><button class="btn wide" onclick="thFakeMix()">Shuffle</button><p class="builder-note">Only this picture changes. Your real results stay as they are.</p>`; }
+function thFakeLen(i, v) { const l = thOne(), L = thFake(l); L[i].len = v; l.fake = _thFakeSave(L); thPaint(); }
+function thFakeMove(i) { const l = thOne(), L = thFake(l); [L[i].p, L[i - 1].p] = [L[i - 1].p, L[i].p]; l.fake = _thFakeSave(L); thCommit(); }
+function thFakeMix() { const l = thOne(); l.fake = ''; l.seed = Math.floor(Math.random() * 9000) + 1; thCommit(); }
+
+// ── Right side: settings of the selected layer ──
+const _thGet = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o), _thPut = (o, p, v) => { const K = p.split('.'), e = K.pop(); K.reduce((a, k) => a[k], o)[e] = v; };
+const _thFontList = v => FONT_LIST.map(f => `<option value="${esc(f.stack)}" style="font-family:${esc(f.stack)}"${v === f.stack ? ' selected' : ''}>${esc(f.name)}</option>`).join('');
+const thTarget = () => _th.sel.length ? thOne() : thumb.bg;
+function thLive(path, v, el) { const o = thTarget(); if (!o) return; _thPut(o, path, v); if (el) { const out = el.closest('label').querySelector('b'); if (out) out.textContent = Math.round(v * 10) / 10 + (el.dataset.u || ''); } if (o.type) o.name = o.name || ''; thPaint(); }
+function thSet(path, v) { const o = thTarget(); if (!o) return; _thPut(o, path, v); thCommit(); }
+const thR = (path, n, lo, hi, step = 1, u = '') => { const v = _thGet(thTarget(), path); return `<label class="mc-field"><span>${n} <b>${Math.round(v * 10) / 10}${u}</b></span><div><input type="range" min="${lo}" max="${Math.max(hi, lo + step)}" step="${step}" value="${v}" data-u="${u}" data-p="${path}" aria-label="${n}" oninput="thLive('${path}', +this.value, this)" onchange="thCommit(false)"></div></label>`; };
+const thS = (path, n, L) => `<label class="field"><span>${n}</span><select data-p="${path}" onchange="thSet('${path}', this.value)">${(Array.isArray(L) ? L : Object.entries(L)).map(([k, t]) => `<option value="${esc(k)}"${String(_thGet(thTarget(), path)) === String(k) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+const thB = (path, n) => `<label class="switch">${n}<input type="checkbox" data-p="${path}"${_thGet(thTarget(), path) ? ' checked' : ''} onchange="thSet('${path}', this.checked)"></label>`;
+const thG = (path, L) => `<div class="seg">${L.map(([k, n]) => `<button aria-pressed="${_thGet(thTarget(), path) === k}" onclick="thSet('${path}', '${k}')">${n}</button>`).join('')}</div>`;
+const _thFontPick = path => { const v = _thGet(thTarget(), path); return `<label class="field"><span>Font</span><select data-p="${path}" onchange="thSet('${path}', this.value)"><option value="$1"${v === '$1' ? ' selected' : ''}>Headline font</option><option value="$2"${v === '$2' ? ' selected' : ''}>Small text font</option>${_thFontList(v)}</select></label>`; };
+// A colour can be picked freely, or tied to the design's colours or to whoever is 1st, 2nd and so on
+let _thPicker = '';
+function thColorRow(path, n, v, doc) {
+    v = v ?? _thGet(thTarget(), path); const me = !doc && _th.sel.length ? (l => l && l.type === 'photo' && !l.src ? thWho(l.who) : null)(thOne()) : null, tag = v === '@me' ? 'Member’s own' : v[0] === '$' ? { a: 'Main', b: 'Second', bg: 'Background', ink: 'Text' }[v.slice(1)] : v === '@star' ? 'Featured member' : v[0] === '@' ? `Number ${v.slice(1)}’s colour` : '', open = _thPicker === (doc ? 'd' : '') + path, set = doc ? 'thDoc' : 'thSet', one = c => `<button style="background:${_thShow(c)}" aria-pressed="${c === v}" title="${c[0] === '$' ? { a: 'Main', b: 'Second', bg: 'Background', ink: 'Text' }[c.slice(1)] : c === '@star' ? 'Featured member' : c[0] === '@' ? esc((_tc.people[+c.slice(1) - 1] || {}).name || '') : c}" onclick="${set}('${path}', '${c}')"></button>`; _tc = { ..._tc, doc: thumb };
+    return `<div class="mc-crow th-color"><span>${n}</span>${tag ? `<em>${tag}</em>` : ''}<button class="v-btn" aria-expanded="${open}" onclick="_thPicker = _thPicker === '${(doc ? 'd' : '') + path}' ? '' : '${(doc ? 'd' : '') + path}'; thSync()">Link</button><input type="color" value="${thColor(v, me)}" aria-label="${n}" data-p="${path}" oninput="${doc ? `_thPut(thumb, '${path}', this.value); thPaint()` : `thLive('${path}', this.value)`}" onchange="${set}('${path}', this.value)"></div>${open ? `<div class="th-link">${doc ? '' : `<span>Design</span><div>${['$a', '$b', '$bg', '$ink', '@star'].map(one).join('')}</div>`}<span>Members, by rank</span><div>${_tc.people.slice(0, 16).map((p, i) => one('@' + (i + 1))).join('')}</div>${!doc && /bd\.c|ct|ol\.c|gl\.c|nc|bc|rc/.test(path) ? `<button class="v-btn" onclick="thSet('${path}', '@me')">Each member’s own colour</button>` : ''}</div>` : ''}`;
+}
+const thFill = (path, extra = []) => { const k = _thGet(thTarget(), path + 'k'), two = k === 'grad' || k === 'radial'; return `${thS(path + 'k', 'Fill', [['solid', 'One colour'], ['grad', 'Gradient'], ['radial', 'Round gradient'], ['members', 'All members, blended'], ['stripes', 'All members, stripes'], ...extra])}${k === 'solid' || two ? thColorRow(path + 'c1', two ? 'First colour' : 'Colour') : ''}${two ? thColorRow(path + 'c2', 'Second colour') : ''}${k === 'grad' || k === 'members' || k === 'stripes' ? thR(path + 'a', 'Angle', 0, 360, 5, '°') : ''}`; };
+const thWhoList = star => [...(star ? [['*', 'Featured member']] : []), ...thPeople().map((p, i) => [String(i + 1), `Number ${i + 1} (${p.name})`]), ...singers().map(m => ['m' + m.id, `Always ${m.name}`])];
+const TH_FX = { none: 'None', bw: 'Black and white', sepia: 'Sepia', vivid: 'Vivid', soft: 'Soft', duo: 'Two-tone', member: 'Member colour', poster: 'Poster' }, TH_BLENDS = { 'source-over': 'Normal', multiply: 'Multiply', screen: 'Screen', overlay: 'Overlay', 'soft-light': 'Soft light', lighten: 'Lighten', darken: 'Darken', 'color-dodge': 'Dodge', difference: 'Difference', luminosity: 'Brightness only' };
+const thSec = (id, n, html) => `<details class="th-sec" data-s="${id}"${_th.open[id] ? ' open' : ''} ontoggle="_th.open['${id}'] = this.open"><summary>${n}</summary><div>${html}</div></details>`;
+const _thShapes = none => (none ? TH_OPTS.shape : TH_OPTS.shape.filter(s => s !== 'none')).map(s => [s, TH_SHAPE_NAMES[s]]);
+function thProps(into) {
+    const p = into || $('th-props'); if (!p) return; const y = p.scrollTop, m = Math.min(thumb.w, thumb.h), u = m / 720, n = _th.sel.length, px = v => Math.round(v * u); _tc = { ..._tc, doc: thumb, people: thPeople() };
+    if (n > 1) { p.innerHTML = `<h3 class="th-title">${n} layers selected</h3>${_thTools()}`; return; }
+    const l = thOne(); if (!l) { p.innerHTML = thBgProps(px); p.scrollTop = y; return; }
+    const O = [], photoFx = () => `${thS('fx', 'Filter', TH_FX)}${thR('bri', 'Brightness', 20, 200, 5, '%')}${thR('con', 'Contrast', 20, 200, 5, '%')}${thR('sat', 'Colour strength', 0, 250, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}${thR('tint', 'Tint', 0, 100, 5, '%')}${l.tint || l.fx === 'duo' ? thColorRow('ct', 'Tint colour') : ''}`, corners = s => ['rect', 'round', 'bubble'].includes(s);
+    if (l.type === 'text') {
+        O.push(['main', 'Text', `<textarea id="th-textbox" rows="2" maxlength="600" aria-label="Text" oninput="thLive('text', this.value)" onchange="thCommit(false)">${esc(l.text)}</textarea><div class="mc-tags th-tokens">${[['{song}', 'Song'], ['{group}', 'Group'], ['{line}', 'Small line'], ['{star}', 'Featured'], ['{1}', '1st name'], ['{1s}', '1st time'], ['{1%}', '1st share'], ['{n}', 'Members']].map(([t, n]) => `<button onclick="thToken('${t}')" title="Fills itself in">${n}</button>`).join('')}</div>${_thFontPick('font')}<div class="th-two">${thS('weight', 'Weight', [[500, 'Medium'], [700, 'Bold'], [900, 'Heavy']]).replace("thSet('weight', this.value)", "thSet('weight', +this.value)")}${thS('mode', 'Size', { fill: 'Fill the box', wrap: 'Fixed, wraps', free: 'Fixed, one line' })}</div>${l.mode === 'fill' ? thR('lines', 'Most lines', 1, 6) : thR('size', 'Size', px(12), px(400), 1)}${thG('align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']])}<div class="th-two">${thB('caps', 'Capitals')}${thB('italic', 'Italic')}</div>${thR('ls', 'Letter spacing', -80, 500, 5)}${thR('lh', 'Line spacing', 60, 200, 5, '%')}${thR('curve', 'Curve', -100, 100, 5)}`]);
+        O.push(['fill', 'Colour', thFill('fill.')], ['line', 'Outline', `${thR('st.w', 'Outline', 0, px(40), 0.5)}${l.st.w ? thColorRow('st.c', 'Outline colour') : ''}${thR('st2.w', 'Second outline', 0, px(40), 0.5)}${l.st2.w ? thColorRow('st2.c', 'Second colour') : ''}`], ['depth', '3D depth', `${thR('ext.n', 'Depth', 0, px(80), 1)}${l.ext.n ? thR('ext.a', 'Direction', 0, 360, 5, '°') + thColorRow('ext.c', 'Depth colour') : ''}`], ['plate', 'Label behind', `${thB('pl.on', 'Show a label')}${l.pl.on ? `${thColorRow('pl.c', 'Label colour')}${thR('pl.o', 'Strength', 5, 100, 5, '%')}${thR('pl.p', 'Room around', 0, px(120), 1)}${thR('pl.r', 'Round corners', 0, px(120), 1)}${thR('pl.sk', 'Slant', -80, 80, 2)}` : ''}`]);
+    } else if (l.type === 'photo') {
+        O.push(['main', 'Photo', `${l.src ? `<div class="th-row"><button class="btn" onclick="thPickFile('${l.id}')">Change picture</button><button class="btn" onclick="thSet('src', '')">Use a member</button></div>` : `${thS('who', 'Who', thWhoList(true))}${(thWho(l.who) || {}).sing ? thB('sing', 'Use the singing photo') : ''}<button class="btn wide" onclick="thPickFile('${l.id}')">Use your own picture</button>`}${thS('shape', 'Shape', _thShapes(true))}${corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : ''}${thG('fit', [['cover', 'Fill the shape'], ['whole', 'Whole picture']])}${thR('zoom', 'Zoom', 20, 400, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thB('flip', 'Mirror')}`], ['fx', 'Filter', photoFx()], ['line', 'Border', `${thR('bd.w', 'Border inside', 0, px(60), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}<p class="builder-note">The outline follows cut-out pictures, like a sticker.</p>`], ['fade', 'Fade out an edge', `${thS('fade.s', 'Edge', { none: 'None', bottom: 'Bottom', top: 'Top', left: 'Left', right: 'Right' })}${l.fade.s !== 'none' ? thR('fade.n', 'How far', 5, 100, 5, '%') : ''}`]);
+    } else if (l.type === 'group') {
+        O.push(['main', 'Arrangement', `${thS('lay', 'Arrangement', { row: 'Row', overlap: 'Overlapping', grid: 'Grid', ring: 'Circle', stairs: 'Staircase', panels: 'Slices' })}${thS('n', 'Who', [[0, 'Everyone'], ...thPeople().slice(0, -1).map((p, i) => [i + 1, i ? `Top ${i + 1}` : 'Only the first'])]).replace("this.value)", "+this.value)")}${thS('ord', 'Order', { rank: 'Most time first', mid: 'First in the middle', asc: 'Least time first', list: 'As in the member list' })}${l.lay === 'panels' ? thR('slant', 'Slant', -40, 40, 1) : thS('shape', 'Shape', _thShapes(false)) + (corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : '')}${thR('gap', 'Gap', -20, 60, 1, '%')}${['row', 'overlap'].includes(l.lay) ? thR('big', 'First one larger', 0, 120, 5, '%') : ''}${thR('zoom', 'Zoom', 100, 300, 5, '%')}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}`], ['names', 'Names and numbers', `${thS('names', 'Names', { none: 'None', plain: 'Underneath', pill: 'On a label', inside: 'Inside the photo' })}${l.names !== 'none' ? `${thR('ns', 'Name size', 40, 220, 5, '%')}${_thFontPick('font')}${l.names !== 'pill' ? thColorRow('nc', 'Name colour') : ''}` : ''}${thB('num', 'Rank numbers')}${thB('crown', 'Crown on the first')}`], ['line', 'Border', `${thR('bd.w', 'Border', 0, px(40), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}`]);
+    } else if (l.type === 'chart') {
+        O.push(['main', 'Style', `${thS('data', 'Placements', { real: 'Real results', fake: 'Made up, to tease' })}${l.data === 'fake' ? _thFakeRows(l) : ''}${thS('skip', 'Leave out', [['', 'Nobody'], ...thWhoList(true)])}${thS('style', 'Style', { bars: 'Bars', columns: 'Columns', podium: 'Podium', donut: 'Ring', strip: 'Strip' })}${l.style !== 'podium' ? thS('n', 'Who', [[0, 'Everyone'], ...thPeople().slice(0, -1).map((p, i) => [i + 1, i ? `Top ${i + 1}` : 'Only the first'])]).replace("this.value)", "+this.value)") + (l.data === 'fake' ? '' : thS('ord', 'Order', { rank: 'Most time first', asc: 'Least time first', list: 'As in the member list' })) : ''}${thS('val', 'Numbers', { sec: 'Seconds', pct: 'Share of the song', hide: 'Question marks', none: 'None' })}<div class="th-two">${thB('photos', 'Photos')}${l.style === 'bars' ? thB('num', 'Rank numbers') : ''}${l.style !== 'donut' ? thB('names', 'Names') : ''}</div>${['bars', 'podium', 'columns'].includes(l.style) ? thB('crown', 'Crown on the first') : ''}${['bars', 'columns'].includes(l.style) ? thB('track', 'Show the empty part') : ''}${thR('gap', 'Gap', 0, 100, 2, '%')}${['bars', 'donut'].includes(l.style) ? thR('thick', 'Thickness', 8, 90, 2, '%') : ''}${l.style !== 'donut' ? thR('r', 'Round corners', 0, 100, 5, '%') : ''}${_thFontPick('font')}${thColorRow('c', 'Text colour')}${['bars', 'columns'].includes(l.style) ? thColorRow('bc', 'Bar colour') : ''}${l.photos ? thS('ring', 'Border on photos', { all: 'Everyone', first: 'Only the first', none: 'None' }) + (l.ring !== 'none' ? thColorRow('rc', 'Border colour') : '') : ''}`]);
+    } else O.push(['main', 'Shape', `${thS('shape', 'Shape', _thShapes(false))}${corners(l.shape) ? thR('r', 'Round corners', 0, px(300), 1) : ''}${['rect', 'round', 'slant'].includes(l.shape) ? thR('sk', 'Slant', l.shape === 'slant' ? 5 : -100, 100, 1) : ''}${thFill('fill.', [['none', 'No fill']])}${thR('bd.w', 'Outline', 0, px(60), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Outline colour') : ''}`]);
+    O.push(['shadow', 'Shadow and glow', `${thB('sh.on', 'Shadow')}${l.sh.on ? `${thColorRow('sh.c', 'Shadow colour')}${thR('sh.o', 'Strength', 5, 100, 5, '%')}${thR('sh.b', 'Softness', 0, px(120), 1)}${thR('sh.x', 'Sideways', -px(80), px(80), 1)}${thR('sh.y', 'Down', -px(80), px(80), 1)}` : ''}${thR('gl.s', 'Glow', 0, px(120), 1)}${l.gl.s ? thColorRow('gl.c', 'Glow colour') : ''}`], ['place', 'Place and blend', `${thR('op', 'Opacity', 0, 100, 1, '%')}${thR('rot', 'Rotation', -180, 180, 1, '°')}${thS('blend', 'Blend', TH_BLENDS)}<div class="th-four">${[['x', 'X'], ['y', 'Y'], ['w', 'Width'], ['h', 'Height']].map(([k, n]) => `<label class="field"><span>${n}</span><input type="number" value="${Math.round(l[k])}" onchange="thSet('${k}', Math.max(${k === 'w' || k === 'h' ? 4 : -6000}, Math.min(6000, +this.value || 0)))"></label>`).join('')}</div><label class="field"><span>Layer name</span><input type="text" maxlength="40" value="${esc(l.name)}" placeholder="${esc(thName({ ...l, name: '' }))}" onchange="thSet('name', this.value.trim())"></label>`]);
+    p.innerHTML = `<h3 class="th-title">${esc(thName(l))}</h3>${_thTools()}${O.map(s => thSec(...s)).join('')}`; p.scrollTop = y;
+}
+const _thTools = () => `<div class="th-tools"><button class="btn icon" onclick="thPaste(thSel())" title="Duplicate (Ctrl D)" aria-label="Duplicate">${icon('copy')}</button><button class="btn icon" onclick="thOrder(1)" title="Forward (])" aria-label="Bring forward">${icon('fwd')}</button><button class="btn icon" onclick="thOrder(-1)" title="Back ([)" aria-label="Send back">${icon('back')}</button><button class="btn icon danger" onclick="thDelete()" title="Delete" aria-label="Delete">${icon('trash')}</button></div><div class="th-tools th-align">${[['l', 'Left'], ['c', 'Centre'], ['r', 'Right'], ['t', 'Top'], ['m', 'Middle'], ['b', 'Bottom'], ['f', 'Fill']].map(([k, n]) => `<button class="v-btn" onclick="thAlign('${k}')" title="${k === 'f' ? 'Fill the whole picture' : 'Line up: ' + n.toLowerCase()}">${n}</button>`).join('')}</div>`;
+function thToken(t) { const e = $('th-textbox'), l = thOne(); if (!e || !l) return; const a = e.selectionStart ?? e.value.length, b = e.selectionEnd ?? a, all = e.value === 'Your text'; l.text = all ? t : e.value.slice(0, a) + t + e.value.slice(b); thCommit(); }
+function thBgProps(px) {
+    const b = thumb.bg, pic = b.k === 'picture' || b.k === 'member'; const main = `${thS('k', 'Kind', { solid: 'One colour', grad: 'Gradient', radial: 'Round gradient', members: 'All members, blended', stripes: 'All members, stripes', scene: 'Moving background, frozen', member: 'A member’s photo', picture: 'Your own picture', none: 'See-through (PNG)' })}
+        ${['solid', 'grad', 'radial', 'scene'].includes(b.k) ? thColorRow('c1', b.k === 'solid' ? 'Colour' : b.k === 'scene' ? 'Behind it' : 'First colour') : ''}${['grad', 'radial'].includes(b.k) ? thColorRow('c2', 'Second colour') : ''}${['grad', 'members', 'stripes'].includes(b.k) ? thR('a', 'Angle', 0, 360, 5, '°') : ''}
+        ${b.k === 'scene' ? `${thS('scene', 'Design', Object.entries(BGS).filter(([k]) => !['none', 'photo', 'wall', 'picture'].includes(k)))}<label class="switch">Colours of all members<input type="checkbox"${b.c2 === '@me' ? ' checked' : ''} onchange="thSet('c2', this.checked ? '@me' : '$a')"></label>${b.c2 === '@me' ? '' : thColorRow('c2', 'First colour') + thColorRow('c3', 'Second colour')}${thR('t', 'Moment', 0, 60, 0.25)}${thR('lv', 'Strength', 5, 100, 5, '%')}${thR('zoom', 'Zoom', 100, 300, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}
+        ${b.k === 'member' ? thS('who', 'Who', thWhoList(true)) : ''}${b.k === 'picture' ? `<button class="btn wide" onclick="thPickFile('bg')">${b.src ? 'Change picture' : 'Choose a picture'}</button>` : ''}${pic ? `${thR('zoom', 'Zoom', 100, 400, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}${thR('sat', 'Colour strength', 0, 250, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}`;
+    return `<h3 class="th-title">Background</h3>${thSec('main', 'Colour and picture', main)}${thSec('pat', 'Pattern', `${thS('pat', 'Pattern', { none: 'None', dots: 'Dots', plus: 'Plus signs', lines: 'Stripes', grid: 'Grid', rays: 'Rays', halftone: 'Comic dots', checks: 'Squares' })}${b.pat !== 'none' ? thColorRow('pc', 'Pattern colour') + thR('po', 'Strength', 1, 100, 1, '%') + thR('ps', 'Size', 30, 400, 5, '%') : ''}`)}${thSec('fin', 'Finish', `${thR('dark', 'Darken', 0, 95, 5, '%')}${thR('vig', 'Dark edges', 0, 100, 5, '%')}${thR('grain', 'Film grain', 0, 100, 5, '%')}`)}<p class="builder-note">Click something in the picture to change it. Hold Shift to select several.</p>`;
+}
+
+// ── Keys ──
+$('thumb-dialog').addEventListener('keydown', e => {
+    const t = e.target, typing = t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && ['text', 'number'].includes(t.type)), mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(); if (e.key === 'Escape') { if (typing) { e.preventDefault(); t.blur(); $('th-over').focus(); } else if (_th.sel.length) { e.preventDefault(); _th.sel = []; thSync(); } return; } if (typing) return;
+    const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], act = mod ? { z: () => thUndo(!e.shiftKey), y: () => thUndo(false), d: () => thPaste(thSel()), c: thCopy, x: () => { thCopy(); thDelete(); }, v: () => thPaste(), a: () => { _th.sel = thumb.layers.filter(l => !l.hide && !l.lock).map(l => l.id); thSync(); } }[k] : { delete: thDelete, backspace: thDelete, ']': () => thOrder(e.shiftKey ? 'top' : 1), '}': () => thOrder('top'), '[': () => thOrder(-1), '{': () => thOrder('bottom') }[k];
+    if (act) { if (mod && k === 'c' && String(getSelection())) return; e.preventDefault(); act(); } else if (arrow && _th.sel.length && !mod && t.type !== 'range' && t.tagName !== 'SELECT') { e.preventDefault(); const s = e.shiftKey ? 10 : 1; thSel().filter(l => !l.lock).forEach(l => { l.x += arrow[0] * s; l.y += arrow[1] * s; }); clearTimeout(_th.nudge); thPaint(); _th.nudge = setTimeout(() => thCommit(), 400); }
+});
+$('thumb-dialog').addEventListener('cancel', e => { if (_th.sel.length) e.preventDefault(); });
+$('thumb-dialog').addEventListener('close', () => { clearTimeout(_th.nudge); _thRun++; cancelAnimationFrame(_th.raf); _thCache.clear(); $$('#thumb-dialog canvas').forEach(c => c.width = c.height = 1); });
+$('thumb-dialog').addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+$('thumb-dialog').addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); if (/^image\//.test(f.type)) thPicture(f); else toast('Drop a picture here.'); } });
+_thPhone.addEventListener('change', () => { if ($('thumb-dialog').open) thSync(); });
+
+// ── Your own templates, kept in this browser ──
+async function thLoadMine() { try { const L = await kvGet('thumb:templates'); _th.mine = (Array.isArray(L) ? L : []).map(_thTplClean).filter(Boolean); } catch (e) { _th.mine = []; } if (_th.mine.length && $('thumb-dialog').open && _th.tab === 'tpl') { thPage(); thThumbs(); } }
+function _thTplClean(t) { if (!t || typeof t !== 'object') return null; const pics = {}; if (t.assets && typeof t.assets === 'object') Object.entries(t.assets).slice(0, 60).forEach(([k, v]) => { if (/^a-[a-z0-9]{1,40}$/.test(k) && _IMG_OK(v)) pics[k] = v; }); const doc = thClean(t.doc, pics), name = _mxText(t.name, 40); return doc && name ? { name, doc, assets: pics } : null; }
+async function _thStore(L) { const was = _th.mine; _th.mine = L; try { await kvPut('thumb:templates', L); } catch (e) { _th.mine = was; toast("Your browser wouldn't store this template."); return false; } if ($('thumb-dialog').open) { thPage(); thThumbs(); } return true; }
+const _thAsTpl = name => ({ name: name.slice(0, 40), doc: { ...structuredClone(thumb), song: '', group: '', line: TH_LINE }, assets: thAssets(thumb) });
+function thKeep() { askName('Save as a template', '', 'Save template', name => { const t = _thAsTpl(name), old = _th.mine.find(x => x.name.toLowerCase() === t.name.toLowerCase()), go = async () => { if (await _thStore([..._th.mine.filter(x => x !== old), t])) toast('Template saved'); }; if (old) showConfirm(`Replace the template “${old.name}”?`, 'Replace', go); else go(); }); }
+function thForget(name) { const was = _th.mine; _thStore(was.filter(t => t.name !== name)); toast('Template deleted', 'Undo', () => _thStore(was)); }
+function thExportTpl() { _download({ app: 'line-distribution-thumbnail', version: 1, templates: [_thAsTpl(thSong(thumb))] }, `thumbnail-template-${_slug(thSong(thumb))}.json`); }
+async function thImport(input) { const f = input.files[0]; input.value = ''; if (!f) return; let L = []; try { const d = JSON.parse(await f.text()); L = (Array.isArray(d.templates) ? d.templates : []).slice(0, 50).map(_thTplClean).filter(Boolean); } catch (e) {} if (!L.length) { toast("That file isn't a thumbnail template."); return; } const names = L.map(t => t.name.toLowerCase()); if (await _thStore([..._th.mine.filter(t => !names.includes(t.name.toLowerCase())), ...L])) toast(`Imported ${L.length} template${L.length === 1 ? '' : 's'}.`); }
+
+// ── Saving the picture ──
+const TS = Object.assign({ type: 'jpeg', k: 1, q: 92, cap: true }, prefs.thumbSave); let _thBlob = null, _thSaveRun = 0;
+function thSaveOpen() { _th.sel = []; thSync(); if (thumb.bg.k === 'none') TS.type = 'png'; openDialog('thumb-save'); thSaveSet(); }
+function thSaveSet(k, v) { if (k) { TS[k] = v; setPref('thumbSave', { ...TS }); } const seg = (k, L) => `<div class="seg">${L.map(([v, n]) => `<button aria-pressed="${TS[k] === v}" onclick="thSaveSet('${k}', ${typeof v === 'string' ? `'${v}'` : v})">${n}</button>`).join('')}</div>`, fits = [1, 1.5, 2, 3].filter(k => Math.max(thumb.w, thumb.h) * k <= 4096); if (!fits.includes(TS.k)) TS.k = 1;
+    $('ths-opts').innerHTML = `<div class="field"><span>File</span>${seg('type', [['jpeg', 'JPG'], ['png', 'PNG'], ['webp', 'WebP']])}</div><div class="field"><span>Size</span>${seg('k', fits.map(k => [k, `${Math.round(thumb.w * k)} × ${Math.round(thumb.h * k)}`]))}</div>${TS.type === 'png' ? '' : `<label class="mc-field"><span>Quality <b>${TS.q}</b></span><div><input type="range" min="40" max="100" value="${TS.q}" oninput="this.closest('label').querySelector('b').textContent = this.value" onchange="thSaveSet('q', +this.value)"></div></label><label class="switch">Keep it under 2 MB<input type="checkbox"${TS.cap ? ' checked' : ''} onchange="thSaveSet('cap', this.checked)"></label>`}`; thMake(); }
+async function thMake() {
+    const run = ++_thSaveRun, note = $('ths-note'); $('ths-save').disabled = $('ths-copy').disabled = true; note.textContent = 'Drawing';
+    try {
+        const d = thumb.bg.k === 'none' && TS.type === 'jpeg' ? { ...thumb, bg: { ...thumb.bg, k: 'solid', c1: '#ffffff' } } : thumb, c = await thRender(d, TS.k), blob = q => new Promise(r => c.toBlob(r, 'image/' + TS.type, q)); let q = TS.q / 100, b = await blob(q); while (TS.cap && TS.type !== 'png' && b && b.size > 2e6 && q > 0.3) { q -= 0.06; b = await blob(q); } if (run !== _thSaveRun) return; if (!b) throw new Error("This browser couldn't make that file. Try a smaller size."); _thBlob = b;
+        const i = $('ths-img'); if (i.src.startsWith('blob:')) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(b); const real = b.type.replace('image/', ''); note.textContent = `${c.width} × ${c.height} ${real === 'jpeg' ? 'JPG' : real.toUpperCase()}, ${b.size > 1e6 ? (b.size / 1e6).toFixed(1) + ' MB' : Math.round(b.size / 1e3) + ' KB'}${b.size > 2e6 && Math.abs(c.width / c.height - 16 / 9) < 0.02 ? '. YouTube may refuse files over 2 MB, so JPG is safer.' : ''}`; $('ths-save').disabled = $('ths-copy').disabled = false;
+    } catch (e) { if (run === _thSaveRun) note.textContent = e.message || "The picture couldn't be drawn."; }
+}
+function thDownload() { if (_thBlob) _download(_thBlob, `${_slug(thSong(thumb))}-thumbnail.${_thBlob.type.replace('image/', '').replace('jpeg', 'jpg')}`); }
+async function thCopyPic() { try { const c = await thRender(thumb, 1), b = new Promise(r => c.toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); toast('Picture copied'); } catch (e) { toast("This browser wouldn't copy the picture. Download it instead."); } }
+
 // ════════════════════════════════════════════════════════════
 // 8. SAVES, IMPORT, EXPORT
 // ════════════════════════════════════════════════════════════
@@ -4676,7 +5486,7 @@ function renderSaveList() {
 const currentTitle = () => $('title-input').value.trim().toUpperCase();
 function currentGroup(title) {
     const secs = {}; timelineClips.forEach(c => secs[c.memberId] = (secs[c.memberId] || 0) + clipLen(c));
-    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics), edit: structuredClone(edit), assets: usedAssets(), media: mediaRefs(),
+    return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics), edit: structuredClone(edit), thumb: structuredClone(thumb), assets: usedAssets(), media: mediaRefs(),
         members: members.map(m => ({ id: m.id, name: m.name, pos: m.pos || '', hotkey: m.hotkey || '', color: m.color, img: m.img || '', time: secs[m.id] || 0, ..._mcPick(m) })) };
 }
 function openSaveManager() { $('save-group-title-input').value = currentTitle(); renderSaveList(); openDialog('save-manager-dialog'); }
@@ -4694,7 +5504,7 @@ function commitGroupSave() {
     _openedTitle = title;
 }
 let _openedTitle = '';
-const isDirty = () => appVisible() && (timelineClips.length > 0 || lyrics.length > 0 || edit.titles.length > 0) && sessionSig() !== _savedSig;
+const isDirty = () => appVisible() && (timelineClips.length > 0 || lyrics.length > 0 || edit.titles.length > 0 || !!thumb) && sessionSig() !== _savedSig;
 function handleSlotClick(i) {
     const g = _sgLoadAll()[i]; if (!g) return;
     if (isDirty()) showConfirm(`Open “${g.title}”? Anything you haven't saved will be lost.`, 'Open', () => openGroup(g)); else openGroup(g);
@@ -4704,7 +5514,7 @@ function openGroup(g) {
     resetSession();
     const used = clean.members.map(m => m.hotkey).filter(Boolean);
     members = clean.members.map(m => { if (!m.logo && !m.hotkey) { m.hotkey = nextFreeKey(used); if (m.hotkey) used.push(m.hotkey); } return newMember(m); });
-    timelineClips = clean.timeline; lyrics = clean.lyrics; edit = clean.edit; assets = clean.assets; _savedSig = sessionSig(); _openedTitle = clean.title;
+    timelineClips = clean.timeline; lyrics = clean.lyrics; edit = clean.edit; thumb = clean.thumb; assets = clean.assets; _savedSig = sessionSig(); _openedTitle = clean.title;
     $('title-input').value = clean.title;
     enterApp();
     if (Object.keys(clean.media).length) { _unloadMedia(); syncStage(); syncTransport(); restoreMedia(clean.media); }       // an older save keeps whatever is loaded
@@ -4771,7 +5581,7 @@ function _sgClean(g) {
         let id = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); if (!id.startsWith('c-') || ids.has(id)) id = newClipId() + timeline.length; ids.add(id);
         timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib });
     });
-    return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit, pics), assets: pics, media: refs, stamp: _mxNum(g.stamp, Date.now()) };
+    return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit, pics), thumb: thClean(g.thumb, pics), assets: pics, media: refs, stamp: _mxNum(g.stamp, Date.now()) };
 }
 async function importMembers(input) {
     const f = input.files[0]; input.value = ''; if (!f) return;
@@ -4822,6 +5632,7 @@ async function toggleScreenRecord() {
 const newMember = m => ({ pos: '', hotkey: '', img: '', ...m, time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null });
 function resetSession() {
     _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
+    thumb = null; if ($('thumb-dialog').open) $('thumb-dialog').close();
     members = []; timelineClips = []; stUndoStack = []; stSel = new Set(); _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; lyrics = []; edit = structuredClone(ED_DEF); assets = {}; _wordRun = null; _savedSig = sessionSig(); stRedoStack = []; setLySync(false); renderLyrics(); _openedTitle = '';
     playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
     pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on'); cardsColumns = 0;
