@@ -27,6 +27,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Give each line to one member or several.
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
+- Show them in 18 styles: as a group chat, live comments, notifications, a social feed, a scrolling lyric sheet or voice notes, or with animated words such as a bouncing ball, neon and typewriter.
+- Place them above, below, beside or instead of the bars.
 - Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
 
 To assign members while pasting, write their names in front:

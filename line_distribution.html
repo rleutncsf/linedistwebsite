@@ -758,6 +758,71 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 .viz-opt canvas { display: block; width: 100%; aspect-ratio: 16 / 9; } .viz-opt span { display: block; padding: 9px 10px; border-top: 1px solid var(--border); }
 
 /* ============================================================
+   5b-2. LYRIC STYLES
+   ============================================================ */
+#ly-now { width: 100%; } .lyx { position: relative; } .lyx p { margin: 0; overflow-wrap: anywhere; } .lyx small { font-size: .62em; font-weight: 600; }
+.lw { display: inline-block; color: var(--wc, var(--text)); } .lw b { display: inline-block; font-weight: inherit; }
+.lyx .ly-line { animation: none; } .lyx:not(.lyx-screen) { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .3em 1.6em; text-align: center; min-height: 2.9em; width: 100%; }
+#lyrics-stage.big-box { grid-area: auto; flex: 1 1 0; min-height: 0; min-width: 0; z-index: 1; font-size: calc(clamp(18px, 6cqmin, 64px) * var(--ly-size, 1)); }
+#lyrics-stage.big-box .lyx:not(.lyx-screen) { align-content: center; align-items: center; } #lyrics-stage.big-box #ly-now:not(.lyx-screen) { gap: .5em 1.6em; }
+#app.lyrics-full .main-content-area, #app.lyrics-full:not(.panel-on) #col-divider { display: none !important; } #app.lyrics-full.panel-on #lyrics-stage { flex: 0 0 var(--split, 50%); }
+#app.has-video.lyrics-side #lyrics-stage { flex: 1 1 0; }
+#lyrics-stage.screen { padding: 0; font-size: calc(clamp(12px, 3.5cqmin, 38px) * var(--ly-size, 1)); height: 36cqh; } #lyrics-stage.screen.big-box { height: auto; } #lyrics-stage.screen #ly-next, #lyrics-stage:is([data-look="big"], [data-look="search"]) #ly-next { display: none; }
+#app.lyrics-full #lyrics-stage.screen { font-size: calc(clamp(13px, 4.4cqmin, 46px) * var(--ly-size, 1)); }
+#lyrics-stage[data-look="big"]:not(.big-box) { height: 30cqh; } #lyrics-stage[data-look="big"] #ly-now { flex: 1; min-height: 0; align-items: center; }
+#app.has-bg #lyrics-stage.screen::before { content: none; }
+.lyx-screen { flex: 1 1 0; align-self: stretch; width: 100%; min-height: 0; max-width: 34em; margin: 0 auto; display: flex; flex-direction: column; text-align: left; font-weight: 500; line-height: 1.28; overflow: hidden; }
+#ly-now.lyx-screen { flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 0; max-width: min(34em, 100%); }
+.lbody { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; mask: linear-gradient(transparent, #000 1.6em); } .llist { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .9em .9em; }
+
+/* Faces */
+.lav { position: relative; flex: none; width: 2em; height: 2em; display: block; } .lav i { position: absolute; inset: 0; border-radius: 50%; background: var(--hc) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font: 700 .9em/1 var(--ui); font-style: normal; }
+.lav.multi i { width: 66%; height: 66%; inset: auto; font-size: .6em; box-shadow: 0 0 0 .12em var(--bg); } .lav.multi i:nth-child(1) { left: 0; top: 0; z-index: 2; } .lav.multi i:nth-child(2) { right: 0; bottom: 0; z-index: 1; } .lav.multi i:nth-child(3) { right: -8%; top: -8%; width: 44%; height: 44%; }
+
+/* Words */
+.lyx[data-ly="type"] .lw b, .lyx[data-ly="search"] .lw b { position: relative; } .lyx:is([data-ly="type"], [data-ly="search"]) .lw b::after { content: ''; position: absolute; right: -.1em; top: .08em; bottom: .04em; width: .07em; background: currentColor; opacity: var(--caret, 0); }
+.lyx[data-ly="ball"] p { position: relative; padding-top: 1.05em; line-height: 1.75; } .lyx[data-ly="ball"] .lw { line-height: 1.25; } .lball { position: absolute; left: 0; top: 0; width: .52em; height: .52em; border-radius: 50%; z-index: 2; background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .85), transparent 46%); background-clip: border-box !important; -webkit-background-clip: border-box !important; }
+.lyx[data-ly="marker"] .lw { padding: .02em .16em .06em; margin: 0 -.12em; background: linear-gradient(90deg, var(--hc, var(--text)) 0 var(--k, 0%), transparent var(--k, 0%)) 0 0/100% 100% no-repeat; border-radius: .12em; }
+.lyx[data-ly="neon"] .lw { color: color-mix(in srgb, #fff calc(var(--on, 0) * 82%), color-mix(in srgb, var(--hc, var(--text)) 34%, var(--bg))); text-shadow: 0 0 calc(var(--on, 0) * .08em) #fff, 0 0 calc(var(--on, 0) * .22em) var(--hc, var(--text)), 0 0 calc(var(--on, 0) * .5em) var(--hc, var(--text)), 0 0 calc(var(--on, 0) * 1em) var(--hc, var(--text)); }
+body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, var(--hc, var(--text)) calc(25% + var(--on, 0) * 75%), var(--bg)); text-shadow: 0 0 calc(var(--on, 0) * .35em) var(--hc, var(--text)); }
+.lyx[data-ly="big"] { font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); align-content: center; } .lyx[data-ly="big"] .lw { text-transform: uppercase; line-height: 1; white-space: nowrap; letter-spacing: -.01em; } .lyx[data-ly="big"] .ly-names { margin-bottom: .1em; }
+.lcomic { display: flex; align-items: flex-end; gap: .7em; text-align: left; } .lcomic .lav { width: 2.5em; height: 2.5em; } .lcomic .lbub { position: relative; background: #fff; color: #111; padding: .38em .8em .5em; border: .11em solid #111; border-radius: 1.1em; transform-origin: 0 100%; margin-bottom: .5em; box-shadow: .18em .18em 0 var(--hc); }
+.lcomic .lbub::before, .lcomic .lbub::after { content: ''; position: absolute; left: -.52em; bottom: .3em; width: .95em; height: .8em; background: #111; clip-path: polygon(0 100%, 100% 0, 100% 78%); } .lcomic .lbub::after { left: -.27em; bottom: .38em; width: .82em; height: .6em; background: #fff; }
+.lcomic .lw { color: #111; } .lcomic small { display: block; color: color-mix(in srgb, var(--hc) 70%, #000); text-transform: uppercase; font-size: .46em; font-weight: 700; }
+.lsearch { width: 24em; max-width: 100%; text-align: left; background: color-mix(in srgb, var(--text) 9%, var(--bg)); border: 1.5px solid color-mix(in srgb, var(--hc) 70%, transparent); border-radius: 1.3em; overflow: hidden; box-shadow: 0 0 1.2em color-mix(in srgb, var(--hc) 28%, transparent); } .lsbar, .lsug { display: flex; align-items: center; gap: .6em; padding: .38em .45em .38em .9em; } .lsbar p { flex: 1; min-width: 0; min-height: 1.25em; } .lsearch .lw { color: var(--text); } .lsbar .lav { width: 1.7em; height: 1.7em; }
+.lsug { font-size: .68em; font-weight: 500; color: var(--text3); border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding: .5em 1.3em; } .lsug[hidden] { display: none; } .lsug span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lsicon { position: relative; flex: none; width: .72em; height: .72em; border: .12em solid var(--text3); border-radius: 50%; margin: 0 .2em .2em 0; } .lsicon::after { content: ''; position: absolute; left: 84%; top: 78%; width: .42em; height: .12em; background: var(--text3); transform: rotate(45deg); transform-origin: 0 50%; }
+
+/* Group chat */
+.lhead { flex: none; display: flex; flex-direction: column; align-items: center; gap: .3em; padding: .6em 0 .5em; border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); } .lhead .lav { width: 2.3em; height: 2.3em; } .lhead b { font-size: .68em; font-weight: 600; color: var(--text2); max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lmsg { display: flex; align-items: flex-end; gap: .5em; margin-top: .16em; transform-origin: 0 100%; } .lmsg.first { margin-top: .6em; } .lmsg.marked { margin-top: .75em; } .lmsg.me { justify-content: flex-end; transform-origin: 100% 100%; } .lcol { max-width: 78%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; } .lmsg.me .lcol { align-items: flex-end; }
+.lmsg small { color: var(--text3); margin: 0 0 .2em 1.3em; font-weight: 500; } .lmsg .lbub { position: relative; padding: .42em .82em .48em; border-radius: 1.15em; background: var(--bub); } .lmsg .lw { color: inherit; }
+.lmsg.last .lbub::before { content: ''; position: absolute; left: -.36em; bottom: 0; width: 1em; height: 1em; background: var(--tail); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0V100H0C24 97 36 80 36 50V0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; z-index: 0; } .lmsg.last.me .lbub::before { left: auto; right: -.36em; background: var(--tail-r, var(--tail)); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0V100H100C76 97 64 80 64 50V0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; } .lmsg .lbub p { position: relative; }
+.lmark { position: absolute; top: -.85em; right: -.75em; min-width: 1.75em; height: 1.75em; padding: 0 .35em; border-radius: 99px; display: grid; place-items: center; font: 700 .62em/1 var(--ui); background: color-mix(in srgb, var(--text) 24%, var(--bg)); color: var(--text); box-shadow: 0 0 0 .16em var(--bg); font-size: .66em; } .lmsg.me .lmark { right: auto; left: -.75em; }
+.lread { font: 600 .52em/1 var(--ui); font-style: normal; color: var(--text3); padding: .5em .6em 0 0; } .lmsg.note { justify-content: center; margin-top: .6em; } .lmsg.note p { font-size: .7em; color: var(--text3); text-align: center; }
+.ldots { display: flex; gap: .28em; align-items: center; height: 1.28em; } .ldots i { width: .42em; height: .42em; border-radius: 50%; background: currentColor; opacity: .55; }
+
+/* Live comments */
+.lyx-screen[data-ly="live"] { position: relative; } .llive { position: absolute; z-index: 2; left: .9em; top: .8em; display: flex; align-items: center; gap: .5em; font: 600 .7em/1 var(--ui); color: var(--text2); } .llive b { background: #ff2d55; color: #fff; padding: .35em .55em; border-radius: .35em; letter-spacing: .04em; }
+.lcom { display: flex; gap: .55em; align-items: flex-start; margin-top: .55em; transform-origin: 0 100%; padding: .4em .8em .45em .45em; border-radius: 1.2em; background: color-mix(in srgb, #000 46%, transparent); width: fit-content; max-width: 86%; } .lcom .lav { width: 1.75em; height: 1.75em; } .lcom small { display: block; font-size: .64em; line-height: 1.3; } .lcom p, .lcom .lw { color: #fff; }
+.lhearts { position: absolute; right: 2.2em; bottom: 1em; z-index: 3; width: 0; height: 0; } .lhearts i { position: absolute; left: -.5em; bottom: 0; font: 400 1.5em/1 var(--ui); font-style: normal; }
+/* Notifications */
+.lyx[data-ly="notify"] .lbody { mask: linear-gradient(#000 78%, transparent); } .lyx[data-ly="notify"] .llist { bottom: auto; top: 0; padding-top: .3em; } .lclock { flex: none; text-align: center; font: 600 3.2em/1 var(--ui); padding: .32em 0 .22em; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.lnote { display: flex; gap: .7em; align-items: center; margin-bottom: .45em; padding: .6em .85em .65em .65em; border-radius: 1.15em; background: color-mix(in srgb, var(--text) 14%, var(--bg)); transform-origin: 50% 0; } .lnote > div { flex: 1; min-width: 0; } .lnote small { display: flex; justify-content: space-between; font-size: .74em; } .lnote small span { color: var(--text3); font-weight: 500; } .lav.sq { width: 2.3em; height: 2.3em; } .lav.sq:not(.multi) i { border-radius: 24%; } .lnote .lw { color: var(--text); }
+/* Social feed */
+.lyx[data-ly="post"] .llist { padding: 0 0 .3em; } .lpost { display: flex; gap: .7em; padding: .7em .9em .6em; border-top: 1px solid color-mix(in srgb, var(--text) 13%, transparent); transform-origin: 50% 100%; } .lpost > div { flex: 1; min-width: 0; } .lpost small { display: flex; align-items: center; gap: .4em; font-size: .72em; } .lpost small span:last-child { color: var(--text3); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lpost p { font-size: 1.12em; } .lpost .lw { color: var(--text); }
+.lver { flex: none; position: relative; width: 1.05em; height: 1.05em; border-radius: 50%; background: var(--hc); } .lver::after { content: ''; position: absolute; left: 32%; top: 22%; width: .26em; height: .46em; border: solid #fff; border-width: 0 .13em .13em 0; transform: rotate(42deg); } .lacts { display: flex; gap: 1.6em; margin-top: .3em; font-size: .66em; color: var(--text3); font-variant-numeric: tabular-nums; } .lacts i { font-style: normal; }
+/* Lyric sheet */
+#lyrics-stage .lyx[data-ly="sheet"] .llist, .lyx[data-ly="sheet"] .llist { bottom: auto; top: 0; padding: 0 1em; } .lyx[data-ly="sheet"] .lbody { mask: linear-gradient(transparent, #000 18%, #000 74%, transparent); } .lrow { font-size: 1.5em; font-weight: 700; line-height: 1.2; padding: .34em 0; transform-origin: 0 50%; } .lrow .lw { color: transparent; background: linear-gradient(90deg, var(--wc, var(--text)) var(--k, 0%), color-mix(in srgb, var(--text) 62%, var(--bg)) var(--k, 0%)); background-clip: text; -webkit-background-clip: text; }
+/* Voice notes */
+.lvoice { display: flex; gap: .55em; align-items: flex-end; margin-top: .6em; transform-origin: 0 100%; } .lvoice.me { flex-direction: row-reverse; transform-origin: 100% 100%; } .lvbox { width: 76%; padding: .55em .8em .6em; border-radius: 1.1em; background: color-mix(in srgb, var(--hc) 20%, var(--bg)); } .lvrow { display: flex; align-items: center; gap: .6em; height: 1.7em; } .lbars { flex: 1; display: flex; align-items: center; gap: 6%; gap: .14em; height: 100%; } .lbars i { flex: 1; background: var(--hc); border-radius: 99px; min-height: 12%; } .lvt { font: 600 .66em/1 var(--ui); color: var(--text2); font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; } .lvbox p { font-size: .82em; margin-top: .15em; } .lvbox .lw { color: var(--text); }
+.lplay { position: relative; flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; background: var(--hc); } .lplay::after { content: ''; position: absolute; left: 36%; top: 26%; width: 40%; height: 48%; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); } .lplay.on::after { left: 31%; width: 38%; clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+
+/* Picker */
+.ly-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .ly-opt:hover { border-color: var(--text3); } .ly-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.lyd { display: flex; height: 128px; overflow: hidden; pointer-events: none; font: 700 15px/1.25 var(--ui); align-items: center; } .lyd .lyx-screen { height: 100%; font-size: 10px; font-weight: 500; line-height: 1.28; } .lyd .lyx:not(.lyx-screen) { padding: 0 8px; } .lyd .lyx[data-ly="big"] { height: 100%; padding: 0; } .lyd .ly-names i { font-size: 8px; } .lyd .lclock { font-size: 2.2em; } .lyd .lsearch { width: 100%; font-size: 12px; } .ly-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
+
+/* ============================================================
    7. DIALOGS, TOASTS, STUDIO
    ============================================================ */
 dialog { color: var(--text); background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 0; width: min(520px, calc(100vw - 24px)); max-height: min(86dvh, 820px); font: 500 14px/1.4 var(--ui); overflow: hidden; }
@@ -947,7 +1012,7 @@ kbd { font-family: var(--mono); }
     </div>
 
     <div id="eq-host-strip"><canvas id="eq-viz"></canvas></div>
-    <div id="lyrics-stage"><div id="ly-now"></div><div id="ly-next"></div></div>
+    <div id="lyrics-stage"><div id="ly-now" class="lyx-root"></div><div id="ly-next"></div></div>
     <div id="titles-stage"></div><div id="fade-cover"></div>
     </div></div>
 
@@ -991,9 +1056,14 @@ kbd { font-family: var(--mono); }
         <section>
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
+            <button class="btn" onclick="openLyricStyles()" title="See all lyric styles">Style: <span id="lystyle-btn"></span></button>
             <label class="switch">Karaoke fill<input type="checkbox" id="ly-kar" onchange="setLyricsOpt('karaoke', this.checked)"></label>
-            <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option></select></label>
+            <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option><option value="side">Beside the bars</option><option value="full">Instead of the bars</option></select></label>
             <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
+            <label class="field ly-chat-row" data-for="chat voice"><span>Whose phone is it?</span><select id="ly-me" onchange="setLyricsOpt('lyricsMe', +this.value)"></select></label>
+            <label class="field ly-chat-row" data-for="chat"><span>Chat name</span><input type="text" id="ly-chat" maxlength="40" placeholder="Song title" oninput="setLyricsOpt('lyricsChat', this.value)"></label>
+            <label class="field ly-chat-row" data-for="chat"><span>Bubble colours</span><select id="ly-bubble" onchange="setLyricsOpt('lyricsBubble', this.value)"><option value="member">Member colours</option><option value="plain">Blue and grey</option></select></label>
+            <label class="switch ly-chat-row" data-for="chat">Reactions<input type="checkbox" id="ly-react" onchange="setLyricsOpt('lyricsReact', this.checked)"></label>
             <button class="btn" onclick="toggleLyrics(true)">Edit lyrics</button>
         </section>
         <section>
@@ -1115,6 +1185,8 @@ kbd { font-family: var(--mono); }
         <div class="help-row"><kbd>Ctrl + scroll</kbd><span>Zoom the timeline</span></div>
         <p>Double-click an empty spot on a track to add text, a lyric or a line. Drag a line onto another member to give it to them. Press a member's key to arm them, then Play to record over what is there.</p>
         <p>Drag the Video or Audio track to line them up with each other. To move the whole song and everything on it, select all and drag.</p>
+        <h3>Lyric styles</h3>
+        <p>Lyrics can appear as a group chat, live comments, notifications and more, or with animated words. Pick a style and a position under Lyrics in the settings panel. Styles that follow each word use the word times from karaoke, or estimate them.</p>
         <h3>Backgrounds and equalizers</h3>
         <p>Pick them in the settings panel. They follow the song and take the colours of whoever is singing. With audio only, put the equalizer beside the bars to fill the space a video would use.</p>
         <h3>Saving</h3>
@@ -1190,6 +1262,7 @@ All: everybody</pre>
 </dialog>
 
 <dialog id="confirm-dialog"><p id="confirm-msg"></p><div class="dlg-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="confirm-yes"></button></div></dialog>
+<dialog id="lystyle-dialog" class="side" aria-label="Lyric style"></dialog>
 <dialog id="viz-dialog" class="side" aria-label="Background and equalizer"></dialog>
 <dialog id="style-dialog" class="side" aria-label="Bar style"></dialog>
 <dialog id="mc-modal" class="side" aria-label="Customise members"></dialog>
@@ -2170,7 +2243,7 @@ function toggleLyrics(force) {
 }
 function renderLyrics() {
     _lyDrawn = _lyRow = '';
-    $('app').classList.toggle('show-lyrics', prefs.lyrics && lyrics.length > 0);
+    if ($('app').classList.contains('show-lyrics') !== (prefs.lyrics && lyrics.length > 0)) placeLyrics();
     const has = lyrics.length > 0; $$('.ly-needs').forEach(b => b.disabled = !has);
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const f = document.activeElement, keep = f && f.closest && f.closest('.ly-row') && [f.closest('.ly-row').id, f.className], y = $('ly-list').scrollTop;
@@ -2261,13 +2334,14 @@ function updateLyrics(t) {
     if (!lyrics.length) return;
     const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
     const kar = prefs.karaoke, sig = on.map(l => l.id).join() + '|' + (next ? next.id : '') + kar;
-    if (sig !== _lyDrawn) {
+    if (prefs.lyricsStyle !== 'classic') { const nx = next && (on.length || next.start - t < 6) ? next.text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
+    else if (sig !== _lyDrawn) {
         _lyDrawn = sig;
         const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
         $('ly-now').innerHTML = on.slice(0, 3).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p></div>`).join('');
         $('ly-next').textContent = next && (on.length || next.start - t < 6) ? next.text : '';
     }
-    if (kar) $$('#ly-now .ly-line').forEach((el, n) => { const l = on[n], run = _wordRun && _wordRun.l === l ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); });
+    if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = on[n], run = _wordRun && _wordRun.l === l ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); });
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
     _lyRow = rs;
@@ -2282,8 +2356,9 @@ function karaokeHtml(l) {
 }
 function setLyricsOpt(k, v) {
     setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
-    const app = $('app'); app.classList.toggle('lyrics-top', prefs.lyricsPos === 'top'); app.style.setProperty('--ly-size', prefs.lyricsSize / 100);
-    app.classList.toggle('show-lyrics', prefs.lyrics && lyrics.length > 0);
+    const app = $('app'); $('lystyle-btn').textContent = LY_STYLES[prefs.lyricsStyle][0]; $('ly-me').innerHTML = `<option value="-1">Nobody</option>` + singers().map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join(''); $('ly-me').value = prefs.lyricsMe < singers().length ? prefs.lyricsMe : -1; $('ly-bubble').value = prefs.lyricsBubble; $('ly-react').checked = prefs.lyricsReact; if (document.activeElement !== $('ly-chat')) $('ly-chat').value = prefs.lyricsChat; $$('.ly-chat-row').forEach(e => e.classList.toggle('hidden', !e.dataset.for.split(' ').includes(prefs.lyricsStyle)));
+    app.style.setProperty('--ly-size', prefs.lyricsSize / 100);
+    placeLyrics();
 }
 function _lyClean(a, idMap) {
     return (Array.isArray(a) ? a : []).slice(0, 1000).filter(l => l && typeof l === 'object').map(l => {
@@ -2516,6 +2591,143 @@ Object.assign(DRAW_EQ, {
 if (!Object.hasOwn(BGS, prefs.bg)) prefs.bg = 'none'; if (!Object.hasOwn(EQS, prefs.eq)) prefs.eq = 'none';
 
 // ════════════════════════════════════════════════════════════
+// 5b-2. LYRIC STYLES
+// lyShow(root, lines, t, style) draws the lyrics as they stand at time t. Nothing depends on earlier frames or on CSS
+// animations, so scrubbing, the preview, the picker and the exported video all show the same thing.
+// "Words" styles animate the line being sung. "Screens" keep a history, like a chat.
+// ════════════════════════════════════════════════════════════
+const LY_STYLES = {
+    classic: ['Classic'], pop: ['Pop in'], focus: ['Into focus'], type: ['Typewriter'], ball: ['Bouncing ball'], marker: ['Highlighter'], neon: ['Neon sign'], wave: ['Wave'], drop: ['Letter drop'], big: ['Big words'], comic: ['Speech bubbles'], search: ['Search bar'],
+    chat: ['Group chat', 1], live: ['Live comments', 1], notify: ['Notifications', 1], post: ['Social feed', 1], sheet: ['Lyric sheet', 1], voice: ['Voice notes', 1]
+};
+Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '' }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+if (!Object.hasOwn(LY_STYLES, prefs.lyricsStyle)) prefs.lyricsStyle = 'classic';
+const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat'], lyScreen = s => !!LY_STYLES[s][1];
+const _pr = (t, len) => { const x = t / len; return _still.matches && !stOpen && !_rendering ? (x >= 0 ? 1 : 0) : Math.max(0, Math.min(1, x)); }, _out = x => 1 - (1 - x) ** 3, _back = x => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
+const _hexMix = (a, b, f) => '#' + _rgb(a).map((v, i) => Math.round(v + (_rgb(b)[i] - v) * f).toString(16).padStart(2, '0')).join('');
+const _put = (el, k, v) => { const c = el._c || (el._c = {}); if (c[k] !== v) { c[k] = v; k[0] === '-' ? el.style.setProperty(k, v) : el.style[k] = v; } };
+const lyWhoM = l => l.who.map(findMember).filter(Boolean), lyName = M => M.length > 2 && M.length === singers().length ? 'Everyone' : M.map(m => m.name).join(' & ');
+// Words of a line, each with the colour of whoever has that part
+function lyWordsHtml(l, chars) {
+    const c = lyWhoM(l).map(m => m.color), n = lyTokens(l.text).length; let i = 0;
+    return l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? (part && ' ') : lyTokens(part).map(w => { const p = n > 1 ? i++ / (n - 1) * (c.length - 1) : 0, a = Math.floor(p), hex = c.length ? _hexMix(c[a], c[Math.min(c.length - 1, a + 1)], p - a) : ''; return `<span class="lw"${hex ? ` style="--hc:${hex};--ink:${inkFor(hex)};--wc:color-mix(in srgb, ${hex} var(--ly-mix, 80%), var(--text))"` : ''}>${chars ? Array.from(w).map(x => `<b>${esc(x)}</b>`).join('') : esc(w)}</span>`; }).join('')).join('');
+}
+const lyAvatar = (M, cls = '') => `<span class="lav ${cls}${M.length > 1 ? ' multi' : ''}">${(M.length ? M : [{ color: '#77777f', name: '♪' }]).slice(0, 3).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`;
+const lyChips = M => `<div class="ly-names">${M.map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div>`;
+// How far each word is sung, 0 to 1; follows the Enter key while words are being timed
+const _sung = (l, W, i, t) => _wordRun && _wordRun.l === l ? (i < _wordRun.at.length ? 1 : 0) : Math.max(0, Math.min(1, (t - l.start - W[i][0]) / (W[i][1] - W[i][0])));
+
+// ── Words ──
+const LY_WORDS = {
+    classic: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W, t) => { const p = _out(_pr(u, 0.25)); _put(e, 'opacity', p); _put(e, 'transform', `translateY(${(1 - p) * 0.4}em)`); e._w.forEach((s, i) => _put(s, 'opacity', prefs.karaoke ? 0.4 + 0.6 * _sung(l, W, i, t) : 1)); }],
+    pop: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W) => e._w.forEach((s, i) => { const p = _pr(u - W[i][0] + 0.04, 0.26); _put(s, 'opacity', Math.min(1, p * 3)); _put(s, 'transform', `scale(${(0.3 + 0.7 * _back(p)).toFixed(3)}) rotate(${((1 - p) * (i % 2 ? 14 : -14)).toFixed(1)}deg)`); })],
+    focus: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W) => e._w.forEach((s, i) => { const p = _out(_pr(u - W[i][0] * 0.85, 0.7)); _put(s, 'opacity', +p.toFixed(3)); _put(s, 'filter', p < 1 ? `blur(${((1 - p) * 0.4).toFixed(3)}em)` : 'none'); _put(s, 'transform', `translateY(${((1 - p) * 0.35).toFixed(3)}em) scale(${(1.25 - 0.25 * p).toFixed(3)})`); })],
+    type: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l, true)}</p>`, (e, l, u, W) => { let last = null; e._w.forEach((s, i) => { const n = s.children.length; [...s.children].forEach((b, j) => { const on = u >= W[i][0] + (W[i][1] - W[i][0]) * 0.8 * j / n; _put(b, 'opacity', on ? 1 : 0); _put(b, '--caret', 0); if (on) last = b; }); }); if (last) _put(last, '--caret', u * 2.2 % 1 < 0.6 || u < W[W.length - 1][1] ? 1 : 0); }],
+    ball: [l => lyChips(lyWhoM(l)) + `<p><span class="lball"></span>${lyWordsHtml(l)}</p>`, (e, l, u, W, t) => {
+        const X = e._x || (e._x = e._w.map(s => [s.offsetLeft + s.offsetWidth / 2, s.offsetTop, s.offsetHeight])); let k = -1; W.forEach((w, i) => { if (u >= w[0]) k = i; }); if (!X.length) return; const h = X[0][2] * 0.6; let x, y, f;
+        if (k < 0) { f = _pr(u - W[0][0] + 0.3, 0.3); x = X[0][0]; y = X[0][1] - (1 - f) * h * 2; } else if (k === W.length - 1) { f = _pr(u - W[k][0], 0.5); x = X[k][0]; y = X[k][1] - 4 * f * (1 - f) * h * 0.8; } else { const gap = W[k + 1][0] - W[k][0], d = Math.min(gap, 0.6); f = _pr(u - W[k + 1][0] + d, d); x = X[k][0] + (X[k + 1][0] - X[k][0]) * f; y = X[k][1] + (X[k + 1][1] - X[k][1]) * f - 4 * f * (1 - f) * h * 1.5; }
+        const b = e._ball || (e._ball = e.querySelector('.lball')), land = Math.max(0, 1 - Math.min(f, 1 - f) * 9); _put(b, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${(1 + land * 0.22).toFixed(3)},${(1 - land * 0.25).toFixed(3)})`); const c = e._w[Math.max(0, k)].style.getPropertyValue('--wc') || 'var(--text)'; _put(b, 'backgroundColor', c);
+        e._w.forEach((s, i) => { const on = i <= k; _put(s, 'opacity', on ? 1 : 0.42); _put(s, 'transform', i === k ? `translateY(${((1 - _pr(u - W[i][0], 0.18)) * 0.12).toFixed(3)}em)` : 'none'); });
+    }],
+    marker: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W, t) => { _put(e, 'opacity', _pr(u, 0.15)); e._w.forEach((s, i) => { const k = _sung(l, W, i, t), q = _out(Math.min(1, k * 1.4)); _put(s, '--k', (q * 100).toFixed(1) + '%'); _put(s, 'color', q > 0.55 ? 'var(--ink, var(--bg))' : 'var(--text)'); }); }],
+    neon: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W) => e._w.forEach((s, i) => { const v = u - W[i][0], q = v < 0 ? 0 : v > 0.38 ? 1 - 0.09 * (_h(Math.floor(u * 12), i) > 0.93) : _h(Math.floor(v * 30) + i * 7, 2) > 0.45 ? 1 : 0.15; _put(s, '--on', q); })],
+    wave: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l, true)}</p>`, (e, l, u, W, t) => { let n = 0; e._w.forEach((s, i) => { const k = _sung(l, W, i, t); _put(s, 'opacity', 0.4 + 0.6 * Math.min(1, k * 4)); [...s.children].forEach(b => { const p = _out(_pr(u - n * 0.018, 0.35)); _put(b, 'transform', `translateY(${((1 - p) * 0.7 + Math.sin(t * 5.2 - n * 0.42) * (0.05 + 0.1 * Math.min(1, k * 4))).toFixed(3)}em)`); n++; }); }); }],
+    drop: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l, true)}</p>`, (e, l, u, W, t, left) => e._w.forEach((s, i) => { const n = s.children.length; [...s.children].forEach((b, j) => { const p = _pr(u - W[i][0] - j * 0.028 + 0.05, 0.42), q = 1 - _pr(left - 0.02 * ((i + j) % 6), 0.22), b1 = p < 0.6 ? (p / 0.6) ** 2 : 1 - Math.sin((p - 0.6) / 0.4 * Math.PI) * 0.16; _put(b, 'opacity', +(Math.min(1, p * 4) * (1 - q)).toFixed(3)); _put(b, 'transform', `translateY(${((b1 - 1) * 1.5 + q * 0.9).toFixed(3)}em) rotate(${(((1 - Math.min(1, p * 1.6)) * (_h(i, j) - 0.5) * 70) + q * (_h(j, i) - 0.5) * 60).toFixed(1)}deg)`); }); })],
+    // One word at a time, as large as the space allows
+    big: [l => lyChips(lyWhoM(l)) + `<p>${lyWordsHtml(l)}</p>`, (e, l, u, W, t, left, box, many) => { let k = 0; W.forEach((w, i) => { if (u >= w[0]) k = i; }); const font = getComputedStyle(e).fontFamily; e._w.forEach((s, i) => { _put(s, 'display', i === k ? 'inline-block' : 'none'); if (i !== k) return; const p = _pr(u - (i ? W[i][0] : 0), 0.18), grow = _pr(u - W[i][0], 3); _put(s, 'fontSize', Math.max(12, Math.min(box[0] * 0.88 / nameEm(s.textContent, font), box[1] / many * 0.66)).toFixed(1) + 'px'); _put(s, 'opacity', Math.min(1, p * 2.5)); _put(s, 'transform', `scale(${(1.45 - 0.45 * _back(p) + grow * 0.05).toFixed(3)}) rotate(${((1 - p) * (i % 2 ? 6 : -6)).toFixed(2)}deg)`); }); }],
+    comic: [l => { const M = lyWhoM(l); return `<div class="lcomic">${lyAvatar(M)}<div class="lbub" style="--hc:${M[0] ? M[0].color : '#999999'}"><small>${esc(lyName(M))}</small><p>${lyWordsHtml(l)}</p></div></div>`; }, (e, l, u, W, t) => { const p = _pr(u, 0.3), b = e.querySelector('.lbub'), a = e.querySelector('.lav'), beat = Math.sin(t * 6) * 0.03; _put(b, 'opacity', Math.min(1, p * 4)); _put(b, 'transform', `scale(${(0.2 + 0.8 * _back(p)).toFixed(3)}) rotate(${((1 - p) * -10).toFixed(1)}deg)`); _put(a, 'transform', `scale(${(1 + beat).toFixed(3)})`); e._w.forEach((s, i) => _put(s, 'opacity', prefs.karaoke ? 0.3 + 0.7 * _sung(l, W, i, t) : 1)); }],
+    search: [(l, next) => { const M = lyWhoM(l), tail = next ? next.text : ''; return `<div class="lsearch" style="--hc:${M[0] ? M[0].color : '#999999'}"><div class="lsbar"><span class="lsicon"></span><p>${lyWordsHtml(l, true)}</p>${lyAvatar(M)}</div><div class="lsug"${tail ? '' : ' hidden'}><span class="lsicon"></span><span>${esc(tail)}</span></div></div>`; }, (e, l, u, W, t, left) => { LY_WORDS.type[1](e, l, u, W); const p = _out(_pr(u, 0.25)); _put(e.firstChild, 'opacity', p); _put(e.firstChild, 'transform', `scale(${(0.94 + 0.06 * p).toFixed(3)})`); _put(e.querySelector('.lsug'), 'opacity', +_pr(1.6 - left, 0.4).toFixed(3)); }]
+};
+
+// ── Screens ──
+const _marks = ['♥', '!!', 'HA', '♥'];
+const LY_SCREENS = {
+    chat(l, i, a, o) {
+        const M = lyWhoM(l), me = o.me != null && M.length === 1 && M[0].id === o.me, same = x => x && x.who.join() === l.who.join(), first = !same(a[i - 1]), last = !same(a[i + 1]); if (!M.length) return `<div class="lmsg note"><p>${lyWordsHtml(l)}</p></div>`;
+        const plain = prefs.lyricsBubble !== 'member', bg = plain ? (me ? '#0a84ff' : o.light ? '#e6e6eb' : '#303036') : M.length > 1 ? `linear-gradient(100deg, ${M.map(m => m.color).join()})` : M[0].color, tail = plain ? bg : M[0].color, ink = plain ? (me || !o.light ? '#ffffff' : '#111114') : inkFor(M[0].color), mark = prefs.lyricsReact && !l.typing && _h(l.n * 3 + l.text.length, 5) < 0.36;
+        return `<div class="lmsg${me ? ' me' : ''}${first ? ' first' : ''}${last ? ' last' : ''}${mark ? ' marked' : ''}">${me ? '' : last ? lyAvatar(M) : '<span class="lav"></span>'}<div class="lcol">${first && !me ? `<small>${esc(lyName(M))}</small>` : ''}<div class="lbub" style="--bub:${bg};--tail:${tail};color:${ink}">${l.typing ? '<span class="ldots"><i></i><i></i><i></i></span>' : `<p>${lyWordsHtml(l)}</p>`}${mark ? `<span class="lmark">${_marks[l.n % 4]}</span>` : ''}</div>${me && !a[i + 1] && !l.typing ? '<em class="lread">Delivered</em>' : ''}</div></div>`;
+    },
+    live(l) { const M = lyWhoM(l); return `<div class="lcom">${lyAvatar(M)}<div><small>${M.length ? M.map(m => `<b style="color:color-mix(in srgb, ${m.color} 72%, #fff)">${esc(m.name)}</b>`).join(' ') : '<b>♪</b>'}</small><p>${lyWordsHtml(l)}</p></div></div>`; },
+    notify(l) { const M = lyWhoM(l); return `<div class="lnote">${lyAvatar(M, 'sq')}<div><small><b>${esc(lyName(M) || 'Lyrics')}</b><span class="lago"></span></small><p>${lyWordsHtml(l)}</p></div></div>`; },
+    post(l) { const M = lyWhoM(l), n = lyName(M) || 'Lyrics'; return `<div class="lpost">${lyAvatar(M)}<div><small><b>${esc(n)}</b><span class="lver" style="--hc:${M[0] ? M[0].color : '#888888'}"></span><span>@${esc(n.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''))}</span></small><p>${lyWordsHtml(l)}</p><div class="lacts"><span>♡ <i></i></span><span>↻ <i></i></span></div></div></div>`; },
+    voice(l, i, a, o) { const M = lyWhoM(l), me = o.me != null && M.length === 1 && M[0].id === o.me, c = M[0] ? M[0].color : '#8a8a92'; return `<div class="lvoice${me ? ' me' : ''}">${lyAvatar(M)}<div class="lvbox" style="--hc:${c}"><div class="lvrow"><span class="lplay"></span><span class="lbars">${Array.from({ length: 26 }, (_, k) => `<i style="height:${(18 + 82 * Math.abs(Math.sin(k * 1.7 + l.n * 2.3) * Math.cos(k * 0.6 + l.n))).toFixed(0)}%"></i>`).join('')}</span><span class="lvt"></span></div><p>${lyWordsHtml(l)}</p></div></div>`; },
+    sheet(l) { return `<p class="lrow">${l.text.trim() ? lyWordsHtml(l) : '♪'}</p>`; }
+};
+const _clock = s => Math.floor(Math.max(0, s) / 60) + ':' + String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0');
+function _screen(root, lines, t, id, o) {
+    const at = lines.reduce((k, l, i) => l.start <= t ? i : k, -1), up = lines[at + 1], S = singers(), sheet = id === 'sheet', cur = lines[at], pad = id === 'chat' && up && up.who.length && up.start - t < 1.3 && (!cur || t - cur.start > 0.45);
+    o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = document.body.dataset.theme === 'light';
+    const from = Math.max(0, at - (sheet ? 4 : 9)), show = lines.slice(from, sheet ? at + 9 : at + 1).map((l, i) => Object.assign(Object.create(l), { n: from + i, src: l })); if (pad) show.push(Object.assign(Object.create(up), { n: at + 1, src: up, typing: true }));
+    const sig = [id, at, from, !!pad, root.clientWidth, root.clientHeight].join();
+    if (root._sig !== sig) {
+        root._sig = sig; const name = prefs.lyricsChat || o.name || 'Group chat';
+        const head = id === 'chat' ? `<div class="lhead">${lyAvatar(S.slice(0, 3))}<b>${esc(name)}</b></div>` : id === 'live' ? `<div class="llive"><b>LIVE</b><span></span></div><div class="lhearts">${'<i>♥</i>'.repeat(9)}</div>` : id === 'notify' ? '<div class="lclock"></div>' : '';
+        root.innerHTML = `${head}<div class="lbody"><div class="llist">${(id === 'notify' ? [...show].reverse() : show).map((l, i, a) => LY_SCREENS[id](l, i, a, o)).join('')}</div></div>`;
+        const list = root._list = root.querySelector('.llist'), kids = [...list.children]; root._show = id === 'notify' ? [...show].reverse() : show; root._kids = kids;
+        root._ext = kids.map((k, i) => (kids[i + 1] ? kids[i + 1].offsetTop : list.scrollHeight) - k.offsetTop); root._top = kids.map(k => k.offsetTop); root._hgt = kids.map(k => k.offsetHeight); root._bodyH = list.parentElement.clientHeight; kids.forEach((k, i) => { k._w = [...k.querySelectorAll('.lw')]; k._wt = show.length && !root._show[i].typing ? lyWordTimes(root._show[i].src) : []; });
+        root._dotH = parseFloat(getComputedStyle(root).fontSize) * 2.6;
+    }
+    const kids = root._kids, items = root._show, list = root._list, em = parseFloat(root._em || (root._em = getComputedStyle(root).fontSize));
+    const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.src !== cur ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
+    if (sheet) {
+        const c = Math.max(0, items.findIndex(l => l.src === cur)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); }); return;
+    }
+    // Everything already there slides to make room for what has just arrived
+    let push = 0; items.forEach((l, i) => {
+        const k = kids[i], born = l.typing ? Math.max(l.start - 1.3, cur ? cur.start + 0.45 : -9) : l.start, p = _out(_pr(t - born, id === 'notify' ? 0.42 : 0.3)), had = id === 'chat' && !l.typing && l.who.length && items[i - 1] && l.start - items[i - 1].start > 0.45 ? Math.min(root._ext[i], root._dotH) : 0; push += (1 - p) * (root._ext[i] - had);
+        if (id === 'notify') { const age = i; _put(k, 'opacity', +(p * Math.max(0, 1 - age * 0.2)).toFixed(3)); _put(k, 'transform', i ? `scale(${(1 - Math.min(0.12, i * 0.025)).toFixed(3)})` : `translateY(${((1 - _back(p)) * -40).toFixed(1)}%) scale(${(0.9 + 0.1 * p).toFixed(3)})`); const s = t - l.start, a = k.querySelector('.lago'), txt = s < 4 ? 'now' : s < 60 ? Math.floor(s) + 's ago' : Math.floor(s / 60) + 'm ago'; if (a.textContent !== txt) a.textContent = txt; }
+        else { _put(k, 'opacity', +Math.min(1, p * 2).toFixed(3)); _put(k, 'transform', `translateY(${((1 - p) * 0.8).toFixed(3)}em) scale(${(0.8 + 0.2 * (l.typing ? p : _back(p))).toFixed(3)})`); }
+        words(k, l);
+        if (l.typing) k.querySelectorAll('.ldots i').forEach((d, j) => _put(d, 'transform', `translateY(${(Math.max(0, Math.sin(t * 9 - j * 0.9)) * -0.28).toFixed(3)}em)`));
+        const mark = k.querySelector('.lmark'); if (mark) { const q = _pr(t - l.start - 0.9 - _h(l.n) * 0.7, 0.28); _put(mark, 'opacity', Math.min(1, q * 3)); _put(mark, 'transform', `scale(${_back(q).toFixed(3)})`); } const read = k.querySelector('.lread'); if (read) _put(read, 'opacity', _pr(t - l.start - 0.5, 0.3));
+        if (id === 'post') { const u = _out(_pr(t - l.start, 6)); k.querySelectorAll('.lacts i').forEach((x, j) => { const v = Math.floor((300 + _h(l.n, j) * 9400) * u / (j ? 4 : 1)), s = v > 999 ? (v / 1000).toFixed(1) + 'K' : String(v); if (x.textContent !== s) x.textContent = s; }); }
+        if (id === 'voice') { const len = Math.max(0.5, lyEnd(l.src) - l.start), u = Math.max(0, Math.min(1, (t - l.start) / len)), B = k.querySelectorAll('.lbars i'); B.forEach((b, j) => { const on = j / B.length < u; _put(b, 'opacity', on ? 1 : 0.35); _put(b, 'transform', u < 1 && Math.abs(j / B.length - u) < 0.12 ? `scaleY(${(1 + 0.3 * Math.sin(t * 16 + j)).toFixed(3)})` : 'none'); }); const s = _clock(u < 1 ? t - l.start : len), x = k.querySelector('.lvt'); if (x.textContent !== s) x.textContent = s; k.querySelector('.lplay').classList.toggle('on', u < 1); }
+    });
+    _put(list, 'transform', `translateY(${(id === 'notify' ? -push : push).toFixed(1)}px)`);
+    if (id === 'notify') { const c = root.firstChild, s = _clock(t); if (c.textContent !== s) c.textContent = s; }
+    if (id === 'live') {
+        const n = root.querySelector('.llive span'), s = (12 + Math.floor(t * 2.3) / 10).toFixed(1) + 'K watching'; if (n.textContent !== s) n.textContent = s; const busy = cur ? Math.max(0, 1 - Math.max(0, t - lyEnd(cur)) / 1.5) : 0;
+        root.querySelectorAll('.lhearts i').forEach((x, j) => { const q = t * 0.42 + j / 9, c = Math.floor(q), f = q - c, M = cur ? lyWhoM(cur) : [], m = M[(c + j) % Math.max(1, M.length)]; _put(x, 'color', m ? m.color : '#ff3b6b'); _put(x, 'opacity', +(Math.sin(Math.PI * Math.min(1, f * 1.1)) * busy).toFixed(3)); _put(x, 'transform', `translate(${(Math.sin(f * 7 + j * 2) * 0.7 + (_h(j, c % 50) - 0.5) * 1.6).toFixed(3)}em,${(-f * 9).toFixed(3)}em) scale(${(0.6 + 0.8 * _h(c % 50, j)).toFixed(2)}) rotate(${(Math.sin(f * 5 + j) * 18).toFixed(1)}deg)`); });
+    }
+}
+function lyShow(root, lines, t, id, o = {}) {
+    if (root._style !== id) { root._style = id; root._sig = null; root.dataset.ly = id; root.classList.add('lyx'); root.classList.toggle('lyx-screen', lyScreen(id)); }
+    if (!o.keep) { root._sig = null; root._em = 0; }
+    if (lyScreen(id)) return _screen(root, lines, t, id, o);
+    const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = lines.find(l => l.start > t), sig = [on.map(l => l.id).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
+    if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${html(l, next)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
+    on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, root.clientHeight || 100], on.length); });
+}
+
+// ── On stage ──
+let _lyT = null;
+function drawLyricStyle(t) {
+    const root = $('ly-now'), keep = _lyDrawn !== ''; if (keep && _lyT === t && root._sig && root._cw === root.clientWidth + 'x' + root.clientHeight) return; _lyT = t; if (!root.clientWidth) return; root._cw = root.clientWidth + 'x' + root.clientHeight;
+    lyShow(root, lyrics.filter(l => l.start != null).sort((a, b) => a.start - b.start), t, prefs.lyricsStyle, { keep, name: $('title-input').value.trim() }); _lyDrawn = 'x';
+}
+// Puts the lyrics where they were asked to be: a strip, next to the bars, or in the bars' place
+function placeLyrics() {
+    const app = $('app'), el = $('lyrics-stage'), show = prefs.lyrics && lyrics.length > 0, pos = prefs.lyricsPos, id = prefs.lyricsStyle; ['top', 'side', 'full'].forEach(p => app.classList.toggle('lyrics-' + p, show && pos === p)); app.classList.toggle('show-lyrics', show);
+    const host = pos === 'side' ? $('right-panel') : pos === 'full' ? $('stage') : $('frame'), before = pos === 'side' ? $('eq-host-panel') : pos === 'full' ? $('col-divider') : $('titles-stage'); if (el.parentElement !== host) host.insertBefore(el, before);
+    el.classList.toggle('big-box', pos === 'side' || pos === 'full'); el.classList.toggle('screen', lyScreen(id)); el.dataset.look = id; if (id === 'classic' && $('ly-now')._style) { const r = $('ly-now'); r._style = r._sig = null; delete r.dataset.ly; r.classList.remove('lyx-screen', 'lyx'); r.innerHTML = ''; _lyDrawn = ''; }
+    syncStage();
+}
+function setLyricStyle(id) {
+    if (!LY_STYLES[id]) return; const was = lyScreen(prefs.lyricsStyle); setPref('lyricsStyle', id);
+    if (lyScreen(id) && ['top', 'bottom'].includes(prefs.lyricsPos)) setPref('lyricsPos', 'side'); else if (!lyScreen(id) && was && prefs.lyricsPos === 'side') setPref('lyricsPos', 'bottom');      // screens need height; words sit well in a strip
+    setLyricsOpt('lyrics', true); $$('.ly-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === id));
+}
+let _lyPick = 0;
+function openLyricStyles() {
+    const S = singers(), d = $('lystyle-dialog'), who = i => S.length ? [S[i % S.length].id] : [], real = lyrics.filter(l => l.start != null && l.text.trim() && l.who.length).slice(0, 5), say = ['Are you still up?', 'Always, for you', 'Meet me where the lights are', 'On my way', 'Sing it with me now'];
+    const demo = say.map((x, i) => ({ id: 'd' + i, text: real[i] ? real[i].text : x, who: real[i] ? real[i].who : i === 4 ? S.slice(0, 2).map(m => m.id) : who(i), start: 0.5 + i * 2.3, end: 2.6 + i * 2.3 })), opt = v => `<button class="ly-opt" data-v="${v}" aria-pressed="${prefs.lyricsStyle === v}" onclick="setLyricStyle('${v}')"><span class="lyd"><span class="lyx"></span></span><span class="lbl">${LY_STYLES[v][0]}</span></button>`, ids = Object.keys(LY_STYLES);
+    d.innerHTML = dlgShell('Lyric style', `<div class="style-grid"><h3>Screens</h3>${ids.filter(lyScreen).map(opt).join('')}<h3>Words</h3>${ids.filter(v => !lyScreen(v)).map(opt).join('')}</div>`); openDialog('lystyle-dialog');
+    const t0 = performance.now(), tick = () => { if (!d.open) return; _lyPick = requestAnimationFrame(tick); const t = _still.matches ? 8 : (performance.now() - t0) / 1000 % 12.6; $$('.ly-opt', d).forEach(b => { const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; lyShow(b.querySelector('.lyx'), demo, t, b.dataset.v, { keep: true, name: $('title-input').value.trim() }); }); };
+    cancelAnimationFrame(_lyPick); tick(); const on = d.querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus({ preventScroll: true }); }
+}
+
+// ════════════════════════════════════════════════════════════
 // 7. APPEARANCE + STAGE LAYOUT
 // ════════════════════════════════════════════════════════════
 const THEMES = { dark: ['Dark', '#0f0f13', '#f3f1ec'], light: ['Light', '#f4f3ef', '#17171b'], midnight: ['Midnight', '#070c1c', '#63d8ff'], rose: ['Rose', '#17060f', '#ff7ab8'], amber: ['Amber', '#130c02', '#ffb52e'], forest: ['Forest', '#06120a', '#6fe08a'], slate: ['Slate', '#0d0d17', '#b09aff'], cherry: ['Cherry', '#150405', '#ff6464'] };
@@ -2556,7 +2768,7 @@ let _split = null;
 function syncStage() {
     const app = $('app'), v = hasSrc(video);
     app.classList.toggle('has-video', v); app.classList.toggle('show-chart', sdvVisible);
-    app.classList.toggle('panel-on', sdvVisible || app.classList.contains('eq-panel') || (v && videoStyle !== 'dim' && videoStyle !== 'none'));
+    app.classList.toggle('panel-on', sdvVisible || app.classList.contains('eq-panel') || app.classList.contains('lyrics-side') || (v && videoStyle !== 'dim' && videoStyle !== 'none'));
     $('vid-btn').setAttribute('aria-pressed', v); $('aud-btn').setAttribute('aria-pressed', hasSrc(audio));
     $('stage').style.setProperty('--split', (_split || (colCount() > 1 ? 60 : 50)) + '%');
     relayout();
@@ -3240,7 +3452,7 @@ function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (doc
 function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 async function makePainter(W, H) {
     const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), photos = await _smallPhotos();
-    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + '0123456789.,:% ';
+    const text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '')).join('') + lyrics.map(l => l.text).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
     const base = await sceneCss(text, fw, fh);
     const layer = document.createElement('canvas'); layer.width = W; layer.height = H; const lg = layer.getContext('2d'); let last = '';
     const rect = el => { const a = f.getBoundingClientRect(), b = el.getBoundingClientRect(), s = a.width / fw; return [(b.left - a.left) / s * k, (b.top - a.top) / s * k, b.width / s * k, b.height / s * k]; };
@@ -3464,13 +3676,13 @@ function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.str
 function saveLook() {
     askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
         const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? $('max-input').value : null, lc: structuredClone(LC) };
-        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
+        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
         _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
     });
 }
 function useLook(i) {
     const l = _looks[i]; LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
-    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke'].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
+    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
     Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
     setPref('columns', l.columns); cardsColumns = l.cards || 0;
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
@@ -4011,7 +4223,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); setViz(); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMax(); setLyricsOpt('lyrics', prefs.lyrics); setViz(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>
