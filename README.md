@@ -46,8 +46,9 @@ All: everybody
 - 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
 - 8 colour themes, a choice of fonts, and a separate font for the lyrics. You can add your own font files; they stay in your browser. Large ones make exporting slower.
 - A look for each member, with a live preview: photo framing, shape, border and filter, bar pattern, name font and outline, glow and an emoji badge. Start from a quick look, then copy it to the others in their own colours. Right-click a member to open it.
-- 22 moving backgrounds, such as a lightstick ocean, aurora, fireworks and a city at night.
-- 19 equalizers that follow the song, under, behind or beside the bars. Both take the colours of whoever is singing, so audio-only videos don't look empty.
+- 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
+- 33 equalizers that follow the song, under, above, behind or beside the bars. Choose which notes they follow, add glow or a reflection, and put a panel or any moving background behind them.
+- Backgrounds and equalizers take the colours of whoever is singing, all members, a rainbow or colours you pick, so audio-only videos don't look empty.
 - Optional percentages, share chart and member positions.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
