@@ -31,7 +31,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Show them in 32 styles: as a group chat, notifications, a video call, sticky notes, a receipt or karaoke TV, or with animated words such as a bouncing ball, split-flap board, glitch and liquid fill.
 - Place them above, below, beside or instead of the bars.
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
-- Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
+- Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
+- Match lyrics to the members you recorded singing them.
 
 To assign members while pasting, write their names in front:
 
