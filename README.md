@@ -19,12 +19,14 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 
 **Recording**
 - Record with keys, by clicking a member's row, or with on-screen tap pads.
+- Save a group's names, colours, photos and keys once, then start from it every time.
 - Mark ad-libs separately, and mute members you don't want to record.
 
 **Lyrics**
 - Paste lyrics, or open an LRC, SRT or VTT file.
 - Give each line to one member or several.
 - Set times by pressing Enter as each line starts, or type them in.
+- Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
 - Fill in everyone's singing time from the lyrics, or match lyrics to the lines you recorded.
 
 To assign members while pasting, write their names in front:
@@ -39,9 +41,13 @@ All: everybody
 - 28 bar styles, 8 colour themes and a choice of fonts.
 - Colours, gradients and photos for each member.
 - Optional percentages, share chart and member positions.
+- Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
 **Video editor**
-- Tracks for text, lyrics, video, audio and each member.
+- Tracks for text, images, lyrics, video, audio and each member.
+- Intro and ending cards. The ending card shows the final ranking.
+- Album covers, logos and watermarks, for part of the video or all of it.
+- Line up a music video with a separate audio track, by hand or automatically from their sound.
 - Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
 - Drag a line onto another member to give it to them.
 - Shapes: 16:9, 9:16, 1:1 and 4:5.
@@ -51,12 +57,19 @@ All: everybody
 - MP4 or WebM, from 720p to 4K, at 24, 30 or 60 frames per second.
 - Each frame is drawn one at a time, so a slow computer takes longer but doesn't drop frames.
 - Keep the tab open and in front until it finishes.
+- Save the final ranking, or any moment, as a PNG picture.
+
+**Comparing**
+- Put two saved distributions side by side.
+- Add up several songs for album totals. Members are matched by name.
 
 ## Saving your work
 
-**Save / open** keeps distributions in your browser. They include the members, lines, lyrics and edits, but not the song or video, so load that again when you reopen one.
+**Save / open** keeps distributions in your browser. They include the members, lines, lyrics and edits. The song and video are kept too when the browser has room; if not, the app asks you to load them again.
 
-Clearing your browser data deletes your saves, and another browser or a moved copy of the file may not show them. Use the export buttons in **Save / open** to keep a backup file, and **Import** to load it again.
+Unsaved work is also kept every few seconds. If the tab closes or crashes, the start screen offers it back.
+
+Clearing your browser data deletes your saves, and another browser or a moved copy of the file may not show them. Use the export buttons in **Save / open** to keep a backup file, and **Import** to load it again. Backup files don't contain the song or video.
 
 ## Shortcuts
 
