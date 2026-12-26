@@ -72,8 +72,9 @@ All: everybody
 
 **Thumbnails**
 - Choose **Make a thumbnail** in the editor, or after an export. It starts from your song, members, photos and results.
-- 22 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
+- 26 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
 - Bars can show made-up placements as a teaser. Shuffle them, or set each member's place and bar length. Your real results don't change.
+- Turn on **Hide who the members are** to avoid spoilers. Every photo, name and colour is replaced, in any template, by shadow figures, question marks, photocard backs, pixels or a blur. Show only the members you choose. The editor points out anything that could still give someone away, such as the group's name or a picture you added.
 - Move, resize and turn anything. Add text, photos, members, charts, shapes and your own pictures, and change their fonts, colours, outlines, shadows and glow.
 - Sizes for YouTube, vertical, square and more, or your own. Check how it looks small before you save.
 - Save as JPG, PNG or WebP, up to three times the size, and keep it under YouTube's 2 MB limit.
