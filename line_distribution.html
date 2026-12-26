@@ -1149,6 +1149,15 @@ kbd { font-family: var(--mono); }
 @media (pointer: coarse) { .btn, .seg button, .mc-tags button { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
+/* A dimmed video fills the whole picture, behind the bars and the lyrics alike */
+body.vstyle-dim #app.has-video #stage { position: static; background: transparent; } body.vstyle-dim #app.has-video .main-content-area { position: relative; z-index: 1; }
+body.vstyle-dim #app.has-video #lyrics-stage { position: relative; z-index: 1; background: transparent; }
+/* Lyrics get a soft shade without edges, darker where only a line or two is shown */
+body.vstyle-dim #app.has-video.show-lyrics #lyrics-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 80%, transparent) 46%, transparent); }
+body.vstyle-dim #app.has-video.lyrics-top #lyrics-stage::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 80%, transparent) 46%, transparent); }
+body.vstyle-dim #app.has-video.lyrics-side #lyrics-stage::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) 58%, transparent) 22%); }
+body.vstyle-dim #app.has-video.lyrics-full #lyrics-stage::before { background: color-mix(in srgb, var(--bg) 42%, transparent); }
+
 /* ---- A member's own look ---- */
 .m-badge { flex: none; font-size: .86em; line-height: 1; text-shadow: none; } .m-badge:empty { display: none; }
 .sv .member-row :is(.m-name, .fill-label) { font-family: var(--nf, inherit); } .sv .m-name { font-size: calc(1em * var(--ns, 1)); } .sv .fill-label { font-size: calc(var(--name) * var(--ns, 1)); }
@@ -5287,7 +5296,7 @@ function _stepMotion(clock, dt) {
     return css;
 }
 async function sceneCss(text, fw, fh, names) {
-    return esc(await _fontCss(text) + _stageCss(names) + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}.mic-icon{display:none!important}`);
+    return esc(await _fontCss(text) + _stageCss(names) + `*,*::before,*::after{animation:none!important;transition:none!important}body{margin:0;width:${fw}px;height:${fh}px;background:none!important;overflow:hidden}#app{position:static!important;display:block!important}#monitor{display:block!important;position:static!important;background:none!important}#frame{position:relative!important;left:0!important;top:0!important;width:${fw}px!important;height:${fh}px!important;transform:none!important;background:none!important;box-shadow:none!important}#stage,#lyrics-stage{background:none!important}#inline-video-wrap::after{content:none!important}.mic-icon{display:none!important}`);
 }
 // Draws one or more moments of the stage into a single picture, one below the other. Reading the styles, fonts and photos
 // takes longer than drawing the stage itself, and this way they are read once for all of them.
@@ -5335,6 +5344,7 @@ async function makePainter(W, H) {
                 const [x, y, w, h] = rect(video), cover = getComputedStyle(video).objectFit === 'cover', s = (cover ? Math.max : Math.min)(w / footage.w, h / footage.h), dw = footage.w * s, dh = footage.h * s;
                 g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); footage.draw(g, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore();
             }
+            if (hasSrc(video) && videoStyle === 'dim') { const [x, y, w, h] = rect($('inline-video-wrap')); g.save(); g.globalAlpha = 0.62; g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(x, y, w, h); g.restore(); }      // only the video is dimmed, not what is drawn over it
             if (!/behind|full/.test(prefs.eqPlace)) composeViz(g, k, rect, 'eq');
             const c = $('distributionChart'); if (sdvVisible && c.width && c.getClientRects().length) g.drawImage(c, ...rect(c));
         },
