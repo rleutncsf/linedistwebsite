@@ -2094,7 +2094,7 @@ function closeStudio() {
 // Folded, only the time ruler is left. While a line is being recorded the tracks, the settings and the mode tabs get out of
 // the way by themselves and come back on pause; opening the tracks by hand keeps them open until then.
 let _recTidy = false, _recPeek = false;
-if (prefs.recHide === undefined) prefs.recHide = true;
+if (prefs.recHide === undefined) prefs.recHide = true; $('rechide-chk').checked = prefs.recHide;
 function syncTracks() {
     const min = stOpen && (_recTidy ? !_recPeek : !!prefs.edMin), b = $('st-min'), n = min ? 'Show the tracks (H)' : 'Hide the tracks (H)';
     $('app').classList.toggle('ed-min', min); $('app').classList.toggle('rec-tidy', _recTidy); if (b) { b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-expanded', !min); } $('rechide-chk').checked = prefs.recHide;
