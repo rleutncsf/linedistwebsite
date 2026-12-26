@@ -35,6 +35,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
 - Match lyrics to the members you recorded singing them.
+- Lines stay hidden until they are sung. Turn on **Preview the next line** to show what's coming.
 
 To assign members while pasting, write their names in front:
 
@@ -62,6 +63,7 @@ All: everybody
 - Line up a music video with a separate audio track, by hand or automatically from their sound.
 - Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
 - Drag a line onto another member to give it to them.
+- Fold the tracks down to a time ruler for a bigger picture. While you record, the tracks, the settings and the Edit video tab step aside by themselves and come back when you pause. You can turn that off under **Show** in the settings panel.
 - Shapes: 16:9, 9:16, 1:1 and 4:5.
 - Start and end points, fades, and a hold on the final result.
 
@@ -112,7 +114,7 @@ Press **?** in the app for the full list.
 | Ctrl Z | Undo | Undo; Ctrl Shift Z to redo |
 | Ctrl C, V, D | | Copy, paste, duplicate |
 | P, K | Show percentages, key labels | Show percentages, key labels |
-| H | Hide the controls | |
+| H | Hide the controls | Hide the tracks |
 | `` ` `` | Open the video editor | Back to recording |
 
 If a member uses P, K, R or H as their key, hold Shift for the shortcut. On a Mac, use Cmd in place of Ctrl.
