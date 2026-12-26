@@ -1057,6 +1057,19 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 #ly-mix { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; min-width: 0; padding-bottom: 6px; } #ly-mix.hidden { display: none; } #ly-mix .field { min-width: 0; } #ly-mix select { width: 100%; min-width: 0; } .ly-mixes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; } .ly-mixes .btn { flex: 1 1 auto; } .ly-mixes .btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .style-grid .ly-opt.wide { grid-column: 1 / -1; } .lyd .lyx[data-ly="led"] .ly-line { font-size: .82em; } .lyd .lyx-screen:is([data-ly="player"], [data-ly="diary"]) { width: 100%; }
 
+/* ---- Lines sung in parts, and lines sung together ---- */
+.lduo { display: block; } .lduo + .lduo { margin-top: .16em; }
+.ly-chip.opt:has(svg) { padding: 0 6px; } .ly-chip.opt svg { width: 15px; height: 15px; } .ly-chip.opt { padding: 0 6px; border-style: dashed; border-bottom: 1px dashed var(--border2); color: var(--text3); } .ly-chip.opt[aria-pressed="true"] { --c: var(--text4); --ink: var(--bg); border-style: solid; color: var(--ink); }
+.ly-parts { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; min-width: 0; } .ly-parts span { position: relative; overflow: hidden; display: inline-block; max-width: 220px; white-space: nowrap; text-overflow: ellipsis; padding: 5px 9px 8px; border-radius: 6px; background: var(--bg4); color: var(--text2); font: 500 12px/1.25 var(--ui); } .ly-parts span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c); } .ly-parts b { color: var(--text); font-weight: 600; margin-right: 6px; } .ly-parts:hover span { background: var(--bg3); }
+.lysp { position: relative; padding: 12px 0 14px 16px; } .lysp::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 14px; width: 4px; border-radius: 2px; background: var(--c); } .lysp + .lysp { border-top: 1px solid var(--border); }
+.lysp-w { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; } .lysp-w button { min-height: 36px; padding: 4px 9px; border: 1px solid transparent; border-radius: 6px; background: var(--bg4); color: var(--text); font: 600 16px/1.2 var(--ui); cursor: pointer; } .lysp-w button:hover:not(:disabled) { border-color: var(--text3); } .lysp-w button:disabled { cursor: default; opacity: 1; } .lysp .ly-who { max-width: none; }
+#lysplit-whole { margin-right: auto; }
+/* Styles that write in one colour mark each singer's words with a line instead */
+.lyx:is([data-ly="live"], [data-ly="notify"], [data-ly="post"], [data-ly="voice"], [data-ly="receipt"], [data-ly="cards"], [data-ly="story"], [data-ly="film"], [data-ly="panels"], [data-ly="call"], [data-ly="notes"], [data-ly="comic"]) .lw.by, .lyx:is([data-ly="code"], [data-ly="search"]) .lw.by b { position: relative; }
+.lyx:is([data-ly="live"], [data-ly="notify"], [data-ly="post"], [data-ly="voice"], [data-ly="receipt"], [data-ly="cards"], [data-ly="story"], [data-ly="film"], [data-ly="panels"], [data-ly="call"], [data-ly="notes"], [data-ly="comic"]) .lw.by::before, .lyx:is([data-ly="code"], [data-ly="search"]) .lw.by b::before { content: ''; position: absolute; left: 0; right: 0; bottom: -.08em; height: .1em; background: var(--hc); }
+.lyx[data-ly="notes"] .lw.by::before { background: color-mix(in srgb, var(--hc) 72%, #000); }
+.lstx p:has(.lduo) { background: none; padding: 0; } .lstx .lduo { width: fit-content; margin-inline: auto; background: #fff; color: #111; padding: .12em .4em .2em; border-radius: .3em; }
+
 /* ---- Changing places (section 6c moves the rows itself, so CSS must not) ---- */
 .sv.js-move:not(.free) .member-row { transition: opacity .4s; }
 .m-mark { display: none; } .sv.sv .member-row > .m-mark:is(.up, .down) { display: block; position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: calc(var(--h) * .12); }
@@ -1280,6 +1293,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
     <symbol id="i-pads" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-with" viewBox="0 0 24 24"><path d="M4 6h11M4 18h11M15 6c4 0 5 2 5 6s-1 6-5 6"/></symbol>
     <symbol id="i-join" viewBox="0 0 24 24"><path d="M5 4.5h14M5 19.500h14M12 7.500v8M8.500 12.500l3.500 3.500 3.500-3.500"/></symbol>
     <symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l4 4-4 4M20 9H10a5.500 5.500 0 0 0 0 11h3"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
@@ -1617,6 +1631,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <div class="dlg-body">
         <p>One line per row. LRC, SRT and VTT times are kept, and so are word times in karaoke LRC files. Write names in front to assign them:</p>
         <pre>Minji, Hanni: we sing this together
+[Minji] I start and [Hanni] you finish
 [0:12.50] Danielle: this one is timed
 All: everybody</pre>
         <textarea id="lyrics-text" aria-label="Lyrics" spellcheck="false"></textarea>
@@ -1643,6 +1658,16 @@ All: everybody</pre>
         <p class="builder-note" style="margin-top:8px">One row for each lyric line, in the same order. An LRC or SRT file with times is matched by time.</p>
     </div>
     <div class="dlg-foot"><button class="btn primary" onclick="commitSubs()">Save subtitles</button></div>
+</dialog>
+
+<dialog id="lysplit-dialog" aria-labelledby="lysplit-h">
+    <div class="dlg-head"><h2 id="lysplit-h">Who sings which words</h2><button class="btn ghost icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+        <p>Click the word where a new part starts, then choose who sings each part.</p>
+        <div id="lysplit-parts"></div>
+        <p class="builder-note">Parts change when their first word is sung. To set that exactly, select the line in the video editor and press <b>Time the words</b>.</p>
+    </div>
+    <div class="dlg-foot"><button class="btn ghost" id="lysplit-whole" onclick="lySplitWhole()">Everyone sings the whole line</button><button class="btn primary" onclick="lySplitSave()">Save</button></div>
 </dialog>
 
 <dialog id="save-manager-dialog" aria-labelledby="save-h">
@@ -2117,7 +2142,7 @@ function _travel(from, to, none) {
     if (from[from.length - 1].clips && members.some(m => m.activeClipId)) { toast('Finish the line being recorded first.'); return; }
     const state = from.pop(), cur = timelineClips; to.push(_snap(!!state.clips));
     const moved = state.edit.vAt !== edit.vAt || state.edit.aAt !== edit.aAt;
-    state.lyrics.forEach(l => { l.who = l.who.filter(findMember); });          // someone may have been removed since
+    state.lyrics.forEach(l => lyDrop(l, findMember));          // someone may have been removed since
     lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
     if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0 && findMember(c.memberId));
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
@@ -2218,18 +2243,18 @@ function stRows() {
     const its = stItems(), lanes = k => Math.max(1, ...its.filter(i => i.k === k).map(i => i.lane + 1)), r = [{ k: 'text', h: LANE * lanes('text'), name: 'Text' }];
     if (edit.titles.some(x => x.type === 'img')) r.push({ k: 'image', h: LANE * lanes('image'), name: 'Images' });
     if (edit.titles.some(isCard)) r.unshift({ k: 'card', h: 34, name: 'Intro, outro' }); if (edit.titles.some(x => x.type === 'mark')) r.unshift({ k: 'mark', h: LANE * lanes('mark'), name: 'Watermarks' });
-    r.push({ k: 'lyrics', h: 30, name: 'Lyrics' });
+    r.push({ k: 'lyrics', h: LANE * lanes('lyrics'), name: 'Lyrics' });
     if (hasSrc(video)) r.push({ k: 'video', h: 46, name: 'Video' });
     if (media()) r.push({ k: 'audio', h: 40, name: 'Audio' });
     members.forEach(m => r.push({ k: 'm', h: 34, m }));
     let y = 0; r.forEach(x => { x.y = y; y += x.h; }); r.h = y; return r;
 }
 function stItems() {
-    // Text and images that overlap in time get a lane each
-    const ends = { text: [], image: [], mark: [], card: [] }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : x.type === 'mark' ? 'mark' : isCard(x) ? 'card' : 'text', s: x.all && x.type === 'mark' ? rangeIn() : x.start, e: x.all && x.type === 'mark' ? rangeOut() : x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (cdSoundOn(x) ? '♪ ' : '') + (x.type === 'intro' ? 'Intro: ' : 'Outro: ') + x.text : x.text || 'Text' }));
-    [...t].sort((a, b) => a.s - b.s).forEach(i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = i.k === 'card' ? undefined : n; });
+    // Text, images and lyrics that overlap in time get a lane each
+    const ends = { text: [], image: [], mark: [], card: [], lyrics: [] }, put = i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = n; return i; }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : x.type === 'mark' ? 'mark' : isCard(x) ? 'card' : 'text', s: x.all && x.type === 'mark' ? rangeIn() : x.start, e: x.all && x.type === 'mark' ? rangeOut() : x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (cdSoundOn(x) ? '♪ ' : '') + (x.type === 'intro' ? 'Intro: ' : 'Outro: ') + x.text : x.text || 'Text' }));
+    [...t].sort((a, b) => a.s - b.s).forEach(i => { put(i); if (i.k === 'card') i.lane = undefined; });
     return [...mediaClips().map(c => ({ id: c.id, k: c.k, s: c.at, e: c.at + (isFinite(c.dur) ? c.dur : 1), ref: { file: (_files.get(c.el) || {}).name || '' }, media: c, name: '' })), ...t,
-        ...lyrics.filter(l => l.start != null).map(l => ({ id: l.id, k: 'lyrics', s: l.start, e: lyEnd(l), ref: l, name: l.text })),
+        ...lyrics.filter(l => l.start != null).map(l => ({ id: l.id, k: 'lyrics', s: l.start, e: lyEnd(l), ref: l, name: l.text })).sort((a, b) => a.s - b.s).map(put),
         ...timelineClips.map(c => ({ id: c.id, k: 'm', mid: c.memberId, s: c.start, e: c.start + clipLen(c), ref: c, name: c.name + (c.isAdlib ? ' (ad-lib)' : ''), live: isLive(c) }))];
 }
 const allSel = () => stItems().filter(i => stSel.has(i.id) && !i.live), selItems = () => allSel().filter(i => !i.media);
@@ -2261,7 +2286,7 @@ function stSplit() {
     its.forEach((i, n) => {
         const r = structuredClone(i.ref);
         if (i.k === 'm') { r.id = newClipId() + n; r.start = t; r.duration = i.e - t; i.ref.duration = t - i.s; timelineClips.push(r); }
-        else { const cut = i.k === 'lyrics' && _lyCut(i.ref, t); if (cut) Object.entries(cut).forEach(([k, v]) => { i.ref[k] = v[0]; r[k] = v[1]; }); else if (i.k === 'lyrics') { delete r.words; delete i.ref.words; } r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
+        else { const cut = i.k === 'lyrics' && _lyCut(i.ref, t); if (cut) Object.entries(cut).forEach(([k, v]) => { i.ref[k] = v[0]; r[k] = v[1]; }); if (cut && cut.by) { lyTidy(i.ref); lyTidy(r); } if (!cut && i.k === 'lyrics') { delete r.words; delete i.ref.words; } r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
         stSel.add(r.id);
     });
     _edited(its);
@@ -2476,7 +2501,7 @@ function stFrame() {
         const r = rowOf(rows, i), x = px(i.s), w = Math.max(2, (i.e - i.s) * stPps - 1); if (!r || x + w < 0 || x > W) return;
         const y = rowY(r) + 3 + (i.lane || 0) * LANE, h = (i.lane === undefined ? r.h : LANE) - 6, sel = stSel.has(i.id); if (i.media) { if (sel || mc.length > 1) { g.beginPath(); g.roundRect(x, y, w, h, 5); g.strokeStyle = text; g.lineWidth = sel ? 2 : 1; g.globalAlpha = sel ? 1 : .35; g.stroke(); g.globalAlpha = 1; } return; } let ink = '#0b0b0d'; g.beginPath(); g.roundRect(x, y, w, h, 4);
         if (i.k === 'm') { g.globalAlpha = i.live ? .75 : 1; g.fillStyle = i.ref.color; ink = inkFor(i.ref.color); g.fill(); }
-        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k === 'card' ? .42 : i.k !== 'lyrics' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
+        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k === 'card' ? .42 : i.k !== 'lyrics' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = i.ref.by ? lyInks(i.ref).map(c => c || 'transparent') : lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
         g.globalAlpha = 1;
         if (w > 26) { g.save(); g.beginPath(); g.rect(x, y, w - 5, h); g.clip(); g.fillStyle = ink; g.fillText(i.name, Math.max(x, 0) + 9, y + h / 2 - (i.k === 'lyrics' ? 1 : 0)); g.restore(); }
         if (sel) { g.beginPath(); g.roundRect(x, y, w, h, 4); g.strokeStyle = text; g.lineWidth = 2; g.stroke(); if (w > 14) { g.fillStyle = ink; g.fillRect(x + 3, y + 7, 2, h - 14); g.fillRect(x + w - 5, y + 7, 2, h - 14); } }
@@ -2536,13 +2561,13 @@ function renderProps() {
         ${_rng('Size', x.size, 2, 30, 0.5, '', "propSet('size', +this.value)")}${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}
         <div class="field"><span>Position</span><div class="seg">${[['Top', .12], ['Middle', .5], ['Bottom', .88]].map(([n, v]) => `<button aria-pressed="${x.y === v && x.x === .5}" onclick="lySnapshot();propSet('x', .5);propSet('y', ${v})">${n}</button>`).join('')}</div></div>
         <label class="switch">Colour<input type="color" value="${x.color}" onclick="lySnapshot()" oninput="propSet('color', this.value)"></label><label class="switch">Dark background<input type="checkbox"${x.plate ? ' checked' : ''} onchange="lySnapshot();propSet('plate', this.checked)"></label>${btns}`;
-    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea><label class="field"><span>Romanization</span><input type="text" maxlength="300" value="${esc(x.rom || '')}" onfocus="lySnapshot()" oninput="propSub('rom', this.value)"></label>${!x.rom && _hasHangul(x.text) ? `<button class="btn" onclick="lySnapshot();propSub('rom', romanizeKorean(selItems()[0].ref.text));_propSig=''">Romanize this line</button>` : ''}<label class="field"><span>Translation</span><input type="text" maxlength="300" value="${esc(x.tr || '')}" onfocus="lySnapshot()" oninput="propSub('tr', this.value)"></label>${times}<div class="field"><span>Sung by</span></div>${who}${_wordRun ? `<button class="btn primary" onclick="stampWord()">Next word starts (Enter)</button><button class="btn" onclick="endWords()">Stop</button>` : `<button class="btn" onclick="timeWords('${x.id}')" title="For karaoke: press Enter as each word starts">Time the words</button>${x.words ? '<button class="btn ghost" onclick="lySnapshot();propSet(\'words\', undefined)">Forget word times</button>' : ''}`}${lyNextLine(x.id) ? `<button class="btn" onclick="lyJoin(['${x.id}', lyNextLine('${x.id}').id])">Join with the next line</button>` : ''}${btns}`;
+    else if (one.k === 'lyrics') h = `<h2>Lyric</h2><textarea aria-label="Lyric" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea><label class="field"><span>Romanization</span><input type="text" maxlength="300" value="${esc(x.rom || '')}" onfocus="lySnapshot()" oninput="propSub('rom', this.value)"></label>${!x.rom && _hasHangul(x.text) ? `<button class="btn" onclick="lySnapshot();propSub('rom', romanizeKorean(selItems()[0].ref.text));_propSig=''">Romanize this line</button>` : ''}<label class="field"><span>Translation</span><input type="text" maxlength="300" value="${esc(x.tr || '')}" onfocus="lySnapshot()" oninput="propSub('tr', this.value)"></label>${times}<div class="field"><span>Sung by</span></div><div class="ly-who">${lyWhoHtml(x, 0)}</div><button class="btn" onclick="lyAddWith('${x.id}')">Add a line at the same time</button>${_wordRun ? `<button class="btn primary" onclick="stampWord()">Next word starts (Enter)</button><button class="btn" onclick="endWords()">Stop</button>` : `<button class="btn" onclick="timeWords('${x.id}')" title="For karaoke: press Enter as each word starts">Time the words</button>${x.words ? '<button class="btn ghost" onclick="lySnapshot();propSet(\'words\', undefined)">Forget word times</button>' : ''}`}${lyNextLine(x.id) ? `<button class="btn" onclick="lyJoin(['${x.id}', lyNextLine('${x.id}').id])">Join with the next line</button>` : ''}${btns}`;
     else h = `<h2>${x.isAdlib ? 'Ad-lib' : 'Line'}</h2>${times}<div class="field"><span>Sung by</span></div>${who}<label class="switch">Ad-lib<input type="checkbox"${x.isAdlib ? ' checked' : ''} onchange="propAdlib(this.checked)"></label>${btns}`;
     box.innerHTML = h;
     if (_focusProp && one) { const f = box.querySelector('textarea'); if (f) { f.focus(); f.select(); } } _focusProp = false;
 }
 function propSub(k, v) { const i = selItems()[0]; if (!i) return; if (v.trim()) i.ref[k] = v; else delete i.ref[k]; setLyricsOpt('lyrics', prefs.lyrics); }
-function propSet(k, v) { const i = selItems()[0]; if (!i) return; i.ref[k] = v; _lyDrawn = ''; }
+function propSet(k, v) { const i = selItems()[0]; if (!i) return; if (k === 'text' && i.k === 'lyrics') lyRetext(i.ref, v); else i.ref[k] = v; _lyDrawn = ''; }
 function propTime(k, input) {
     const i = selItems()[0], t = parseTime(input.value); if (!i) return; _propSig = '';
     if (k === 'e' && i.k === 'lyrics' && !input.value.trim()) { lySnapshot(); i.ref.end = null; _edited([i]); return; }
@@ -2582,6 +2607,7 @@ const lyColors = who => who.map(findMember).filter(Boolean).map(m => m.color);
 // Karaoke: words fill as they are sung. l.words holds each word's start, counted from the line's start; without it times are estimated.
 const lyTokens = s => String(s).match(/[\u3040-\u30ff\u3400-\u9fff][\u3001\u3002\uff0c\uff01\uff1f]*|[^\s\u3040-\u30ff\u3400-\u9fff]+/g) || [];
 function lyWordTimes(l) {
+    if (l.duo) return l.duo.flatMap(r => lyWordTimes(r).map(w => [w[0] + r.start - l.start, w[1] + r.start - l.start]));
     const w = lyTokens(l.text), len = lyEnd(l) - l.start, size = w.map(x => 1.5 + x.length), sum = size.reduce((a, b) => a + b, 0) || 1, est = Math.min(len * 0.95, l.end == null ? Math.max(1, sum * 0.13) : len * 0.95);
     let at = 0; const s = l.words && l.words.length === w.length ? l.words : size.map(x => { const v = at; at += x / sum * est; return v; });
     return w.map((x, i) => [s[i], Math.max(s[i] + 0.05, i + 1 < w.length ? s[i + 1] : Math.min(len, s[i] + (l.words ? 0.6 : size[i] / sum * est)))]);
@@ -2624,7 +2650,9 @@ function parseLyrics(raw, kinds = []) {
             else if (!m[2]) { carry = names || []; return; }                 // "[Minji]" or "[Chorus]" on its own
         }
         if (!who && (m = t.match(/^([^:：]{1,120})[:：]\s*(.+)$/))) { const names = _lyNames(m[1]); if (names) { who = names; t = m[2]; } }
-        if (t) { const l = { id: lyId(), start, end, text: t.slice(0, 300), who: who || [...carry] }; if (marks.length && marks.length === lyTokens(l.text).length && marks.every((m, i) => m[1] === 0 && m[0] >= 0 && (!i || m[0] >= marks[i - 1][0]))) l.words = marks.map(m => m[0]); out.push(l); }
+        // "Hold on [Hanni] to the night": a name in the middle starts that member's part
+        let by = null; const bits = t.split(/\[([^\]]+)\]/); if (bits.length > 1) { const names = bits.map((b, i) => i % 2 ? _lyNames(b) : who || carry); if (names.every(Boolean)) { by = bits.flatMap((b, i) => i % 2 ? [] : lyTokens(b).map(() => [...(i ? names[i - 1] : names[0])])); t = bits.filter((b, i) => i % 2 === 0).map(b => b.trim()).filter(Boolean).join(' '); if (t.length > 300) by = null; } }
+        if (t) { const l = { id: lyId(), start, end, text: t.slice(0, 300), who: who || [...carry] }; if (by) { l.by = by; lyTidy(l); } if (marks.length && marks.length === lyTokens(l.text).length && marks.every((m, i) => m[1] === 0 && m[0] >= 0 && (!i || m[0] >= marks[i - 1][0]))) l.words = marks.map(m => m[0]); out.push(l); }
     };
     if (/-->/.test(text)) {
         text.split(/\n\s*\n/).forEach(b => {
@@ -2677,7 +2705,7 @@ function renderLyrics() {
         <input type="text" class="ly-t" aria-label="Start" title="Start, for example 0:12.50" placeholder="Start" value="${l.start == null ? '' : fmtTime(l.start, true)}" onchange="lyTime('${l.id}', 'start', this)">
         <input type="text" class="ly-t ly-e" aria-label="End" title="End. Leave empty to run until the next line." placeholder="Next" value="${l.end == null ? '' : fmtTime(l.end, true)}" onchange="lyTime('${l.id}', 'end', this)">
         <input type="text" class="ly-x" aria-label="Lyric" placeholder="Lyric" maxlength="300" value="${esc(l.text)}" onchange="lyText('${l.id}', this)" onkeydown="if(event.key==='Enter')lyNext('${l.id}');else lyBack(event,'${l.id}')">
-        <div class="ly-who" role="group" aria-label="Who sings this">${singers().map(m => `<button class="ly-chip" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${l.who.includes(m.id)}" onclick="lyWho('${l.id}', ${m.id})">${esc(m.name)}</button>`).join('')}${singers().length > 1 ? `<button class="ly-chip all" aria-pressed="${l.who.length === singers().length}" onclick="lyWho('${l.id}', 'all')">All</button>` : ''}</div>
+        <div class="ly-who" role="group" aria-label="Who sings this">${lyWhoHtml(l, i)}</div>
         <div class="ly-acts">${i < lyrics.length - 1 ? `<button class="btn ghost icon" onclick="lyJoinNext('${l.id}')" title="Join with the next line" aria-label="Join line ${i + 1} with the next line">${icon('join')}</button>` : ''}<button class="btn ghost icon" onclick="lyDel('${l.id}')" title="Remove line" aria-label="Remove line ${i + 1}">${icon('x')}</button></div>${_subRowsOpen ? `<div class="ly-subrow"><input type="text" class="ly-rom" maxlength="300" placeholder="Romanization" aria-label="Romanization of line ${i + 1}" value="${esc(l.rom || '')}" onchange="lySubText('${l.id}', 'rom', this)"><input type="text" class="ly-trn" maxlength="300" placeholder="Translation" aria-label="Translation of line ${i + 1}" value="${esc(l.tr || '')}" onchange="lySubText('${l.id}', 'tr', this)"></div>` : ''}</div>`).join('')
         || `<p class="empty">No lyrics yet. Paste them in, open an LRC or SRT file, or add lines one at a time.</p>`;
     $('ly-list').scrollTop = y;
@@ -2693,11 +2721,11 @@ function lyTime(id, k, input) {
     if (t != null && ((k === 'end' && l.start != null && t <= l.start) || (k === 'start' && l.end != null && t >= l.end))) { toast('A line has to end after it starts.'); renderLyrics(); return; }
     lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); });
 }
-function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { lySnapshot(); l.text = input.value; _lyDrawn = ''; } }
+function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { const had = !!l.by, n = lyTokens(l.text).length; lySnapshot(); lyRetext(l, input.value); _lyDrawn = ''; const box = $(id) && $(id).querySelector('.ly-who'); if (box && (had || (n > 1) !== (lyTokens(l.text).length > 1))) box.innerHTML = lyWhoHtml(l, lyrics.indexOf(l)); } }
 function lyNext(id) { const n = lyrics[lyrics.findIndex(l => l.id === id) + 1]; if (n) $(n.id).querySelector('.ly-x').focus(); else document.activeElement.blur(); }
 function lyWho(id, who) {
     const l = lyFind(id), all = singers().map(m => m.id);
-    lyEdit(() => { l.who = who === 'all' ? (l.who.length === all.length ? [] : all) : l.who.includes(who) ? l.who.filter(x => x !== who) : all.filter(x => x === who || l.who.includes(x)); });
+    lyEdit(() => { delete l.by; l.who = who === 'all' ? (l.who.length === all.length ? [] : all) : l.who.includes(who) ? l.who.filter(x => x !== who) : all.filter(x => x === who || l.who.includes(x)); });
 }
 function lyDel(id) { lyEdit(() => { lyrics = lyrics.filter(l => l.id !== id); }); }
 function lyAdd() {
@@ -2712,7 +2740,7 @@ function lyClear() { lyEdit(() => { lyrics = []; }); setLySync(false); toast('Ly
 function setLySync(on) {
     if (on && !lyrics.length) return;
     if (on && lyrics.every(l => l.start != null)) {
-        showConfirm('Every line already has a time. Time them all again from the start?', 'Time again', () => { lyEdit(() => lyrics.forEach(l => { l.start = l.end = null; })); stopVid(); setLySync(true); });
+        showConfirm('Every line already has a time. Time them all again from the start?', 'Time again', () => { lyEdit(() => { lyrics.map((l, i) => _lyWithOn(i)).forEach((w, i) => { const l = lyrics[i]; if (w) l.with = true; else delete l.with; }); lyrics.forEach(l => { l.start = l.end = null; }); }); stopVid(); setLySync(true); });
         return;
     }
     lySync = on; $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
@@ -2721,11 +2749,11 @@ function setLySync(on) {
 function lyStamp() {
     const n = lyrics.find(l => l.start == null); if (!n) return setLySync(false);
     if (!isPlaying) { toast('Press Play first, then Enter as each line starts.'); return; }
-    lyEdit(() => { n.start = now(); });
+    lyEdit(() => { const t = now(); let i = lyrics.indexOf(n); do { lyrics[i].start = t; delete lyrics[i].with; i++; } while (lyrics[i] && lyrics[i].with && lyrics[i].start == null); });
     if (lyrics.every(l => l.start != null)) { setLySync(false); toast('All lines are timed.'); }
 }
 const _lyLast = () => lyrics.filter(l => l.start != null).reduce((a, l) => !a || l.start >= a.start ? l : a, null);
-function lyBreak() { const l = _lyLast(); if (l && l.end == null && now() > l.start) lyEdit(() => { l.end = now(); }); }
+function lyBreak() { const l = _lyLast(); if (l && l.end == null && now() > l.start) lyEdit(() => { const t = now(); lyrics.forEach(x => { if (x.start === l.start && x.end == null) x.end = t; }); }); }
 
 // ── Lyrics and the line timeline feed each other ──
 function clipsToLyrics() {
@@ -2748,11 +2776,12 @@ function updateLyrics(t) {
     if (prefs.lyricsStyle !== 'classic') { const nx = prefs.lyricsNext && next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
     else if (sig !== _lyDrawn) {
         _lyDrawn = sig;
-        const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
-        $('ly-now').innerHTML = on.slice(0, 3).map(lyView).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p>${lySubHtml(l)}</div>`).join('');
+        const paint = l => { if (l.by) return ''; const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
+        $('ly-now').innerHTML = on.slice(0, 3).map(lyView).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : l.by ? lyWordsHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p>${lySubHtml(l)}</div>`).join('');
         $('ly-next').textContent = prefs.lyricsNext && next && (on.length || next.start - t < 6) ? lyView(next).text : '';
     }
     if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = lyView(on[n]), run = _wordRun && _wordRun.l.id === l.id ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); lySubStep(el, l, w, t, true); });
+    if (prefs.lyricsStyle === 'classic' && on.some(l => l.by)) $$('#ly-now .ly-line').forEach((el, n) => lyNameStep(el, on[n], t));
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
     _lyRow = rs;
@@ -2762,8 +2791,8 @@ function updateLyrics(t) {
 }
 // Several singers share a line's words from left to right, blending where they meet
 function karaokeHtml(l) {
-    const c = lyColors(l.who), n = lyTokens(l.text).length; let i = 0;
-    return esc(l.text) && l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part : lyTokens(part).map(w => { const p = n > 1 ? i++ / (n - 1) * (c.length - 1) : 0, a = Math.floor(p), b = Math.min(c.length - 1, a + 1), f = Math.round((1 - (p - a)) * 100), col = !c.length ? 'var(--text)' : `color-mix(in srgb, color-mix(in srgb, ${c[a]} ${f}%, ${c[b]}) var(--ly-mix, 80%), var(--text))`; return `<span class="kw" style="--wc:${col}">${esc(w)}</span>`; }).join('')).join('');
+    const ink = lyInks(l); let i = 0;
+    return esc(l.text) && l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part : lyTokens(part).map(w => { const c = ink[i++]; return `<span class="kw" style="--wc:${c ? `color-mix(in srgb, ${c} var(--ly-mix, 80%), var(--text))` : 'var(--text)'}">${esc(w)}</span>`; }).join('')).join('');
 }
 function setLyricsOpt(k, v) {
     setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-nx').checked = prefs.lyricsNext; $('lyrics-stage').classList.toggle('no-next', !prefs.lyricsNext); $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
@@ -2776,7 +2805,10 @@ function setLyricsOpt(k, v) {
 function _lyClean(a, idMap) {
     return (Array.isArray(a) ? a : []).slice(0, 1000).filter(l => l && typeof l === 'object').map(l => {
         const num = v => v == null || !isFinite(Number(v)) || Number(v) < 0 ? null : Number(v), start = num(l.start), end = num(l.end);
-        return { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), ...Object.fromEntries(['rom', 'tr'].filter(k => typeof l[k] === 'string' && l[k].trim()).map(k => [k, _mxText(l[k], 300)])), ...(Array.isArray(l.words) && l.words.length <= 300 && l.words.every((w, i, a) => typeof w === 'number' && w >= 0 && w < 600 && (!i || w >= a[i - 1])) ? { words: [...l.words] } : {}), who: [...new Set((Array.isArray(l.who) ? l.who : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))] };
+        const ids = a => [...new Set((Array.isArray(a) ? a : []).map(w => idMap.get(String(w))).filter(w => w !== undefined))];
+        const out = { id: lyId(), start, end: start != null && end > start ? end : null, text: _mxText(l.text, 300), ...Object.fromEntries(['rom', 'tr'].filter(k => typeof l[k] === 'string' && l[k].trim()).map(k => [k, _mxText(l[k], 300)])), ...(Array.isArray(l.words) && l.words.length <= 300 && l.words.every((w, i, a) => typeof w === 'number' && w >= 0 && w < 600 && (!i || w >= a[i - 1])) ? { words: [...l.words] } : {}), who: ids(l.who), ...(start == null && l.with === true ? { with: true } : {}) };
+        if (Array.isArray(l.by) && l.by.length <= 300 && l.by.length === lyTokens(out.text).length) { out.by = l.by.map(ids); lyTidy(out); }
+        return out;
     });
 }
 
@@ -3182,14 +3214,18 @@ const _hexMix = (a, b, f) => '#' + _rgb(a).map((v, i) => Math.round(v + (_rgb(b)
 const _put = (el, k, v) => { const c = el._c || (el._c = {}); if (c[k] !== v) { c[k] = v; k[0] === '-' ? el.style.setProperty(k, v) : el.style[k] = v; } };
 const lyWhoM = l => l.who.map(findMember).filter(Boolean), lyName = M => M.length > 2 && M.length === singers().length ? 'Everyone' : M.map(m => m.name).join(' & ');
 // Words of a line, each with the colour of whoever has that part
-function lyWordsHtml(l, chars, dup) {
-    const c = lyWhoM(l).map(m => m.color), n = lyTokens(l.text).length; let i = 0;
-    return l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? (part && ' ') : lyTokens(part).map(w => { const p = n > 1 ? i++ / (n - 1) * (c.length - 1) : 0, a = Math.floor(p), hex = c.length ? _hexMix(c[a], c[Math.min(c.length - 1, a + 1)], p - a) : ''; return `<span class="lw"${dup ? ` data-w="${esc(w)}"` : ''}${hex ? ` style="--hc:${hex};--ink:${inkFor(hex)};--wc:color-mix(in srgb, ${hex} var(--ly-mix, 80%), var(--text))"` : ''}>${chars ? Array.from(w).map(x => `<b>${esc(x)}</b>`).join('') : esc(w)}</span>`; }).join('')).join('');
+function lyWordsHtml(l, chars, dup, mark = !!l.by) {
+    if (l.duo) return l.duo.map(r => `<span class="lduo">${lyWordsHtml(r, chars, dup, true)}${lySubHtml(r)}</span>`).join('');
+    const ink = lyInks(l); let i = 0;
+    return l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? (part && ' ') : lyTokens(part).map(w => { const hex = ink[i++]; return `<span class="lw${mark && hex ? ' by' : ''}"${dup ? ` data-w="${esc(w)}"` : ''}${hex ? ` style="--hc:${hex};--ink:${inkFor(hex)};--wc:color-mix(in srgb, ${hex} var(--ly-mix, 80%), var(--text))"` : ''}>${chars ? Array.from(w).map(x => `<b>${esc(x)}</b>`).join('') : esc(w)}</span>`; }).join('')).join('');
 }
 const lyAvatar = (M, cls = '') => `<span class="lav ${cls}${M.length > 1 ? ' multi' : ''}">${(M.length ? M : [{ color: '#77777f', name: '♪' }]).slice(0, 3).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`;
 const lyChips = M => `<div class="ly-names">${M.map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div>`;
 // How far each word is sung, 0 to 1; follows the Enter key while words are being timed
-const _sung = (l, W, i, t) => _wordRun && _wordRun.l.id === l.id ? (i < _wordRun.at.length ? 1 : 0) : Math.max(0, Math.min(1, (t - l.start - W[i][0]) / (W[i][1] - W[i][0])));
+const _sung = (l, W, i, t) => {
+    if (_wordRun) { let x = l, n = i; if (l.duo) for (const r of l.duo) { const c = lyTokens(r.text).length; if (n < c) { x = r; break; } n -= c; } if (_wordRun.l.id === x.id) return n < _wordRun.at.length ? 1 : 0; }
+    return Math.max(0, Math.min(1, (t - l.start - W[i][0]) / (W[i][1] - W[i][0])));
+};
 
 // ── Words ──
 const LY_WORDS = {
@@ -3219,7 +3255,7 @@ const _marks = ['♥', '!!', 'HA', '♥'];
 const LY_SCREENS = {
     chat(l, i, a, o) {
         const M = lyWhoM(l), me = o.me != null && M.length === 1 && M[0].id === o.me, same = x => x && x.who.join() === l.who.join(), first = !same(a[i - 1]), last = !same(a[i + 1]); if (!M.length) return `<div class="lmsg note"><p>${lyWordsHtml(l)}</p></div>`;
-        const plain = prefs.lyricsBubble !== 'member', bg = plain ? (me ? '#0a84ff' : o.light ? '#e6e6eb' : '#303036') : M.length > 1 ? `linear-gradient(90deg, ${M[0].color} 1.1em, ${M.slice(1).map(m => m.color).join()})` : M[0].color, tail = plain ? bg : M[0].color, ink = plain ? (me || !o.light ? '#ffffff' : '#111114') : inkFor(M[0].color), mark = prefs.lyricsReact && !l.typing && _h(l.n * 3 + l.text.length, 5) < 0.36;
+        const plain = prefs.lyricsBubble !== 'member', bg = plain ? (me ? '#0a84ff' : o.light ? '#e6e6eb' : '#303036') : M.length > 1 ? l.by ? _lyBubble(l) : `linear-gradient(90deg, ${M[0].color} 1.1em, ${M.slice(1).map(m => m.color).join()})` : M[0].color, tail = plain ? bg : M[0].color, ink = plain ? (me || !o.light ? '#ffffff' : '#111114') : inkFor(M[0].color), mark = prefs.lyricsReact && !l.typing && _h(l.n * 3 + l.text.length, 5) < 0.36;
         return `<div class="lmsg${me ? ' me' : ''}${first ? ' first' : ''}${last ? ' last' : ''}${mark ? ' marked' : ''}">${me ? '' : last ? lyAvatar(M) : '<span class="lav"></span>'}<div class="lcol">${first && !me ? `<small>${esc(lyName(M))}</small>` : ''}<div class="lbub" style="--bub:${bg};--tail:${tail};color:${ink}">${l.typing ? '<span class="ldots"><i></i><i></i><i></i></span>' : `<p>${lyWordsHtml(l)}</p>`}${mark ? `<span class="lmark">${_marks[l.n % 4]}</span>` : ''}</div>${me && !a[i + 1] && !l.typing ? '<em class="lread">Delivered</em>' : ''}</div></div>`;
     },
     live(l) { const M = lyWhoM(l); return `<div class="lcom">${lyAvatar(M)}<div><small>${M.length ? M.map(m => `<b style="color:color-mix(in srgb, ${m.color} 72%, #fff)">${esc(m.name)}</b>`).join(' ') : '<b>♪</b>'}</small><p>${lyWordsHtml(l)}</p></div></div>`; },
@@ -3237,7 +3273,9 @@ function _lyHide(kids, items, at, t, id) {
         _put(k, 'visibility', off ? 'hidden' : 'visible'); if (!prefs.lyricsNext && l.n === at) { const p = _pr(t - l.start, 0.22); if (p < 1) _put(k, 'opacity', +(+k.style.opacity * p).toFixed(3)); }
     });
 }
+const _lyOn = (l, at, t) => l.n === at || (l.start <= t && t < lyEnd(l.src));          // a line can still be sung after the next one has begun
 function _screen(root, lines, t, id, o) {
+    if (LY_DUO.includes(id)) lines = lyGroups(lines);
     const at = lines.reduce((k, l, i) => l.start <= t ? i : k, -1), up = lines[at + 1], S = singers(), sheet = id === 'sheet', cur = lines[at], pad = id === 'chat' && up && up.who.length && up.start - t < 1.3 && (!cur || t - cur.start > 0.45);
     o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = document.body.dataset.theme === 'light'; o.S = S; o.w = root.clientWidth; o.h = root.clientHeight; if (id === 'poster') o.font = getComputedStyle(root).fontFamily;
     const C = LY_STAGES[id], [from, to] = C ? C.win(at) : [Math.max(0, at - (sheet ? 4 : 9)), sheet ? at + 9 : at + 1], show = lines.slice(from, to).map((l, i) => Object.assign(Object.create(l), { n: from + i, src: l })); if (pad) show.push(Object.assign(Object.create(up), { n: at + 1, src: up, typing: true }));
@@ -3249,15 +3287,16 @@ function _screen(root, lines, t, id, o) {
         root.innerHTML = `${head}<div class="lbody"><div class="llist">${order.map((l, i, a) => lyWithSubs(LY_SCREENS[id](l, i, a, o), l, id)).join('')}</div></div>${C && C.foot ? C.foot(o) : ''}`;
         const list = root._list = root.querySelector('.llist'), kids = [...list.children]; root._kids = kids;
         root._ext = kids.map((k, i) => (kids[i + 1] ? kids[i + 1].offsetTop : list.scrollHeight) - k.offsetTop); root._top = kids.map(k => k.offsetTop); root._hgt = kids.map(k => k.offsetHeight); root._bodyH = list.parentElement.clientHeight; kids.forEach((k, i) => { k._w = [...k.querySelectorAll('.lw')]; k._wt = show.length && !order[i].typing ? lyWordTimes(order[i].src) : []; });
+        root._new = 1; while (order.length > root._new && !order[order.length - 1].typing && order[order.length - 1 - root._new].start === order[order.length - 1].start) root._new++; root._newH = root._ext.slice(-root._new).reduce((a, b) => a + b, 0);        // everything that arrives together
         root._dotH = parseFloat(getComputedStyle(root).fontSize) * 2.6;
     }
     // Lines are matched by their place, never by object: lyView makes new ones for every frame
     const kids = root._kids, items = order, list = root._list, em = parseFloat(root._em || (root._em = getComputedStyle(root).fontSize));
-    const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.n !== at ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
-    if (C) { C.step({ root, kids, items, list, at, cur, up, t, S, words, lines }); items.forEach((l, i) => { if (l.subs) lySubStep(kids[i], l.src, kids[i]._wt, t, l.n === at); }); if (LY_AHEAD.includes(id)) _lyHide(kids, items, at, t, id); return; }
+    const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || !_lyOn(l, at, t) ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
+    if (C) { C.step({ root, kids, items, list, at, cur, up, t, S, words, lines }); items.forEach((l, i) => { if (l.subs) lySubStep(kids[i], l.src, kids[i]._wt, t, l.n === at); }); if (LY_AHEAD.includes(id)) _lyHide(kids, items, at, t, id); lyDuoStep(kids, items, t); return; }
     if (sheet) {
         const c = Math.max(0, items.findIndex(l => l.n === at)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), over = at < 0 ? 0 : lyEnd(cur), rest = at >= 0 && (!up || up.start - over > 1) ? _out(_pr(t - over, 0.6)) : 0, mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
-        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); _lyHide(kids, items, at, t, id); return;
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); _lyHide(kids, items, at, t, id); lyDuoStep(kids, items, t); return;
     }
     // Everything already there slides to make room for what has just arrived
     let push = 0; items.forEach((l, i) => {
@@ -3283,7 +3322,7 @@ function lyShow(root, lines, t, id, o = {}) {
     if (lyScreen(id)) return _screen(root, lines, t, id, o);
     const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = prefs.lyricsNext ? lines.find(l => l.start > t) : null, sig = [on.map(l => l.id + ':' + l.start + ':' + lyEnd(l)).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
     if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${lyWithSubs(html(l, next), l, id)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
-    on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, (root.clientHeight || 100) * (l.subs && l.subs.length ? 0.72 : 1)], on.length); if (l.subs) { lySubStep(e, l, e._t, t, true); const s = e._sub || (e._sub = e.querySelector('.lsubs')); if (s) _put(s, 'opacity', _pr(t - l.start - 0.08, 0.3)); } });
+    on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, (root.clientHeight || 100) * (l.subs && l.subs.length ? 0.72 : 1)], on.length); lyNameStep(e, l, t, e._t); if (l.subs) { lySubStep(e, l, e._t, t, true); const s = e._sub || (e._sub = e.querySelector('.lsubs')); if (s) _put(s, 'opacity', _pr(t - l.start - 0.08, 0.3)); } });
 }
 
 // ── On stage ──
@@ -3359,7 +3398,7 @@ const LY_STAGES = {
         const n = Math.max(1, S.length), w = root.clientWidth, h = root.clientHeight; let c = 1, best = 0; for (let k = 1; k <= n; k++) { const v = Math.min(w / k, h / Math.ceil(n / k) * 1.35); if (v > best) { best = v; c = k; } }
         return `<div class="lgrid" style="grid-template-columns:repeat(${c * 2},1fr)">${S.map((m, i) => { const r = n % c, first = n - r; return `<div class="ltile" style="--hc:${m.color};grid-column:${r && i === first ? c - r + 1 : 'auto'} / span 2">${lyAvatar([m])}<small>${esc(m.name)}</small><span class="lmic"><i></i><i></i><i></i></span></div>`; }).join('')}</div>`; },
       step({ root, kids, S, cur, t, words, items }) {
-        const live = cur && t < lyEnd(cur); root.querySelectorAll('.ltile').forEach((e, i) => { const on = live && S[i] && cur.who.includes(S[i].id), p = on ? Math.min(_pr(t - cur.start, 0.15), 1) : 0, v = 0.5 + 0.5 * Math.sin(t * 11 + i) * Math.sin(t * 4.3 + i * 2); _put(e, '--on', +p.toFixed(2)); _put(e.firstChild, 'transform', `scale(${(1 + p * (0.05 + v * 0.05)).toFixed(3)})`); e.lastChild.childNodes.forEach((b, j) => _put(b, 'transform', `scaleY(${(p ? 0.35 + 0.65 * Math.abs(Math.sin(t * 9 + j * 1.3 + i)) : 0.2).toFixed(2)})`)); });
+        const live = cur ? lySinging(cur, t) : []; root.querySelectorAll('.ltile').forEach((e, i) => { const on = S[i] && live.includes(S[i].id), p = on ? Math.min(_pr(t - cur.start, 0.15), 1) : 0, v = 0.5 + 0.5 * Math.sin(t * 11 + i) * Math.sin(t * 4.3 + i * 2); _put(e, '--on', +p.toFixed(2)); _put(e.firstChild, 'transform', `scale(${(1 + p * (0.05 + v * 0.05)).toFixed(3)})`); e.lastChild.childNodes.forEach((b, j) => _put(b, 'transform', `scaleY(${(p ? 0.35 + 0.65 * Math.abs(Math.sin(t * 9 + j * 1.3 + i)) : 0.2).toFixed(2)})`)); });
         kids.forEach((k, i) => { const l = items[i]; _put(k, 'opacity', +(_pr(t - l.start, 0.15) * (1 - _pr(t - lyEnd(l.src) - 0.6, 0.3))).toFixed(3)); words(k, l); }); } },
     notes: { win: at => [Math.max(0, at - 6), at + 1], step({ root, kids, items, at, t, words }) {
         const w = root.clientWidth, h = root._bodyH, cols = w / h > 1.5 ? 3 : 2, rows = Math.max(1, Math.min(6 / cols, Math.round(h / (w / cols * 0.7)))), slots = cols * rows; kids.forEach((k, i) => { const l = items[i], s = l.n % slots, p = _pr(t - l.start + 0.05, 0.24), gone = at - l.n > slots ? 1 : at - l.n === slots ? _pr(t - items[items.length - 1].start - 0.1, 0.2) : 0, r = (_h(l.n, 3) - 0.5) * 11;
@@ -3369,10 +3408,10 @@ const LY_STAGES = {
         if (!kids.length) return; const c = Math.max(0, items.findIndex(l => l.n === at)), mid = i => root._top[Math.min(i, kids.length - 1)] + root._hgt[Math.min(i, kids.length - 1)] / 2, H = root._bodyH, near = root._hgt[0], f = cur ? up ? _pr(t - cur.start, Math.max(0.3, up.start - cur.start)) : 0 : items[0] ? -(1 - _pr(t - items[0].start + 3, 3)) : 0, y = f < 0 ? mid(0) + f * (H * 0.35 + near) : mid(c) + (mid(c + 1) - mid(c)) * f;
         _put(list, 'transformOrigin', `50% ${H.toFixed(1)}px`); _put(list, 'transform', `rotateX(34deg) translateY(${(H * 0.8 - y).toFixed(2)}px)`); kids.forEach((k, i) => { const l = items[i]; _put(k, 'opacity', l.n === at ? 1 : l.n > at ? 0.55 : +Math.max(0.12, 0.85 - (at - l.n) * 0.1).toFixed(3)); words(k, l); }); } },
     code: { win: at => [Math.max(0, at - 16), at + 1], head: o => `<div class="ltab"><i></i><i></i><i></i><b>${esc((o.name || 'song').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'song')}.js</b></div>`, step({ root, kids, items, list, at, cur, t }) {
-        const n = kids.length - 1; kids.forEach((k, i) => { const l = items[i], on = l.n === at; _put(k, '--on', on ? 1 : 0); let last = null, all = true; k._w.forEach((s, j) => [...s.children].forEach((b, m) => { const W = k._wt[j], show = !on || t - l.start >= W[0] + (W[1] - W[0]) * 0.8 * m / s.children.length; _put(b, 'opacity', show ? 1 : 0); _put(b, '--caret', 0); if (show) last = b; else all = false; })); _put(k.querySelector('.lx'), 'opacity', all ? 1 : 0); if (on && last && !all) _put(last, '--caret', 1); });
-        _put(list, 'transform', `translateY(${n >= 0 && cur ? ((1 - _out(_pr(t - cur.start, 0.14))) * root._ext[n]).toFixed(1) : 0}px)`); } },
+        const n = kids.length - 1; kids.forEach((k, i) => { const l = items[i], on = _lyOn(l, at, t); _put(k, '--on', on ? 1 : 0); let last = null, all = true; k._w.forEach((s, j) => [...s.children].forEach((b, m) => { const W = k._wt[j], show = !on || t - l.start >= W[0] + (W[1] - W[0]) * 0.8 * m / s.children.length; _put(b, 'opacity', show ? 1 : 0); _put(b, '--caret', 0); if (show) last = b; else all = false; })); _put(k.querySelector('.lx'), 'opacity', all ? 1 : 0); if (on && last && !all) _put(last, '--caret', 1); });
+        _put(list, 'transform', `translateY(${n >= 0 && cur ? ((1 - _out(_pr(t - cur.start, 0.14))) * root._newH).toFixed(1) : 0}px)`); } },
     receipt: { win: at => [Math.max(0, at - 13), at + 1], foot: () => '<div class="lslot"></div>', step({ root, kids, items, list, cur, t, words }) {
-        const n = kids.length - 1, p = cur ? Math.floor(_pr(t - cur.start, 0.45) * 7) / 7 : 1; kids.forEach((k, i) => { const e = k.querySelector('.lrs'), s = _lySecs(items[i], t) + 's'; if (e.textContent !== s) e.textContent = s; words(k, items[i]); }); _put(list, 'opacity', n < 0 ? 0 : 1); _put(list, 'transform', `translateY(${n >= 0 ? ((1 - p) * root._ext[n]).toFixed(1) : 0}px)`); } }
+        const n = kids.length - 1, p = cur ? Math.floor(_pr(t - cur.start, 0.45) * 7) / 7 : 1; kids.forEach((k, i) => { const e = k.querySelector('.lrs'), s = _lySecs(items[i], t) + 's'; if (e.textContent !== s) e.textContent = s; words(k, items[i]); }); _put(list, 'opacity', n < 0 ? 0 : 1); _put(list, 'transform', `translateY(${n >= 0 ? ((1 - p) * root._newH).toFixed(1) : 0}px)`); } }
 };
 
 // ── Third set of styles ──
@@ -3464,10 +3503,10 @@ Object.assign(LY_SCREENS, {
     story(l) { const M = lyWhoM(l); return `<div class="lsto" style="${_lyInk(l)}">${_lyPh(M)}<div class="lsth">${lyAvatar(M)}<b>${esc(lyName(M) || 'Lyrics')}</b></div><div class="lstx" style="--fit:${_lyFit(l.text, 34)}"><p>${lyWordsHtml(l)}</p></div></div>`; },
     film(l) { const M = lyWhoM(l); return `<div class="lfr" style="${_lyInk(l)}"><div class="lfi">${_lyPh(M)}<div class="lfc" style="--fit:${_lyFit(l.text, 34)}"><small>${esc(lyName(M))}</small><p>${lyWordsHtml(l)}</p></div></div></div>`; },
     panels(l) { const M = lyWhoM(l); return `<div class="lpan${l.n % 2 ? ' b' : ''}" style="${_lyInk(l)}"><div class="lpin">${_lyPh(M)}<div class="lpb" style="--fit:${_lyFit(l.text, 24, 0.55)}"><p>${lyWordsHtml(l)}</p></div>${M.length ? `<small>${esc(lyName(M))}</small>` : ''}</div></div>`; },
-    game(l, i, a, o) { const S = o.S, W = lyTokens(l.text), M = lyWhoM(l), at = M.length ? M.map(m => S.indexOf(m)).filter(x => x >= 0) : [Math.floor(S.length / 2)]; return `<div class="lgl"><div class="lnts">${W.map((w, j) => at.map(x => `<i data-j="${j}" style="left:${_n3(x / Math.max(1, S.length) * 100)}%;width:${_n3(100 / Math.max(1, S.length))}%;--hc:${S[x] ? S[x].color : '#8a8a92'};--ink:${inkFor(S[x] ? S[x].color : '#8a8a92')}"><b>${at.length > 1 ? '' : esc(w)}</b></i>`).join('')).join('')}</div><div class="lgt"><p>${lyWordsHtml(l)}</p></div></div>`; },
+    game(l, i, a, o) { const S = o.S, W = lyTokens(l.text), M = lyWhoM(l), per = lyWordWho(l).map(w => { const x = w.map(id => S.findIndex(m => m.id === id)).filter(x => x >= 0); return x.length ? x : [Math.floor(S.length / 2)]; }); return `<div class="lgl"><div class="lnts">${W.map((w, j) => per[j].map(x => `<i data-j="${j}" style="left:${_n3(x / Math.max(1, S.length) * 100)}%;width:${_n3(100 / Math.max(1, S.length))}%;--hc:${S[x] ? S[x].color : '#8a8a92'};--ink:${inkFor(S[x] ? S[x].color : '#8a8a92')}"><b>${per[j].length > 1 ? '' : esc(w)}</b></i>`).join('')).join('')}</div><div class="lgt"><p>${lyWordsHtml(l)}</p></div></div>`; },
     wheel(l) { return `<div class="lwh"><p>${l.text.trim() ? lyWordsHtml(l) : '♪'}</p></div>`; },
     diary(l) { const M = lyWhoM(l); return `<div class="ldi" style="${_lyInk(l)}">${M.length ? `<small>${esc(lyName(M))}</small>` : ''}<p>${lyWordsHtml(l)}</p></div>`; },
-    poster(l, i, a, o) { const font = o.font, R = _lyRows(o.up ? l.text.toUpperCase() : l.text); return `<div class="lpo k${l.n % 3}" style="${_lyInk(l)}"><p>${R.map(r => `<em style="font-size:${Math.min(o.w * 0.92 / nameEm(r, font), o.h * 0.42).toFixed(1)}px">${lyWordsHtml(Object.assign(Object.create(l), { text: r }))}</em>`).join('')}</p></div>`; }
+    poster(l, i, a, o) { const font = o.font, by = lyWordWho(l); let at = 0; const mates = a.filter(x => x.start === l.start), most = mates.length > 1 ? Math.min(0.42, 0.9 / mates.reduce((n, x) => n + _lyRows(x.text).length, 0)) : 0.42; const R = _lyRows(o.up ? l.text.toUpperCase() : l.text); return `<div class="lpo k${l.n % 3}" style="${_lyInk(l)}"><p>${R.map(r => `<em style="font-size:${Math.min(o.w * 0.92 / nameEm(r, font), o.h * most).toFixed(1)}px">${lyWordsHtml(Object.assign(Object.create(l), { text: r }, l.by && { by: by.slice(at, at += lyTokens(r).length) }))}</em>`).join('')}</p></div>`; }
 });
 // Shrinks a caption until it fits its frame; once per build, after the frame has its size
 function _lyFitIn(k, el, max) { if (k._fitted) return; k._fitted = true; let f = 1; while (f > 0.42 && el.scrollHeight > max) { f -= 0.07; el.style.fontSize = f.toFixed(2) + 'em'; } }
@@ -3498,15 +3537,15 @@ Object.assign(LY_STAGES, {
         step({ root, kids, items, at, cur, t, S, words }) {
             const hw = root.querySelector('.lhw'), h = hw.clientHeight * 0.86, look = 1.9; let hits = 0, last = -9; const lane = S.map(() => -9), held = S.map(() => 0);
             kids.forEach((k, i) => { const l = items[i], W = k._wt, on = l.n === at; _lyFitIn(k, k.lastChild, k.lastChild.clientHeight); if (on) words(k, l); _put(k.lastChild, 'opacity', on ? _n3(_pr(t - l.start + 0.02, 0.12) * (1 - _pr(t - lyEnd(l.src) - 0.5, 0.3))) : 0); const N = k._nt || (k._nt = [...k.firstChild.children]);
-                W.forEach((x, j) => { const d = l.start + x[0] - t; if (d <= 0 && on) { hits++; last = Math.max(last, -d === 0 ? 0 : d); } if (d <= 0) l.who.forEach(id => { const s = S.findIndex(m => m.id === id); if (s >= 0) { lane[s] = Math.max(lane[s], d); if (on && t < l.start + x[1]) held[s] = 1; } }); });
+                W.forEach((x, j) => { const d = l.start + x[0] - t; if (d <= 0 && on) { hits++; last = Math.max(last, -d === 0 ? 0 : d); } if (d <= 0) (l.by ? lyWordWho(l)[j] : l.who).forEach(id => { const s = S.findIndex(m => m.id === id); if (s >= 0) { lane[s] = Math.max(lane[s], d); if (on && t < l.start + x[1]) held[s] = 1; } }); });
                 N.forEach(e => { const d = l.start + (W[+e.dataset.j] || [0])[0] - t, f = 1 - d / look; _put(e, 'opacity', d > look ? 0 : d > 0 ? _n3(Math.min(1, f * 5)) : _n3(Math.max(0, 1 + d * 7))); _put(e, 'transform', `translateY(${_px(h * Math.min(1, Math.max(0, f)))}) scale(${_n3(d > 0 ? 1 : 1 - d * 2.4)})`); }); });
             hw.childNodes.forEach((e, i) => { const f = Math.max(0, 1 + lane[i] * 4); _put(e, '--on', _n3(Math.max(f, held[i] * 0.45))); _put(e.firstChild, 'transform', `scale(${_n3(1 + 0.2 * f)})`); });
             const J = root.querySelector('.ljd'), s = String(root._base + hits); _put(J, 'opacity', hits ? _n3(1 - _pr(-last - 0.5, 0.4)) : 0); _put(J.firstChild, 'transform', `scale(${_n3(1.35 - 0.35 * _pr(-last, 0.14))})`); if (J.lastChild.textContent !== s) J.lastChild.textContent = s; } },
     wheel: { win: at => [Math.max(0, at - 4), at + 5], step({ root, kids, items, at, cur, t, words }) { const c = cur ? at - 1 + _back(_pr(t - cur.start, 0.42)) : -0.9, R = root._bodyH * 0.44; kids.forEach((k, i) => { _lyFitIn(k, k, R * 0.56); const l = items[i], a = (l.n - c) * 34, q = Math.max(0, 1 - Math.abs(l.n - c)); _put(k, 'opacity', Math.abs(a) > 84 ? 0 : _n3(q + (1 - q) * 0.5 * Math.cos(a / 57.3))); _put(k, 'transform', `translateY(-50%) perspective(24em) translateZ(${_px(-R)}) rotateX(${_n3(-a)}deg) translateZ(${_px(R)}) scale(${_n3(0.86 + 0.14 * q)})`); words(k, l); }); } },
     diary: { win: at => [Math.floor(Math.max(0, at) / 9) * 9, at + 1], head: o => `<div class="ldh"><b>${esc(o.name || 'Lyrics')}</b></div>`, step({ root, kids, items, list, at, cur, t }) {
-        const n = kids.length - 1, H = root._bodyH, up = i => Math.max(0, i < 0 ? 0 : root._top[i] + root._hgt[i] - H * 0.94), p = cur ? _out(_pr(t - cur.start, 0.3)) : 1; _put(list, 'transform', `translateY(${_px(-(up(n - 1) + (up(n) - up(n - 1)) * p))})`);
-        kids.forEach((k, i) => { const l = items[i], on = l.n === at, nm = k.querySelector('small'); if (nm) _put(nm, 'clipPath', `inset(-20% ${_n3(on ? 100 - 100 * _pr(t - l.start + 0.05, 0.25) : 0)}% -20% 0)`); k._w.forEach((s, j) => { const W = k._wt[j], q = on ? _pr(t - l.start - W[0] + 0.05, Math.max(0.12, Math.min(0.5, (W[1] - W[0]) * 0.85))) : 1; _put(s, 'clipPath', q >= 1 ? 'none' : `polygon(-5% -30%,${_n3(q * 125 - 5)}% -30%,${_n3(q * 125 - 17)}% 130%,-5% 130%)`); }); }); } },
-    poster: { win: at => [Math.max(0, at - 6), at + 1], step({ root, kids, items, list, at, cur, t }) { const n = kids.length - 1; kids.forEach((k, i) => { const l = items[i], on = l.n === at; _put(k, 'opacity', on ? 1 : _n3(0.86 - Math.min(0.5, (at - l.n) * 0.12))); if (on) _put(k, '--w', _n3(_out(_pr(t - l.start, 0.25)) * 100) + '%'); else _put(k, '--w', '100%'); k._w.forEach((s, j) => { const p = on ? _out(_pr(t - l.start - k._wt[j][0] + 0.06, 0.24)) : 1; _put(s, 'transform', p < 1 ? `translateY(${_n3((1 - p) * 105)}%)` : 'none'); }); }); _put(list, 'transform', `translateY(${n >= 0 && cur ? _px((1 - _out(_pr(t - cur.start, 0.28))) * root._ext[n]) : '0px'})`); } }
+        const n = kids.length - 1, H = root._bodyH, up = i => Math.max(0, i < 0 ? 0 : root._top[i] + root._hgt[i] - H * 0.94), p = cur ? _out(_pr(t - cur.start, 0.3)) : 1; _put(list, 'transform', `translateY(${_px(-(up(n - root._new) + (up(n) - up(n - root._new)) * p))})`);
+        kids.forEach((k, i) => { const l = items[i], on = _lyOn(l, at, t), nm = k.querySelector('small'); if (nm) _put(nm, 'clipPath', `inset(-20% ${_n3(on ? 100 - 100 * _pr(t - l.start + 0.05, 0.25) : 0)}% -20% 0)`); k._w.forEach((s, j) => { const W = k._wt[j], q = on ? _pr(t - l.start - W[0] + 0.05, Math.max(0.12, Math.min(0.5, (W[1] - W[0]) * 0.85))) : 1; _put(s, 'clipPath', q >= 1 ? 'none' : `polygon(-5% -30%,${_n3(q * 125 - 5)}% -30%,${_n3(q * 125 - 17)}% 130%,-5% 130%)`); }); }); } },
+    poster: { win: at => [Math.max(0, at - 6), at + 1], step({ root, kids, items, list, at, cur, t }) { const n = kids.length - 1; kids.forEach((k, i) => { const l = items[i], on = _lyOn(l, at, t); _put(k, 'opacity', on ? 1 : _n3(0.86 - Math.min(0.5, (at - l.n) * 0.12))); if (on) _put(k, '--w', _n3(_out(_pr(t - l.start, 0.25)) * 100) + '%'); else _put(k, '--w', '100%'); k._w.forEach((s, j) => { const p = on ? _out(_pr(t - l.start - k._wt[j][0] + 0.06, 0.24)) : 1; _put(s, 'transform', p < 1 ? `translateY(${_n3((1 - p) * 105)}%)` : 'none'); }); }); _put(list, 'transform', `translateY(${n >= 0 && cur ? _px((1 - _out(_pr(t - cur.start, 0.28))) * root._newH) : '0px'})`); } }
 });
 
 // ════════════════════════════════════════════════════════════
@@ -3551,7 +3590,7 @@ function lySubHtml(l) {
 // Puts the subtitles inside a style's own markup: in the bubble, under the words, below the search bar
 const lyWithSubs = (html, l, id) => { const s = lySubHtml(l); return !s ? html : id === 'search' ? html.replace('<div class="lsug"', s + '<div class="lsug"') : id === 'sheet' ? html.replace(/<\/p>$/, s + '</p>') : html.replace('</p>', '</p>' + s); };
 // With karaoke on, a romanization that has the same words lights up along with them
-function lySubStep(el, l, W, t, live) { const R = el._rw || (el._rw = [...el.querySelectorAll('.lsubs > span')].map(s => [...s.querySelectorAll('.rw')])); R.forEach(w => w.forEach((b, i) => _put(b, 'opacity', prefs.karaoke && live && W[i] ? +(0.5 + 0.5 * _sung(l, W, i, t)).toFixed(3) : 1))); }
+function lySubStep(el, l, W, t, live) { if (l.duo) { const D = el._du || (el._du = [...el.querySelectorAll('.lduo')]); l.duo.forEach((r, i) => { if (r.subs) lySubStep(D[i], r, lyWordTimes(r), t, live); }); return; } const R = el._rw || (el._rw = [...el.querySelectorAll('.lsubs > span')].map(s => [...s.querySelectorAll('.rw')])); R.forEach(w => w.forEach((b, i) => _put(b, 'opacity', prefs.karaoke && live && W[i] ? +(0.5 + 0.5 * _sung(l, W, i, t)).toFixed(3) : 1))); }
 
 // ── Adding them ──
 let _subKind = 'rom', _subDraft = {};          // _subDraft keeps what was typed under the other tab until Save
@@ -3594,7 +3633,7 @@ function _lyMerge(a, b) {
     const l = { ...a, who: [...new Set([...a.who, ...b.who])] }, timed = a.start != null && b.start != null && b.start >= a.start;
     l.text = [a.text.trim(), b.text.trim()].filter(Boolean).join(' ');
     ['rom', 'tr'].forEach(k => { const s = [...new Set([a[k], b[k]].map(x => (x || '').trim()).filter(Boolean))].join(' '); if (s) l[k] = s.slice(0, 300); else delete l[k]; });
-    delete l.words;
+    delete l.words; delete l.by; if (a.by || b.by || (a.who.length && b.who.length && a.who.join() !== b.who.join())) { const by = [...lyWordWho(a), ...lyWordWho(b)]; if (by.length === lyTokens(l.text).length) { l.by = by; lyTidy(l); } }
     if (timed) { const w = [...lyWordTimes(a).map(x => x[0]), ...lyWordTimes(b).map(x => x[0] + b.start - a.start)]; if (w.length === lyTokens(l.text).length && w.every((x, i) => !i || x >= w[i - 1])) l.words = w.map(x => Math.round(x * 1000) / 1000); }
     if (a.start == null) { l.start = b.start; l.end = b.end; } else if (b.start != null) l.end = a.end != null && b.end != null ? Math.max(a.end, b.end) : a.end != null && a.end > lyEnd(b) ? a.end : b.end;
     return l;
@@ -3621,7 +3660,107 @@ function lyBack(e, id) {
 function _lyCut(l, t) {
     const W = lyWordTimes(l), n = W.length; if (n < 2) return null; const k = Math.max(1, Math.min(n - 1, W.filter(w => l.start + w[0] < t - 0.01).length));
     const at = (s, k) => { let p = 0; lyTokens(s).slice(0, k).forEach(w => { p = s.indexOf(w, p) + w.length; }); return [s.slice(0, p).trim(), s.slice(p).trim()]; }, out = { text: at(l.text, k) };
-    if (l.rom) out.rom = lyTokens(l.rom).length === n ? at(l.rom, k) : [l.rom, l.rom]; if (l.words && l.words.length === n) out.words = [l.words.slice(0, k), l.words.slice(k).map(w => Math.max(0, w + l.start - t))]; return out;
+    if (l.rom) out.rom = lyTokens(l.rom).length === n ? at(l.rom, k) : [l.rom, l.rom]; if (l.by) { const b = lyWordWho(l), all = x => [...new Set(x.flat())]; out.by = [b.slice(0, k), b.slice(k)]; out.who = out.by.map(all); } if (l.words && l.words.length === n) out.words = [l.words.slice(0, k), l.words.slice(k).map(w => Math.max(0, w + l.start - t))]; return out;
+}
+
+// ════════════════════════════════════════════════════════════
+// 5b-6. WHO SINGS WHICH WORDS, AND LINES SUNG AT THE SAME TIME
+// l.by, when it is there, holds the member ids for each word of l.text; l.who is then everyone in it. Without it, everybody
+// in l.who sings the whole line. Lines that overlap in time are drawn as one block with a row each (l.duo).
+// ════════════════════════════════════════════════════════════
+function lyWordWho(l) {
+    const n = lyTokens(l.text).length, b = l.by; if (!b || !b.length) return Array(n).fill(l.who);
+    return Array.from({ length: n }, (_, i) => b[b.length === n ? i : Math.min(b.length - 1, Math.floor((i + 0.5) * b.length / n))]);      // a romanization can have another number of words
+}
+// Runs of words with the same singers: { who, from, to }
+function lyParts(l) { const out = []; lyWordWho(l).forEach((w, i) => { const p = out[out.length - 1]; if (p && p.who.join() === w.join()) p.to = i + 1; else out.push({ who: w, from: i, to: i + 1 }); }); return out; }
+// The colour of every word. People singing together share their words from left to right, blending where they meet.
+function lyInks(l) {
+    return lyParts(l).flatMap(p => { const c = lyColors(p.who), n = p.to - p.from; return Array.from({ length: n }, (_, i) => { if (!c.length) return ''; const f = (n > 1 ? i / (n - 1) : l.by ? 0.5 : 0) * (c.length - 1), a = Math.floor(f); return _hexMix(c[a], c[Math.min(c.length - 1, a + 1)], f - a); }); });
+}
+// Keeps by and who in step; a line everybody sings the same way needs no by
+function lyTidy(l) {
+    if (!l.by) { delete l.by; return l; } if (!l.by.length) { delete l.by; return l; }
+    l.who = [...new Set(l.by.flat())]; if (l.by.every(w => w.join() === l.by[0].join())) delete l.by; return l;
+}
+// New text for a line: words that stay keep their singers, new ones go with the words around them
+function lyRetext(l, text) {
+    if (l.by) {
+        const a = lyTokens(l.text), b = lyTokens(text), by = l.by; let p = 0, s = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++; while (s < a.length - p && s < b.length - p && a[a.length - 1 - s] === b[b.length - 1 - s]) s++;
+        const gone = a.length - p - s; l.by = [...by.slice(0, p), ...Array.from({ length: b.length - p - s }, (_, i) => gone ? by[p + Math.min(i, gone - 1)] : by[p ? p - 1 : 0]), ...by.slice(a.length - s)]; lyTidy(l);
+    }
+    l.text = text;
+}
+// Someone was removed: their words stay, with nobody on them
+function lyDrop(l, keep) { if (l.by) { l.by = l.by.map(w => w.filter(keep)); lyTidy(l); } else l.who = l.who.filter(keep); }
+function lyWhoAt(l, t, W = lyWordTimes(l)) { if (!l.by) return l.who; let k = 0; W.forEach((w, i) => { if (t - l.start >= w[0]) k = i; }); return lyWordWho(l)[k] || l.who; }
+const lySinging = (l, t) => (l.duo || [l]).filter(r => t >= r.start && t < lyEnd(r)).flatMap(r => lyWhoAt(r, t));
+// The names above a split line: whoever has the words right now stands out
+function lyNameStep(e, l, t, W) { if (!l.by) return; const on = lyWhoAt(l, t, W), ids = lyWhoM(l).map(m => m.id), box = e.querySelector('.ly-names'); if (box) [...box.children].forEach((x, i) => _put(x, 'opacity', on.includes(ids[i]) ? 1 : 0.4)); }
+
+// A chat bubble in the colours of its parts, each about as wide as its words
+function _lyBubble(l) {
+    const T = lyTokens(l.text), P = lyParts(l), all = T.join(' ').length || 1; let at = 0;
+    return `linear-gradient(90deg, ${P.map((p, i) => { const c = lyColors(p.who), a = at; at += T.slice(p.from, p.to).join(' ').length + 1; const x = i ? a / all * 100 + 2 : 0, y = i < P.length - 1 ? at / all * 100 - 2 : 100, C = c.length ? c : ['#8a8a92']; return C.map((k, j) => `${k} ${_n3(x + (y - x) * j / C.length)}%, ${k} ${_n3(x + (y - x) * (j + (C.length > 1 ? 0.6 : 1)) / C.length)}%`).join(); }).join()})`;
+}
+
+// ── Lines at the same time ──
+const LY_DUO = ['sheet', 'tv', 'call', 'crawl', 'player', 'cards', 'story', 'film', 'game', 'wheel'];         // these put one line in the middle; the others keep a history and show both anyway
+function lyGroups(lines) {
+    const ends = []; let next = Infinity; for (let i = lines.length - 1; i >= 0; i--) { const l = lines[i]; if (lines[i + 1] && lines[i + 1].start > l.start) next = lines[i + 1].start; ends[i] = l.end != null && l.end > l.start ? l.end : Math.min(next, l.start + LY_MAX); }
+    const out = [], span = i => ends[i] - lines[i].start; let g = [];
+    const put = () => { if (g.length === 1) out.push(lines[g[0]]); else if (g.length) { const L = g.map(i => lines[i]); out.push(Object.assign(Object.create(L[0]), { id: L.map(l => l.id).join('+'), end: Math.max(...g.map(i => ends[i])), text: L.map(l => l.text).join(' '), who: [...new Set(L.flatMap(l => l.who))], by: L.flatMap(lyWordWho), words: undefined, subs: L.some(l => l.subs) ? [] : undefined, duo: L })); } g = []; };
+    // A few tenths of overlap is only a late line end, so it takes a good part of the shorter line
+    lines.forEach((l, i) => { if (g.length && !(g.length < 4 && g.some(j => { const o = Math.min(ends[i], ends[j]) - l.start; return o > 0.15 && o >= 0.4 * Math.min(span(i), span(j)); }))) put(); g.push(i); }); put(); return out;
+}
+// Rows that haven't started stay out of sight, as coming lines do
+function lyDuoStep(kids, items, t) {
+    kids.forEach((k, i) => { const D = items[i].duo; if (!D) return; const R = k._du || (k._du = [...k.querySelectorAll('.lduo')]), off = D.map(r => !prefs.lyricsNext && t < r.start); R.forEach((e, j) => { _put(e, 'visibility', off[j] ? 'hidden' : 'inherit'); _put(e, 'opacity', prefs.lyricsNext || D[j].start === D[0].start ? 1 : _n3(_pr(t - D[j].start, 0.2))); });
+        if (k._nt) { const row = k._rw2 || (k._rw2 = D.flatMap((r, j) => lyTokens(r.text).map(() => j))); k._nt.forEach(e => _put(e.firstChild, 'color', off[row[+e.dataset.j]] ? 'transparent' : '')); } });
+}
+const _lyWithOn = i => { const l = lyrics[i], p = lyrics[i - 1]; return !!p && (l.start == null ? !!l.with : p.start === l.start); };
+function lyWith(id) {
+    const i = lyrics.findIndex(l => l.id === id), l = lyrics[i], p = lyrics[i - 1]; if (!p) return; const on = _lyWithOn(i), timed = l.start != null;
+    lyEdit(() => { delete l.with; if (on || p.start == null) { l.start = l.end = null; if (!on) l.with = true; } else { l.start = p.start; l.end = p.end; if (lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); } });
+    if (on && timed) toast('Now set when this line starts.', 'Undo', stUndo);
+}
+// From the editor: another line over the same seconds, right under this one
+function lyAddWith(id) {
+    const i = lyrics.findIndex(l => l.id === id), l = lyrics[i], n = { id: lyId(), start: l.start, end: l.end, text: 'New lyric', who: [] };
+    lySnapshot(); lyrics.splice(i + 1, 0, n); stSel = new Set([n.id]); _edited([{ k: 'lyrics' }]); _propSig = ''; _focusProp = true; toggleInspector(true);
+}
+
+// ── Choosing them ──
+function lyWhoHtml(l, i) {
+    const S = singers(), n = lyTokens(l.text).length, words = l.by && lyTokens(l.text), join = p => _lySlice(l.text, p.from, p.to);
+    const chips = l.by ? `<button class="ly-parts" onclick="openSplit('${l.id}')" title="Change who sings which words" aria-label="Change who sings which words: ${esc(lyParts(l).map(p => `${lyWhoNames(p.who)}, ${join(p)}`).join('; '))}">${lyParts(l).map(p => { const c = lyColors(p.who); return `<span style="--c:${c.length > 1 ? `linear-gradient(90deg, ${c.join()})` : c[0] || 'var(--text4)'}"><b>${esc(lyWhoNames(p.who))}</b>${esc(join(p))}</span>`; }).join('')}</button>`
+        : S.map(m => `<button class="ly-chip" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${l.who.includes(m.id)}" onclick="lyWho('${l.id}', ${m.id})">${esc(m.name)}</button>`).join('') + (S.length > 1 ? `<button class="ly-chip all" aria-pressed="${l.who.length === S.length}" onclick="lyWho('${l.id}', 'all')">All</button>` : '') + (S.length > 1 && n > 1 ? `<button class="ly-chip opt" onclick="openSplit('${l.id}')" title="Choose who sings which words">Split</button>` : '');
+    return chips + (i > 0 ? `<button class="ly-chip opt" aria-pressed="${_lyWithOn(i)}" onclick="lyWith('${l.id}')" title="Sung at the same time as the line above" aria-label="Sung at the same time as the line above">${icon('with')}</button>` : '');
+}
+const lyWhoNames = who => lyName(who.map(findMember).filter(Boolean)) || 'Nobody yet';
+function _lySlice(s, a, b) { let p = 0, from = 0; lyTokens(s).slice(0, b).forEach((w, i) => { const q = s.indexOf(w, p); if (i === a) from = q; p = q + w.length; }); return s.slice(from, p); }
+let _lyCutting = null;           // { id, parts: [{ who, from, to }] }, saved only with the button
+function openSplit(id) {
+    const l = lyFind(id), n = l ? lyTokens(l.text).length : 0; if (n < 2) { toast('A line needs at least two words to be split.'); return; }
+    const who = l.who.filter(findMember), k = l.by ? 0 : Math.min(n, who.length), at = i => Math.round(i * n / k);
+    _lyCutting = { id, parts: k > 1 ? Array.from({ length: k }, (_, i) => ({ who: i === k - 1 ? who.slice(i) : [who[i]], from: at(i), to: at(i + 1) })) : lyParts(l).map(p => ({ ...p, who: [...p.who] })) }; lySplitDraw(); openDialog('lysplit-dialog');
+}
+function lySplitDraw(focus) {
+    const l = lyFind(_lyCutting.id), T = lyTokens(l.text), S = singers();
+    $('lysplit-parts').innerHTML = _lyCutting.parts.map((p, i) => { const c = lyColors(p.who); return `<div class="lysp" style="--c:${c.length > 1 ? `linear-gradient(${c.join()})` : c[0] || 'var(--border2)'}"><div class="lysp-w">${T.slice(p.from, p.to).map((w, j) => { const at = p.from + j, head = !j && i > 0; return `<button data-j="${at}"${at ? ` onclick="lySplitAt(${at})" title="${head ? 'Join with the part above' : 'Start a new part here'}"` : ' disabled'} aria-label="${esc(w)}${at ? head ? ', join with the part above' : ', start a new part here' : ''}">${esc(w)}</button>`; }).join('')}</div>
+        <div class="ly-who" role="group" aria-label="Who sings “${esc(_lySlice(l.text, p.from, p.to))}”">${S.map(m => `<button class="ly-chip" data-c="${i}-${m.id}" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${p.who.includes(m.id)}" onclick="lySplitWho(${i}, ${m.id})">${esc(m.name)}</button>`).join('')}${i ? `<button class="ly-chip opt" onclick="lySplitAt(${p.from})">Join with above</button>` : ''}</div></div>`; }).join('');
+    $('lysplit-whole').classList.toggle('hidden', _lyCutting.parts.length < 2); if (focus) { const e = $('lysplit-parts').querySelector(focus); if (e) e.focus({ preventScroll: true }); }
+}
+function lySplitAt(at) {
+    const P = _lyCutting.parts, i = P.findIndex(p => at >= p.from && at < p.to), p = P[i];
+    if (p.from === at) { P[i - 1].to = p.to; if (!P[i - 1].who.length) P[i - 1].who = p.who; P.splice(i, 1); } else { const l = lyFind(_lyCutting.id), used = new Set(P.flatMap(q => q.who)), left = l.who.filter(x => !used.has(x)); P.splice(i + 1, 0, { who: left.slice(0, 1), from: at, to: p.to }); p.to = at; }
+    lySplitDraw(`[data-j="${at}"]`);
+}
+function lySplitWho(i, id) { const p = _lyCutting.parts[i]; p.who = singers().map(m => m.id).filter(x => x === id ? !p.who.includes(id) : p.who.includes(x)); lySplitDraw(`[data-c="${i}-${id}"]`); }
+function lySplitWhole() { const P = _lyCutting.parts; _lyCutting.parts = [{ who: singers().map(m => m.id).filter(x => P.some(p => p.who.includes(x))), from: 0, to: P[P.length - 1].to }]; lySplitDraw('button:not(:disabled)'); }
+function lySplitSave() {
+    const l = lyFind(_lyCutting.id), P = _lyCutting.parts; if (!l) { $('lysplit-dialog').close(); return; }
+    lyEdit(() => { l.by = P.flatMap(p => Array.from({ length: p.to - p.from }, () => [...p.who])); lyTidy(l); }); _propSig = ''; $('lysplit-dialog').close(); setLyricsOpt('lyrics', prefs.lyrics);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -3638,8 +3777,8 @@ function _lyLeft(s, e, cuts) {
 function lyRecPlan(o = LY_REC, off = new Set()) {
     const use = lyrics.filter(l => l.start != null && l.who.some(findMember)), made = [], had = timelineClips.map(c => ({ ...c, duration: clipLen(c) }));
     use.forEach(l => {
-        const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), who = l.who.filter(findMember), n = who.length, len = (end - l.start) / (o.shared === 'split' ? n : 1);
-        who.forEach((id, i) => { if (off.has(id)) return; const at = l.start + (o.shared === 'split' ? i * len : 0) + o.shift, s = Math.max(0, at), e = at + len; if (e - s > 0.04) made.push({ id, s, e, ad }); });
+        const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), W = l.by && lyWordTimes(l), P = l.by && lyParts(l), parts = P ? P.map((p, i) => ({ who: p.who.filter(findMember), s: l.start + (i ? W[p.from][0] : 0), e: i + 1 < P.length ? l.start + W[P[i + 1].from][0] : end })) : [{ who: l.who.filter(findMember), s: l.start, e: end }];
+        parts.forEach(({ who, s: from, e: to }) => who.forEach((id, i) => { const len = (to - from) / (o.shared === 'split' ? who.length : 1); if (off.has(id)) return; const at = from + (o.shared === 'split' ? i * len : 0) + o.shift, s = Math.max(0, at), e = at + len; if (e - s > 0.04) made.push({ id, s, e, ad }); }));
     });
     // The same member over overlapping lines is still one voice, so those seconds count once
     made.sort((a, b) => a.id - b.id || a.ad - b.ad || a.s - b.s);
@@ -3648,7 +3787,7 @@ function lyRecPlan(o = LY_REC, off = new Set()) {
     merged.forEach(c => {      // never on top of the member's other lines or ad-libs, since every clip counts; slivers left by a slightly early or late key press aren't lines
         const cuts = [...keep.filter(k => k.memberId === c.id).map(k => [k.start, k.start + k.duration]), ...add.filter(k => k.id === c.id).map(k => [k.s, k.e])].filter(k => k[0] < c.e && k[1] > c.s); _lyLeft(c.s, c.e, cuts).forEach(([s, e]) => { if (!cuts.length || e - s === c.e - c.s || e - s >= 0.3) add.push({ id: c.id, s, e, ad: c.ad }); });
     });
-    return { keep, add, use, noWho: lyrics.filter(l => l.start != null && !l.who.some(findMember)).length, noTime: lyrics.filter(l => l.start == null).length, noEnd: use.filter(l => l.end == null).length, shared: use.filter(l => l.who.length > 1).length, asides: use.filter(_isAside).length };
+    return { keep, add, use, noWho: lyrics.filter(l => l.start != null && !l.who.some(findMember)).length, noTime: lyrics.filter(l => l.start == null).length, noEnd: use.filter(l => l.end == null).length, shared: use.filter(l => l.by ? l.by.some(w => w.length > 1) : l.who.length > 1).length, asides: use.filter(_isAside).length };
 }
 function lyricsToClips(o = LY_REC, off = new Set()) {
     if (isPlaying) pauseVid(); const p = lyRecPlan(o, off); if (!p.use.length) { toast('Give lines a time and at least one member first.'); return false; } if (!p.add.length) { toast(o.mode === 'fill' ? 'Everything in the lyrics is already recorded.' : 'There is nothing to add.'); return false; }
@@ -4453,14 +4592,14 @@ function _mcKeepMe(fn) { const S = singers(), me = S[prefs.lyricsMe], out = fn()
 function _mcTakeOut(id) {
     const list = mcList(), i = list.findIndex(m => m.id === id), m = list[i];
     if (!appVisible()) { const row = _mcRow(m); if (_listeningRow && row.contains(_listeningRow)) _stopListening(); row.remove(); delete setupDrafts[id]; return { m, i, row, clips: [], who: [] }; }
-    stopRecording(m); m.active = m.adlib = m.armed = false; const clips = timelineClips.filter(c => c.memberId === id), who = lyrics.filter(l => l.who.includes(id)).map(l => [l.id, l.who.indexOf(id)]), me = singers()[prefs.lyricsMe] === m;
+    stopRecording(m); m.active = m.adlib = m.armed = false; const clips = timelineClips.filter(c => c.memberId === id), who = lyrics.filter(l => l.who.includes(id)).map(l => [l.id, l.who.indexOf(id), l.by && l.by.map(w => [...w])]), me = singers()[prefs.lyricsMe] === m;
     _mcTopId = Math.max(_mcTopId, ...members.map(x => x.id)); _mcKeepMe(() => members.splice(i, 1)); if (me) setPref('lyricsMe', 0);
-    timelineClips = timelineClips.filter(c => c.memberId !== id); clips.forEach(c => stSel.delete(c.id)); lyrics.forEach(l => { if (l.who.includes(id)) l.who = l.who.filter(x => x !== id); }); return { m, i, clips, who, me };
+    timelineClips = timelineClips.filter(c => c.memberId !== id); clips.forEach(c => stSel.delete(c.id)); lyrics.forEach(l => { if (l.who.includes(id)) lyDrop(l, x => x !== id); }); return { m, i, clips, who, me };
 }
 function _mcPutBack({ m, i, row, clips, who, me }) {
     if (!appVisible()) { if (!row) return; const box = $('member-builder'); box.insertBefore(row, $$('.mb-row', box)[i] || null); setupDrafts[m.id] = m; return; }
     _mcKeepMe(() => members.splice(Math.min(i, members.length), 0, m)); if (me) setPref('lyricsMe', singers().indexOf(m)); const have = new Set(timelineClips.map(c => c.id)); timelineClips.push(...clips.filter(c => !have.has(c.id)));
-    who.forEach(([id, at]) => { const l = lyrics.find(l => l.id === id); if (l && !l.who.includes(m.id)) l.who = [...l.who.slice(0, at), m.id, ...l.who.slice(at)]; });
+    who.forEach(([id, at, by]) => { const l = lyrics.find(l => l.id === id); if (l && by && by.length === lyTokens(l.text).length) { l.by = by.map(w => w.filter(findMember)); lyTidy(l); } else if (l && !l.who.includes(m.id)) l.who = [...l.who.slice(0, at), m.id, ...l.who.slice(at)]; });
 }
 function _mcListChanged() { mcCopy = null; if (!appVisible()) { updateStrip(); mcMarks(); return; } _lyDrawn = ''; mcSync(); stSync(); }
 function _mcGoneToast(x) { const n = x.clips.length; toast(`${x.m.name} removed${n ? `, with ${n} recorded line${n === 1 ? '' : 's'}` : ''}`, 'Undo', () => mcRestore(x)); }

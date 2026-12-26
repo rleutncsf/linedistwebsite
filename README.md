@@ -26,6 +26,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 **Lyrics**
 - Paste lyrics, or open an LRC, SRT or VTT file.
 - Give each line to one member or several.
+- **Split** a line so different members sing different words. Each part gets its member's colour, name and seconds.
+- Have members sing different lines at the same time: give both lines the same start, or press the button that links a line with the one above. Every style shows them together.
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
 - Join lines together or split them, keeping their singers, subtitles and word times.
@@ -33,7 +35,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Or make your own: choose how words arrive, move while they're sung and leave, plus the lettering and speed. Start from a ready-made mix, or press **Surprise me**.
 - Place them above, below, beside or instead of the bars.
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
-- Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
+- Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Lines sung in parts give each member their own words, shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
 - Match lyrics to the members you recorded singing them.
 - Lines stay hidden until they are sung. Turn on **Preview the next line** to show what's coming.
 
@@ -41,6 +43,7 @@ To assign members while pasting, write their names in front:
 
 ```
 Ari, Bora: we sing this together
+[Ari] I start and [Bora] you finish
 [0:12.50] Chae: this one is timed
 All: everybody
 ```
