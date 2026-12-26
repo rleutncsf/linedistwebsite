@@ -770,6 +770,10 @@ button.st-head { cursor: pointer; } button.st-head:hover { background: var(--bg3
 #st-cv { position: sticky; left: 0; top: 0; display: block; touch-action: none; }
 #st-spacer { position: absolute; left: 0; top: 0; pointer-events: none; }
 body.ui-hidden :is(#editor, .mode-seg) { display: none; }
+#st-min { position: sticky; right: -10px; background: var(--bg2); width: 34px; padding: 0; } #st-min .i { transition: transform .15s; }
+#app.ed-min #st-min .i { transform: rotate(180deg); } #app.ed-min #st-body { height: 28px; } #app.ed-min #st-heads { display: none; } #app.ed-min #st-scroll { overflow: hidden; }
+#app.rec-tidy .mode-seg { visibility: hidden; } #app.editing.rec-tidy.ed-min #inspector { display: none; }
+#app.editing.rec-tidy.ed-min #stage { pointer-events: auto; } #app.editing.rec-tidy.ed-min .ttl { pointer-events: none; }          /* the rows take over from the track names: tap one to start or stop */
 
 #export-dialog { width: min(560px, calc(100vw - 24px)); }
 #ex-set, #ex-run, #ex-done { display: grid; gap: 14px; } #ex-opts { display: grid; gap: 14px; }
@@ -910,6 +914,8 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 /* Picker */
 .ly-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .ly-opt:hover { border-color: var(--text3); } .ly-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .lyd { display: flex; height: 128px; overflow: hidden; pointer-events: none; font: 700 15px/1.25 var(--ui); align-items: center; } .lyd .lyx-screen { height: 100%; font-size: 10px; font-weight: 500; line-height: 1.28; } .lyd .lyx:not(.lyx-screen) { padding: 0 8px; } .lyd .lyx[data-ly="big"] { height: 100%; padding: 0; } .lyd .ly-names i { font-size: 8px; } .lyd .lclock { font-size: 2.2em; } .lyd .lsearch { width: 100%; font-size: 12px; } .ly-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
+
+#lyrics-stage.no-next #ly-next { display: none; } .lhush .lnts b { color: transparent; } .lhush .lfi { visibility: hidden; }
 
 /* ---- Subtitles: romanization and translation ---- */
 .lsubs { display: block; font-size: calc(var(--ly-sub, 60) * 1% + 0px); font-weight: 500; line-height: 1.3; margin-top: .18em; color: var(--text2); letter-spacing: 0; text-transform: none; } .lsubs > span { display: block; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; text-wrap: balance; overflow-wrap: anywhere; } .lsubs .rw { font-weight: inherit; }
@@ -1227,6 +1233,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v8.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
     <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M6 11h12v8.500H6zM8.500 11V7a3.500 3.500 0 0 1 6.800-1"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10.500v10.500H9zM15 9V4.500H4.500V15H9"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M12 19V6M6.500 11.500L12 6l5.500 5.500"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 5v13M6.500 12.500L12 18l5.500-5.500"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></symbol>
@@ -1352,11 +1359,13 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
             <label class="switch">Fixed bar maximum<input type="checkbox" id="max-chk" onchange="setMax()"></label>
+            <label class="switch" title="The tracks, these settings and the Edit video tab step aside while you record, and come back when you pause.">Hide editing tools while recording<input type="checkbox" id="rechide-chk" onchange="setRecHide(this.checked)"></label>
             <label class="field" id="max-field"><span>Seconds for a full bar</span><input type="number" id="max-input" min="1" max="1000" step="1" value="80" oninput="setMax()"></label>
         </section>
         <section>
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
+            <label class="switch" title="Shows the coming line before it is sung">Preview the next line<input type="checkbox" id="ly-nx" onchange="setLyricsOpt('lyricsNext', this.checked)"></label>
             <button class="btn" onclick="openLyricStyles()" title="See all lyric styles">Style: <span id="lystyle-btn"></span></button>
             <button class="btn ly-chat-row" data-for="mix" onclick="openLyricStyles()">Change the animation</button>
             <button class="btn" id="ly-font-btn" onclick="openFonts('lyrics')" title="Choose the font for the lyrics"></button>
@@ -1458,6 +1467,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label><input type="checkbox" id="st-snap" checked>Snap</label>
             <input type="range" id="st-zoom" aria-label="Zoom" title="Zoom (Ctrl + scroll)" min="0" max="6" step="0.01" value="4.1" oninput="stSetZoom(Math.exp(+this.value))">
             <button class="v-btn" onclick="stFit()" title="Fit the whole video in view">Fit</button>
+            <button class="btn ghost icon" id="st-min" onclick="toggleTracks()" aria-controls="st-body"><svg class="i"><use href="#i-fold"/></svg></button>
         </div>
         <div id="st-body"><div id="st-heads"><div id="st-heads-in"></div></div><div id="st-scroll"><canvas id="st-cv"></canvas><div id="st-spacer"></div></div></div>
     </section>
@@ -1483,7 +1493,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <div class="help-row"><kbd>1 2 3 …</kbd><span>Start or stop a member. You can also click their row or use the tap pads. Right-click a row to customise the member.</span></div>
         <div class="help-row"><kbd data-key="R">R</kbd><span>Retake: back to the start, dropping lines recorded since your last pause or checkpoint</span></div>
         <div class="help-row"><kbd>Delete</kbd><span>Remove the clip recorded last</span></div>
-        <div class="help-row"><kbd data-key="H">H</kbd><span>Hide or show the controls</span></div>
+        <div class="help-row"><kbd data-key="H">H</kbd><span>Hide or show the controls. In the video editor, the tracks.</span></div>
         <p>If a member uses one of these letters, hold Shift for the shortcut.</p>
         <h3>Timing lyrics</h3>
         <div class="help-row"><kbd>Enter</kbd><span>The next line starts now. When timing words for karaoke, the next word.</span></div>
@@ -2070,7 +2080,7 @@ function openStudio(keepDialogs) {
     if (keepDialogs !== true) closeDialogs(); if (isPlaying || _countdownTimer) pauseVid();
     setLySync(false); stOpen = true; stSel.clear(); toggleUI(false);
     $('app').classList.add('editing'); $('mode-rec').setAttribute('aria-pressed', false); $('mode-edit').setAttribute('aria-pressed', true);
-    syncFrame(); stBuildHeads(); loadWave(); loadThumbs(); _propSig = '';
+    syncTracks(); syncFrame(); stBuildHeads(); loadWave(); loadThumbs(); _propSig = '';
     requestAnimationFrame(() => { if (stPps === 60) stFit(); });
     cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame);
 }
@@ -2078,7 +2088,21 @@ function closeStudio() {
     if (!stOpen) return;
     members.forEach(m => m.armed = false); stOpen = false; endWords(); stDrag = null; setRate(1); cancelAnimationFrame(stRaf);
     $('app').classList.remove('editing'); $('mode-rec').setAttribute('aria-pressed', true); $('mode-edit').setAttribute('aria-pressed', false);
-    syncFrame();
+    _recPeek = false; syncTracks(); syncFrame();
+}
+// ── Folding the tracks away ──
+// Folded, only the time ruler is left. While a line is being recorded the tracks, the settings and the mode tabs get out of
+// the way by themselves and come back on pause; opening the tracks by hand keeps them open until then.
+let _recTidy = false, _recPeek = false;
+if (prefs.recHide === undefined) prefs.recHide = true;
+function syncTracks() {
+    const min = stOpen && (_recTidy ? !_recPeek : !!prefs.edMin), b = $('st-min'), n = min ? 'Show the tracks (H)' : 'Hide the tracks (H)';
+    $('app').classList.toggle('ed-min', min); $('app').classList.toggle('rec-tidy', _recTidy); if (b) { b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-expanded', !min); } $('rechide-chk').checked = prefs.recHide;
+}
+function toggleTracks(show) { const min = $('app').classList.contains('ed-min'); if (show === undefined) show = min; if (_recTidy) _recPeek = show; else setPref('edMin', !show); syncTracks(); }
+function setRecHide(on) { setPref('recHide', on); syncTracks(); }
+function watchRecording() {          // every frame, so it follows keys, taps, the pads and the end of the song alike
+    const on = prefs.recHide && isPlaying && !_rendering && (!stOpen || _recTidy || members.some(m => m.activeClipId)); if (on === _recTidy) return; _recTidy = on; _recPeek = false; syncTracks();
 }
 // In the editor the stage has the exact proportions of the exported picture
 let _frameScale = 1;
@@ -2371,7 +2395,8 @@ function stSnapTo(t, skip) {
     $('st-heads').addEventListener('wheel', e => { stScroll.scrollTop += e.deltaY; }, { passive: true });
     const g = $('ed-grip'); let h0 = null;
     g.addEventListener('pointerdown', e => { h0 = { y: e.clientY, h: $('st-body').offsetHeight }; g.setPointerCapture(e.pointerId); });
-    g.addEventListener('pointermove', e => { if (h0) $('app').style.setProperty('--ed-h', Math.max(110, Math.min(innerHeight * 0.65, h0.h + h0.y - e.clientY)) + 'px'); });
+    g.addEventListener('pointermove', e => { if (!h0) return; const h = h0.h + h0.y - e.clientY; if (Math.abs(h0.y - e.clientY) > 4 && (h > 75) === $('app').classList.contains('ed-min')) toggleTracks(h > 75); if (h > 75) $('app').style.setProperty('--ed-h', Math.max(110, Math.min(innerHeight * 0.65, h)) + 'px'); });
+    g.addEventListener('dblclick', () => toggleTracks());
     ['pointerup', 'pointercancel'].forEach(k => g.addEventListener(k, () => { h0 = null; }));
 })();
 function _giveTo(c, m) { c.memberId = m.id; c.name = m.name; if (!c.isAdlib) c.color = m.color; }
@@ -2674,12 +2699,12 @@ function updateLyrics(t) {
     if (!lyrics.length) return;
     const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
     const kar = prefs.karaoke, sig = on.map(l => l.id).join() + '|' + (next ? next.id : '') + kar;
-    if (prefs.lyricsStyle !== 'classic') { const nx = next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
+    if (prefs.lyricsStyle !== 'classic') { const nx = prefs.lyricsNext && next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
     else if (sig !== _lyDrawn) {
         _lyDrawn = sig;
         const paint = l => { const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
         $('ly-now').innerHTML = on.slice(0, 3).map(lyView).map(l => `<div class="ly-line"><div class="ly-names">${l.who.map(findMember).filter(Boolean).map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div><p>${kar ? karaokeHtml(l) : `<span style="${paint(l)}">${esc(l.text)}</span>`}</p>${lySubHtml(l)}</div>`).join('');
-        $('ly-next').textContent = next && (on.length || next.start - t < 6) ? lyView(next).text : '';
+        $('ly-next').textContent = prefs.lyricsNext && next && (on.length || next.start - t < 6) ? lyView(next).text : '';
     }
     if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = lyView(on[n]), run = _wordRun && _wordRun.l.id === l.id ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); lySubStep(el, l, w, t, true); });
     if ($('lyrics-panel').classList.contains('hidden')) return;
@@ -2695,7 +2720,7 @@ function karaokeHtml(l) {
     return esc(l.text) && l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part : lyTokens(part).map(w => { const p = n > 1 ? i++ / (n - 1) * (c.length - 1) : 0, a = Math.floor(p), b = Math.min(c.length - 1, a + 1), f = Math.round((1 - (p - a)) * 100), col = !c.length ? 'var(--text)' : `color-mix(in srgb, color-mix(in srgb, ${c[a]} ${f}%, ${c[b]}) var(--ly-mix, 80%), var(--text))`; return `<span class="kw" style="--wc:${col}">${esc(w)}</span>`; }).join('')).join('');
 }
 function setLyricsOpt(k, v) {
-    setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
+    setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-nx').checked = prefs.lyricsNext; $('lyrics-stage').classList.toggle('no-next', !prefs.lyricsNext); $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
     const app = $('app'); $('lystyle-btn').textContent = LY_STYLES[prefs.lyricsStyle][0]; $('ly-me').innerHTML = `<option value="-1">Nobody</option>` + singers().map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join(''); $('ly-me').value = prefs.lyricsMe < singers().length ? prefs.lyricsMe : -1; $('ly-bubble').value = prefs.lyricsBubble; $('ly-react').checked = prefs.lyricsReact; if (document.activeElement !== $('ly-chat')) $('ly-chat').value = prefs.lyricsChat; $$('.ly-chat-row').forEach(e => e.classList.toggle('hidden', !e.dataset.for.split(' ').includes(prefs.lyricsStyle)));
     const subs = lyHasSubs(), main = prefs.lyricsMain; $$('.ly-sub-row').forEach(e => e.classList.toggle('hidden', !subs || e.dataset.k === main || (e.dataset.k === 'text' && main === 'text'))); $('ly-main').value = main; $('ly-s-text').checked = prefs.lyricsOrig; $('ly-s-rom').checked = prefs.lyricsRom; $('ly-s-tr').checked = prefs.lyricsTr; $('ly-subsize').value = prefs.lyricsSubSize;
     $('lyrics-stage').style.setProperty('--ly-sub', prefs.lyricsSubSize); $('lyrics-stage').classList.toggle('has-subs', subs); $('lyrics-stage').style.setProperty('--subs', lyrics.reduce((n, l) => Math.max(n, (lyView(l).subs || []).length), 0));
@@ -3098,8 +3123,8 @@ const LY_STYLES = {
     chat: ['Group chat', 1], live: ['Live comments', 1], notify: ['Notifications', 1], post: ['Social feed', 1], sheet: ['Lyric sheet', 1], voice: ['Voice notes', 1],
     tv: ['Karaoke TV', 1], call: ['Video call', 1], notes: ['Sticky notes', 1], crawl: ['Opening crawl', 1], code: ['Code editor', 1], receipt: ['Receipt', 1]
 };
-Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '' }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
-const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat', 'lyricsFont'], lyScreen = s => !!LY_STYLES[s][1];
+Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '', lyricsNext: false }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat', 'lyricsFont', 'lyricsNext'], lyScreen = s => !!LY_STYLES[s][1];
 // '' leaves each lyric style its own font, 'stage' follows the bars, anything else is a font from the list
 const lyFont = () => prefs.lyricsFont === 'stage' ? prefs.font || FONT_LIST.find(f => f.name === 'Inter').stack : FONT_LIST.some(f => f.stack === prefs.lyricsFont) ? prefs.lyricsFont : '';
 function showLyFont() {
@@ -3143,6 +3168,7 @@ const LY_WORDS = {
 };
 
 // ── Screens ──
+const LY_AHEAD = ['tv', 'crawl', 'player', 'film', 'game', 'wheel'];          // these draw coming lines too, as does the lyric sheet
 const _marks = ['♥', '!!', 'HA', '♥'];
 const LY_SCREENS = {
     chat(l, i, a, o) {
@@ -3157,6 +3183,14 @@ const LY_SCREENS = {
     sheet(l) { return `<p class="lrow">${l.text.trim() ? lyWordsHtml(l) : '♪'}</p>`; }
 };
 const _clock = s => Math.floor(Math.max(0, s) / 60) + ':' + String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0');
+// Lines that aren't sung yet stay out of sight unless they were asked for. They keep their place, so nothing jumps when they come in.
+function _lyHide(kids, items, at, t, id) {
+    kids.forEach((k, i) => {
+        const l = items[i], off = !prefs.lyricsNext && !l.typing && l.n > at; if (id === 'game' || id === 'film') {          // blank notes, blank frames
+            if (k._hu !== off) k.classList.toggle('lhush', k._hu = off); return; }
+        _put(k, 'visibility', off ? 'hidden' : 'visible'); if (!prefs.lyricsNext && l.n === at) { const p = _pr(t - l.start, 0.22); if (p < 1) _put(k, 'opacity', +(+k.style.opacity * p).toFixed(3)); }
+    });
+}
 function _screen(root, lines, t, id, o) {
     const at = lines.reduce((k, l, i) => l.start <= t ? i : k, -1), up = lines[at + 1], S = singers(), sheet = id === 'sheet', cur = lines[at], pad = id === 'chat' && up && up.who.length && up.start - t < 1.3 && (!cur || t - cur.start > 0.45);
     o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = document.body.dataset.theme === 'light'; o.S = S; o.w = root.clientWidth; o.h = root.clientHeight; if (id === 'poster') o.font = getComputedStyle(root).fontFamily;
@@ -3174,10 +3208,10 @@ function _screen(root, lines, t, id, o) {
     // Lines are matched by their place, never by object: lyView makes new ones for every frame
     const kids = root._kids, items = order, list = root._list, em = parseFloat(root._em || (root._em = getComputedStyle(root).fontSize));
     const words = (k, l) => k._w.forEach((s, i) => _put(s, 'opacity', !prefs.karaoke || l.n !== at ? 1 : +(0.45 + 0.55 * _sung(l.src, k._wt, i, t)).toFixed(3)));
-    if (C) { C.step({ root, kids, items, list, at, cur, up, t, S, words, lines }); items.forEach((l, i) => { if (l.subs) lySubStep(kids[i], l.src, kids[i]._wt, t, l.n === at); }); return; }
+    if (C) { C.step({ root, kids, items, list, at, cur, up, t, S, words, lines }); items.forEach((l, i) => { if (l.subs) lySubStep(kids[i], l.src, kids[i]._wt, t, l.n === at); }); if (LY_AHEAD.includes(id)) _lyHide(kids, items, at, t, id); return; }
     if (sheet) {
         const c = Math.max(0, items.findIndex(l => l.n === at)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), over = at < 0 ? 0 : lyEnd(cur), rest = at >= 0 && (!up || up.start - over > 1) ? _out(_pr(t - over, 0.6)) : 0, mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
-        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); return;
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); _lyHide(kids, items, at, t, id); return;
     }
     // Everything already there slides to make room for what has just arrived
     let push = 0; items.forEach((l, i) => {
@@ -3201,7 +3235,7 @@ function lyShow(root, lines, t, id, o = {}) {
     if (root._style !== id) { root._style = id; root._sig = null; root.dataset.ly = id; root.classList.add('lyx'); root.classList.toggle('lyx-screen', lyScreen(id)); }
     if (!o.keep) { root._sig = null; root._em = 0; }
     if (lyScreen(id)) return _screen(root, lines, t, id, o);
-    const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = lines.find(l => l.start > t), sig = [on.map(l => l.id + ':' + l.start + ':' + lyEnd(l)).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
+    const on = lines.filter(l => t >= l.start && t < lyEnd(l)).slice(0, 3), next = prefs.lyricsNext ? lines.find(l => l.start > t) : null, sig = [on.map(l => l.id + ':' + l.start + ':' + lyEnd(l)).join(), id === 'search' && next ? next.id : '', root.clientWidth, root.clientHeight].join('|'), [html, step] = LY_WORDS[id];
     if (root._sig !== sig) { root._sig = sig; root.innerHTML = on.map(l => `<div class="ly-line">${lyWithSubs(html(l, next), l, id)}</div>`).join(''); [...root.children].forEach((e, i) => { e._w = [...e.querySelectorAll('.lw')]; e._t = lyWordTimes(on[i]); e._end = lyEnd(on[i]); }); }
     on.forEach((l, i) => { const e = root.children[i], left = e._end - t; if (!e._t.length) return; _put(e, 'opacity', id === 'drop' ? 1 : +Math.min(1, left / 0.12).toFixed(3)); step(e, l, t - l.start, e._t, t, left, [root.clientWidth, (root.clientHeight || 100) * (l.subs && l.subs.length ? 0.72 : 1)], on.length); if (l.subs) { lySubStep(e, l, e._t, t, true); const s = e._sub || (e._sub = e.querySelector('.lsubs')); if (s) _put(s, 'opacity', _pr(t - l.start - 0.08, 0.3)); } });
 }
@@ -6104,7 +6138,7 @@ function loop() {
     lastTime = ts;
     if (isPlaying) advanceClock(real);                              // real time, so a background tab doesn't lose seconds
     if (stOpen && isPlaying && edit.out != null && now() >= rangeOut()) { pauseVid(); seekTo(rangeOut()); }
-    updatePlayheadUI(); renderTick(dt);
+    watchRecording(); updatePlayheadUI(); renderTick(dt);
     activeLoop = requestAnimationFrame(loop);
 }
 // Draws the stage for the current time. dt only drives the easing. The exporter calls this too, with its own clock.
@@ -6238,7 +6272,7 @@ function updateStrip() {
 // 11. KEYBOARD, BACK BUTTON, BOOT
 // ════════════════════════════════════════════════════════════
 // Letter shortcuts give way to a member who uses that letter; with Shift they always work
-const APP_KEYS = { R: () => !stOpen && retake(), H: () => !stOpen && toggleUI(), P: () => togglePercentReveal(), K: () => toggleKeyBadges() };
+const APP_KEYS = { R: () => !stOpen && retake(), H: () => stOpen ? toggleTracks() : toggleUI(), P: () => togglePercentReveal(), K: () => toggleKeyBadges() };
 const appKey = c => members.some(m => m.hotkey === c) ? 'Shift ' + c : c;
 function openHelp() { $$('#help-dialog kbd[data-key]').forEach(b => b.textContent = appKey(b.dataset.key)); openDialog('help-dialog'); }
 addEventListener('keydown', e => {
