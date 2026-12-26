@@ -829,6 +829,51 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 .st-bar { position: relative; height: 22px; background: var(--bg4); border-radius: 4px; overflow: hidden; margin-top: 3px; display: flex; } .st-bar i { display: block; height: 100%; flex: none; } .st-bar.sum { height: 14px; } .st-bar span { position: absolute; right: 6px; top: 3px; bottom: 3px; padding: 0 6px; border-radius: 3px; background: var(--bg2); font: 600 11px/16px var(--ui); font-variant-numeric: tabular-nums; }
 
 /* ============================================================
+   5e. INTRO AND OUTRO SCREENS, WATERMARKS
+   ============================================================ */
+.card { overflow: hidden; } .card > :not(.cd-bg) { position: relative; } .card .cd-bg { position: absolute; inset: 0; background: center/cover no-repeat; }
+.card h3 { font-size: calc(11cqmin * var(--k, 1)); } .card header p { font-size: calc(4.2cqmin * var(--k, 1)); } .card.end h3 { font-size: calc(7.5cqmin * var(--k, 1)); } .card.end header p { font-size: calc(3.4cqmin * var(--k, 1)); }
+.card header .cd-more { font-size: calc(3cqmin * var(--k, 1)); margin-top: .4em; } .card.caps header { text-transform: uppercase; }
+.card .cd-logo { display: block; width: var(--logo); max-height: 46cqh; object-fit: contain; object-position: left; margin-bottom: 3cqmin; } .card .cd-logo.round { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.card.al-left header { text-align: left; } .card.al-center header { text-align: center; } .card.al-center .cd-logo { margin-inline: auto; } .card.al-right header { text-align: right; } .card.al-right .cd-logo { margin-left: auto; }
+.card.al-center.look-names .cd-line { justify-content: center; } .card.al-right.look-names .cd-line { justify-content: flex-end; }
+.card .cd-pic, .cd-strips i, .cd-mosaic i, .cd-tiles > div, .cd-star, .cd-cover { background-position: center 15%; background-size: cover; background-repeat: no-repeat; }
+.cd-bar i { width: calc(var(--f) * var(--g, 1) * 100%); } .card.end li b, .cd-cols b { min-width: 0; }
+.card.look-center, .card.look-plain { justify-content: center; align-items: center; text-align: center; gap: 5cqmin; } :is(.look-center, .look-plain) header { width: 100%; } :is(.look-center, .look-plain):not(.al-left, .al-right) .cd-logo { margin-inline: auto; } .look-center .cd-line, .look-plain .cd-line { justify-content: center; max-width: 84cqw; }
+.card.end.look-plain .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; } .card.end.many.look-plain .cd-pic { width: 9cqmin; height: 9cqmin; } .card.end.look-plain h3 { font-size: calc(11cqmin * var(--k, 1)); }
+.card.look-lineup { gap: 4cqmin; } .cd-strips { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1cqmin; margin: 0 -7cqmin -7cqmin; }
+.cd-strips span { position: relative; display: grid; min-width: 0; } .cd-strips i { display: grid; place-items: center; background-color: var(--c); color: var(--ink); font-style: normal; font-size: 12cqmin; min-height: 0; }
+.cd-strips b { position: absolute; inset: auto 0 0; padding: 2.4em .3em .7em; text-align: center; text-transform: uppercase; font-size: calc(2.9cqmin * var(--k, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); box-shadow: inset 0 -.35em 0 var(--c); }
+.card:is(.look-cover, .look-winner, .look-ring) { display: grid; grid-template-columns: 46cqw minmax(0, 1fr); align-items: center; gap: 6cqw; padding: 0 7cqmin 0 0; } .cd-half, .cd-side { min-width: 0; min-height: 0; } .cd-half { height: 100%; display: grid; } .cd-side { display: grid; gap: 4cqmin; }
+.cd-cover, .cd-star { display: grid; place-items: center; background-color: var(--c, var(--bg4)); color: var(--ink, var(--text)); font-size: 30cqmin; } .cd-cover { background-position: center; } .cd-mosaic { display: flex; flex-wrap: wrap; } .cd-mosaic i { flex: 1 1 calc(100% / var(--mc) - .5px); height: calc(100% / var(--mr)); box-sizing: border-box; display: grid; place-items: center; background-color: var(--c); color: var(--ink); font-style: normal; font-size: 8cqmin; }
+.look-cover .cd-side .cd-line { font-size: 3cqmin; } .look-cover .cd-line.photos .cd-pic { width: 9cqmin; height: 9cqmin; font-size: 3.6cqmin; } .look-cover .cd-line.photos > span { font-size: 2.2cqmin; }
+.card.look-title { justify-content: center; gap: 4cqmin; } .look-title h3 { font-size: calc(var(--big) * var(--k, 1)); line-height: .92; text-transform: uppercase; letter-spacing: -.035em; } .card.intro.look-title footer { height: 6cqmin; } .cd-names { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: 3.4cqmin; text-transform: uppercase; } .cd-names b { border-bottom: .22em solid var(--c); } .look-title.al-center .cd-names { justify-content: center; }
+.card.look-rows { padding: 0; } .card.look-rows .cd-rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; } .cd-rows > div { display: flex; gap: .4em; white-space: nowrap; width: max-content; font-size: 11cqmin; line-height: 1; text-transform: uppercase; color: var(--c); opacity: .34; } .card.look-rows .cd-plate { margin: auto; padding: 5cqmin 8cqmin; max-width: 86cqw; text-align: center; background: var(--bg); } .card.look-rows[style*="background:"] .cd-plate { background: rgba(10, 10, 13, .84); --text: #fff; --text3: rgba(255, 255, 255, .7); color: #fff; } .look-rows header .cd-logo { margin-inline: auto; } .look-rows h3 { font-size: calc(min(var(--big), 13cqmin) * var(--k, 1)); }
+.cd-pod { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24cqw); justify-content: center; align-items: end; gap: 1.6cqmin; } .cd-pod > div { display: grid; justify-items: center; gap: 1.4cqmin; text-align: center; min-width: 0; } .card.end .cd-pod .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; box-shadow: 0 0 0 .5cqmin var(--c); } .cd-pod b { font-size: 3.4cqmin; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-step { width: 100%; box-sizing: border-box; background: var(--c); color: var(--ink); border-radius: 1cqmin 1cqmin 0 0; display: grid; align-content: start; justify-items: center; gap: .3em; padding-top: 1.6cqmin; font-variant-numeric: tabular-nums; font-size: 3cqmin; height: calc(var(--h) * (.25 + .75 * var(--g, 1))); overflow: hidden; } .cd-step em { font-style: normal; font-size: 6cqmin; line-height: 1; } .cd-step small { font-size: 2.5cqmin; opacity: .8; } .cd-pod .p1 { --h: 34cqh; } .cd-pod .p2 { --h: 26cqh; } .cd-pod .p3 { --h: 20cqh; }
+.cd-rest { display: flex; flex-wrap: wrap; gap: 1.2cqmin 2.6cqmin; justify-content: center; font-size: 2.7cqmin; font-variant-numeric: tabular-nums; } .cd-rest span { display: flex; gap: .5em; align-items: baseline; border-bottom: .2em solid var(--c); padding-bottom: .15em; } .cd-rest b { text-transform: uppercase; } .cd-rest em { font-style: normal; color: var(--text3); } .cd-rest small { font-size: 1em; }
+.cd-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: calc(8cqw / var(--n)); font-size: min(calc(34cqw / var(--n)), 3.4cqmin); font-variant-numeric: tabular-nums; } .cd-cols > div { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: .5em; min-width: 0; } .cd-up { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .2em; min-height: 0; } .cd-up i { display: block; width: 100%; flex: none; height: calc(var(--f) * var(--g, 1) * 74%); min-height: .3cqmin; background: var(--c); border-radius: .8cqmin .8cqmin 0 0; } .cd-up small { font-size: .8em; color: var(--text3); } .cd-cols b { font-size: min(1em, max(1.5cqmin, calc(80cqw / var(--n) / var(--nm)))); text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .card.end .cd-cols .cd-pic { width: min(100%, 11cqmin); height: auto; aspect-ratio: 1; box-shadow: 0 0 0 .4cqmin var(--c); }
+.cd-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1.2cqmin; } .cd-tiles > div { background-color: var(--c); color: var(--ink); border-radius: 1.4cqmin; padding: 1.8cqmin; display: grid; grid-template-rows: 1fr auto auto; overflow: hidden; min-width: 0; font-variant-numeric: tabular-nums; } .cd-tiles .pic { color: #fff; box-shadow: inset 0 -12cqmin 9cqmin -4cqmin rgba(0, 0, 0, .82), inset 0 0 0 .6cqmin var(--c); text-shadow: 0 0 1cqmin rgba(0, 0, 0, .7); } .cd-tiles em { font-style: normal; font-size: 4.6cqmin; line-height: 1; } .cd-tiles b { font-size: 3cqmin; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-tiles span { display: flex; gap: .6em; font-size: 2.7cqmin; align-items: baseline; } .cd-tiles small { font-size: .85em; opacity: .85; }
+.cd-win { display: grid; grid-template-columns: auto auto 1fr; column-gap: .6em; align-items: baseline; font-size: 4.4cqmin; font-variant-numeric: tabular-nums; } .cd-win em { display: none; } .cd-win b { grid-column: 1 / -1; font-size: calc(9cqmin * var(--k, 1)); line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; border-left: 1.2cqmin solid var(--c); padding-left: .3em; margin-bottom: .2em; } .cd-win small { font-size: .8em; color: var(--text3); } .look-winner .cd-rest { justify-content: flex-start; } .card.end.look-winner h3, .card.end.look-ring h3 { font-size: calc(5.6cqmin * var(--k, 1)); }
+.card.look-ring { padding-left: 5cqmin; grid-template-columns: 42cqw minmax(0, 1fr); } .look-ring .cd-half { place-items: center; } .cd-ring { width: min(40cqw, 78cqh); aspect-ratio: 1; border-radius: 50%; mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); -webkit-mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); } .cd-key { display: grid; gap: .5em; font-size: min(3.4cqmin, calc(48cqh / var(--n))); font-variant-numeric: tabular-nums; } .cd-key span { display: grid; grid-template-columns: 1em minmax(0, 1fr) auto 3.4em; gap: .6em; align-items: center; } .cd-key i { width: 1em; height: 1em; border-radius: .25em; background: var(--c); } .cd-key b { text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-key small { font-size: .85em; color: var(--text3); text-align: right; }
+@container frame (max-aspect-ratio: 1/1) {
+    .cd-strips, .cd-tiles { grid-template-columns: repeat(var(--tall), minmax(0, 1fr)); }
+    .card:is(.look-cover, .look-winner, .look-ring) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48cqh minmax(0, 1fr); gap: 4cqmin; padding: 0 0 5cqmin; } :is(.look-cover, .look-winner, .look-ring) .cd-side { padding: 0 7cqmin; align-content: center; } .cd-ring { width: min(74cqw, 42cqh); }
+    .cd-pod { grid-auto-columns: minmax(0, 28cqw); } .cd-cols { font-size: min(calc(46cqw / var(--n)), 3.4cqmin); }
+}
+.cd-strips span:last-child { grid-column: span var(--lw); }
+@container frame (max-aspect-ratio: 1/1) { .cd-strips span:last-child { grid-column: span var(--ls); } }
+.card.end :is(.cd-step, .cd-tiles) :is(em, small) { color: inherit; }
+/* Watermarks sit above everything, the intro and outro included */
+#titles-stage .mark { z-index: 4; max-width: 94cqw; } .mark.round { border-radius: 50%; aspect-ratio: 1; object-fit: cover; } #titles-stage .mark-all { position: absolute; inset: 0; max-width: none; overflow: hidden; pointer-events: none; }
+.ttl.mark { text-shadow: none; } .mark-rows { position: absolute; left: 50%; top: 50%; display: grid; font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); font-weight: 700; line-height: 1.2; white-space: nowrap; } .mark-rows > div { display: flex; } .mark-rows > div:nth-child(even) { margin-left: 9cqmin; } .mark-pics { position: absolute; inset: -60cqmax; }
+.lk-shadow, .ttl.lk-shadow { text-shadow: 0 .05em .22em rgba(0, 0, 0, .6); } .lk-outline { -webkit-text-stroke: .1em rgba(0, 0, 0, .8); paint-order: stroke fill; } .ttl.lk-plate, .mark-rows.lk-plate span { background: rgba(0, 0, 0, .7); padding: .25em .55em; border-radius: .25em; }
+.mark-spots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; } .mark-spots button { min-height: 32px; border: 1px solid var(--border2); border-radius: 5px; background: var(--input-bg); color: var(--text2); font: 600 15px/1 var(--ui); cursor: pointer; } .mark-spots button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.cd-sec { border-top: 1px solid var(--border); } .cd-sec summary { padding: 11px 0; font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; } .cd-sec summary::-webkit-details-marker { display: none; } .cd-sec summary::after { content: '+'; color: var(--text3); } .cd-sec[open] summary::after { content: '–'; } .cd-sec > div { display: grid; gap: 12px; padding-bottom: 14px; }
+.cd-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cd-looks button { padding: 4px 4px 7px; border: 2px solid var(--border2); border-radius: 8px; background: none; color: var(--text2); font: 600 12px/1.2 var(--ui); cursor: pointer; display: grid; gap: 6px; min-width: 0; } .cd-looks button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); }
+.cd-mini { container: frame / size; position: relative; display: block; width: 100%; overflow: hidden; border-radius: 4px; background: var(--bg); pointer-events: none; text-align: left; }
+
+/* ============================================================
    5e. AMBIENT BACKGROUNDS AND EQUALIZERS
    ============================================================ */
 #bg-viz, #eq-host-behind { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 0; }
@@ -1629,7 +1674,7 @@ All: everybody</pre>
 <input type="file" id="lyrics-upload" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden onchange="readLyricsFile(this)">
 <input type="file" id="thumb-file" accept="image/*" hidden onchange="const f = this.files[0]; this.value = ''; if (f) thPicture(f, _thPickFor)">
 <input type="file" id="thumb-import" accept=".json,application/json" hidden onchange="thImport(this)">
-<input type="file" id="image-upload" accept="image/*" hidden onchange="addImage(this)">
+<input type="file" id="image-upload" accept="image/*" hidden onchange="addImage(this)"><input type="file" id="card-pic" accept="image/*" hidden onchange="cdPicked(this)"><input type="file" id="card-snd" accept="audio/*,video/*" hidden onchange="cdPickSound(this)">
 <div id="toasts" role="status" popover="manual"></div>
 
 <script>
@@ -1753,15 +1798,15 @@ function togglePlay() { (isPlaying || _countdownTimer) ? pauseVid() : playVid();
 function playVid() {
     if (isPlaying) return;
     if (_countdownTimer) { cancelCountdown(); _doPlayVid(); return; }      // pressing Play again skips the countdown
-    if (_videoFinished || _loadedAtEnd) seekTo(0);
+    if (_videoFinished || _loadedAtEnd) seekTo(0); if (now() < recStart()) seekTo(recStart());       // the intro belongs to the finished video, not to recording
     if (stOpen && edit.out != null && now() >= rangeOut() - 0.02) seekTo(rangeIn());
-    if (hasSrc(video) && now() < 0.25 && !stOpen) startCountdown(3, _doPlayVid); else _doPlayVid();
+    if (hasSrc(video) && now() < recStart() + 0.25 && !stOpen) startCountdown(3, _doPlayVid); else _doPlayVid();
 }
 // Starts and stops each file as the playhead enters and leaves it
-const _inside = (c, t) => t >= c.at - 0.001 && t < c.at + c.dur - 0.03 && !c.el.ended;
+const _inside = (c, t) => !quietAt(t) && t >= c.at - 0.001 && t < c.at + c.dur - 0.03 && !c.el.ended;
 function _hush(el) { if (!el.paused) { el._mine = true; el.pause(); } }
 function syncMedia() {
-    const t = now();
+    const t = now(); syncCards(t);
     mediaClips().forEach(c => {
         if (!_inside(c, t)) { _hush(c.el); return; }
         if (!c.el.paused) return;
@@ -1775,7 +1820,7 @@ function advanceClock(real) {
     if (!lead) playheadPx += real * pxPerSec * _rate;
     else if (!lead.el.paused && !lead.el.seeking) playheadPx = (lead.el.currentTime + lead.at) * pxPerSec;
     const o = here[1]; if (o && !o.el.paused && !o.el.seeking && !lead.el.seeking) { const want = now() - o.at; if (Math.abs(o.el.currentTime - want) > 0.2 && want < o.dur) o.el.currentTime = Math.max(0, want); }
-    if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= contentEnd() - 0.03) _songDone(); else syncMedia();
+    if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= playEnd() - 0.03) _songDone(); else syncMedia();
 }
 function _doPlayVid() {
     isPlaying = true; _videoFinished = false; _loadedAtEnd = false; syncMedia();
@@ -1783,7 +1828,7 @@ function _doPlayVid() {
     members.forEach(x => { if (x.armed) { x.armed = false; x.active = true; } if (x.active && !x.muted) startRecording(x, x.adlib); });
     syncTransport();
 }
-function _halt() { isPlaying = false; cancelCountdown(); video.pause(); audio.pause(); members.forEach(stopRecording); }
+function _halt() { isPlaying = false; hushCard(); cancelCountdown(); video.pause(); audio.pause(); members.forEach(stopRecording); }
 function _silence() { members.forEach(m => { stopRecording(m); m.active = false; m.adlib = false; m.armed = false; }); }
 function pauseVid() {
     if (!isPlaying && !_countdownTimer) return;
@@ -1795,7 +1840,7 @@ function seekTo(t) {
     t = Math.max(0, Math.min(t, mediaEnd() > 0 ? contentEnd() : Infinity));
     // A line being recorded ends where you left and a new one starts where you land
     const live = members.filter(x => x.activeClipId);
-    live.forEach(stopRecording);
+    live.forEach(stopRecording); hushCard();
     mediaClips().forEach(c => { const x = Math.max(0, Math.min(t - c.at, c.dur)); if (Math.abs(c.el.currentTime - x) > 0.001) c.el.currentTime = x; });
     playheadPx = t * pxPerSec; _videoFinished = false; _loadedAtEnd = false;
     if (isPlaying) live.forEach(x => startRecording(x, x.adlib));
@@ -1829,7 +1874,7 @@ function startCountdown(seconds, onDone) {
 function cancelCountdown() { clearTimeout(_countdownTimer); _countdownTimer = null; const o = $('countdown'); if (o) o.remove(); }
 
 function _songDone() {
-    playheadPx = contentEnd() * pxPerSec;
+    playheadPx = playEnd() * pxPerSec;
     _halt(); _silence(); setCheckpoint(); _videoFinished = true; syncTransport();
 }
 // Also runs in a background tab, where the frame loop is asleep
@@ -1848,7 +1893,7 @@ function _loadMedia(el, input) {
     const file = input.files[0]; input.value = '';      // so the same file can be picked again
     if (!file) return;
     if (isPlaying || _countdownTimer) pauseVid();
-    if (hasSrc(el)) edit[el === video ? 'vAt' : 'aAt'] = 0;             // a different file: its old position means nothing
+    if (hasSrc(el)) edit[el === video ? 'vAt' : 'aAt'] = introLen();             // a different file: its old position means nothing
     delete _want[el === video ? 'video' : 'audio']; setMedia(el, file); seekTo(0);
     if (!$('title-input').value) $('title-input').value = file.name.replace(/\.[^.]+$/, '').slice(0, 80);
     syncStage(); syncTransport();
@@ -1860,7 +1905,7 @@ function setMedia(el, file) {
     syncStage(); syncTransport();
 }
 function removeMedia(el) {
-    if (isPlaying) pauseVid(); URL.revokeObjectURL(el.src); el.removeAttribute('src'); el.load(); _files.delete(el); edit[el === video ? 'vAt' : 'aAt'] = 0; delete _want[el === video ? 'video' : 'audio'];
+    if (isPlaying) pauseVid(); URL.revokeObjectURL(el.src); el.removeAttribute('src'); el.load(); _files.delete(el); edit[el === video ? 'vAt' : 'aAt'] = introLen(); delete _want[el === video ? 'video' : 'audio'];
     video.muted = hasSrc(audio); stSel.clear(); _editTick++; seekTo(now()); syncStage(); syncTransport(); toast(el === video ? 'Video removed' : 'Audio removed');
 }
 function handleVideo(input) { _loadMedia(video, input); }
@@ -2122,8 +2167,8 @@ function setRate(r) { _rate = r; [video, audio].forEach(el => { el.defaultPlayba
 // ── Text and fades on the picture ──
 let _ttlSig = '';
 function updateOverlays(t) {
-    const clock = t; if (_rendering) t = Math.min(t, rangeOut() - 0.001);        // text stays up while the last picture is held
-    const on = edit.titles.filter(x => (stOpen || _rendering || x.type !== 'intro' && x.type !== 'end') && ((t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id) && t >= x.start && t <= x.end)));
+    if (stOpen || _rendering) followOutro(); const clock = t; if (_rendering) t = Math.min(t, rangeOut() - 0.001);        // text stays up while the last picture is held
+    const on = edit.titles.filter(x => x.type === 'mark' ? markOn(x, t) : (stOpen || _rendering || x.type !== 'intro' && x.type !== 'end') && ((t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id) && t >= x.start && t <= x.end)));
     const list = on.some(x => x.type === 'end' || x.type === 'intro') ? on.some(x => x.type === 'end') ? rankNow() : singers() : 0;
     const sig = JSON.stringify([on, list && list.map(m => [m.name, m.color, m.sec, (m.img || '').length])]) + [...stSel].filter(i => i[0] === 't') + _rendering;
     if (sig !== _ttlSig) {
@@ -2131,11 +2176,12 @@ function updateOverlays(t) {
         $('titles-stage').innerHTML = on.map(x => {
             const cls = stSel.has(x.id) && !_rendering ? ' sel' : '', pos = `left:${x.x * 100}%;top:${x.y * 100}%`;
             if (x.type === 'intro') return cardHtml(x, singers()); if (x.type === 'end') return cardHtml(x, rankNow());
+            if (x.type === 'mark') return markHtml(x, cls);
             if (x.type === 'img') return `<img class="ttl ttl-img${x.round ? ' round' : ''}${cls}" alt="" draggable="false" data-id="${x.id}" src="${assets[x.src] || ''}" style="${pos};width:${x.size}cqmin">`;
             return `<div class="ttl${x.plate ? ' plate' : ''}${cls}" data-id="${x.id}" style="${pos};font-size:${x.size}cqmin;color:${x.color}">${esc(x.text) || '&nbsp;'}</div>`;
         }).join('');
     }
-    [...$('titles-stage').children].forEach((el, i) => { const x = on[i], f = Math.min(x.fade, (x.end - x.start) / 2), o = f > 0 ? Math.min(1, (t - x.start) / f, _rendering && edit.hold && x.end >= rangeOut() ? 1 : (x.end - t) / f) : 1; el.style.opacity = ((stSel.has(x.id) && !isPlaying && !_rendering ? Math.max(0.35, o) : Math.max(0, o)) * (x.op ?? 1)).toFixed(3); });
+    [...$('titles-stage').children].forEach((el, i) => { const x = on[i]; if (isCard(x)) return cardStep(el, x, t); if (x.type === 'mark') return markStep(el, x, clock); const f = Math.min(x.fade, (x.end - x.start) / 2), o = f > 0 ? Math.min(1, (t - x.start) / f, _rendering && edit.hold && x.end >= rangeOut() ? 1 : (x.end - t) / f) : 1; el.style.opacity = ((stSel.has(x.id) && !isPlaying && !_rendering ? Math.max(0.35, o) : Math.max(0, o)) * (x.op ?? 1)).toFixed(3); });
     const vc = hasSrc(video) && mediaClips()[0], vis = !vc || (t >= vc.at - 0.02 && t <= vc.at + vc.dur + 0.02) ? '' : 'hidden'; if (video.style.visibility !== vis) video.style.visibility = vis;
     $('fade-cover').style.opacity = stOpen || _rendering ? pictureFade(clock).toFixed(3) : 0;
 }
@@ -2144,14 +2190,14 @@ function pictureFade(t) { const a = rangeIn(), b = rangeOut() + (_rendering ? ed
     const box = $('titles-stage'); let d = null;
     box.addEventListener('pointerdown', e => {
         const el = e.target.closest('.ttl'); if (!el || !stOpen || e.button) return;
-        const x = edit.titles.find(q => q.id === el.dataset.id); stSel = new Set([x.id]); box.setPointerCapture(e.pointerId); e.preventDefault();
-        d = { x, cx: e.clientX, cy: e.clientY, ox: x.x, oy: x.y, moved: false };
+        const x = edit.titles.find(q => q.id === el.dataset.id); if (!x) return; stSel = new Set([x.id]); box.setPointerCapture(e.pointerId); e.preventDefault();
+        const own = x.type === 'mark' ? [el.offsetWidth, el.offsetHeight] : null; d = { x, own, cx: e.clientX, cy: e.clientY, ox: x.x, oy: x.y, moved: false };
     });
     box.addEventListener('pointermove', e => {
         if (!d) return; const [w, h] = FRAMES[edit.aspect];
         if (!d.moved) { if (Math.hypot(e.clientX - d.cx, e.clientY - d.cy) < 3) return; d.moved = true; lySnapshot(); }
         const snap = v => Math.abs(v - 0.5) < 0.015 ? 0.5 : Math.max(0, Math.min(1, v));
-        d.x.x = snap(d.ox + (e.clientX - d.cx) / _frameScale / w); d.x.y = snap(d.oy + (e.clientY - d.cy) / _frameScale / h);
+        d.x.x = snap(d.ox + (e.clientX - d.cx) / _frameScale / (d.own ? Math.max(40, w - d.own[0] - Math.min(w, h) * 0.06) : w)); d.x.y = snap(d.oy + (e.clientY - d.cy) / _frameScale / (d.own ? Math.max(40, h - d.own[1] - Math.min(w, h) * 0.06) : h));
         box.classList.toggle('mid-x', d.x.x === 0.5); box.classList.toggle('mid-y', d.x.y === 0.5);
     });
     ['pointerup', 'pointercancel'].forEach(k => box.addEventListener(k, () => { d = null; box.classList.remove('mid-x', 'mid-y'); }));
@@ -2162,6 +2208,7 @@ const LANE = 30, isCard = x => x.type === 'intro' || x.type === 'end';
 function stRows() {
     const its = stItems(), lanes = k => Math.max(1, ...its.filter(i => i.k === k).map(i => i.lane + 1)), r = [{ k: 'text', h: LANE * lanes('text'), name: 'Text' }];
     if (edit.titles.some(x => x.type === 'img')) r.push({ k: 'image', h: LANE * lanes('image'), name: 'Images' });
+    if (edit.titles.some(isCard)) r.unshift({ k: 'card', h: 34, name: 'Intro, outro' }); if (edit.titles.some(x => x.type === 'mark')) r.unshift({ k: 'mark', h: LANE * lanes('mark'), name: 'Watermarks' });
     r.push({ k: 'lyrics', h: 30, name: 'Lyrics' });
     if (hasSrc(video)) r.push({ k: 'video', h: 46, name: 'Video' });
     if (media()) r.push({ k: 'audio', h: 40, name: 'Audio' });
@@ -2170,8 +2217,8 @@ function stRows() {
 }
 function stItems() {
     // Text and images that overlap in time get a lane each
-    const ends = { text: [], image: [] }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : 'text', s: x.start, e: x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (x.type === 'intro' ? 'Intro card: ' : 'Ending card: ') + x.text : x.text || 'Text' }));
-    [...t].sort((a, b) => a.s - b.s).forEach(i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = n; });
+    const ends = { text: [], image: [], mark: [], card: [] }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : x.type === 'mark' ? 'mark' : isCard(x) ? 'card' : 'text', s: x.all && x.type === 'mark' ? rangeIn() : x.start, e: x.all && x.type === 'mark' ? rangeOut() : x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (cdSoundOn(x) ? '♪ ' : '') + (x.type === 'intro' ? 'Intro: ' : 'Outro: ') + x.text : x.text || 'Text' }));
+    [...t].sort((a, b) => a.s - b.s).forEach(i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = i.k === 'card' ? undefined : n; });
     return [...mediaClips().map(c => ({ id: c.id, k: c.k, s: c.at, e: c.at + (isFinite(c.dur) ? c.dur : 1), ref: { file: (_files.get(c.el) || {}).name || '' }, media: c, name: '' })), ...t,
         ...lyrics.filter(l => l.start != null).map(l => ({ id: l.id, k: 'lyrics', s: l.start, e: lyEnd(l), ref: l, name: l.text })),
         ...timelineClips.map(c => ({ id: c.id, k: 'm', mid: c.memberId, s: c.start, e: c.start + clipLen(c), ref: c, name: c.name + (c.isAdlib ? ' (ad-lib)' : ''), live: isLive(c) }))];
@@ -2180,6 +2227,7 @@ const allSel = () => stItems().filter(i => stSel.has(i.id) && !i.live), selItems
 const rowOf = (rows, it) => rows.find(r => r.k === it.k && (r.k !== 'm' || r.m.id === it.mid));
 function setSpan(it, s, e, mode) {
     if (it.media) edit[it.media.key] = s;
+    else if (it.k === 'card') setCardLen(it.ref, e - it.ref.start);
     else if (it.k === 'm') { it.ref.start = s; it.ref.duration = e - s; }
     else if (it.k !== 'lyrics') { it.ref.start = s; it.ref.end = e; }
     else { it.ref.start = s; if (it.ref.end != null || mode === 'r') it.ref.end = e; }
@@ -2189,16 +2237,16 @@ function _edited(its) {
     if (its.some(i => i.k === 'lyrics')) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); renderLyrics(); }
     if (its.some(i => i.k === 'm')) stSync(); else _editTick++;
 }
-const _snapFor = its => its.some(i => i.k === 'm') ? stSnapshot() : lySnapshot();
+const _snapFor = its => its.some(i => i.k === 'm' || i.k === 'card') ? stSnapshot() : lySnapshot();
 
 function stDelete() {
-    const its = selItems(); if (!its.length) { if (allSel().length) toast('Use Remove in the panel to take a video or song out.'); return; } _snapFor(its); const ids = new Set(its.map(i => i.id));
+    const its = selItems(); if (!its.length) { if (allSel().length) toast('Use Remove in the panel to take a video or song out.'); return; } _snapFor(its); const ids = new Set(its.map(i => i.id)); dropCards(its.filter(i => i.k === 'card').map(i => i.ref));
     timelineClips = timelineClips.filter(c => !ids.has(c.id)); lyrics = lyrics.filter(l => !ids.has(l.id)); edit.titles = edit.titles.filter(x => !ids.has(x.id));
     stSel.clear(); _edited(its);
 }
 // Cuts whatever is selected under the playhead. With nothing selected there, cuts every member line under it.
 function stSplit() {
-    const t = now(), under = i => !i.live && !i.media && t > i.s + .05 && t < i.e - .05, all = stItems().filter(under), sel = all.filter(i => stSel.has(i.id)), its = sel.length ? sel : all.filter(i => i.k === 'm');
+    const t = now(), under = i => !i.live && !i.media && !locked(i) && t > i.s + .05 && t < i.e - .05, all = stItems().filter(under), sel = all.filter(i => stSel.has(i.id)), its = sel.length ? sel : all.filter(i => i.k === 'm');
     if (!its.length) { toast('Move the playhead over a clip to split it.'); return; }
     _snapFor(its); stSel.clear();
     its.forEach((i, n) => {
@@ -2209,7 +2257,7 @@ function stSplit() {
     });
     _edited(its);
 }
-function stCopy() { const its = selItems(); if (!its.length) return false; const t0 = Math.min(...its.map(i => i.s)); _clipBd = its.map(i => ({ k: i.k, at: i.s - t0, len: i.e - i.s, data: structuredClone(i.ref) })); return true; }
+function stCopy() { const its = selItems().filter(i => i.k !== 'card'); if (!its.length) return false; const t0 = Math.min(...its.map(i => i.s)); _clipBd = its.map(i => ({ k: i.k, at: i.s - t0, len: i.e - i.s, data: structuredClone(i.ref) })); return true; }
 function stPaste(at) {
     const list = _clipBd.filter(b => b.k !== 'm' || findMember(b.data.memberId)); if (!list.length) return;
     _snapFor(list); stSel.clear();
@@ -2221,7 +2269,7 @@ function stPaste(at) {
     });
     _edited(list);
 }
-function stDuplicate() { const its = selItems(); if (!its.length) { toast('Select a clip first.'); return; } const keep = _clipBd; stCopy(); stPaste(Math.max(...its.map(i => i.e))); _clipBd = keep; }
+function stDuplicate() { const its = selItems().filter(i => i.k !== 'card'); if (!its.length) { toast('Select a clip first.'); return; } const keep = _clipBd; stCopy(); stPaste(Math.max(...its.map(i => i.e))); _clipBd = keep; }
 function stSelectAll() { stSel = new Set(stItems().filter(i => !i.live).map(i => i.id)); }
 function addTitle(at) {
     lySnapshot(); const s = at ?? now(), x = { id: tId(), text: 'Your text', start: s, end: s + 3, x: 0.5, y: 0.5, size: 9, color: '#ffffff', fade: 0.3, plate: false };
@@ -2235,18 +2283,6 @@ function addLine(m, at) {
     stSnapshot(); const c = { id: newClipId(), memberId: m.id, start: at, duration: 1, color: m.color, name: m.name, isAdlib: false };
     timelineClips.push(c); stSel = new Set([c.id]); stSync();
 }
-// Moves everything, the song included, to make room at the start
-function shiftAll(d) {
-    edit.vAt += d; edit.aAt += d; if (edit.in > 0) edit.in += d; if (edit.out != null) edit.out += d; edit.titles.forEach(x => { x.start += d; x.end += d; });
-    lyrics.forEach(l => { if (l.start != null) l.start += d; if (l.end != null) l.end += d; }); timelineClips.forEach(c => { c.start += d; });
-    renderLyrics(); stSync(); seekTo(now() + d); stFit();
-}
-function addCard(type) {
-    if (isPlaying) pauseVid(); const old = edit.titles.find(x => x.type === type); if (old) { stSel = new Set([old.id]); seekTo((old.start + old.end) / 2); toast('This video already has one.'); return; }
-    stSnapshot(); const x = { id: tId(), type, text: $('title-input').value.trim() || (type === 'intro' ? 'Song title' : 'Final result'), sub: 'Line distribution', photos: members.some(m => m.img), fade: 0.4, x: .5, y: .5, size: 9, color: '#ffffff', plate: false };
-    if (type === 'intro') { shiftAll(4); x.start = Math.max(0, rangeIn() - 4); x.end = x.start + 4; edit.in = x.start; } else { x.start = rangeOut(); x.end = x.start + 5; if (edit.out != null) edit.out += 5; }
-    edit.titles.push(x); stSel = new Set([x.id]); _editTick++; toggleInspector(true); stFit(); seekTo(x.start + (x.end - x.start) / 2);
-}
 function addImage(input) {
     const f = input.files[0]; input.value = '';
     readImage(f, async src => {
@@ -2258,9 +2294,9 @@ function addImage(input) {
         } catch (e) { toast("Couldn't read that image."); }
     });
 }
-const usedAssets = () => Object.fromEntries(edit.titles.filter(x => x.type === 'img' && assets[x.src]).map(x => [x.src, assets[x.src]]).concat(Object.entries(thAssets(thumb))));
-function setIn(t) { lySnapshot(); edit.in = Math.max(0, Math.min(t, rangeOut() - 0.1)); }
-function setOut(t) { lySnapshot(); edit.out = t == null ? null : Math.max(t, rangeIn() + 0.1); }
+const usedAssets = () => Object.fromEntries(titlePics().map(k => [k, assets[k]]).concat(Object.entries(thAssets(thumb))));
+function setIn(t) { lySnapshot(); edIn(t); }
+function setOut(t) { lySnapshot(); edOut(t); }
 
 // ── Track names ──
 function stTgl(id) { isPlaying ? tgl(id) : stArm(id); }
@@ -2271,7 +2307,7 @@ function stBuildHeads() {
     const rows = stRows(); _headSig = rows.map(r => r.k + r.h).join();
     $('st-heads-in').innerHTML = rows.map(r => r.k === 'm'
         ? `<button class="st-head" id="sth-${r.m.id}" style="height:${r.h}px;--c:${r.m.color}" title="Record ${esc(r.m.name)}" onclick="stTgl(${r.m.id})"${r.m.logo ? ' disabled' : ''}><span class="st-dot"></span><b>${esc(r.m.name)}</b><small id="stt-${r.m.id}"></small><kbd>${esc(r.m.hotkey)}</kbd></button>`
-        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'image' ? `<button class="v-btn" onclick="$('image-upload').click()" aria-label="Add image">Add</button>` : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
+        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'mark' ? `<button class="v-btn" onclick="addMark('text')" aria-label="Add watermark">Add</button>` : r.k === 'image' ? `<button class="v-btn" onclick="$('image-upload').click()" aria-label="Add image">Add</button>` : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
 }
 
 // ── Waveform and filmstrip ──
@@ -2323,7 +2359,7 @@ function stHit(p) {
     const its = stItems().filter(i => rowOf(rows, i) === row && (i.lane === undefined || i.lane === Math.floor((p.ry - row.y) / LANE))), t = p.x / stPps;
     for (let i = its.length - 1; i >= 0; i--) {
         const c = its[i]; if (t < c.s - 2 / stPps || t > c.e + 2 / stPps) continue;
-        if (c.media) return { it: c, row, mode: 'move' };
+        if (c.media) return { it: c, row, mode: 'move' }; if (c.k === 'card') return { it: c, row, mode: (c.e - t) * stPps <= ST_EDGE ? 'r' : 'hold' }; if (locked(c)) return { it: c, row, mode: 'hold' };
         const lx = (t - c.s) * stPps, rx = (c.e - t) * stPps, edge = Math.min(ST_EDGE, (c.e - c.s) * stPps / 3);
         return { it: c, row, mode: lx <= edge ? 'l' : rx <= edge ? 'r' : 'move' };
     }
@@ -2346,16 +2382,16 @@ function stSnapTo(t, skip) {
         if (hit.it.live) return;
         const id = hit.it.id, add = e.shiftKey || e.ctrlKey || e.metaKey;
         if (add) { stSel.has(id) ? stSel.delete(id) : stSel.add(id); if (!stSel.has(id)) return; } else if (!stSel.has(id)) stSel = new Set([id]);
-        stDrag = { mode: hit.mode, it: hit.it, its: hit.mode === 'move' ? allSel() : [hit.it], x: p.x, y: p.y, moved: false, single: !add };
+        stDrag = { mode: hit.mode, it: hit.it, its: hit.mode === 'move' ? allSel().filter(i => !locked(i)) : [hit.it], x: p.x, y: p.y, moved: false, single: !add };
     });
     cv.addEventListener('pointermove', e => {
         const p = stPos(e), d = stDrag;
-        if (!d) { const h = stHit(p); cv.style.cursor = !h || h.mode === 'empty' ? 'default' : h.mode === 'move' ? 'grab' : 'ew-resize'; return; }
+        if (!d) { const h = stHit(p); cv.style.cursor = !h || h.mode === 'empty' ? 'default' : h.mode === 'hold' ? 'pointer' : h.mode === 'move' ? 'grab' : 'ew-resize'; return; }
         const t = Math.max(0, p.x / stPps); stGuide = null;
-        if (d.mode === 'scrub') return seekTo(t);
+        if (d.mode === 'scrub') return seekTo(t); if (d.mode === 'hold') return;
         if (d.mode === 'in' || d.mode === 'out') {
             if (!d.moved) { d.moved = true; lySnapshot(); }
-            const v = stSnapTo(t, new Set()); if (d.mode === 'in') edit.in = Math.max(0, Math.min(v, rangeOut() - 0.1)); else edit.out = Math.max(rangeIn() + 0.1, media() ? Math.min(v, contentEnd()) : v); return;
+            const v = stSnapTo(t, new Set()); if (d.mode === 'in') edIn(v + introLen()); else if (outroCard()) edOut(v - (_own(outroCard()) ? cdLen(outroCard()) : 0)); else edit.out = Math.max(rangeIn() + 0.1, media() ? Math.min(v, contentEnd()) : v); return;
         }
         if (!d.moved) { if (Math.abs(p.x - d.x) < 3 && Math.abs((d.mode === 'box' ? p.ry : p.y) - d.y) < 4) return; d.moved = true; if (d.mode !== 'box') _snapFor(d.its); }   // a plain click is not an edit
         if (d.mode === 'box') {
@@ -2371,7 +2407,7 @@ function stSnapTo(t, skip) {
             if (d.its.length === 1 && it.k === 'm') { const r = stRows().find(r => r.k === 'm' && !r.m.logo && p.ry >= r.y && p.ry < r.y + r.h); if (r && r.m.id !== it.ref.memberId) _giveTo(it.ref, r.m); }
         }
         else if (d.mode === 'l') setSpan(it, Math.max(0, Math.min(stSnapTo(t, ids), it.e - .05)), it.e, 'l');
-        else setSpan(it, it.s, Math.max(it.s + .05, stSnapTo(t, ids)), 'r');
+        else setSpan(it, it.s, Math.max(it.s + .05, it.k === 'card' ? t : stSnapTo(t, ids)), 'r');
         _lyDrawn = ''; _editTick++;
     });
     const up = e => {
@@ -2425,12 +2461,13 @@ function stFrame() {
         if (_wave.p) { g.globalAlpha = .6; for (let x = Math.max(0, px(am.at)); x < Math.min(W, px(fin(am))); x += 2) { const a = Math.max(0, Math.floor(((x + sx) / stPps - am.at) * 100)), b = Math.max(a + 1, Math.floor(((x + 2 + sx) / stPps - am.at) * 100)); let v = 0; for (let i = a; i < b; i++) if (_wave.p[i] > v) v = _wave.p[i]; const hh = Math.max(.5, v * (ar.h / 2 - 4)); g.fillRect(x, m - hh, 1.4, hh * 2); } g.globalAlpha = 1; }
         else { g.globalAlpha = .6; g.font = '500 12px ' + col('--ui'); g.textBaseline = 'middle'; g.fillText(_wave.state, Math.max(10, px(0) + 10), m); g.globalAlpha = 1; }
     }
+    edit.titles.filter(x => isCard(x) && !x.under).forEach(x => [vr, ar].forEach(r => { if (!r) return; g.fillStyle = col('--bg2'); g.globalAlpha = .82; g.fillRect(px(x.start), rowY(r), cdLen(x) * stPps, r.h); g.globalAlpha = 1; }));      // the song is silent here
     g.textBaseline = 'middle'; g.font = '600 12px ' + col('--ui');
     stItems().forEach(i => {
         const r = rowOf(rows, i), x = px(i.s), w = Math.max(2, (i.e - i.s) * stPps - 1); if (!r || x + w < 0 || x > W) return;
         const y = rowY(r) + 3 + (i.lane || 0) * LANE, h = (i.lane === undefined ? r.h : LANE) - 6, sel = stSel.has(i.id); if (i.media) { if (sel || mc.length > 1) { g.beginPath(); g.roundRect(x, y, w, h, 5); g.strokeStyle = text; g.lineWidth = sel ? 2 : 1; g.globalAlpha = sel ? 1 : .35; g.stroke(); g.globalAlpha = 1; } return; } let ink = '#0b0b0d'; g.beginPath(); g.roundRect(x, y, w, h, 4);
         if (i.k === 'm') { g.globalAlpha = i.live ? .75 : 1; g.fillStyle = i.ref.color; ink = inkFor(i.ref.color); g.fill(); }
-        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k !== 'lyrics' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
+        else { ink = text; g.fillStyle = col('--bg'); g.fill(); g.fillStyle = text; g.globalAlpha = i.k === 'card' ? .42 : i.k !== 'lyrics' ? .3 : .16; g.fill(); g.globalAlpha = 1; if (i.k === 'lyrics') { const cs = lyColors(i.ref.who); g.save(); g.clip(); cs.forEach((c, n) => { g.fillStyle = c; g.fillRect(x + w * n / cs.length, y + h - 4, w / cs.length + 1, 4); }); g.restore(); } }
         g.globalAlpha = 1;
         if (w > 26) { g.save(); g.beginPath(); g.rect(x, y, w - 5, h); g.clip(); g.fillStyle = ink; g.fillText(i.name, Math.max(x, 0) + 9, y + h / 2 - (i.k === 'lyrics' ? 1 : 0)); g.restore(); }
         if (sel) { g.beginPath(); g.roundRect(x, y, w, h, 4); g.strokeStyle = text; g.lineWidth = 2; g.stroke(); if (w > 14) { g.fillStyle = ink; g.fillRect(x + 3, y + 7, 2, h - 14); g.fillRect(x + w - 5, y + 7, 2, h - 14); } }
@@ -2463,7 +2500,7 @@ let _propSig = '', _focusProp = false;
 const _tIn = (label, v, fn, ph) => `<label class="field"><span>${label}</span><input type="text" class="ly-t" value="${v == null ? '' : fmtTime(v, true)}" placeholder="${ph || ''}" onchange="${fn}"></label>`;
 const _rng = (label, v, min, max, step, unit, key) => `<div class="field"><label>${label} <output>${v}${unit}</output></label><input type="range" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${v}" onpointerdown="_propGrab()" onkeydown="_propGrab()" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'${unit}';${key}"></div>`;
 let _grabbed = false;
-function _propGrab() { if (!_grabbed) { _grabbed = true; lySnapshot(); addEventListener('pointerup', () => { _grabbed = false; }, { once: true }); addEventListener('keyup', () => { _grabbed = false; }, { once: true }); } }
+function _propGrab(all) { if (!_grabbed) { _grabbed = true; all ? stSnapshot() : lySnapshot(); addEventListener('pointerup', () => { _grabbed = false; }, { once: true }); addEventListener('keyup', () => { _grabbed = false; }, { once: true }); } }
 function renderProps() {
     const its = allSel(), box = $('ed-props'), one = its.length === 1 && its[0], x = one && one.ref;
     const sig = JSON.stringify([its.map(i => i.id), one ? [x, one.s, one.e, _wordRun && _wordRun.at.length] : edit, mediaClips().length, one ? 0 : contentEnd().toFixed(1)]);
@@ -2474,16 +2511,16 @@ function renderProps() {
     const times = one && `<div class="ed-two">${_tIn('Start', one.s, "propTime('s', this)")}${_tIn('End', one.k === 'lyrics' && x.end == null ? null : one.e, "propTime('e', this)", 'Next line')}</div>`;
     let h;
     if (!its.length) h = `<h2>Video</h2><div class="field"><span>Shape</span><div class="seg">${Object.keys(FRAMES).map(k => `<button aria-pressed="${edit.aspect === k}" onclick="setAspect('${k}')">${k}</button>`).join('')}</div></div>
-        <div class="ed-two"><button class="btn" onclick="addCard('intro')">Intro card</button><button class="btn" onclick="addCard('end')">Ending card</button></div><button class="btn" onclick="$('image-upload').click()">Add image</button>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
-        <div class="ed-two">${_tIn('Starts at', rangeIn(), "propRange('in', this)")}${_tIn('Ends at', rangeOut(), "propRange('out', this)")}</div>
+        <div class="ed-two"><button class="btn" onclick="addCard('intro')">${introCard() ? 'Edit intro' : 'Add intro'}</button><button class="btn" onclick="addCard('end')">${outroCard() ? 'Edit outro' : 'Add outro'}</button><button class="btn" onclick="$('image-upload').click()">Add image</button><button class="btn" onclick="addTitle()">Add text</button></div><div class="field"><span>Watermark</span><div class="ed-two"><button class="btn" onclick="addMark('text')">Add text</button><button class="btn" onclick="cdPic('mark')">Add picture</button></div>${edit.titles.filter(q => q.type === 'mark').map(q => `<button class="btn ghost" onclick="stSel=new Set(['${q.id}'])">Edit “${esc(q.text.slice(0, 24))}”</button>`).join('')}</div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
+        <div class="ed-two">${_tIn(introCard() ? 'Song starts at' : 'Starts at', songIn(), "propRange('in', this)")}${_tIn(outroCard() ? 'Song ends at' : 'Ends at', songOut(), "propRange('out', this)")}</div>
         <div class="ed-two"><button class="btn" onclick="setIn(now())">Start here</button><button class="btn" onclick="setOut(now())">End here</button></div>
-        ${edit.in > 0 || edit.out != null ? `<button class="btn ghost" onclick="lySnapshot();edit.in=0;edit.out=null">Use the whole song</button>` : ''}
+        ${edit.in > 0 || edit.out != null ? `<button class="btn ghost" onclick="edWhole()">Use the whole song</button>` : ''}
         ${_rng('Fade in', edit.fadeIn, 0, 5, 0.25, 's', 'edit.fadeIn=+this.value')}${_rng('Fade out', edit.fadeOut, 0, 5, 0.25, 's', 'edit.fadeOut=+this.value')}${_rng('Hold the final result', edit.hold, 0, 15, 0.5, 's', 'edit.hold=+this.value')}`;
     else if (!one) h = `<h2>${its.length} selected</h2>${selItems().length && its.every(i => i.k === 'm') ? `<div class="field"><span>Give to</span></div>${who}` : ''}${its.every(i => i.k === 'lyrics') ? `<button class="btn" onclick="lyJoin([...stSel])">Join into one line</button>` : ''}${btns}`;
     else if (one.media) h = `<h2>${one.k === 'video' ? 'Video' : 'Audio'}</h2><p class="builder-note" style="margin:0;overflow-wrap:anywhere">${esc(x.file)}</p><label class="field"><span>Starts at, in seconds</span><input type="number" step="0.01" value="${+one.s.toFixed(2)}" onchange="mediaAt(+this.value)"></label>
         <div class="ed-two"><button class="btn" onclick="mediaAt(${one.s} - 0.05)">0.05s earlier</button><button class="btn" onclick="mediaAt(${one.s} + 0.05)">0.05s later</button></div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()">Line up video with audio</button>' : ''}<button class="btn danger" onclick="removeMedia(${one.k})">Remove ${one.k === 'video' ? 'video' : 'audio'}</button>`;
-    else if (isCard(x)) h = `<h2>${x.type === 'intro' ? 'Intro card' : 'Ending card'}</h2><label class="field"><span>Heading</span><input type="text" maxlength="120" value="${esc(x.text)}" onfocus="lySnapshot()" oninput="propSet('text', this.value)"></label><label class="field"><span>Second line</span><input type="text" maxlength="120" value="${esc(x.sub)}" onfocus="lySnapshot()" oninput="propSet('sub', this.value)"></label>${times}
-        <label class="switch">Member photos<input type="checkbox"${x.photos ? ' checked' : ''} onchange="lySnapshot();propSet('photos', this.checked)"></label>${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}<button class="btn danger" onclick="stDelete()">Delete</button>`;
+    else if (isCard(x)) h = cardProps(x);
+    else if (x.type === 'mark') h = markProps(x, times, btns);
     else if (x.type === 'img') h = `<h2>Image</h2>${times}<button class="btn" onclick="lySnapshot();propSet('start', rangeIn());propSet('end', rangeOut())">Show for the whole video</button>${_rng('Size', x.size, 4, 200, 1, '', "propSet('size', +this.value)")}${_rng('Opacity', Math.round(x.op * 100), 5, 100, 5, '%', "propSet('op', this.value / 100)")}${_rng('Fade', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")}
         <div class="field"><span>Corner</span><div class="seg">${[['↖', .1, .12], ['↗', .9, .12], ['↙', .1, .88], ['↘', .9, .88]].map(([n, a, b], i) => `<button aria-label="${['Top left', 'Top right', 'Bottom left', 'Bottom right'][i]}" onclick="lySnapshot();propSet('x', ${a});propSet('y', ${b})">${n}</button>`).join('')}</div></div><label class="switch">Round<input type="checkbox"${x.round ? ' checked' : ''} onchange="lySnapshot();propSet('round', this.checked)"></label>${btns}`;
     else if (one.k === 'text') h = `<h2>Text</h2><textarea aria-label="Text" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>${times}
@@ -2516,7 +2553,7 @@ function _edClean(e, pics) {
     o.in = n(e.in, 0, 0, 36000); o.out = n(e.out, null, 0, 36000); if (o.out != null && o.out <= o.in) o.out = null;
     o.fadeIn = n(e.fadeIn, 0, 0, 5); o.fadeOut = n(e.fadeOut, 0, 0, 5); o.hold = n(e.hold, 0, 0, 15);
     o.vAt = n(e.vAt, 0, -36000, 36000); o.aAt = n(e.aAt, 0, -36000, 36000); pics = pics || {};
-    o.titles = (Array.isArray(e.titles) ? e.titles : []).slice(0, 200).filter(x => x && typeof x === 'object' && (x.type !== 'img' || (typeof x.src === 'string' && Object.hasOwn(pics, x.src)))).map(x => { const s = n(x.start, 0, 0, 36000), more = x.type === 'img' ? { type: 'img', src: x.src, op: n(x.op, 1, 0, 1), round: !!x.round } : x.type === 'intro' || x.type === 'end' ? { type: x.type, sub: _mxText(x.sub, 120), photos: !!x.photos } : {}; return { ...more, id: tId(), text: _mxText(x.text, 300), start: s, end: n(x.end, s + 3, s + 0.05, 36001), x: n(x.x, .5, 0, 1), y: n(x.y, .5, 0, 1), size: n(x.size, 9, 2, 200), color: _MX_HEX.test(x.color) ? x.color : '#ffffff', fade: n(x.fade, .3, 0, 2), plate: !!x.plate }; });
+    o.titles = (Array.isArray(e.titles) ? e.titles : []).slice(0, 200).filter(x => x && typeof x === 'object' && ((x.type !== 'img' && !(x.type === 'mark' && x.kind === 'pic')) || (typeof x.src === 'string' && Object.hasOwn(pics, x.src)))).map(x => { const s = n(x.start, 0, 0, 36000), more = x.type === 'img' ? { type: 'img', src: x.src, op: n(x.op, 1, 0, 1), round: !!x.round } : {}; const card = x.type === 'intro' || x.type === 'end', own = card || x.type === 'mark' ? ttlMore(x, e, n, pics) : {}; return { ...more, id: tId(), text: _mxText(x.text, 300), start: s, end: n(x.end, s + 3, s + 0.05, 36001), x: n(x.x, .5, 0, 1), y: n(x.y, .5, 0, 1), size: n(x.size, 9, 2, 200), color: _MX_HEX.test(x.color) ? x.color : '#ffffff', fade: n(x.fade, .3, 0, 2), plate: !!x.plate, ...own }; });
     return o;
 }
 
@@ -5142,7 +5179,7 @@ function exSummary() {
     $('ex-opts').innerHTML = `<div class="field"><span>File</span>${seg('format', [['mp4', 'MP4'], ['webm', 'WebM']])}</div><div class="field"><span>Resolution</span>${seg('res', [[720, '720p'], [1080, '1080p'], [2160, '4K']])}</div>
         <div class="field"><span>Frames per second</span>${seg('fps', [[24, '24'], [30, '30'], [60, '60']])}</div><div class="field"><span>Quality</span>${seg('quality', [[0.5, 'Smaller file'], [1, 'Standard'], [2, 'High']])}</div>`;
     $('ex-sum').textContent = `${w} × ${h}, ${fmtTime(rangeIn())} to ${fmtTime(rangeOut())}${edit.hold ? ` plus ${edit.hold}s held` : ''}, up to ${mbTxt(exLength() * (exBitrate() + 192e3) / 8)}`;
-    $('ex-warn').textContent = typeof VideoEncoder === 'undefined' ? "This browser can't render video. Use a recent Chrome, Edge or Safari, or record the screen instead." : !timelineClips.length ? 'No lines are recorded yet, so the bars will stay empty.' : !media() ? 'No song or video is loaded, so the file will have no sound.' : '';
+    $('ex-warn').textContent = typeof VideoEncoder === 'undefined' ? "This browser can't render video. Use a recent Chrome, Edge or Safari, or record the screen instead." : !timelineClips.length ? 'No lines are recorded yet, so the bars will stay empty.' : !media() ? edit.titles.some(cdSoundOn) ? 'No song or video is loaded, so only the intro and outro will have sound.' : 'No song or video is loaded, so the file will have no sound.' : '';
 }
 
 // ── One picture ──
@@ -5151,7 +5188,7 @@ const _toData = async r => { const b = await r.blob(); return new Promise(ok => 
 const _fontFile = async u => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return _toData(new Response(new Blob([await r.arrayBuffer()], { type: 'font/woff2' }))); };
 // An SVG can't reach the page's fonts, so the ones on stage are embedded, limited to the characters in use
 async function _fontCss(text) {
-    const fams = new Set(['Figtree', 'JetBrains Mono', ...members.map(m => m.font || '').concat(getComputedStyle($('viewport')).fontFamily, lyFont(), LY_FACE[prefs.lyricsStyle] || '').flatMap(f => f.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
+    const fams = new Set(['Figtree', 'JetBrains Mono', ...members.map(m => m.font || '').concat(edit.titles.map(x => x.font || ''), getComputedStyle($('viewport')).fontFamily, lyFont(), LY_FACE[prefs.lyricsStyle] || '').flatMap(f => f.match(/[^,"']+/g) || [])].map(s => s.trim().toLowerCase())), codes = new Set([...text].map(c => c.codePointAt(0))), byUrl = new Map();
     const inRange = u => !u || u.split(',').some(p => { const [a, b] = p.trim().replace(/^U\+/i, '').split('-'), lo = parseInt(a.replace(/\?/g, '0'), 16), hi = parseInt(b || a.replace(/\?/g, 'F'), 16); for (const c of codes) if (c >= lo && c <= hi) return true; return false; });
     await Promise.all($$('link[rel=stylesheet]').map(async l => {
         try {
@@ -5267,7 +5304,7 @@ function endRender(back) { _rendering = false; $('app').classList.remove('render
 async function makePainter(W, H) {
     await vizReady();
     const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), size = photoSizer(() => W / f.getBoundingClientRect().width);
-    let text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
+    let text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '') + (x.sub2 || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
     // Fonts are embedded for the characters in use and styles for the parts on stage. A frame that brings a new one gets them again.
     let known = new Set(), names = new Set(), base = ''; for (let e = f; e; e = e.parentElement) { if (e.id) names.add('#' + e.id); e.classList.forEach(c => names.add('.' + c)); }
     const cover = async (s, el) => { let more = ''; const had = names.size; _names(el, names); for (const c of new Set(s)) if (!known.has(c)) more += c; if (!more && base && names.size === had) return; text += more + more.toUpperCase() + more.toLowerCase(); known = new Set([...known, ...text]); base = await sceneCss(text, fw, fh, names); };
@@ -5324,19 +5361,28 @@ async function _openFootage(MB, times) {
     let i = 0;
     return { w: video.videoWidth, h: video.videoHeight, async next() { const t = Math.min(times[i++], video.duration - 0.01); if (Math.abs(video.currentTime - t) < 1e-3 && !video.seeking) return; await new Promise(ok => { const done = () => { clearTimeout(x); video.removeEventListener('seeked', done); ok(); }, x = setTimeout(done, 4000); video.addEventListener('seeked', done); video.currentTime = t; }); }, draw(g, ...r) { g.drawImage(video, ...r); }, async close() {} };
 }
-// The song, cut to the exported range, with its fades
+// The song, cut to the exported range, with its fades, and the sounds of the intro and outro around it
 async function renderSound(MB) {
-    const f = media() && songFile(); if (!f) return null; let buf;
-    try { buf = await decodeSong(f); }
+    const f = media() && songFile(), a = rangeIn(), all = edit.titles.filter(cdSoundOn), made = []; let buf = null;
+    for (const x of all) { const b = await cardSound(x, cdLen(x) + (x.type === 'end' ? edit.hold : 0)); if (b) made.push([x, b]); }
+    if (f) try { buf = await decodeSong(f); }
     catch (e) {
         const tr = await new MB.Input({ source: new MB.BlobSource(f), formats: MB.ALL_FORMATS }).getPrimaryAudioTrack().catch(() => null);
-        if (tr || hasSrc(audio)) throw new Error("This browser can't read the sound in that file. Try an MP3 or MP4 version."); return null;      // a silent video
+        if (tr || hasSrc(audio)) throw new Error("This browser can't read the sound in that file. Try an MP3 or MP4 version.");      // or else a silent video
     }
-    const c = mediaClips().find(c => c.el === audio) || mediaClips()[0], a = rangeIn(), lead = c.at - a, len = Math.min(rangeOut() - a, lead + buf.duration), ctx = new OfflineAudioContext(2, Math.ceil(exLength() * 48000), 48000), src = ctx.createBufferSource(), v = ctx.createGain(); src.buffer = buf; src.connect(v).connect(ctx.destination);
-    if (len <= Math.max(0, lead)) return ctx.startRendering();       // the song is outside the exported part
-    if (edit.fadeIn) { v.gain.setValueAtTime(0, 0); v.gain.linearRampToValueAtTime(1, Math.min(edit.fadeIn, len)); }
-    const out = Math.max(0.03, edit.fadeOut), from = Math.max(edit.fadeIn, len - out); if (edit.fadeOut || edit.out != null) { v.gain.setValueAtTime(1, Math.min(from, len)); v.gain.linearRampToValueAtTime(0, len); }
-    src.start(Math.max(0, lead), Math.max(0, -lead), len - Math.max(0, lead)); return ctx.startRendering();
+    if (!buf && !made.length) return null;
+    const ctx = new OfflineAudioContext(2, Math.ceil(exLength() * 48000), 48000);
+    if (buf) {
+        const c = mediaClips().find(c => c.el === audio) || mediaClips()[0], lead = c.at - a, i = _own(introCard()), o = _own(outroCard()), from = Math.max(0, lead, i ? i.end - a : 0), to = Math.min(rangeOut() - a, lead + buf.duration, o ? o.start - a : Infinity);
+        if (to > from) {
+            const src = ctx.createBufferSource(), v = ctx.createGain(), s0 = i ? from : 0; src.buffer = buf; src.connect(v).connect(ctx.destination);
+            if (edit.fadeIn) { v.gain.setValueAtTime(0, 0); v.gain.setValueAtTime(0, s0); v.gain.linearRampToValueAtTime(1, Math.min(s0 + edit.fadeIn, to)); }
+            const out = Math.max(0.03, edit.fadeOut), hold = Math.max(s0 + edit.fadeIn, to - out); if (edit.fadeOut || edit.out != null || o) { v.gain.setValueAtTime(1, Math.min(hold, to)); v.gain.linearRampToValueAtTime(0, to); }
+            src.start(from, from - lead, to - from);
+        }
+    }
+    made.forEach(([x, b]) => { const s = ctx.createBufferSource(), g = ctx.createGain(), at = x.start - a; s.buffer = b; g.gain.value = (x.vol ?? 80) / 100; s.connect(g).connect(ctx.destination); if (at + b.duration > 0) s.start(Math.max(0, at), Math.max(0, -at)); });
+    return ctx.startRendering();
 }
 
 async function startExport() {
@@ -5442,8 +5488,8 @@ async function restoreMedia(refs) {
 }
 async function sweepMedia() {       // files no save or draft uses any more
     try {
-        const keys = await kvKeys(), used = new Set(), take = g => { if (g && g.media) Object.values(g.media).forEach(r => r && used.add(r.key)); };
-        _sgLoadAll().forEach(take); for (const k of keys) if (String(k).startsWith('draft:')) take(((await kvGet(k)) || {}).group); Object.values(mediaRefs()).forEach(r => used.add(r.key));
+        const keys = await kvKeys(), used = new Set(), take = g => { if (g && g.media) Object.values(g.media).forEach(r => r && used.add(r.key)); if (g && g.edit && Array.isArray(g.edit.titles)) g.edit.titles.forEach(x => x && x.key && used.add(x.key)); };
+        _sgLoadAll().forEach(take); for (const k of keys) if (String(k).startsWith('draft:')) take(((await kvGet(k)) || {}).group); Object.values(mediaRefs()).forEach(r => used.add(r.key)); take({ edit }); _cdFiles.forEach((f, k) => used.add(k));
         for (const k of keys) if (String(k).startsWith('media:') && !used.has(k)) await kvDel(k);
     } catch (e) {}
 }
@@ -5528,12 +5574,6 @@ function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j)
 
 // ── Cards: whole-picture title and result screens ──
 const rankNow = () => { const s = {}; timelineClips.forEach(c => s[c.memberId] = (s[c.memberId] || 0) + clipLen(c)); return singers().map(m => ({ name: m.name, color: m.color, img: m.img || '', sec: s[m.id] || 0 })).sort((a, b) => b.sec - a.sec); };
-function cardHtml(x, list) {
-    const n = list.length, sum = list.reduce((a, m) => a + m.sec, 0), top = Math.max(0.001, ...list.map(m => m.sec)), pic = m => `<span class="cd-pic" style="${m.img && _IMG_OK(m.img) ? `background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</span>`;
-    const head = `<header><h3>${esc(x.text)}</h3>${x.sub ? `<p>${esc(x.sub)}</p>` : ''}</header>`;
-    if (x.type === 'intro') return `<div class="card intro">${head}<div class="cd-line${x.photos ? ' photos' : ''}">${list.map(m => `<span style="--c:${m.color};--ink:${inkFor(m.color)}">${x.photos ? pic(m) : ''}<b>${esc(m.name)}</b></span>`).join('')}</div><footer>${list.map(m => `<i style="background:${m.color}"></i>`).join('')}</footer></div>`;
-    return `<div class="card end${n > 8 ? ' many' : ''}" style="--n:${n}">${head}<ol>${list.map((m, i) => `<li style="--c:${m.color};--f:${(m.sec / top).toFixed(4)}"><em>${i + 1}</em>${x.photos ? pic(m) : ''}<b>${esc(m.name)}</b><span class="cd-bar"><i></i></span><strong>${m.sec >= 600 ? fmtTime(m.sec) : m.sec.toFixed(1)}</strong><small>${sum ? (m.sec / sum * 100).toFixed(1) : '0.0'}%</small></li>`).join('')}</ol></div>`;
-}
 
 // ── Pictures ──
 let _pic = null, _picBlob = null, _picRun = 0;
@@ -5601,7 +5641,7 @@ async function alignMedia() {
         const [a, v] = await Promise.all([audio, video].map(async el => _peaks(await decodeSong(_files.get(el)))));
         const r = findLag(v, a); if (!r) { toast("These two don't sound alike enough to line up. Drag the Video track by hand."); return; }
         lySnapshot(); edit.vAt = Math.round((edit.aAt - r) * 100) / 100; _editTick++; seekTo(now());
-        if (edit.vAt < -0.05) toast(`Lined up. The first ${(-edit.vAt).toFixed(1)}s of the video plays before the song, so it's cut off.`, 'Keep it', () => { stSnapshot(); shiftAll(-edit.vAt); });
+        if (edit.vAt < -0.05) toast(`Lined up. The first ${(-edit.vAt).toFixed(1)}s of the video plays before the song, so it's cut off.`, 'Keep it', () => { stSnapshot(); const d = -edit.vAt; _shift(d); if (edit.in > 0) edit.in += d; });
         else toast('Lined up', 'Undo', stUndo);
     } catch (e) { toast("Couldn't read the sound in one of these files."); }
 }
@@ -5614,6 +5654,283 @@ function findLag(v, a) {
     if (best < 0.3) return null; const X = rise(v, 1), Y = rise(a, 1); let fb = -1, fa = at * K; for (let l = at * K - K * 2; l <= at * K + K * 2; l++) { const s = score(X, Y, l); if (s > fb) { fb = s; fa = l; } } return fa / 100;
 }
 function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedia); }
+
+// ════════════════════════════════════════════════════════════
+// 8d. INTRO AND OUTRO SCREENS, WATERMARKS
+// An intro or outro has its own time: the song starts after the intro and stops before the outro, whatever their lengths.
+// Each can have a sound of its own. "under" lets the song play underneath instead.
+// ════════════════════════════════════════════════════════════
+const CARD_LOOKS = {
+    intro: { names: 'Names', lineup: 'Line-up', center: 'Centred', cover: 'Cover', title: 'Big title', rows: 'Repeating title', plain: 'Text only' },
+    end: { rank: 'Ranking', podium: 'Podium', columns: 'Columns', tiles: 'Tiles', winner: 'Most lines', ring: 'Ring', plain: 'Text only' }
+};
+const CARD_BGS = { theme: 'Theme', color: 'One colour', blend: 'Two colours', members: 'Member colours', pic: 'Picture' };
+const CARD_INS = { none: 'Nothing', fade: 'Fade in', rise: 'Rise', drop: 'Drop', slide: 'Slide in', pop: 'Pop', zoom: 'Zoom out', wipe: 'Wipe', blur: 'Into focus', tilt: 'Tilt up' };
+const CARD_OUTS = { fade: 'Fade', up: 'Slide up', side: 'Slide sideways', wipe: 'Wipe', iris: 'Circle', zoom: 'Zoom', blinds: 'Blinds', cut: 'Straight cut' };
+const CARD_SNDS = { chime: 'Chime', chords: 'Warm chords', beat: 'Beat', riser: 'Riser', roll: 'Drum roll', whoosh: 'Whoosh', boom: 'Boom', sparkle: 'Sparkles' };
+// Cards from older saves carry none of these, and look the way they did
+const CARD_DEF = { look: '', sub2: '', font: '', align: '', caps: false, size: 100, color: '', bg: 'theme', c1: '#ff2d78', c2: '#5b2dff', angle: 135, pic: '', dim: 45, blur: 0, logo: '', logoSize: 24, logoRound: false, who: true, photos: false, secs: true, pct: true, inn: 'none', pace: 100, leave: 'fade', grow: false, rev: false, snd: '', key: '', file: '', from: 0, vol: 80, sIn: 0.2, sOut: 0.8, under: false };
+const CARD_NUM = { size: [40, 200], angle: [0, 360], dim: [0, 90], blur: [0, 20], logoSize: [8, 70], pace: [30, 300], from: [0, 3600], vol: [0, 100], sIn: [0, 5], sOut: [0, 5] };
+const cdFull = x => { const c = { ...CARD_DEF, ...x }, L = CARD_LOOKS[x.type]; if (!Object.hasOwn(L, c.look)) c.look = Object.keys(L)[0]; return c; };
+const introCard = () => edit.titles.find(x => x.type === 'intro'), outroCard = () => edit.titles.find(x => x.type === 'end'), cdLen = x => x.end - x.start;
+const _own = x => x && !x.under ? x : null;                                       // a card with time of its own
+const introLen = () => { const i = _own(introCard()); return i ? cdLen(i) : 0; };
+// Where the song is heard, on the timeline
+const songIn = () => { const i = introCard(); return i ? i.under ? i.start : i.end : rangeIn(); };
+const songOut = () => { const o = outroCard(); return o ? o.under ? o.end : o.start : rangeOut(); };
+const songEdge = () => { const T = edit.titles.filter(x => x.type !== 'end' && !(x.type === 'mark' && x.all)).map(x => x.end); return mediaEnd() > 0 ? Math.max(mediaEnd(), ...T) : Math.max(1, songEnd(), ...T, ...lyrics.map(l => l.start == null ? 0 : lyEnd(l))); };
+// The song is silent and its video waits while a card with its own time is up
+const quietAt = t => (stOpen || _rendering) && edit.titles.some(x => isCard(x) && !x.under && t >= x.start - 0.001 && t < x.end - 0.001);
+const recStart = () => { const i = _own(introCard()); return i && i.start < 0.05 && !stOpen ? i.end : 0; }, playEnd = () => stOpen ? contentEnd() : songEdge();
+const locked = i => i.k === 'card' || (i.k === 'mark' && i.ref.all);               // these keep their place by themselves
+
+function placeIntro(t, len) { const i = introCard(); len = len ?? cdLen(i); i.start = i.under ? t : Math.max(0, t - len); i.end = i.start + len; edit.in = i.start; }
+function placeOutro(t, len) { const o = outroCard(); len = len ?? cdLen(o); o.start = o.under ? Math.max(0, t - len) : t; o.end = o.start + len; if (edit.out != null) edit.out = o.end; }
+// With no end point set, the outro follows the end of the song, also when a longer one is loaded
+function followOutro() { const o = outroCard(); if (!o || edit.out != null) return; const t = songEdge(); if (Math.abs(songOut() - t) > 0.005) { placeOutro(t); _editTick++; } }
+function edIn(t) { t = Math.max(0, Math.min(t, songOut() - 0.1)); if (introCard()) placeIntro(Math.max(t, introLen())); else edit.in = t; }
+function edOut(t) {
+    if (!outroCard()) { edit.out = t == null ? null : Math.max(t, rangeIn() + 0.1); return; }
+    if (t == null) { edit.out = null; followOutro(); return; }
+    edit.out = 0; placeOutro(Math.max(songIn() + 0.1, media() ? Math.min(t, songEdge()) : t));
+}
+function edWhole() { lySnapshot(); if (introCard()) placeIntro(introLen()); else edit.in = 0; edOut(null); }
+// Makes or takes away time before the song. Everything but the intro moves along.
+function _shift(d) {
+    if (!d) return; const i = introCard(), t = now(), after = !i || t >= i.end - 0.001; edit.vAt += d; edit.aAt += d; if (edit.out != null) edit.out += d;
+    edit.titles.forEach(x => { if (x === i || (x.type === 'mark' && x.all)) return; x.start = Math.max(0, x.start + d); x.end = Math.max(x.start + 0.05, x.end + d); });
+    lyrics.forEach(l => { if (l.start != null) l.start = Math.max(0, l.start + d); if (l.end != null) l.end = Math.max(0, l.end + d); }); timelineClips.forEach(c => { c.start = Math.max(0, c.start + d); });
+    _lyDrawn = ''; renderLyrics(); stSync(); seekTo(after ? t + d : t);
+}
+function setCardLen(x, len) {
+    len = Math.max(1, Math.min(60, len)); if (!isFinite(len)) return;
+    if (x.type === 'intro') { const d = len - cdLen(x); if (!x.under) _shift(d); x.end = x.start + len; edit.in = x.start; } else placeOutro(songOut(), len);
+    _editTick++;
+}
+function setCardUnder(on) {
+    const x = selItems()[0].ref; stSnapshot(); const len = cdLen(x), t = songOut();
+    if (x.type === 'intro') { _shift(on ? -len : len); x.under = on; edit.in = x.start; } else { x.under = on; placeOutro(t, len); }
+    _propSig = ''; _editTick++;
+}
+function addCard(type) {
+    if (isPlaying) pauseVid(); const old = edit.titles.find(x => x.type === type), show = x => { stSel = new Set([x.id]); _editTick++; toggleInspector(true); stFit(); seekTo(x.start + cdLen(x) * 0.6); }; if (old) { show(old); return; }
+    stSnapshot(); const intro = type === 'intro', len = intro ? 4 : 6, x = { ...CARD_DEF, id: tId(), type, look: Object.keys(CARD_LOOKS[type])[0], text: $('title-input').value.trim() || (intro ? 'Song title' : 'Final result'), sub: 'Line distribution', photos: members.some(m => m.img), inn: 'rise', grow: !intro, fade: 0.4, x: .5, y: .5, size: 100, plate: false };
+    if (intro) { const s = rangeIn(); _shift(len); x.start = s; x.end = s + len; edit.titles.push(x); edit.in = s; }
+    else { const t = rangeOut(); x.start = t; x.end = t + len; edit.titles.push(x); if (edit.out != null) edit.out = x.end; }
+    show(x);
+}
+// Taking an intro away gives its time back
+function dropCards(list) { list.forEach(x => { if (x.type === 'intro' && !x.under) { const s = x.start, len = cdLen(x); edit.titles = edit.titles.filter(q => q !== x); _shift(-len); edit.in = s < 0.01 ? 0 : s; } else if (x.type === 'end' && !x.under && edit.out != null) edit.out = x.start; }); }
+
+// ── How they look ──
+const _cdInk = c => { if (c.bg === 'theme') return ''; const light = c.bg === 'members' || c.bg === 'pic' ? true : inkFor(c.bg === 'color' ? c.c1 : _hexMix(c.c1, c.c2, 0.5)) !== '#0b0b0d'; return light ? '#ffffff' : '#0b0b0d'; };
+const _cdSec = s => s >= 600 ? fmtTime(s) : s.toFixed(1);
+function cardHtml(x, list) {
+    const c = cdFull(x), n = list.length, intro = x.type === 'intro', sum = list.reduce((a, m) => a + (m.sec || 0), 0), top = Math.max(0.001, ...list.map(m => m.sec || 0)), pics = c.photos;
+    const okPic = m => m.img && _IMG_OK(m.img), bgOf = m => okPic(m) ? `background-image:url('${m.img}')` : '', first = m => okPic(m) ? '' : esc(Array.from(m.name)[0] || ''), pic = m => `<span class="cd-pic" style="${bgOf(m)}">${first(m)}</span>`, who = m => `--c:${m.color};--ink:${inkFor(m.color)}`;
+    let a = 0; const A = () => ` data-a="${a++}"`, logo = c.logo && assets[c.logo], font = _fontOk(c.font) ? c.font : '';
+    // Results come in one after the other: from the top, or with the most lines last
+    const R = i => ` data-r="${c.rev ? n - 1 - i : i}"`, F = m => `--f:${((m.sec || 0) / top).toFixed(4)}`, val = m => c.secs ? `<strong data-v="${m.sec}">${_cdSec(m.sec)}</strong>` : '', per = m => c.pct ? `<small data-p="${sum ? (m.sec / sum * 100).toFixed(2) : 0}">${sum ? (m.sec / sum * 100).toFixed(1) : '0.0'}%</small>` : '';
+    const art = logo ? `<img class="cd-logo${c.logoRound ? ' round' : ''}" alt="" src="${logo}"${c.look === 'cover' ? '' : A()}>` : '';
+    let big = ''; if (c.look === 'title' || c.look === 'rows') { const f = font || getComputedStyle($('viewport')).fontFamily, em = Math.max(...c.text.split(/\s+/).map(w => nameEm(w, f))) * 1.03; big = `--big:min(${c.look === 'title' ? 30 : 22}cqmin, ${(86 / Math.max(0.6, em)).toFixed(2)}cqw)`; }
+    const head = `<header>${c.look === 'cover' ? '' : art}<h3${A()}>${esc(c.text)}</h3>${c.sub ? `<p${A()}>${esc(c.sub)}</p>` : ''}${c.sub2 ? `<p class="cd-more"${A()}>${esc(c.sub2)}</p>` : ''}</header>`;
+    const chips = () => c.who ? `<div class="cd-line${pics ? ' photos' : ''}">${list.map(m => `<span style="${who(m)}"${A()}>${pics ? pic(m) : ''}<b>${esc(m.name)}</b></span>`).join('')}</div>` : '', stripe = () => `<footer>${list.map(m => `<i style="background:${m.color}"></i>`).join('')}</footer>`;
+    const cols = k => { const r = Math.ceil(n / k); return Math.ceil(n / r); };
+    const B = {
+        names: () => head + chips() + stripe(),
+        lineup: () => head + `<div class="cd-strips" style="--wide:${n > 9 ? Math.ceil(n / 2) : n};${(() => { const t = cols(n > 6 ? 3 : 2), w = n > 9 ? Math.ceil(n / 2) : n, fill = k => Math.ceil(n / k) * k - n + 1; return `--tall:${t};--ls:${fill(t)};--lw:${fill(w || 1)}`; })()}">${list.map(m => `<span style="${who(m)}"${A()}><i class="${pics && okPic(m) ? 'pic' : ''}" style="${pics ? bgOf(m) : ''}">${pics && okPic(m) ? '' : esc(Array.from(m.name)[0] || '')}</i>${c.who ? `<b>${esc(m.name)}</b>` : ''}</span>`).join('')}</div>`,
+        center: () => head + chips(),
+        cover: () => `<div class="cd-half">${logo ? `<span class="cd-cover" style="background-image:url('${logo}')"${A()}></span>` : `<span class="cd-mosaic" style="--mc:${Math.ceil(Math.sqrt(n))};--mr:${Math.ceil(n / Math.ceil(Math.sqrt(n || 1)))}"${A()}>${list.map(m => `<i style="${who(m)};${pics ? bgOf(m) : ''}">${pics && okPic(m) ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`}</div><div class="cd-side">${head}${chips()}</div>`,
+        title: () => head + (c.who ? `<div class="cd-names">${list.map(m => `<b style="${who(m)}"${A()}>${esc(m.name)}</b>`).join('')}</div>` : '') + stripe(),
+        rows: () => `<div class="cd-rows">${Array.from({ length: 9 }, (_, i) => `<div data-row="${i}" style="${list.length ? who(list[i % n]) : ''}">${`<b>${esc(c.text)}</b>`.repeat(Math.min(12, Math.ceil(60 / Math.max(3, c.text.length)) + 3))}</div>`).join('')}</div><div class="cd-plate">${head}</div>`,
+        plain: () => head + (intro || !c.who ? '' : chips()),
+        rank: () => head + `<ol>${list.map((m, i) => `<li style="--c:${m.color};${F(m)}"${R(i)}><em>${i + 1}</em>${pics ? pic(m) : ''}<b>${esc(m.name)}</b><span class="cd-bar"><i></i></span>${val(m) || '<strong></strong>'}${per(m) || '<small></small>'}</li>`).join('')}</ol>`,
+        podium: () => { const P = [1, 0, 2].filter(i => list[i]); return head + `<div class="cd-pod">${P.map(i => { const m = list[i]; return `<div class="p${i + 1}" style="${who(m)}"${R(i)}>${pics ? pic(m) : ''}<b>${esc(m.name)}</b><div class="cd-step"><em>${i + 1}</em>${val(m)}${per(m)}</div></div>`; }).join('')}</div>${n > 3 ? `<div class="cd-rest">${list.slice(3).map((m, i) => `<span style="${who(m)}"${R(i + 3)}><em>${i + 4}</em><b>${esc(m.name)}</b>${val(m) || per(m)}</span>`).join('')}</div>` : ''}`; },
+        columns: () => head + `<div class="cd-cols" style="--n:${n};--nm:${_n3(Math.max(1, ...list.map(m => nameEm(m.name, font || getComputedStyle($('viewport')).fontFamily))) * 1.05)}">${list.map((m, i) => `<div style="${who(m)};${F(m)}"${R(i)}><div class="cd-up">${val(m)}${per(m)}<i></i></div>${pics ? pic(m) : ''}<b>${esc(m.name)}</b></div>`).join('')}</div>`,
+        tiles: () => head + `<div class="cd-tiles" style="--wide:${n > 6 ? cols(n > 12 ? 7 : 6) : n};--tall:${cols(n > 12 ? 4 : n > 6 ? 3 : 2)}">${list.map((m, i) => `<div style="${who(m)};${pics ? bgOf(m) : ''}" class="${pics && okPic(m) ? 'pic' : ''}"${R(i)}><em>${i + 1}</em><b>${esc(m.name)}</b><span>${val(m)}${per(m)}</span></div>`).join('')}</div>`,
+        winner: () => { const w = list[0]; if (!w) return head; return `<div class="cd-half"><span class="cd-star" style="${who(w)};${pics ? bgOf(w) : ''}"${A()}>${pics && okPic(w) ? '' : esc(Array.from(w.name)[0] || '')}</span></div><div class="cd-side">${head}<div class="cd-win" style="${who(w)}"${R(0)}><em>1</em><b>${esc(w.name)}</b>${val(w)}${per(w)}</div><div class="cd-rest">${list.slice(1).map((m, i) => `<span style="${who(m)}"${R(i + 1)}><em>${i + 2}</em><b>${esc(m.name)}</b>${val(m) || per(m)}</span>`).join('')}</div></div>`; },
+        ring: () => `<div class="cd-half"><div class="cd-ring" data-ring="${esc(JSON.stringify(list.map(m => [m.color, sum ? +(m.sec / sum * 100).toFixed(3) : 0])))}" style="background:${_cdRing(list.map(m => [m.color, sum ? m.sec / sum * 100 : 0]), 1)}"${A()}></div></div><div class="cd-side">${head}<div class="cd-key">${list.map((m, i) => `<span style="${who(m)}"${R(i)}><i></i><b>${esc(m.name)}</b>${val(m)}${per(m)}</span>`).join('')}</div></div>`
+    };
+    const tx = c.color || _cdInk(c), body = B[c.look](), vars = [font && `--stage-font:${font}`, c.size !== 100 && `--k:${c.size / 100}`, big, tx && `--text:${tx};--text3:color-mix(in srgb, ${tx} 68%, transparent)`, c.bg !== 'theme' && `--bg4:color-mix(in srgb, ${tx} 14%, transparent)`].filter(Boolean).join(';');
+    const base = c.bg === 'color' ? c.c1 : c.bg === 'blend' ? `linear-gradient(${c.angle}deg, ${c.c1}, ${c.c2})` : c.bg === 'members' ? `linear-gradient(${c.angle}deg, ${(n > 1 ? list.map(m => m.color) : [c.c1, c.c2]).map(k => _hexMix(k, '#0b0b0d', 0.42)).join()})` : c.bg === 'pic' ? '#0b0b0d' : '';
+    const back = c.bg === 'pic' && assets[c.pic] ? `<div class="cd-bg" style="background-image:url('${assets[c.pic]}')${c.blur ? `;filter:blur(${c.blur / 5}cqmin);inset:-${c.blur / 2}cqmin` : ''}"></div><div class="cd-bg" style="background:rgba(0,0,0,${c.dim / 100})"></div>` : '';
+    return `<div class="card ${intro ? 'intro' : 'end'} look-${c.look}${n > 8 ? ' many' : ''}${c.align ? ' al-' + c.align : ''}${c.caps ? ' caps' : ''}" style="--n:${n};--logo:${c.logoSize}cqmin;${esc(vars)}${base ? `;background:${base}` : ''}">${back}${body}</div>`;
+}
+function _cdRing(P, g) { let at = 0; const s = P.map(([k, p]) => { const a = at; at += p * g; return `${k} ${a.toFixed(2)}% ${at.toFixed(2)}%`; }); return `conic-gradient(${s.join()}${s.length ? ',' : ''}color-mix(in srgb, var(--text) 10%, transparent) ${at.toFixed(2)}% 100%)`; }
+// Everything on a card is placed from the time alone, so the preview, a jump along the timeline and the export agree
+const _CD_IN = {
+    none: null, fade: () => ({}), rise: q => ({ t: `translateY(${_n3((1 - q) * 6)}cqmin)` }), drop: q => ({ t: `translateY(${_n3((q - 1) * 9)}cqmin)` }), slide: q => ({ t: `translateX(${_n3((q - 1) * 14)}cqmin)` }),
+    pop: (q, p) => ({ t: `scale(${_n3(0.3 + 0.7 * _back(p))})` }), zoom: q => ({ t: `scale(${_n3(1.6 - 0.6 * q)})` }), wipe: q => ({ c: `inset(-20% ${_n3((1 - q) * 100)}% -20% 0)`, o: 1 }), blur: q => ({ f: `blur(${_n3((1 - q) * 3)}cqmin)` }), tilt: q => ({ t: `perspective(90cqmin) rotateX(${_n3((1 - q) * -70)}deg)` })
+};
+function cardStep(el, x, t) {
+    const c = cdFull(x), len = cdLen(x), v = t - x.start, k = 100 / c.pace, E = el._cd || (el._cd = { a: [...el.querySelectorAll('[data-a]')], r: [...el.querySelectorAll('[data-r]')], rows: [...el.querySelectorAll('[data-row]')], ring: el.querySelector('[data-ring]') });
+    const move = _CD_IN[c.inn] || null, one = Math.min(0.55 * k, len * 0.3), last = Math.max(1, ...E.a.map(e => +e.dataset.a)), gap = Math.min(0.09 * k, len * 0.25 / last), head = Math.min(E.a.length, 3) * gap, gapR = E.r.length > 1 ? Math.min((c.rev ? 0.35 : 0.09) * k, len * 0.35 / (E.r.length - 1)) : 0;
+    const enter = (e, d) => { if (!move) return; const p = _pr(v - d, one), q = _out(p), m = move(q, p); _put(e, 'opacity', m.o ?? _n3(Math.min(1, p * 1.6))); _put(e, 'transform', p >= 1 ? 'none' : m.t || 'none'); if (m.c) _put(e, 'clipPath', p >= 1 ? 'none' : m.c); if (m.f) _put(e, 'filter', p >= 1 ? 'none' : m.f); };
+    E.a.forEach(e => enter(e, e.dataset.a * gap));
+    E.r.forEach(e => {
+        const d = head + e.dataset.r * gapR; enter(e, d); if (!c.grow) return; const g = _out(_pr(v - d - 0.05, Math.min(0.9 * k, len * 0.3))); _put(e, '--g', _n3(g));
+        e.querySelectorAll('[data-v],[data-p]').forEach(s => { const y = 'v' in s.dataset ? _cdSec(s.dataset.v * g) : (s.dataset.p * g).toFixed(1) + '%'; if (s.textContent !== y) s.textContent = y; });
+    });
+    if (E.ring && c.grow) { const g = _n3(_out(_pr(v - head, Math.min(1.4 * k, len * 0.45)))); if (E.ring._g !== g) { E.ring._g = g; E.ring.style.background = _cdRing(JSON.parse(E.ring.dataset.ring), g); } }
+    E.rows.forEach((e, i) => _put(e, 'transform', `translateX(${_n3(-30 + (i % 2 ? 1 : -1) * v * 5 * c.pace / 100)}cqw)`));
+    // An intro gives way to the stage and an outro covers it. The other end is the start or end of the video.
+    const f = Math.min(x.fade, len / 2), q = f > 0 && c.leave !== 'cut' ? Math.max(0, Math.min(1, (x.type === 'intro' ? x.end - t : t - x.start) / f)) : 1, w = c.leave, e = 1 - _out(q), side = x.type === 'intro' ? -1 : 1, z = 1 - q;
+    _put(el, 'opacity', w === 'fade' || w === 'zoom' ? _n3(q) : 1); _put(el, 'transform', q >= 1 ? 'none' : w === 'up' ? `translateY(${_n3(e * side * 100)}%)` : w === 'side' ? `translateX(${_n3(e * side * 100)}%)` : w === 'zoom' ? `scale(${_n3(1 + z * 0.35)})` : 'none');
+    _put(el, 'clipPath', q >= 1 ? 'none' : w === 'wipe' ? `inset(0 0 0 ${_n3(z * 100)}%)` : w === 'iris' ? `circle(${_n3(q * 75)}% at 50% 50%)` : w === 'blinds' ? `polygon(${Array.from({ length: 8 }, (_, i) => { const a = i * 12.5, b = a + 12.5 * q; return `0 ${_n3(a)}%,100% ${_n3(a)}%,100% ${_n3(b)}%,0 ${_n3(b)}%`; }).join()})` : 'none');
+}
+
+// ── Their sound ──
+// The sounds are made here, so there is nothing to download and nothing to license. Yours are kept next to the songs.
+let _cdFiles = new Map(), _cdBufs = new Map(), _cdPlay = null, _cdCtx = null, _cdMiss = new Set();
+const cdSoundOn = x => isCard(x) && (x.snd === 'file' ? !!x.key : Object.hasOwn(CARD_SNDS, x.snd || ''));
+function _cdMake(ctx, kind, len, out) {
+    const sr = ctx.sampleRate, T = Math.max(0.5, len);
+    const nz = (() => { const b = ctx.createBuffer(1, sr * 2, sr), d = b.getChannelData(0); let s = 22222; for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } return b; })();
+    const env = (at, a, d, g) => { const v = ctx.createGain(); v.gain.setValueAtTime(0.0001, at); v.gain.linearRampToValueAtTime(g, at + a); v.gain.exponentialRampToValueAtTime(0.0001, at + a + d); return v; };
+    const tone = (at, f, a, d, g, type = 'sine', to) => { if (at >= T) return; const o = ctx.createOscillator(), v = env(at, a, d, g); o.type = type; o.frequency.setValueAtTime(f, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + a + d); o.connect(v).connect(out); o.start(at); o.stop(at + a + d + 0.05); };
+    const noise = (at, a, d, g, type, f, to, q = 0.8) => { if (at >= T) return; const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), v = env(at, a, d, g); s.buffer = nz; s.loop = true; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, at); if (to) b.frequency.exponentialRampToValueAtTime(to, at + a + d); s.connect(b).connect(v).connect(out); s.start(at, at % 1.3); s.stop(at + a + d + 0.05); };
+    const bell = (at, f, g) => { tone(at, f, 0.005, 1.8, g); tone(at, f * 2.76, 0.004, 0.7, g * 0.35); tone(at, f * 5.4, 0.003, 0.3, g * 0.16); };
+    if (kind === 'chime') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(i * 0.17, f, 0.3)); if (T > 3.4) [1046.5, 783.99, 1318.5].forEach((f, i) => bell(T * 0.55 + i * 0.22, f, 0.18)); }
+    else if (kind === 'chords') { const C = [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [261.63, 329.63, 392, 493.88], [196, 246.94, 293.66, 440]]; for (let i = 0; i * 2 < T; i++) C[i % 4].forEach((f, j) => { tone(i * 2, f, 0.5, 2.2, 0.13, 'triangle'); tone(i * 2, f * 1.004, 0.6, 2.1, 0.07, 'sawtooth'); if (!j) tone(i * 2, f / 2, 0.2, 2.2, 0.2); }); }
+    else if (kind === 'beat') { const s = 60 / 112 / 2, B = [55, 55, 65.41, 49]; for (let i = 0; i * s < T; i++) { const at = i * s; if (i % 4 === 0 || i % 16 === 10) tone(at, 150, 0.003, 0.28, 0.75, 'sine', 42); if (i % 8 === 4) { noise(at, 0.002, 0.18, 0.4, 'bandpass', 1900); tone(at, 190, 0.002, 0.1, 0.2, 'triangle'); } noise(at, 0.001, i % 2 ? 0.09 : 0.04, 0.16, 'highpass', 8000); if (i % 4 !== 1) tone(at, B[Math.floor(i / 8) % 4], 0.006, s * 0.9, 0.32, 'triangle'); } }
+    else if (kind === 'riser') { const o = ctx.createOscillator(), b = ctx.createBiquadFilter(), v = ctx.createGain(), e = T - 0.12; o.type = 'sawtooth'; o.frequency.setValueAtTime(90, 0); o.frequency.exponentialRampToValueAtTime(900, e); b.type = 'lowpass'; b.frequency.setValueAtTime(200, 0); b.frequency.exponentialRampToValueAtTime(7000, e); v.gain.setValueAtTime(0.01, 0); v.gain.exponentialRampToValueAtTime(0.28, e); v.gain.linearRampToValueAtTime(0, T); o.connect(b).connect(v).connect(out); o.start(0); o.stop(T); const s = ctx.createBufferSource(), h = ctx.createBiquadFilter(), w = ctx.createGain(); s.buffer = nz; s.loop = true; h.type = 'bandpass'; h.Q.value = 1.5; h.frequency.setValueAtTime(300, 0); h.frequency.exponentialRampToValueAtTime(9000, e); w.gain.setValueAtTime(0.01, 0); w.gain.exponentialRampToValueAtTime(0.4, e); w.gain.linearRampToValueAtTime(0, T); s.connect(h).connect(w).connect(out); s.start(0); s.stop(T); }
+    else if (kind === 'roll') { const e = Math.max(0.6, Math.min(T * 0.6, 3)); for (let at = 0, i = 0; at < e; at += 0.052, i++) noise(at, 0.002, 0.07, 0.1 + 0.3 * at / e * (i % 2 ? 0.8 : 1), 'bandpass', 1500 + 300 * (i % 3)); noise(e, 0.003, 1.7, 0.5, 'highpass', 4200); tone(e, 130, 0.003, 0.5, 0.7, 'sine', 45); }
+    else if (kind === 'whoosh') { noise(0, 0.35, 0.6, 0.6, 'bandpass', 300, 5200, 1.2); if (T > 2.4) noise(T - 0.95, 0.5, 0.4, 0.5, 'bandpass', 4800, 350, 1.2); }
+    else if (kind === 'boom') { tone(0, 95, 0.004, 2.4, 0.95, 'sine', 27); noise(0, 0.004, 1.6, 0.45, 'lowpass', 900, 90); noise(0, 0.002, 0.12, 0.35, 'highpass', 2500); }
+    else if (kind === 'sparkle') for (let i = 0; i * 0.13 < T - 0.3; i++) { const P = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3]; tone(i * 0.13, P[Math.floor(_h(i, 5) * 7)] * (_h(i, 9) > 0.7 ? 2 : 1), 0.004, 0.7, 0.07 + 0.1 * _h(i, 2)); }
+}
+async function _cdFile(x) {
+    let f = _cdFiles.get(x.key); if (!f) { try { f = await kvGet(x.key); } catch (e) {} if (f instanceof Blob) _cdFiles.set(x.key, f); else f = null; }
+    if (!f && !_cdMiss.has(x.key)) { _cdMiss.add(x.key); toast(`“${x.file || 'The sound'}” isn't in this browser. Choose it again in the ${x.type === 'intro' ? 'intro' : 'outro'} settings.`); } return f;
+}
+// The finished sound of one card, faded and cut to its length. Null when it has none.
+async function cardSound(x, len) {
+    if (!cdSoundOn(x)) return null; const c = cdFull(x), key = JSON.stringify([c.snd, c.key, len.toFixed(3), c.from, c.sIn, c.sOut]); if (_cdBufs.has(key)) return _cdBufs.get(key);
+    const job = (async () => {
+        const ctx = new OfflineAudioContext(2, Math.max(1, Math.ceil(len * 48000)), 48000), v = ctx.createGain(), lim = ctx.createDynamicsCompressor(), a = Math.min(c.sIn, len / 2), b = Math.max(0.02, Math.min(c.sOut, len / 2)); lim.threshold.value = -6; lim.ratio.value = 12; lim.connect(v).connect(ctx.destination);
+        if (a) { v.gain.setValueAtTime(0, 0); v.gain.linearRampToValueAtTime(1, a); } v.gain.setValueAtTime(1, Math.max(a, len - b)); v.gain.linearRampToValueAtTime(0, len);
+        if (c.snd === 'file') { const f = await _cdFile(c); if (!f) return null; let buf; try { buf = await decodeSong(f); } catch (e) { toast("This browser can't read that sound. Try an MP3."); return null; } const s = ctx.createBufferSource(); s.buffer = buf; s.connect(lim); s.start(0, Math.min(c.from, Math.max(0, buf.duration - 0.1))); }
+        else _cdMake(ctx, c.snd, len, lim);
+        const out = await ctx.startRendering(), D = [0, 1].map(i => out.getChannelData(i)); let top = 0; D.forEach(d => { for (let i = 0; i < d.length; i++) top = Math.max(top, Math.abs(d[i])); });       // all about as loud, and never too loud
+        const by = !top ? 1 : c.snd === 'file' ? Math.min(1, 0.98 / top) : 0.7 / top; if (by !== 1) D.forEach(d => { for (let i = 0; i < d.length; i++) d[i] *= by; }); return out;
+    })(); _cdBufs.set(key, job); if (_cdBufs.size > 12) _cdBufs.delete(_cdBufs.keys().next().value); const r = await job.catch(() => null); if (!r) _cdBufs.delete(key); return r;
+}
+function hushCard() { const p = _cdPlay; _cdPlay = null; if (p && p.src) try { p.src.stop(); } catch (e) {} }
+// Called for every moment of playing: starts, follows and stops the sound of the card that is up
+function syncCards(t) {
+    const x = stOpen && isPlaying && edit.titles.find(q => cdSoundOn(q) && t >= q.start && t < q.end - 0.03); if (!x) { if (_cdPlay && !_cdPlay.solo) hushCard(); return; }
+    const sig = x.id + JSON.stringify([x.snd, x.key, x.from, cdLen(x), x.sIn, x.sOut, _rate]); if (_cdPlay && _cdPlay.sig === sig) { if (_cdPlay.g) _cdPlay.g.gain.value = (x.vol ?? 80) / 100 * prefs.volume; return; }
+    hushCard(); _cdStart(x, sig, () => now() - x.start);
+}
+async function _cdStart(x, sig, at, solo) {
+    const me = _cdPlay = { sig, solo }; _cdCtx = _cdCtx || new AudioContext(); if (_cdCtx.state === 'suspended') _cdCtx.resume().catch(() => {});
+    const b = await cardSound(x, cdLen(x)); if (_cdPlay !== me || !b) return; const s = me.src = _cdCtx.createBufferSource(), g = me.g = _cdCtx.createGain(); s.buffer = b; s.playbackRate.value = _rate; g.gain.value = (x.vol ?? 80) / 100 * prefs.volume; s.connect(g).connect(_cdCtx.destination); s.start(0, Math.max(0, Math.min(at(), b.duration)));
+    if (solo) s.onended = () => { if (_cdPlay === me) { _cdPlay = null; _propSig = ''; } };
+}
+function cdListen() { const x = selItems()[0].ref; if (_cdPlay && _cdPlay.solo) { hushCard(); _propSig = ''; return; } if (isPlaying) pauseVid(); _cdStart(x, 'solo', () => 0, true); _propSig = ''; }
+async function cdPickSound(input) {
+    const f = input.files[0], i = selItems()[0]; input.value = ''; if (!f || !i || !isCard(i.ref)) return; const x = i.ref;
+    try { await decodeSong(f); } catch (e) { toast("This browser can't read that sound. Try an MP3."); return; }
+    lySnapshot(); x.snd = 'file'; x.key = fileKey(f); x.file = f.name.slice(0, 120); x.from = 0; _cdFiles.set(x.key, f); _cdMiss.delete(x.key); _propSig = ''; _editTick++;
+    try { await kvPut(x.key, f); } catch (e) { toast("There's no room in the browser to keep that sound. You'll need to choose it again next time."); }
+}
+
+// ── Watermarks ──
+const MARK_DEF = { kind: 'text', src: '', font: '', look: 'shadow', rot: 0, move: 'spot', gap: 100, speed: 100, grey: false, round: false, all: true, cards: true };
+const MARK_MOVES = { spot: 'Stays in one place', tile: 'Repeated all over', drift: 'Drifts around', hop: 'Moves from corner to corner' }, MARK_LOOKS = { plain: 'Plain', shadow: 'Shadow', outline: 'Outline', plate: 'On a plate' };
+const MARKS_KEY = 'KPOP_MARKS';
+const _markPos = (x, y) => `left:calc(3cqmin + ${x} * (100% - 6cqmin));top:calc(3cqmin + ${y} * (100% - 6cqmin))`;      // it stays inside the picture, however long it is
+const markOn = (x, t) => (x.all || (t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id))) && (x.cards || !edit.titles.some(q => isCard(q) && t >= q.start && t < q.end)) && !(x.kind === 'pic' && !assets[x.src]);
+function addMark(kind, src, name) {
+    lySnapshot(); const x = { id: tId(), type: 'mark', ...MARK_DEF, kind, src: src || '', text: kind === 'pic' ? name || 'Logo' : '@yourname', start: 0, end: 0.05, x: 1, y: 1, size: kind === 'pic' ? 14 : 4.5, color: '#ffffff', op: 0.6, fade: 0, plate: false };
+    edit.titles.push(x); stSel = new Set([x.id]); _editTick++; _focusProp = kind === 'text'; toggleInspector(true);
+}
+function markHtml(x, cls) {
+    const pic = x.kind === 'pic', src = pic && assets[x.src], font = _fontOk(x.font) ? `font-family:${esc(x.font)};` : '', filt = pic && x.grey ? 'filter:grayscale(1);' : '', T = `font-size:${x.size}cqmin;color:${x.color};${font}`;
+    if (x.move === 'tile') {
+        const g = x.gap / 100; if (pic) return `<div class="mark mark-all${cls}" data-id="${x.id}"><div style="transform:rotate(${x.rot}deg);background-image:url('${src}');background-size:${x.size}cqmin auto;background-size:${_n3(x.size)}cqmin;background-repeat:space;${filt}" class="mark-pics"></div></div>`;
+        const w = Math.max(4, nameEm(x.text || ' ', x.font && _fontOk(x.font) ? x.font : getComputedStyle($('viewport')).fontFamily) * x.size), col = Math.min(24, Math.ceil(300 / (w + 14 * g)) + 1), row = Math.min(28, Math.ceil(300 / (x.size * 1.2 + 14 * g)) + 1);
+        return `<div class="mark mark-all${cls}" data-id="${x.id}"><div class="mark-rows lk-${x.look}" style="${T}gap:${_n3(14 * g)}cqmin;transform:translate(-50%,-50%) rotate(${x.rot}deg)">${Array.from({ length: row }, () => `<div style="gap:${_n3(14 * g)}cqmin">${`<span>${esc(x.text)}</span>`.repeat(col)}</div>`).join('')}</div></div>`;
+    }
+    const at = `${_markPos(x.x, x.y)};transform:translate(${-x.x * 100}%,${-x.y * 100}%)${x.rot ? ` rotate(${x.rot}deg)` : ''}`;
+    return pic ? `<img class="ttl mark${x.round ? ' round' : ''}${cls}" alt="" draggable="false" data-id="${x.id}" src="${src}" style="${at};width:${x.size}cqmin;${filt}">` : `<div class="ttl mark lk-${x.look}${cls}" data-id="${x.id}" style="${at};${T}">${esc(x.text) || '&nbsp;'}</div>`;
+}
+function markStep(el, x, t) {
+    let o = x.op ?? 1; const s = (x.speed || 100) / 100; let a = x.x, b = x.y;
+    if (x.move === 'drift') { const tri = q => { const f = _mod(q, 2); return f < 1 ? f : 2 - f; }; a = tri(x.x + t * 0.041 * s); b = tri(x.y + t * 0.067 * s); }
+    else if (x.move === 'hop') { const L = 8 / s, k = Math.floor(t / L), f = t / L - k, C = [[1, 1], [0, 0], [1, 0], [0, 1]]; [a, b] = C[_mod(k, 4)]; const fd = 0.5 / L; o *= Math.min(1, f / fd, (1 - f) / fd); }
+    if (x.move === 'drift' || x.move === 'hop') { _put(el, 'left', `calc(3cqmin + ${_n3(a * 100) / 100} * (100% - 6cqmin))`); _put(el, 'top', `calc(3cqmin + ${_n3(b * 100) / 100} * (100% - 6cqmin))`); _put(el, 'transform', `translate(${_n3(-a * 100)}%,${_n3(-b * 100)}%)${x.rot ? ` rotate(${x.rot}deg)` : ''}`); }
+    _put(el, 'opacity', _n3(stSel.has(x.id) && !isPlaying && !_rendering ? Math.max(0.35, o) : Math.max(0, o)));
+}
+// Watermarks that are put on every new video
+const keptMarks = () => { const l = readJSON(MARKS_KEY, []); return Array.isArray(l) ? l.filter(q => q && q.mark && typeof q.mark === 'object') : []; };
+const _markBare = x => Object.fromEntries(Object.entries(x).filter(([k]) => !['id', 'start', 'end', 'src', 'kid'].includes(k)).sort((p, q) => p[0] < q[0] ? -1 : 1));
+const markKept = x => { const k = keptMarks().find(q => q.kid === x.kid); return !x.kid || !k ? '' : JSON.stringify(k.mark) === JSON.stringify(_markBare(x)) && (k.src || '') === (assets[x.src] || '') ? 'same' : 'old'; };
+function keepMark(on) {
+    const x = selItems()[0].ref, l = keptMarks().filter(q => q.kid !== x.kid); if (on) { x.kid = x.kid || 'k' + Date.now().toString(36); l.push({ kid: x.kid, mark: _markBare(x), src: assets[x.src] || '' }); } else delete x.kid;
+    _propSig = ''; toast(!safeStorage.setItem(MARKS_KEY, JSON.stringify(l.slice(-6))) && on ? "Your browser wouldn't store this watermark." : on ? 'New videos will start with this watermark.' : 'New videos will start without it.');
+}
+function useKeptMarks() {
+    const pics = {}, L = keptMarks().map((k, n) => { const id = 'a-kept' + n + Date.now().toString(36); if (_IMG_OK(k.src)) pics[id] = k.src; return { ...k.mark, type: 'mark', src: id, kid: k.kid, start: 0, end: 0.05 }; }); if (!L.length) return;
+    edit.titles.push(..._edClean({ titles: L }, pics).titles); Object.assign(assets, pics); _savedSig = sessionSig();
+}
+
+// ── Pictures for both ──
+let _cdPicFor = '';
+function cdPic(what) { _cdPicFor = what; $('card-pic').click(); }
+function cdPicked(input) {
+    const f = input.files[0], what = _cdPicFor, it = selItems()[0]; input.value = '';
+    readImage(f, async src => {
+        try {
+            const i = new Image(); i.src = src; await i.decode(); const w = i.naturalWidth || 800, h = i.naturalHeight || 800, k = Math.min(1, (what === 'pic' ? 1920 : 1000) / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, w * k); c.height = Math.max(1, h * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+            const id = 'a-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); assets[id] = c.toDataURL('image/webp', 0.9);
+            if (what === 'mark') { addMark('pic', id, f.name.slice(0, 60)); return; } if (!it) return; lySnapshot(); if (what === 'swap') { it.ref.src = id; it.ref.text = f.name.slice(0, 60); } else { it.ref[what] = id; if (what === 'pic') it.ref.bg = 'pic'; } _propSig = ''; _editTick++;
+        } catch (e) { toast("Couldn't read that image."); }
+    });
+}
+const titlePics = () => edit.titles.flatMap(x => [x.src, x.pic, x.logo]).filter(k => k && assets[k]);
+// From a file: only known, well-formed values
+function ttlMore(x, e, n, pics) {
+    const has = k => typeof k === 'string' && Object.hasOwn(pics, k) ? k : '', of = (v, L, d) => typeof v === 'string' && Object.hasOwn(L, v) ? v : d, hex = (v, d) => _MX_HEX.test(v) ? v : d, font = _fontOk(x.font) ? x.font : '';
+    if (x.type === 'mark') return { type: 'mark', kind: x.kind === 'pic' ? 'pic' : 'text', src: has(x.src), font, look: of(x.look, MARK_LOOKS, 'shadow'), rot: n(x.rot, 0, -180, 180), move: of(x.move, MARK_MOVES, 'spot'), gap: n(x.gap, 100, 0, 400), speed: n(x.speed, 100, 20, 400), grey: !!x.grey, round: !!x.round, all: x.all !== false, cards: x.cards !== false, op: n(x.op, 0.6, 0, 1), ...(typeof x.kid === 'string' && /^k[a-z0-9]{1,16}$/.test(x.kid) ? { kid: x.kid } : {}) };
+    const o = { type: x.type }; Object.entries(CARD_DEF).forEach(([k, d]) => { const v = x[k]; o[k] = CARD_NUM[k] ? n(v, d, ...CARD_NUM[k]) : typeof d === 'boolean' ? v === undefined ? d : !!v : d; });
+    Object.assign(o, { sub: _mxText(x.sub, 120), sub2: _mxText(x.sub2, 200), look: of(x.look, CARD_LOOKS[x.type], ''), font, align: of(x.align, { left: 1, center: 1, right: 1 }, ''), color: hex(x.color, ''), bg: of(x.bg, CARD_BGS, 'theme'), c1: hex(x.c1, CARD_DEF.c1), c2: hex(x.c2, CARD_DEF.c2), pic: has(x.pic), logo: has(x.logo), inn: of(x.inn, CARD_INS, 'none'), leave: of(x.leave, CARD_OUTS, 'fade'), snd: x.snd === 'file' ? 'file' : of(x.snd, CARD_SNDS, ''), key: typeof x.key === 'string' && x.key.startsWith('media:') ? x.key.slice(0, 400) : '', file: _mxText(x.file, 120) });
+    if (x.look === undefined) { o.size = 100; o.color = ''; if (x.type === 'intro') { const at = Math.max(Number(e.vAt) || 0, Number(e.aAt) || 0); o.under = !(Number(e.in) > 0.01) && at < Number(x.end) - 0.05 && at > 0; } }       // an older intro someone had moved over the song stays over it
+    return o;
+}
+
+// ── Their settings ──
+const _cdOpen = new Set(['Style']);
+const _sel = (label, v, L, key, extra = '') => `<label class="field"><span>${label}</span><select onchange="lySnapshot();cdSet('${key}', this.value)">${Object.entries(L).map(([k, n]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}${extra}</select></label>`;
+const _sw = (label, on, key) => `<label class="switch">${label}<input type="checkbox"${on ? ' checked' : ''} onchange="lySnapshot();cdSet('${key}', this.checked)"></label>`, _colr = (label, v, key) => `<label class="switch">${label}<input type="color" value="${v}" onclick="lySnapshot()" oninput="propSet('${key}', this.value)" onchange="_propSig=''"></label>`;
+const _fontSel = v => `<label class="field"><span>Font</span><select onchange="lySnapshot();cdSet('font', this.value)"><option value="">Same as the bars</option>${FONT_LIST.map(f => `<option value="${esc(f.stack)}" style="font-family:${esc(f.stack)}"${v === f.stack ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>`;
+const _sec = (name, html) => `<details class="cd-sec" data-n="${name}"${_cdOpen.has(name) ? ' open' : ''} ontoggle="_cdOpen[this.open ? 'add' : 'delete'](this.dataset.n)"><summary>${name}</summary><div>${html}</div></details>`;
+function cdSet(k, v) { const x = selItems()[0]; if (k === 'move' && v === 'tile' && x && x.ref.rot === 0 && x.ref.op > 0.3) { x.ref.rot = -25; x.ref.op = 0.2; } propSet(k, v);      // all over the picture, it has to be fainter
+    _propSig = ''; _editTick++; }
+const _cdTxt = (label, v, key, max, ph = '') => `<label class="field"><span>${label}</span><input type="text" maxlength="${max}" value="${esc(v)}" placeholder="${ph}" onfocus="lySnapshot()" oninput="propSet('${key}', this.value)" onchange="_propSig=''"></label>`;
+function cardProps(x) {
+    const c = cdFull(x), intro = x.type === 'intro', L = CARD_LOOKS[x.type], r = (label, k, step, u) => _rng(label, c[k], ...CARD_NUM[k], step, u, `propSet('${k}', +this.value)`), [w, h] = FRAMES[edit.aspect], list = intro ? singers() : rankNow();
+    const looks = `<div class="cd-looks">${Object.entries(L).map(([k, n]) => `<button aria-pressed="${c.look === k}" onclick="lySnapshot();cdSet('look', '${k}')"><span class="cd-mini" style="aspect-ratio:${w}/${h}" aria-hidden="true">${cardHtml({ ...x, look: k }, list)}</span>${n}</button>`).join('')}</div>`;
+    const res = ['rank', 'podium', 'columns', 'tiles', 'winner', 'ring'].includes(c.look);
+    return `<h2>${intro ? 'Intro screen' : 'Outro screen'}</h2><div class="field"><label>Length <output>${+cdLen(x).toFixed(1)}s</output></label><input type="range" aria-label="Length" min="1" max="20" step="0.5" value="${cdLen(x)}" onpointerdown="_propGrab(true)" onkeydown="_propGrab(true)" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'s';setCardLen(selItems()[0].ref, +this.value)"></div><p class="builder-note" style="margin:0">${c.under ? `The song plays under the ${intro ? 'intro' : 'outro'}.` : intro ? 'The song starts after the intro.' : 'The song stops before the outro.'}</p>`
+        + _sec('Style', looks)
+        + _sec('Text', _cdTxt('Heading', c.text, 'text', 120) + _cdTxt('Second line', c.sub, 'sub', 120) + _cdTxt('Third line', c.sub2, 'sub2', 200, intro ? 'Album, year, group' : 'Thanks for watching') + _fontSel(c.font) + r('Text size', 'size', 5, '%') + `<div class="field"><span>Line up</span><div class="seg">${[['', 'Auto'], ['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(([v, n]) => `<button aria-pressed="${c.align === v}" onclick="lySnapshot();cdSet('align', '${v}')">${n}</button>`).join('')}</div></div>` + _sw('Capital letters', c.caps, 'caps') + _colr('Colour', c.color || _cdInk(c) || (document.body.dataset.theme === 'light' ? '#111111' : '#ffffff'), 'color') + (c.color ? `<button class="btn ghost" onclick="lySnapshot();cdSet('color', '')">Pick the colour for me</button>` : ''))
+        + _sec('Background', _sel('Fill', c.bg, CARD_BGS, 'bg') + (c.bg === 'color' ? _colr('Colour', c.c1, 'c1') : c.bg === 'blend' ? _colr('From', c.c1, 'c1') + _colr('To', c.c2, 'c2') + r('Direction', 'angle', 5, '°') : c.bg === 'members' ? r('Direction', 'angle', 5, '°') : c.bg === 'pic' ? `<button class="btn" onclick="cdPic('pic')">${c.pic ? 'Change the picture' : 'Choose a picture'}</button>` + r('Darken', 'dim', 5, '%') + r('Blur', 'blur', 1, '') : ''))
+        + _sec('Logo or album cover', `<button class="btn" onclick="cdPic('logo')">${c.logo ? 'Change the picture' : 'Choose a picture'}</button>${c.logo ? (c.look === 'cover' ? '' : r('Size', 'logoSize', 1, '') + _sw('Round', c.logoRound, 'logoRound')) + `<button class="btn ghost" onclick="lySnapshot();cdSet('logo', '')">Take it away</button>` : ''}`)
+        + (c.look === 'plain' && intro ? '' : _sec(intro ? 'Members' : 'Results', (res ? '' : _sw('Member names', c.who, 'who')) + (c.look === 'title' || c.look === 'rows' ? '' : _sw('Member photos', c.photos, 'photos')) + (res ? _sw('Seconds', c.secs, 'secs') + _sw('Percentages', c.pct, 'pct') + _sw('Count up', c.grow, 'grow') + _sw('Most lines comes last', c.rev, 'rev') : '')))
+        + _sec('Animation', _sel('Comes in with', c.inn, CARD_INS, 'inn') + r('Speed', 'pace', 10, '%') + _sel(intro ? 'Gives way to the video with' : 'Covers the video with', c.leave, CARD_OUTS, 'leave') + (c.leave === 'cut' ? '' : _rng('Takes', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")))
+        + _sec('Sound', `<label class="field"><span>Sound</span><select onchange="this.value === 'pick' ? (this.value = '${c.snd}', $('card-snd').click()) : (lySnapshot(), cdSet('snd', this.value))"><option value="">No sound</option>${Object.entries(CARD_SNDS).map(([k, n]) => `<option value="${k}"${c.snd === k ? ' selected' : ''}>${n}</option>`).join('')}${c.key ? `<option value="file"${c.snd === 'file' ? ' selected' : ''}>${esc(c.file || 'Your file')}</option>` : ''}<option value="pick">Your own file…</option></select></label>` + (cdSoundOn(c) ? `<button class="btn" onclick="cdListen()">${_cdPlay && _cdPlay.solo ? 'Stop' : 'Listen'}</button>` + r('Volume', 'vol', 5, '%') + r('Fade in', 'sIn', 0.1, 's') + r('Fade out', 'sOut', 0.1, 's') + (c.snd === 'file' ? `<label class="field"><span>Start the file at, in seconds</span><input type="number" min="0" step="0.1" value="${c.from}" onfocus="lySnapshot()" onchange="cdSet('from', Math.max(0, +this.value || 0))"></label>` : '') : '') + `<label class="switch">Play the song underneath<input type="checkbox"${c.under ? ' checked' : ''} onchange="setCardUnder(this.checked)"></label>`)
+        + `<button class="btn danger" onclick="stDelete()">Delete</button>`;
+}
+function markProps(x, times, btns) {
+    const pic = x.kind === 'pic', kept = markKept(x), spots = [['↖', 0, 0, 'Top left'], ['↑', .5, 0, 'Top'], ['↗', 1, 0, 'Top right'], ['←', 0, .5, 'Left'], ['•', .5, .5, 'Middle'], ['→', 1, .5, 'Right'], ['↙', 0, 1, 'Bottom left'], ['↓', .5, 1, 'Bottom'], ['↘', 1, 1, 'Bottom right']];
+    return `<h2>Watermark</h2>${pic ? `<button class="btn" onclick="cdPic('swap')">Change the picture</button>` : `<textarea aria-label="Text" rows="2" maxlength="300" onfocus="lySnapshot()" oninput="propSet('text', this.value)">${esc(x.text)}</textarea>`}${_rng('Size', x.size, pic ? 4 : 2, pic ? 80 : 30, 0.5, '', "propSet('size', +this.value)")}${_rng('Opacity', Math.round(x.op * 100), 5, 100, 5, '%', "propSet('op', this.value / 100)")}
+        ${_sel('Movement', x.move, MARK_MOVES, 'move')}${x.move === 'spot' ? `<div class="field"><span>Position</span><div class="mark-spots">${spots.map(([n, a, b, l]) => `<button aria-label="${l}" aria-pressed="${x.x === a && x.y === b}" onclick="lySnapshot();propSet('x', ${a});cdSet('y', ${b})">${n}</button>`).join('')}</div></div>` : x.move === 'tile' ? _rng('Spacing', x.gap, 0, 400, 10, '%', "propSet('gap', +this.value)") : _rng('Speed', x.speed, 20, 400, 10, '%', "propSet('speed', +this.value)")}${_rng('Turn', x.rot, -90, 90, 1, '°', "propSet('rot', +this.value)")}
+        ${pic ? _sw('Black and white', x.grey, 'grey') + (x.move === 'tile' ? '' : _sw('Round', x.round, 'round')) : _fontSel(x.font) + _colr('Colour', x.color, 'color') + _sel('Edges', x.look, MARK_LOOKS, 'look')}
+        <label class="switch">Whole video<input type="checkbox"${x.all ? ' checked' : ''} onchange="markAll(this.checked)"></label>${x.all ? '' : times}${_sw('Also on the intro and outro', x.cards, 'cards')}
+        <button class="btn" onclick="keepMark(${kept !== 'same'})">${kept === 'same' ? "Don't put it on new videos" : kept ? 'Update it for new videos' : 'Put it on every new video'}</button>${kept === 'old' ? `<button class="btn ghost" onclick="keepMark(false)">Don't put it on new videos</button>` : ''}${btns}`;
+}
+function markAll(on) { lySnapshot(); const x = selItems()[0].ref; x.start = on ? 0 : rangeIn(); x.end = on ? 0.05 : rangeOut(); cdSet('all', on); }
 
 // ── Thumbnails, part 3: the editor ──
 let _th = { tab: 'tpl', sel: [], undo: [], redo: [], last: '', open: { main: true }, guides: [], small: false, mine: [], pure: '', k: 1, raf: 0, clip: null };
@@ -6114,7 +6431,7 @@ function startEngine() {
     const list = structuredClone(mcSetupList());
     if (!list.some(m => !m.logo)) { toast('Add at least one member first.'); return; }
     resetSession();
-    members = list.map((m, i) => newMember({ ...m, id: i }));
+    members = list.map((m, i) => newMember({ ...m, id: i })); useKeptMarks();
     enterApp();
 }
 function wipeAll() {

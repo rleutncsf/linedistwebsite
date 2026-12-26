@@ -57,9 +57,12 @@ All: everybody
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
 **Video editor**
-- Tracks for text, images, lyrics, video, audio and each member.
-- Intro and ending cards. The ending card shows the final ranking.
-- Album covers, logos and watermarks, for part of the video or all of it.
+- Tracks for the intro and outro, watermarks, text, images, lyrics, video, audio and each member.
+- Intro and outro screens with their own time: the song starts after the intro and stops before the outro, even when the song is trimmed or a screen gets longer.
+- 7 intro styles and 7 outro styles, from a line-up of photos to a podium, columns, tiles or a ring of the results. Change the text, font, colours, background picture, logo, animations and transitions.
+- Intros and outros can have their own sound: 8 built-in ones, or your own file.
+- Watermarks, as text or a picture: in one place, repeated all over, drifting, or moving from corner to corner. Put one on every new video automatically.
+- Album covers and other images, for part of the video or all of it.
 - Line up a music video with a separate audio track, by hand or automatically from their sound.
 - Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
 - Drag a line onto another member to give it to them.
