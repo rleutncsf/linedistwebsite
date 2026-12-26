@@ -1127,6 +1127,7 @@ kbd { font-family: var(--mono); }
 .sv .is-logo .avatar-wrap::before { content: none !important; }
 
 /* ---- The member window ---- */
+.mc-face.mc-new { position: sticky; right: -16px; margin-left: auto; background: var(--bg2); } .mc-new .mc-av { background: none; border: 1.5px dashed var(--border2); color: var(--text2); } .mc-face.mc-new:hover { background: var(--bg2); color: var(--text); } .mc-new:hover .mc-av { border-color: var(--text3); color: var(--text); }
 .mc-hbtns { display: flex; gap: 2px; } #mc-modal .dlg-head { padding: 10px 12px 10px 20px; } #mc-modal .dlg-foot { padding: 10px 16px; } #mc-modal .dlg-foot .btn { flex: 1; }
 .mc-top { padding: 12px 16px; border-bottom: 1px solid var(--border); display: grid; gap: 12px; min-width: 0; }
 .mc-faces { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; } .mc-face { flex: none; width: 60px; padding: 6px 2px; display: grid; justify-items: center; gap: 5px; border: 0; border-radius: 10px; background: none; color: var(--text3); font: 600 11px/1.1 var(--ui); cursor: pointer; } .mc-face > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mc-face:hover { background: var(--bg3); } .mc-face.on { background: var(--bg4); color: var(--text); }
@@ -2052,8 +2053,9 @@ function _travel(from, to, none) {
     if (from[from.length - 1].clips && members.some(m => m.activeClipId)) { toast('Finish the line being recorded first.'); return; }
     const state = from.pop(), cur = timelineClips; to.push(_snap(!!state.clips));
     const moved = state.edit.vAt !== edit.vAt || state.edit.aAt !== edit.aAt;
+    state.lyrics.forEach(l => { l.who = l.who.filter(findMember); });          // someone may have been removed since
     lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
-    if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0);
+    if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0 && findMember(c.memberId));
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
     if (state.clips) stSync(); else _editTick++;
 }
@@ -4360,8 +4362,45 @@ function mcSnap(tag) {      // dragging one control is one step
 }
 const _mcUndoBtn = () => { const b = $('mc-undo'); if (b) b.disabled = !_mcUndo.length; };
 function mcUndo() {
-    const s = _mcUndo.pop(); if (!s) return; _mcLast = ['', 0]; const by = new Map(mcList().map(m => [m.id, m]));
-    s.forEach(o => { const m = by.get(o.id); if (!m) return; MC_FIELDS.forEach(k => delete m[k]); Object.assign(m, o); }); _mcOrder(s.map(o => o.id)); mcSync(); mcBuild();
+    const s = _mcUndo.pop(); if (!s) return; _mcLast = ['', 0]; if (s.gone && !mcFind(s.gone.m.id)) { _mcPutBack(s.gone); mcSel = s.gone.m.id; } if (s.added !== undefined && mcFind(s.added)) { const x = _mcTakeOut(s.added); if (x.clips.length) _mcGoneToast(x); }
+    const by = new Map(mcList().map(m => [m.id, m]));
+    s.forEach(o => { const m = by.get(o.id); if (!m) return; MC_FIELDS.forEach(k => delete m[k]); Object.assign(m, o); }); _mcOrder(s.map(o => o.id)); mcSync(); if (s.gone || s.added !== undefined) _mcListChanged(); mcBuild();
+}
+// ── Adding and removing members, on the setup screen and in the middle of a song ──
+// Someone taken out is kept whole, with their recorded lines and their places in the lyrics, so undo brings back all of it
+let _mcTopId = -1;          // ids are never used twice, so the undo history can't hand a new member someone else's lines
+function _mcKeepMe(fn) { const S = singers(), me = S[prefs.lyricsMe], out = fn(), i = me ? singers().indexOf(me) : -1; if (i >= 0 && i !== prefs.lyricsMe) setPref('lyricsMe', i); return out; }
+function _mcTakeOut(id) {
+    const list = mcList(), i = list.findIndex(m => m.id === id), m = list[i];
+    if (!appVisible()) { const row = _mcRow(m); if (_listeningRow && row.contains(_listeningRow)) _stopListening(); row.remove(); delete setupDrafts[id]; return { m, i, row, clips: [], who: [] }; }
+    stopRecording(m); m.active = m.adlib = m.armed = false; const clips = timelineClips.filter(c => c.memberId === id), who = lyrics.filter(l => l.who.includes(id)).map(l => [l.id, l.who.indexOf(id)]), me = singers()[prefs.lyricsMe] === m;
+    _mcTopId = Math.max(_mcTopId, ...members.map(x => x.id)); _mcKeepMe(() => members.splice(i, 1)); if (me) setPref('lyricsMe', 0);
+    timelineClips = timelineClips.filter(c => c.memberId !== id); clips.forEach(c => stSel.delete(c.id)); lyrics.forEach(l => { if (l.who.includes(id)) l.who = l.who.filter(x => x !== id); }); return { m, i, clips, who, me };
+}
+function _mcPutBack({ m, i, row, clips, who, me }) {
+    if (!appVisible()) { if (!row) return; const box = $('member-builder'); box.insertBefore(row, $$('.mb-row', box)[i] || null); setupDrafts[m.id] = m; return; }
+    _mcKeepMe(() => members.splice(Math.min(i, members.length), 0, m)); if (me) setPref('lyricsMe', singers().indexOf(m)); const have = new Set(timelineClips.map(c => c.id)); timelineClips.push(...clips.filter(c => !have.has(c.id)));
+    who.forEach(([id, at]) => { const l = lyrics.find(l => l.id === id); if (l && !l.who.includes(m.id)) l.who = [...l.who.slice(0, at), m.id, ...l.who.slice(at)]; });
+}
+function _mcListChanged() { mcCopy = null; if (!appVisible()) { updateStrip(); mcMarks(); return; } _lyDrawn = ''; mcSync(); stSync(); }
+function _mcGoneToast(x) { const n = x.clips.length; toast(`${x.m.name} removed${n ? `, with ${n} recorded line${n === 1 ? '' : 's'}` : ''}`, 'Undo', () => mcRestore(x)); }
+function mcRestore(x) {
+    if (mcFind(x.m.id) || appVisible() === !!x.row) return; const top = _mcUndo[_mcUndo.length - 1]; if (top && top.gone === x) { mcUndo(); return; }
+    mcSnap(''); _mcUndo[_mcUndo.length - 1].added = x.m.id; _mcPutBack(x); mcSel = x.m.id; _mcListChanged(); mcBuild();
+}
+function mcAdd(logo) {
+    const list = mcList(), S = list.filter(m => !m.logo); if (logo && list.some(m => m.logo)) return; mcSnap(''); const s = _mcUndo[_mcUndo.length - 1]; let id;
+    if (!appVisible()) id = +addMemberRow({ logo: !!logo }).dataset.uid;
+    else {
+        _mcTopId = id = Math.max(_mcTopId, ...members.map(m => m.id)) + 1; let n = S.length + 1; while (S.some(m => m.name === 'MEMBER ' + n)) n++;
+        const m = newMember({ id, name: logo ? 'LOGO' : 'MEMBER ' + n, color: logo ? '#ffd700' : crystalColors.find(c => !S.some(m => m.color.toLowerCase() === c.toLowerCase())) || crystalColors[S.length % crystalColors.length], hotkey: logo ? '' : nextFreeKey(members.map(m => m.hotkey)), ...(logo ? { logo: true } : {}) }), at = members.findIndex(m => m.logo); members.splice(at < 0 ? members.length : at, 0, m);
+    }
+    s.added = id; mcSel = id; mcTab = 'profile'; _mcListChanged(); mcBuild(); const d = $('mc-modal'), f = d.querySelector('.mc-face.on'), t = d.querySelector('.mc-id input'); if (f) f.scrollIntoView({ block: 'nearest', inline: 'center' }); if (t) { t.focus(); t.select(); }
+}
+const mcCanRemove = m => !!m.logo || mcList().filter(x => !x.logo).length > 1;
+function mcRemove() {
+    const list = mcList(), i = list.findIndex(m => m.id === mcSel), m = list[i]; if (!m || !mcCanRemove(m)) return; mcSnap(''); const x = _mcUndo[_mcUndo.length - 1].gone = _mcTakeOut(m.id), left = mcList(); mcSel = left[Math.min(i, left.length - 1)].id;
+    _mcListChanged(); mcBuild(); const f = $('mc-modal').querySelector('.mc-face.on'); if (f) f.focus(); _mcGoneToast(x);
 }
 function _mcOrder(ids) {
     const at = m => { const i = ids.indexOf(m.id); return i < 0 ? 1e6 : i; };
@@ -4392,6 +4431,7 @@ function mcGradRows(key, g) {
     return `<div class="mc-gradrow"><span class="mc-gradbar" id="mc-gb-${key}" style="background:${_mcGradCSS(g)}"></span>${_mcColor(g.c1, `mcGrad('${key}', 'c1', this.value)`, 'First colour')}<button class="btn ghost icon" onclick="mcGradSwap('${key}')" title="Swap the colours" aria-label="Swap the colours">${icon('swap')}</button>${_mcColor(g.c2, `mcGrad('${key}', 'c2', this.value)`, 'Second colour')}</div>
         <div class="mc-grid">${`<div class="mc-field"><span>Shape</span>${_mcSeg('Gradient shape', [['linear', 'Straight'], ['radial', 'Round']], g.type, `mcGradType.bind(null,'${key}')`)}</div>`}${g.type === 'linear' ? _mcRange('ang-' + key, 'Angle', 0, 360, 5, g.angle ?? 90, (g.angle ?? 90) + '°', `mcGrad('${key}', 'angle', +this.value)`) : ''}</div>`;
 }
+const _mcLineNote = m => { const n = appVisible() ? timelineClips.filter(c => c.memberId === m.id).length : 0; return n ? _mcNote(`Removing ${esc(m.name)} also removes ${n === 1 ? 'their recorded line' : `their ${n} recorded lines`}. You can undo it until you close this window.`) : ''; };
 const MC_PAGES = {
     profile(m, list) {
         const same = list.filter(x => !x.logo), i = same.indexOf(m), roles = ['Leader', 'Main vocal', 'Lead vocal', 'Main rapper', 'Main dancer', 'Center', 'Visual', 'Maknae'], has = (m.pos || '').split(/\s*,\s*/).filter(Boolean);
@@ -4399,7 +4439,8 @@ const MC_PAGES = {
         ${m.logo ? '' : `<h3>Position</h3><input class="mc-wide" type="text" id="mc-pos" aria-label="Position" placeholder="Main vocal" maxlength="60" value="${esc(m.pos)}" oninput="mcSet('pos', this.value)"><div class="mc-tags">${roles.map(r => `<button aria-pressed="${has.includes(r)}" onclick="mcRole('${r}')">${r}</button>`).join('')}</div>
         <h3>Badge next to the name</h3>${[25, 26, 28].includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no room for badges, so it won’t show until you switch bar style.`) : ''}<div class="mc-tags mc-emoji"><input type="text" id="mc-badge" aria-label="Badge" maxlength="8" placeholder="Any" value="${esc(m.badge || '')}" oninput="mcSet('badge', this.value.trim())">${['👑', '⭐', '💖', '🎤', '🔥', '🐰', '🐱', '🐶', '🐻', '🦊', '🌸', '🍓'].map(b => `<button aria-pressed="${m.badge === b}" onclick="mcSet('badge', '${m.badge === b ? '' : b}');mcBuild()">${b}</button>`).join('')}</div>
         <h3>Order</h3><div class="mc-two"><button class="btn" onclick="mcMove(-1)"${i ? '' : ' disabled'}>Move earlier</button><button class="btn" onclick="mcMove(1)"${i < same.length - 1 ? '' : ' disabled'}>Move later</button></div>${_mcNote(`Number ${i + 1} of ${same.length}. ${appVisible() && autoSort ? 'You’ll see this order once “Sort by time sung” is off.' : 'Used when members aren’t sorted by time sung.'}`)}`}
-        <div class="mc-actions"><button class="btn" onclick="exportMembers()">Export all members</button></div>`;
+        <h3>${m.logo ? 'Logo row' : 'Members'}</h3><div class="mc-two"><button class="btn" onclick="mcAdd()">${icon('new')}Add member</button><button class="btn" id="mc-remove" onclick="mcRemove()"${mcCanRemove(m) ? '' : ' disabled title="There has to be at least one member"'}>${icon('trash')}Remove ${m.logo ? 'logo' : 'member'}</button></div>${_mcLineNote(m)}
+        <div class="mc-actions">${list.some(x => x.logo) ? '' : '<button class="btn" onclick="mcAdd(true)">Add logo row</button>'}<button class="btn" onclick="exportMembers()">Export all members</button></div>`;
     },
     photo(m) {
         const p = m.pic || { x: 0, y: 0, zoom: 1 }, src = m.img || m.imgSing, slot = (k, label) => `<div class="mc-slot"><label class="mc-drop" ondragover="event.preventDefault()" ondrop="mcDrop(event, '${k}')"${m[k] ? ` style="background-image:url('${m[k]}')"` : ''}>${m[k] ? '' : icon('photo')}<input type="file" accept="image/*" aria-label="${label}" onchange="mcPhoto('${k}', this)"></label><span>${label}</span>${m[k] ? `<button class="v-btn" onclick="mcSet('${k}', '')">Remove</button>` : ''}</div>`;
@@ -4436,7 +4477,7 @@ function mcCopyPage(m, list) {
 function mcBuild() {
     const list = mcList(); if (!list.length) return; if (!list.some(x => x.id === mcSel)) mcSel = list[0].id; const m = list.find(x => x.id === mcSel), tabs = Object.entries(MC_TABS).filter(([k]) => !m.logo || k !== 'bar'), tab = tabs.some(([k]) => k === mcTab) ? mcTab : 'profile', d = $('mc-modal'), sx = (d.querySelector('.mc-faces') || {}).scrollLeft || 0, key = [m.id, tab, !!mcCopy].join(), y = d._key === key && d.querySelector('.dlg-body') ? d.querySelector('.dlg-body').scrollTop : 0, act = document.activeElement, back = act && d.contains(act) ? [act.getAttribute('onclick'), act.getAttribute('aria-label')] : null; d._key = key;
     d.innerHTML = `<div class="dlg-head"><h2>Customise members</h2><div class="mc-hbtns"><button class="btn ghost icon" id="mc-undo" onclick="mcUndo()" title="Undo (Ctrl Z)" aria-label="Undo">${icon('undo')}</button><button class="btn ghost icon" data-close aria-label="Close">${icon('x')}</button></div></div>
-        <div class="mc-top"><div class="mc-faces">${list.map(x => `<button class="mc-face${x.id === mcSel ? ' on' : ''}" aria-pressed="${x.id === mcSel}" aria-label="${esc(x.name)}" onclick="mcPick(${x.id})">${_face(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>
+        <div class="mc-top"><div class="mc-faces">${list.map(x => `<button class="mc-face${x.id === mcSel ? ' on' : ''}" aria-pressed="${x.id === mcSel}" aria-label="${esc(x.name)}" onclick="mcPick(${x.id})">${_face(x)}<span>${esc(x.name)}</span></button>`).join('')}<button class="mc-face mc-new" onclick="mcAdd()" aria-label="Add a member"><span class="mc-av">${icon('new')}</span><span>Add</span></button></div>
         ${m.logo ? '' : `<div class="mc-stage"><div class="sv" id="mc-prev"></div><label class="switch">Singing<input type="checkbox"${mcSing ? ' checked' : ''} onchange="mcSing = this.checked; mcPreview()"></label></div>`}
         ${mcCopy ? '' : `<div class="seg mc-tabs" role="group" aria-label="What to change">${tabs.map(([k, n]) => `<button aria-pressed="${k === tab}" onclick="mcTab = '${k}'; mcBuild()">${n}</button>`).join('')}</div>`}</div>
         <div class="dlg-body">${mcCopy ? mcCopyPage(m, list) : MC_PAGES[tab](m, list)}</div>
@@ -4596,7 +4637,7 @@ function thPeople() {
     const list = r.map((x, i) => { const k = left.findIndex(m => m.name === x.name && m.color === x.color), m = left.splice(k, 1)[0]; return { ...x, id: m.id, i: singers().indexOf(m), sing: m.imgSing || '', pct: sum ? x.sec / sum * 100 : 0, m }; });
     list.empty = !sum; if (!sum) list.sort((a, b) => a.i - b.i); return list;
 }
-const thWho = w => { if (w === '*') w = _tc.doc.star || '1'; const L = _tc.people; return w[0] === 'm' ? L.find(p => p.id === +w.slice(1)) || null : L[(+w || 1) - 1] || null; };
+const thWho = w => { const L = _tc.people; if (w === '*') return thWho(_tc.doc.star && _tc.doc.star !== '*' ? _tc.doc.star : '1') || L[0] || null; return w[0] === 'm' ? L.find(p => p.id === +w.slice(1)) || null : L[(+w || 1) - 1] || null; };
 function thColor(c, me, deep) {
     if (c === '@me') return me ? me.color : thColor('$a'); if (c[0] === '#') return c; if (deep > 3) return '#888888';
     if (c === '@star') return (thWho('*') || { color: crystalColors[0] }).color;
@@ -6010,7 +6051,7 @@ function resetSession() {
     _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
     thumb = null; if ($('thumb-dialog').open) $('thumb-dialog').close();
     members = []; timelineClips = []; stUndoStack = []; stSel = new Set(); _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; lyrics = []; edit = structuredClone(ED_DEF); assets = {}; _wordRun = null; _savedSig = sessionSig(); stRedoStack = []; setLySync(false); renderLyrics(); _openedTitle = '';
-    playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
+    _mcUndo = []; playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
     pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on'); cardsColumns = 0;
 }
 function rebuildStage() {
@@ -6179,7 +6220,7 @@ function addMemberRow(data) {
     return row;
 }
 function fillBuilder(list) {
-    _listeningRow = null; $('member-builder').innerHTML = ''; Object.keys(setupDrafts).forEach(k => delete setupDrafts[k]);
+    _mcUndo = []; _listeningRow = null; $('member-builder').innerHTML = ''; Object.keys(setupDrafts).forEach(k => delete setupDrafts[k]);
     const logo = list.find(m => m.logo); list.filter(m => !m.logo).forEach(addMemberRow); if (logo) addMemberRow(logo);
     updateStrip();
 }

@@ -18,6 +18,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 ## What it does
 
 **Recording**
+- Add or remove members at any time, even mid-song, in **Customise members**. Undo brings a member back with their lines and lyrics.
 - Record with keys, by clicking a member's row, or with on-screen tap pads.
 - Save a group's names, colours, photos and keys once, then start from it every time.
 - Mark ad-libs separately, and mute members you don't want to record.
