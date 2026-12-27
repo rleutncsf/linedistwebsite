@@ -1467,8 +1467,9 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
             <label class="switch">Fixed bar maximum<input type="checkbox" id="max-chk" onchange="setMax()"></label>
-            <label class="switch" title="The tracks, these settings and the Edit video tab step aside while you record, and come back when you pause.">Hide editing tools while recording<input type="checkbox" id="rechide-chk" onchange="setRecHide(this.checked)"></label>
+            <label class="field" id="max-mode-field"><span>A full bar is</span><select id="max-mode" onchange="setMax()"><option value="sec">A set number of seconds</option><option value="top">The member with the most lines</option></select></label>
             <label class="field" id="max-field"><span>Seconds for a full bar</span><input type="number" id="max-input" min="1" max="1000" step="1" value="80" oninput="setMax()"></label>
+            <label class="switch" title="The tracks, these settings and the Edit video tab step aside while you record, and come back when you pause.">Hide editing tools while recording<input type="checkbox" id="rechide-chk" onchange="setRecHide(this.checked)"></label>
         </section>
         <section>
             <h2>Lyrics</h2>
@@ -1822,7 +1823,7 @@ let timelineClips = [];
 let isPlaying = false;
 let playheadPx = 0;                    // playback position in timeline pixels
 const pxPerSec = 40;
-let autoSort = prefs.sort, showMax = false, manualMax = 0;
+let autoSort = prefs.sort, showMax = false, manualMax = 0, maxTop = false;        // maxTop: a full bar is what the leader has sung by the end
 let currentLineHeight = 80, lineFitBase = 80;
 let tapMode = null;                    // null | 'vocal' | 'adlib'
 let sdvVisible = false, pctRevealed = false, keyBadgesVisible = false;
@@ -4097,8 +4098,8 @@ new ResizeObserver(() => { cancelAnimationFrame(_relayoutRaf); _relayoutRaf = re
 function setSort(on) { autoSort = on; $('sort-chk').checked = on; setPref('sort', on); $('move-row').classList.toggle('hidden', !on); }
 function setMax() {
     const on = $('max-chk').checked, v = parseFloat($('max-input').value);
-    showMax = on && v > 0; manualMax = showMax ? Math.min(v, 1000) : 0;
-    $('max-field').classList.toggle('hidden', !on);
+    maxTop = on && $('max-mode').value === 'top'; showMax = on && !maxTop && v > 0; manualMax = showMax ? Math.min(v, 1000) : 0;
+    $('max-mode-field').classList.toggle('hidden', !on); $('max-field').classList.toggle('hidden', !on || maxTop);
 }
 function toggleKeyBadges() { keyBadgesVisible = !keyBadgesVisible; $('viewport').classList.toggle('keys-on', keyBadgesVisible); $('keys-chk').checked = keyBadgesVisible; }
 // Percentages have no footprint while hidden. Enter reveals them one at a time, largest share first.
@@ -5765,7 +5766,7 @@ function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span 
 function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
 function saveLook() {
     askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
-        const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? $('max-input').value : null, lc: structuredClone(LC) };
+        const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
         ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
         _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
     });
@@ -5776,7 +5777,7 @@ function useLook(i) {
     Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
     setPref('columns', l.columns); cardsColumns = l.cards || 0;
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
-    $('max-chk').checked = l.max != null; if (l.max != null) $('max-input').value = l.max; setMax();
+    $('max-chk').checked = l.max != null; if (l.max != null) { $('max-mode').value = l.max === 'top' ? 'top' : 'sec'; if (l.max !== 'top') $('max-input').value = l.max; } setMax();
     setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); toast(`Look: ${l.name}`);
 }
 function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
@@ -6763,7 +6764,8 @@ function renderTick(dt, clock) {
         const p = tapMode && $('pad-' + m.id); if (p) p.classList.toggle('on', m.active && !m.muted && (tapMode === 'vocal' || m.adlib));
     });
 
-    const targetMax = showMax ? manualMax : Math.max(0.1, ...members.map(m => m.time));
+    const final = {}; if (maxTop) { const till = edit.out ?? Infinity; timelineClips.forEach(c => final[c.memberId] = (final[c.memberId] || 0) + Math.max(0, Math.min(clipLen(c), till - c.start))); }
+    const targetMax = showMax ? manualMax : Math.max(0.1, ...members.map(m => Math.max(m.time, final[m.id] || 0)));
     const order = autoSort ? [...members].sort(byRank) : members;
     order.forEach(m => {
         const d = _domCache[m.id]; if (!d) return;
