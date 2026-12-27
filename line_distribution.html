@@ -753,6 +753,7 @@ body[data-theme="light"] .sv :is(.m-name, .time-display) { text-shadow: none; }
 #st-top .btn { min-height: 34px; height: 34px; }
 #st-play-btn { width: 40px; padding: 0; } #st-play-btn span { display: none; }
 #st-time { font: 500 13px/1 var(--mono); padding: 0 10px; font-variant-numeric: tabular-nums; }
+#st-parts { height: 34px; margin-right: 6px; } #st-parts button { min-height: 0; padding: 0 10px; white-space: nowrap; }
 #st-top label { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 8px; margin: 0 6px; }
 #st-zoom { width: 120px; } #ed-rate { height: 34px; }
 #st-body { display: flex; height: var(--ed-h, clamp(170px, 38vh, 420px)); min-height: 0; }
@@ -1524,6 +1525,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <button class="btn ghost icon" onclick="seekTo(rangeIn())" title="Go to the start (Home)" aria-label="Go to the start"><svg class="i solid"><use href="#i-tostart"/></svg></button>
             <button class="btn primary" onclick="togglePlay()" id="st-play-btn" title="Play or pause (Space)"></button>
             <div id="st-time">0:00.00</div>
+            <div class="seg" id="st-parts" role="group" aria-label="Parts of the video"><button data-p="intro" onclick="edPart('intro')">Intro</button><button data-p="song" onclick="edPart('song')">Song</button><button data-p="end" onclick="edPart('end')">Outro</button></div>
             <select id="ed-rate" aria-label="Playback speed" title="Playback speed. The exported video always runs at normal speed." onchange="setRate(+this.value)"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
             <span class="vr"></span>
             <button class="btn ghost icon" onclick="stUndo()" title="Undo (Ctrl Z)" aria-label="Undo"><svg class="i"><use href="#i-undo"/></svg></button>
@@ -2525,7 +2527,7 @@ function stFrame() {
         const h = $('sth-' + m.id); if (!h) return; h.classList.toggle('rec', !!m.activeClipId); h.classList.toggle('armed', !!m.armed);
         const el = $('stt-' + m.id), txt = m.logo ? '' : m.armed ? 'Armed' : (tot[m.id] || 0).toFixed(1); if (el.textContent !== txt) el.textContent = txt;
     });
-    const tx = fmtTime(t0, true) + ' / ' + fmtTime(rangeOut(), true); if ($('st-time').textContent !== tx) $('st-time').textContent = tx;
+    const tx = fmtTime(t0, true) + ' / ' + fmtTime(rangeOut(), true); if ($('st-time').textContent !== tx) $('st-time').textContent = tx; showParts(t0);
     renderProps();
 }
 
@@ -5868,6 +5870,15 @@ function addCard(type) {
     if (intro) { const s = rangeIn(); _shift(len); x.start = s; x.end = s + len; edit.titles.push(x); edit.in = s; }
     else { const t = rangeOut(); x.start = t; x.end = t + len; edit.titles.push(x); if (edit.out != null) edit.out = x.end; }
     show(x);
+}
+// The control bar: jump to the intro, the song or the outro. A screen that isn't there yet is added.
+function edPart(p) {
+    if (p === 'song') { stSel = new Set([...stSel].filter(id => !edit.titles.some(x => x.id === id && isCard(x)))); seekTo(songIn()); return; }
+    const x = p === 'intro' ? introCard() : outroCard(); if (!x) { addCard(p); return; } stSel = new Set([x.id]); _editTick++; seekTo(x.start);
+}
+function showParts(t) {
+    const i = introCard(), o = outroCard(), on = i && t >= i.start && t < i.end - 0.001 ? 'intro' : o && t >= o.start - 0.001 ? 'end' : 'song', sig = [on, !!i, !!o].join(), box = $('st-parts'); if (box._sig === sig) return; box._sig = sig;
+    [...box.children].forEach(b => { const p = b.dataset.p, has = p === 'song' || !!(p === 'intro' ? i : o), n = p === 'intro' ? 'Intro' : p === 'end' ? 'Outro' : 'Song'; b.textContent = has ? n : '+ ' + n; b.setAttribute('aria-pressed', on === p); b.title = has ? `Go to the ${n.toLowerCase()}` : `Add an ${n.toLowerCase()}`; b.setAttribute('aria-label', b.title); });
 }
 // Taking an intro away gives its time back
 function dropCards(list) { list.forEach(x => { if (x.type === 'intro' && !x.under) { const s = x.start, len = cdLen(x); edit.titles = edit.titles.filter(q => q !== x); _shift(-len); edit.in = s < 0.01 ? 0 : s; } else if (x.type === 'end' && !x.under && edit.out != null) edit.out = x.start; }); }
