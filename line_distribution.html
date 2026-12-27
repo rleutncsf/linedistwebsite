@@ -1208,6 +1208,8 @@ dialog#export-dialog:has(#ex-run:not(.hidden)) { width: 100vw; height: 100dvh; m
 #ex-foot #ex-track { position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 0; } #ex-foot p { margin: 0; } #ex-foot #ex-status { white-space: nowrap; } #ex-keep { flex: 1; min-width: 0; font-size: 13px; }
 #ex-foot .hidden, #ex-foot .gone { display: none; } @media (max-width: 760px) { #ex-foot { flex-wrap: wrap; } #ex-keep { order: 5; flex-basis: 100%; } #ex-foot #ex-status { flex: 1; } }
 #full-ask { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; gap: 6px; border: 0; background: rgba(0, 0, 0, .82); color: #fff; font: inherit; font-size: 17px; text-align: center; cursor: pointer; } #full-ask b { font-size: 30px; } #full-ask.hidden { display: none; }
+.shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; } .shapes button { display: grid; grid-template-rows: 22px auto; place-items: center; gap: 4px; padding: 8px 2px 6px; border: 1px solid var(--border2); border-radius: 8px; background: none; color: var(--text2); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.shapes i { display: block; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 2px; } .shapes button:hover { color: var(--text); background: var(--bg4); } .shapes button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); background: var(--bg4); }
 
 /* ---- A member's own look ---- */
 .m-badge { flex: none; font-size: .86em; line-height: 1; text-shadow: none; } .m-badge:empty { display: none; }
@@ -1656,7 +1658,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <div class="dlg-body">
         <div class="seg" id="pic-modes"></div><img id="pic-img" alt="Preview">
         <div id="pic-rank" class="ed-two"><label class="field"><span>Heading</span><input type="text" id="pic-text" maxlength="120" onchange="picSet('text', this.value)"></label><label class="field"><span>Second line</span><input type="text" id="pic-sub" maxlength="120" onchange="picSet('sub', this.value)"></label><label class="switch">Photos<input type="checkbox" id="pic-photos" onchange="picSet('photos', this.checked)"></label></div>
-        <div id="pic-shape" class="seg"><span id="pic-aspect" style="display:contents"></span></div><p id="pic-note" role="status"></p>
+        <div id="pic-shape"><span id="pic-aspect" style="display:contents"></span></div><p id="pic-note" role="status"></p>
     </div>
     <div class="dlg-foot"><button class="btn primary" id="pic-save" onclick="savePicture()">Save picture</button></div>
 </dialog>
@@ -2159,7 +2161,10 @@ function padTap(e, id) { if (e.button) return; e.preventDefault(); tapMode === '
 // 6. VIDEO EDITOR (+ undo, shared with recording mode)
 // The preview is the real stage at the size of the exported frame, scaled to fit. Tracks: text, lyrics, video, audio, members.
 // ════════════════════════════════════════════════════════════
-const ST_RULER = 28, ST_EDGE = 7, FRAMES = { '16:9': [1280, 720], '9:16': [540, 960], '1:1': [720, 720], '4:5': [720, 900] };
+const ST_RULER = 28, ST_EDGE = 7, FRAMES = { '16:9': [1280, 720], '9:16': [540, 960], '1:1': [720, 720], '4:5': [720, 900], '3:4': [720, 960], '4:3': [960, 720], '21:9': [1680, 720] };
+const FRAME_FOR = { '16:9': 'YouTube', '9:16': 'Shorts, Reels, TikTok', '1:1': 'Square', '4:5': 'Instagram post', '3:4': 'Tall photo', '4:3': 'Classic TV', '21:9': 'Cinema' };
+// One button per shape, each with a small outline of it. "act" is what a click runs, with the shape in place of $.
+const shapePick = (cur, act) => `<div class="shapes">${Object.entries(FRAMES).map(([k, [w, h]]) => `<button aria-pressed="${cur === k}" title="${FRAME_FOR[k]}" aria-label="${k}, ${FRAME_FOR[k]}" onclick="${act.replace('$', `'${k}'`)}"><i style="width:${(w / Math.max(w, h) * 20).toFixed(1)}px;height:${(h / Math.max(w, h) * 20).toFixed(1)}px"></i>${k}</button>`).join('')}</div>`;
 const ED_DEF = { aspect: '16:9', in: 0, out: null, fadeIn: 0, fadeOut: 0, hold: 0, vAt: 0, aAt: 0, titles: [] };
 let assets = {};                         // pictures on the timeline, by id, kept out of the undo history
 let edit = structuredClone(ED_DEF);      // in / out: the part that is exported. out is null until it is set.
@@ -2589,7 +2594,7 @@ function renderProps() {
     const who = `<div class="ly-who">${singers().map(m => `<button class="ly-chip" style="--c:${m.color};--ink:${inkFor(m.color)}" aria-pressed="${one && (one.k === 'm' ? x.memberId === m.id : one.k === 'lyrics' && x.who.includes(m.id))}" onclick="${its.length && its[0].k === 'lyrics' ? `lyWho('${its[0].id}', ${m.id})` : `propGive(${m.id})`}">${esc(m.name)}</button>`).join('')}</div>`;
     const times = one && `<div class="ed-two">${_tIn('Start', one.s, "propTime('s', this)")}${_tIn('End', one.k === 'lyrics' && x.end == null ? null : one.e, "propTime('e', this)", 'Next line')}</div>`;
     let h;
-    if (!its.length) h = `<h2>Video</h2><div class="field"><span>Shape</span><div class="seg">${Object.keys(FRAMES).map(k => `<button aria-pressed="${edit.aspect === k}" onclick="setAspect('${k}')">${k}</button>`).join('')}</div></div>
+    if (!its.length) h = `<h2>Video</h2><div class="field"><span>Shape</span>${shapePick(edit.aspect, 'setAspect($)')}</div>
         ${[['intro', 'Intro', 'before', introCard()], ['end', 'Outro', 'after', outroCard()]].map(([t, n, at, x]) => `<div class="field"><span>${n}${x ? ` <output>${+cdLen(x).toFixed(1)}s</output>` : ''}</span><button class="btn" onclick="addCard('${t}')">${x ? `Edit ${n.toLowerCase()}` : `Add an ${n.toLowerCase()} ${at} the song`}</button></div>`).join('')}
         <div class="ed-two"><button class="btn" onclick="$('image-upload').click()">Add image</button><button class="btn" onclick="addTitle()">Add text</button></div><div class="field"><span>Watermark</span><div class="ed-two"><button class="btn" onclick="addMark('text')">Add text</button><button class="btn" onclick="cdPic('mark')">Add picture</button></div>${edit.titles.filter(q => q.type === 'mark').map(q => `<button class="btn ghost" onclick="stSel=new Set(['${q.id}'])">Edit “${esc(q.text.slice(0, 24))}”</button>`).join('')}</div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
         <div class="ed-two">${_tIn(introCard() ? 'Song starts at' : 'Starts at', songIn(), "propRange('in', this)")}${_tIn(outroCard() ? 'Song ends at' : 'Ends at', songOut(), "propRange('out', this)")}</div>
@@ -2624,7 +2629,7 @@ function propRange(k, input) { const t = parseTime(input.value); _propSig = ''; 
 function propGive(id) { const its = selItems().filter(i => i.k === 'm'), m = findMember(id); if (!its.length) return; stSnapshot(); its.forEach(i => _giveTo(i.ref, m)); stSync(); }
 function propAdlib(on) { const i = selItems()[0]; if (!i) return; stSnapshot(); i.ref.isAdlib = on; i.ref.color = on ? ADLIB_COLOR : findMember(i.ref.memberId).color; stSync(); }
 function mediaAt(v) { const i = allSel()[0]; if (!i || !i.media || !isFinite(v)) return; lySnapshot(); edit[i.media.key] = Math.max(-36000, Math.min(36000, v)); _editTick++; seekTo(now()); }
-function setAspect(a) { lySnapshot(); edit.aspect = a; syncFrame(); }
+function setAspect(a) { if (a === edit.aspect) return; lySnapshot(); edit.aspect = a; syncFrame(); }
 // Editor settings from a file: keep only known, well-formed values
 function _edClean(e, pics) {
     const o = structuredClone(ED_DEF); if (!e || typeof e !== 'object') return o;
@@ -5357,7 +5362,7 @@ const MB_URL = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/medi
 let _rendering = false, _mb = null, _job = null, _resultUrl = '';
 const loadMB = () => _mb = _mb || import(MB_URL).catch(e => { _mb = null; throw new Error("The video encoder didn't load. Check your connection and try again."); });
 const EX = Object.assign({ format: 'mp4', res: 1080, fps: 30, quality: 1 }, prefs.export);
-const exSize = () => { const [w, h] = FRAMES[edit.aspect], k = EX.res / Math.min(w, h); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
+const exSize = () => { const [w, h] = FRAMES[edit.aspect], k = Math.min(EX.res / Math.min(w, h), 4096 / Math.max(w, h)); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
 const exBitrate = () => { const [w, h] = exSize(); return Math.round(w * h * 5.5 * EX.quality * (EX.fps > 30 ? 1.5 : 1)); };
 const exLength = () => rangeOut() - rangeIn() + edit.hold;
 const mbTxt = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e7 ? Math.round(b / 1e6) + ' MB' : (b / 1e6).toFixed(1) + ' MB';
@@ -5368,9 +5373,11 @@ function openExport() {
 }
 function exView(v) { ['set', 'run', 'done'].forEach(k => $('ex-' + k).classList.toggle('hidden', k !== v)); $('ex-x').classList.toggle('hidden', v === 'run'); }
 function exSet(k, v) { EX[k] = v; setPref('export', { ...EX }); exSummary(); }
+// The shape belongs to the video, so the editor shows it too
+function exShape(a) { setAspect(a); exSummary(); const b = $('ex-opts').querySelector('.shapes [aria-pressed="true"]'); if (b) b.focus(); }
 function exSummary() {
     const seg = (k, list) => `<div class="seg">${list.map(([v, n]) => `<button aria-pressed="${EX[k] === v}" onclick="exSet('${k}', ${typeof v === 'string' ? `'${v}'` : v})">${n}</button>`).join('')}</div>`, [w, h] = exSize();
-    $('ex-opts').innerHTML = `<div class="field"><span>File</span>${seg('format', [['mp4', 'MP4'], ['webm', 'WebM']])}</div><div class="field"><span>Resolution</span>${seg('res', [[720, '720p'], [1080, '1080p'], [2160, '4K']])}</div>
+    $('ex-opts').innerHTML = `<div class="field"><span>Shape: ${FRAME_FOR[edit.aspect]}</span>${shapePick(edit.aspect, 'exShape($)')}</div><div class="field"><span>File</span>${seg('format', [['mp4', 'MP4'], ['webm', 'WebM']])}</div><div class="field"><span>Resolution</span>${seg('res', [[720, '720p'], [1080, '1080p'], [2160, '4K']])}</div>
         <div class="field"><span>Frames per second</span>${seg('fps', [[24, '24'], [30, '30'], [60, '60']])}</div><div class="field"><span>Quality</span>${seg('quality', [[0.5, 'Smaller file'], [1, 'Standard'], [2, 'High']])}</div>`;
     $('ex-sum').textContent = `${w} × ${h}, ${fmtTime(rangeIn())} to ${fmtTime(rangeOut())}${edit.hold ? ` plus ${edit.hold}s held` : ''}, up to ${mbTxt(exLength() * (exBitrate() + 192e3) / 8)}`;
     $('ex-warn').textContent = typeof VideoEncoder === 'undefined' ? "This browser can't render video. Use a recent Chrome, Edge or Safari, or record the screen instead." : !timelineClips.length ? 'No lines are recorded yet, so the bars will stay empty.' : !media() ? edit.titles.some(cdSoundOn) ? 'No song or video is loaded, so only the intro and outro will have sound.' : 'No song or video is loaded, so the file will have no sound.' : '';
@@ -5786,7 +5793,7 @@ function openPicture(from) {
 function picSet(k, v) { if (k === 'mode' || k === 'aspect') _pic[k] = v; else _pic.x[k] = v; drawPicture(); }
 async function drawPicture() {
     const run = ++_picRun, p = _pic, moment = p.mode === 'moment', seg = (k, l) => l.map(([v, n]) => `<button aria-pressed="${p[k] === v}" onclick="picSet('${k}', '${v}')">${n}</button>`).join('');
-    $('pic-modes').innerHTML = seg('mode', [['rank', 'Final ranking'], ['moment', 'This moment']]); $('pic-aspect').innerHTML = seg('aspect', Object.keys(FRAMES).map(k => [k, k])); $('pic-rank').classList.toggle('hidden', moment); $('pic-shape').classList.toggle('hidden', moment);
+    $('pic-modes').innerHTML = seg('mode', [['rank', 'Final ranking'], ['moment', 'This moment']]); $('pic-aspect').innerHTML = shapePick(_pic.aspect, "picSet('aspect', $)"); $('pic-rank').classList.toggle('hidden', moment); $('pic-shape').classList.toggle('hidden', moment);
     $('pic-save').disabled = true; $('pic-note').textContent = 'Drawing';
     try {
         const cv = moment ? await momentPicture() : await cardPicture(p.x, p.list, p.aspect); const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (run !== _picRun) return;
