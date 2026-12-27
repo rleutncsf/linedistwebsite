@@ -3301,7 +3301,7 @@ const LY_WORDS = {
 };
 
 // ── Screens ──
-const LY_AHEAD = ['tv', 'crawl', 'player', 'film', 'game', 'wheel'];          // these draw coming lines too, as does the lyric sheet
+const LY_AHEAD = ['tv', 'crawl', 'player', 'film', 'game', 'wheel'];          // these draw coming lines too, but keep them hidden. The lyric sheet shows them.
 const _marks = ['♥', '!!', 'HA', '♥'];
 const LY_SCREENS = {
     chat(l, i, a, o) {
@@ -3316,7 +3316,7 @@ const LY_SCREENS = {
     sheet(l) { return `<p class="lrow">${l.text.trim() ? lyWordsHtml(l) : '♪'}</p>`; }
 };
 const _clock = s => Math.floor(Math.max(0, s) / 60) + ':' + String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0');
-// Lines that aren't sung yet stay out of sight: previewing the next one is for the word styles only. They keep their place, so nothing jumps when they come in.
+// Lines that aren't sung yet stay out of sight: previewing the next one is for the word styles only. The lyric sheet is the exception. They keep their place, so nothing jumps when they come in.
 function _lyHide(kids, items, at, t, id) {
     kids.forEach((k, i) => {
         const l = items[i], off = !l.typing && l.n > at; if (id === 'game' || id === 'film') {          // blank notes, blank frames
@@ -3347,9 +3347,8 @@ function _screen(root, lines, t, id, o) {
     if (C) { C.step({ root, kids, items, list, at, cur, up, t, S, words, lines }); items.forEach((l, i) => { if (l.subs) lySubStep(kids[i], l.src, kids[i]._wt, t, l.n === at); }); if (LY_AHEAD.includes(id)) _lyHide(kids, items, at, t, id); lyDuoStep(kids, items, t); return; }
     if (sheet) {
         const c = Math.max(0, items.findIndex(l => l.n === at)), p = at < 0 ? 0 : _out(_pr(t - cur.start, 0.5)), over = at < 0 ? 0 : lyEnd(cur), rest = at >= 0 && (!up || up.start - over > 1) ? _out(_pr(t - over, 0.6)) : 0, mid = i => root._top[i] + root._hgt[i] / 2, y = kids.length ? (c > 0 ? mid(c - 1) + (mid(c) - mid(c - 1)) * p : mid(c)) : 0; _put(list, 'transform', `translateY(${(root._bodyH * 0.42 - y).toFixed(1)}px)`);
-        // Nobody singing for more than a second: the whole sheet clears, and comes back with the next line
-        const ends = n => lines.slice(0, n).reduce((m, l) => Math.max(m, lyEnd(l)), 0), done = ends(at + 1), out = at >= 0 && (!up || up.start - done > 1) ? _pr(t - done, 0.6) : 0, back = at > 0 && cur.start - ends(at) > 1 ? _pr(t - cur.start, 0.35) : 1; _put(list, 'opacity', _n3(Math.min(back, 1 - out)));
-        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); _lyHide(kids, items, at, t, id); lyDuoStep(kids, items, t); return;
+        // The sheet is always there: lines already sung, the one being sung and the ones to come
+        kids.forEach((k, i) => { const d = i - c, on = d === 0 && at >= 0, was = d === -1, q = on ? p * (1 - rest) : was ? 1 - p : 0; _put(k, 'opacity', +(q + (1 - q) * Math.max(0.1, 0.5 - Math.abs(d) * 0.09)).toFixed(3)); _put(k, 'transform', `scale(${(0.86 + 0.14 * q).toFixed(3)})`); _put(k, 'filter', q > 0.98 ? 'none' : `blur(${(Math.min(0.12, Math.abs(d) * 0.028) * (1 - q)).toFixed(3)}em)`); k._w.forEach((s, j) => { const v = on ? _sung(cur, k._wt, j, t) : 0; _put(s, '--k', (v * 100).toFixed(1) + '%'); }); if (items[i].subs) lySubStep(k, cur, k._wt, t, on); }); lyDuoStep(kids, items, t, true); return;
     }
     // Everything already there slides to make room for what has just arrived
     let push = 0; items.forEach((l, i) => {
@@ -3767,8 +3766,8 @@ function lyGroups(lines) {
     lines.forEach((l, i) => { if (g.length && !(g.length < 4 && g.some(j => { const o = Math.min(ends[i], ends[j]) - l.start; return o > 0.15 && o >= 0.4 * Math.min(span(i), span(j)); }))) put(); g.push(i); }); put(); return out;
 }
 // Rows that haven't started stay out of sight, as coming lines do
-function lyDuoStep(kids, items, t) {
-    kids.forEach((k, i) => { const D = items[i].duo; if (!D) return; const R = k._du || (k._du = [...k.querySelectorAll('.lduo')]), off = D.map(r => t < r.start); R.forEach((e, j) => { _put(e, 'visibility', off[j] ? 'hidden' : 'inherit'); _put(e, 'opacity', D[j].start === D[0].start ? 1 : _n3(_pr(t - D[j].start, 0.2))); });
+function lyDuoStep(kids, items, t, all) {
+    kids.forEach((k, i) => { const D = items[i].duo; if (!D) return; const R = k._du || (k._du = [...k.querySelectorAll('.lduo')]), off = D.map(r => !all && t < r.start); R.forEach((e, j) => { _put(e, 'visibility', off[j] ? 'hidden' : 'inherit'); _put(e, 'opacity', all || D[j].start === D[0].start ? 1 : _n3(_pr(t - D[j].start, 0.2))); });
         if (k._nt) { const row = k._rw2 || (k._rw2 = D.flatMap((r, j) => lyTokens(r.text).map(() => j))); k._nt.forEach(e => _put(e.firstChild, 'color', off[row[+e.dataset.j]] ? 'transparent' : '')); } });
 }
 const _lyWithOn = i => { const l = lyrics[i], p = lyrics[i - 1]; return !!p && (l.start == null ? !!l.with : p.start === l.start); };
