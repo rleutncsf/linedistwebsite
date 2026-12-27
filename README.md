@@ -63,9 +63,9 @@ All: everybody
 - **Intro**, **Song** and **Outro** buttons in the control bar jump to each part, or add the screen if it isn't there yet.
 - Separate tracks for the intro and the outro, plus watermarks, text, images, lyrics, video, audio and each member.
 - Intro and outro screens with their own time: the song starts after the intro and stops before the outro, even when the song is trimmed or a screen gets longer.
-- 7 intro styles and 7 outro styles, from a line-up of photos to a podium, columns, tiles or a ring of the results. Change the text, font, colours, background picture, logo, animations and transitions.
+- 14 intro styles, such as a magazine cover, polaroids, a concert ticket, a cassette or a player select screen, and 14 outro styles, such as a podium, a race, bubbles, a receipt, a scoreboard or rolling credits. Change the text, font, colours, background picture, logo, animations and transitions.
 - Intros and outros can have their own sound: 8 built-in ones, or your own file.
-- Watermarks, as text or a picture: in one place, repeated all over, drifting, or moving from corner to corner. Put one on every new video automatically.
+- Watermarks, as text or a picture: in one place, repeated all over, drifting, or moving from corner to corner. Put one on every new video automatically. They sit over the background and equalizer, behind the bars and lyrics, or in front of everything if you prefer.
 - Album covers and other images, for part of the video or all of it.
 - Line up a music video with a separate audio track, by hand or automatically from their sound.
 - Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
