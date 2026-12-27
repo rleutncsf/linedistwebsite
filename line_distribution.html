@@ -1200,6 +1200,15 @@ body.vstyle-dim #app.has-video.lyrics-full #lyrics-stage::before { background: c
 /* The bars, lyrics and chart lie over the watermark layer; everything they used to hide with a background of their own has the same colour behind it */
 #app .main-content-area, #app.has-bg #lyrics-stage, #app #lyrics-stage, #app #lyrics-stage.big-box, body #app.has-video.show-chart #chart-container-wrap, #app #chart-container-wrap { z-index: 2; } #app #lyrics-stage { position: relative; background: transparent; } #app.has-bg #stage { z-index: auto; }
 
+/* Exporting and recording in full screen */
+dialog#export-dialog:has(#ex-run:not(.hidden)) { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; overflow: hidden; background: #000; }
+#ex-run:not(.hidden) { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0; background: #000; }
+#ex-run #ex-cv { width: 100%; height: 100%; max-width: none; max-height: none; min-height: 0; object-fit: contain; border-radius: 0; }
+#ex-foot { position: relative; display: flex; align-items: center; gap: 8px 12px; padding: 12px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: var(--bg2); }
+#ex-foot #ex-track { position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 0; } #ex-foot p { margin: 0; } #ex-foot #ex-status { white-space: nowrap; } #ex-keep { flex: 1; min-width: 0; font-size: 13px; }
+#ex-foot .hidden, #ex-foot .gone { display: none; } @media (max-width: 760px) { #ex-foot { flex-wrap: wrap; } #ex-keep { order: 5; flex-basis: 100%; } #ex-foot #ex-status { flex: 1; } }
+#full-ask { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; gap: 6px; border: 0; background: rgba(0, 0, 0, .82); color: #fff; font: inherit; font-size: 17px; text-align: center; cursor: pointer; } #full-ask b { font-size: 30px; } #full-ask.hidden { display: none; }
+
 /* ---- A member's own look ---- */
 .m-badge { flex: none; font-size: .86em; line-height: 1; text-shadow: none; } .m-badge:empty { display: none; }
 .sv .member-row :is(.m-name, .fill-label) { font-family: var(--nf, inherit); } .sv .m-name { font-size: calc(1em * var(--ns, 1)); } .sv .fill-label { font-size: calc(var(--name) * var(--ns, 1)); }
@@ -1462,7 +1471,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <section>
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
-            <label class="switch" title="Shows the coming line before it is sung">Preview the next line<input type="checkbox" id="ly-nx" onchange="setLyricsOpt('lyricsNext', this.checked)"></label>
+            <label class="switch" id="ly-nx-row" title="Shows the coming line before it is sung">Preview the next line<input type="checkbox" id="ly-nx" onchange="setLyricsOpt('lyricsNext', this.checked)"></label>
             <button class="btn" onclick="openLyricStyles()" title="See all lyric styles">Style: <span id="lystyle-btn"></span></button>
             <button class="btn ly-chat-row" data-for="mix" onclick="openLyricStyles()">Change the animation</button>
             <button class="btn" id="ly-font-btn" onclick="openFonts('lyrics')" title="Choose the font for the lyrics"></button>
@@ -1570,6 +1579,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <div id="st-body"><div id="st-heads"><div id="st-heads-in"></div></div><div id="st-scroll"><canvas id="st-cv"></canvas><div id="st-spacer"></div></div></div>
     </section>
 </div>
+<button id="full-ask" class="hidden"><b>Click or press any key</b><span>to go full screen and start recording</span></button>
 <button class="btn" id="show-ui" onclick="toggleUI()">Show controls</button>
 
 <!-- ============ DIALOGS ============ -->
@@ -1630,7 +1640,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <div id="ex-set"><div id="ex-opts"></div><p id="ex-sum"></p><p id="ex-warn"></p>
             <button class="btn ghost" onclick="$('export-dialog').close();openPicture()">Save a picture instead</button>
             <div class="ed-two"><button class="btn" onclick="$('export-dialog').close();closeStudio();toggleScreenRecord()">Record the screen instead</button><button class="btn primary" onclick="startExport()">Export</button></div></div>
-        <div id="ex-run" class="hidden"><canvas id="ex-cv"></canvas><div id="ex-track"><div id="ex-bar"></div></div><p id="ex-status" role="status"></p><p>Keep this tab open and in front until it is done.</p><button class="btn" onclick="cancelExport()">Cancel</button></div>
+        <div id="ex-run" class="hidden"><canvas id="ex-cv"></canvas><div id="ex-foot"><div id="ex-track"><div id="ex-bar"></div></div><p id="ex-status" role="status"></p><p id="ex-keep">Keep this tab open and in front until it is done.</p><button class="btn" onclick="cancelExport()">Cancel</button><button class="btn" id="ex-full" onclick="exFull()">Full screen</button></div></div>
         <div id="ex-done" class="hidden"><video id="ex-video" controls playsinline></video><p id="ex-info"></p>
             <div class="ed-two"><button class="btn" onclick="exView('set');exSummary()">Export again</button><button class="btn" onclick="openThumb()">Make a thumbnail</button><button class="btn primary" id="ex-save">Download again</button></div></div>
     </div>
@@ -2809,7 +2819,7 @@ function updateLyrics(t) {
     if (!lyrics.length) return;
     const timed = lyrics.filter(l => l.start != null), on = timed.filter(l => t >= l.start && t < lyEnd(l)), next = timed.reduce((a, l) => l.start > t && (!a || l.start < a.start) ? l : a, null);
     const kar = prefs.karaoke, sig = on.map(l => l.id).join() + '|' + (next ? next.id : '') + kar;
-    if (prefs.lyricsStyle !== 'classic') { const nx = prefs.lyricsNext && next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
+    if (prefs.lyricsStyle !== 'classic') { const nx = prefs.lyricsNext && !lyScreen(prefs.lyricsStyle) && next && (on.length || next.start - t < 6) ? lyView(next).text : ''; if ($('ly-next').textContent !== nx) $('ly-next').textContent = nx; if ($('app').classList.contains('show-lyrics')) drawLyricStyle(t); }
     else if (sig !== _lyDrawn) {
         _lyDrawn = sig;
         const paint = l => { if (l.by) return ''; const c = lyColors(l.who).map(x => `color-mix(in srgb, ${x} var(--ly-mix, 80%), var(--text))`); return !c.length ? '' : c.length === 1 ? `color:${c[0]}` : `color:transparent;background-image:linear-gradient(90deg,${c.join()})`; };
@@ -2831,7 +2841,7 @@ function karaokeHtml(l) {
     return esc(l.text) && l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? part : lyTokens(part).map(w => { const c = ink[i++]; return `<span class="kw" style="--wc:${c ? `color-mix(in srgb, ${c} var(--ly-mix, 80%), var(--text))` : 'var(--text)'}">${esc(w)}</span>`; }).join('')).join('');
 }
 function setLyricsOpt(k, v) {
-    setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-nx').checked = prefs.lyricsNext; $('lyrics-stage').classList.toggle('no-next', !prefs.lyricsNext); $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
+    setPref(k, v); $('ly-kar').checked = prefs.karaoke; _lyDrawn = ''; $('ly-chk').checked = prefs.lyrics; $('ly-nx').checked = prefs.lyricsNext; $('ly-nx-row').classList.toggle('hidden', lyScreen(prefs.lyricsStyle) || prefs.lyricsStyle === 'big'); $('lyrics-stage').classList.toggle('no-next', !prefs.lyricsNext); $('ly-pos').value = prefs.lyricsPos; $('ly-size').value = prefs.lyricsSize;
     const app = $('app'); $('lystyle-btn').textContent = LY_STYLES[prefs.lyricsStyle][0]; $('ly-me').innerHTML = `<option value="-1">Nobody</option>` + singers().map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join(''); $('ly-me').value = prefs.lyricsMe < singers().length ? prefs.lyricsMe : -1; $('ly-bubble').value = prefs.lyricsBubble; $('ly-react').checked = prefs.lyricsReact; if (document.activeElement !== $('ly-chat')) $('ly-chat').value = prefs.lyricsChat; $$('.ly-chat-row').forEach(e => e.classList.toggle('hidden', !e.dataset.for.split(' ').includes(prefs.lyricsStyle)));
     const subs = lyHasSubs(), main = prefs.lyricsMain; $$('.ly-sub-row').forEach(e => e.classList.toggle('hidden', !subs || e.dataset.k === main || (e.dataset.k === 'text' && main === 'text'))); $('ly-main').value = main; $('ly-s-text').checked = prefs.lyricsOrig; $('ly-s-rom').checked = prefs.lyricsRom; $('ly-s-tr').checked = prefs.lyricsTr; $('ly-subsize').value = prefs.lyricsSubSize;
     $('lyrics-stage').style.setProperty('--ly-sub', prefs.lyricsSubSize); $('lyrics-stage').classList.toggle('has-subs', subs); $('lyrics-stage').style.setProperty('--subs', lyrics.reduce((n, l) => Math.max(n, (lyView(l).subs || []).length), 0));
@@ -3301,12 +3311,12 @@ const LY_SCREENS = {
     sheet(l) { return `<p class="lrow">${l.text.trim() ? lyWordsHtml(l) : '♪'}</p>`; }
 };
 const _clock = s => Math.floor(Math.max(0, s) / 60) + ':' + String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0');
-// Lines that aren't sung yet stay out of sight unless they were asked for. They keep their place, so nothing jumps when they come in.
+// Lines that aren't sung yet stay out of sight: previewing the next one is for the word styles only. They keep their place, so nothing jumps when they come in.
 function _lyHide(kids, items, at, t, id) {
     kids.forEach((k, i) => {
-        const l = items[i], off = !prefs.lyricsNext && !l.typing && l.n > at; if (id === 'game' || id === 'film') {          // blank notes, blank frames
+        const l = items[i], off = !l.typing && l.n > at; if (id === 'game' || id === 'film') {          // blank notes, blank frames
             if (k._hu !== off) k.classList.toggle('lhush', k._hu = off); return; }
-        _put(k, 'visibility', off ? 'hidden' : 'visible'); if (!prefs.lyricsNext && l.n === at) { const p = _pr(t - l.start, 0.22); if (p < 1) _put(k, 'opacity', +(+k.style.opacity * p).toFixed(3)); }
+        _put(k, 'visibility', off ? 'hidden' : 'visible'); if (l.n === at) { const p = _pr(t - l.start, 0.22); if (p < 1) _put(k, 'opacity', +(+k.style.opacity * p).toFixed(3)); }
     });
 }
 const _lyOn = (l, at, t) => l.n === at || (l.start <= t && t < lyEnd(l.src));          // a line can still be sung after the next one has begun
@@ -3751,7 +3761,7 @@ function lyGroups(lines) {
 }
 // Rows that haven't started stay out of sight, as coming lines do
 function lyDuoStep(kids, items, t) {
-    kids.forEach((k, i) => { const D = items[i].duo; if (!D) return; const R = k._du || (k._du = [...k.querySelectorAll('.lduo')]), off = D.map(r => !prefs.lyricsNext && t < r.start); R.forEach((e, j) => { _put(e, 'visibility', off[j] ? 'hidden' : 'inherit'); _put(e, 'opacity', prefs.lyricsNext || D[j].start === D[0].start ? 1 : _n3(_pr(t - D[j].start, 0.2))); });
+    kids.forEach((k, i) => { const D = items[i].duo; if (!D) return; const R = k._du || (k._du = [...k.querySelectorAll('.lduo')]), off = D.map(r => t < r.start); R.forEach((e, j) => { _put(e, 'visibility', off[j] ? 'hidden' : 'inherit'); _put(e, 'opacity', D[j].start === D[0].start ? 1 : _n3(_pr(t - D[j].start, 0.2))); });
         if (k._nt) { const row = k._rw2 || (k._rw2 = D.flatMap((r, j) => lyTokens(r.text).map(() => j))); k._nt.forEach(e => _put(e.firstChild, 'color', off[row[+e.dataset.j]] ? 'transparent' : '')); } });
 }
 const _lyWithOn = i => { const l = lyrics[i], p = lyrics[i - 1]; return !!p && (l.start == null ? !!l.with : p.start === l.start); };
@@ -5484,7 +5494,7 @@ async function sceneImage(shots, css, W, H, fw, fh) {
 }
 // While rendering, the page's own loops stand still and the exporter moves the stage
 function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
-function endRender(back) { _rendering = false; $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
+function endRender(back) { _rendering = false; if (stOpen) syncFrame(); $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 // With a watermark under it, the chart is drawn with the bars and not with the background
 const chartOver = () => { const c = $('distributionChart'); return sdvVisible && c.width > 0 && c.getClientRects().length > 0 && $('mark-stage').childElementCount > 0; };
 async function makePainter(W, H) {
@@ -5573,10 +5583,12 @@ async function renderSound(MB) {
     return ctx.startRendering();
 }
 
+// The export fills the whole screen while it runs. Where the browser has no full screen, or it was left, it still fills the window.
+function exFull() { const e = $('ex-run'), can = !!(e.requestFullscreen || e.webkitRequestFullscreen); $('ex-full').classList.toggle('gone', !can); $('ex-full').classList.toggle('hidden', !!_fsOn()); goFull(e).then(on => { if (on && !_job) leaveFull(); }); }
 async function startExport() {
     if (_job || typeof VideoEncoder === 'undefined') { exSummary(); return; }
     const job = _job = { cancel: false }, back = now(), t0 = performance.now(), [W, H] = exSize(), fps = EX.fps, say = s => { $('ex-status').textContent = s; };
-    exView('run'); $('ex-bar').style.width = '0'; say('Getting ready'); let output, painter, footage;
+    exView('run'); exFull(); $('ex-bar').style.width = '0'; say('Getting ready'); let output, painter, footage;
     const check = () => { if (job.cancel) throw job; };
     try {
         const MB = await loadMB(); check();
@@ -5633,6 +5645,7 @@ async function startExport() {
         if (footage) try { await footage.close(); } catch (e) {}
         if (painter) painter.stop();
         if (_rendering) endRender(back);
+        if (_fsOn() === $('ex-run')) leaveFull();
         document.title = 'Line Distribution'; _job = null; syncTransport();
     }
 }
@@ -6615,16 +6628,32 @@ async function importDistributions(input) {
 
 // ── Screen recording ──
 let _mediaRecorder = null;
+// Full screen, where the browser has it. True once it is on. Browsers only allow it shortly after a click or key press.
+const _fsOn = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+async function goFull(el) { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (_fsOn() === el) return true; if (!f) return false; try { await f.call(el, { navigationUI: 'hide' }); return true; } catch (e) { return false; } }
+function leaveFull() { if (!_fsOn()) return; try { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p) p.catch(() => {}); } catch (e) {} }
+// Choosing what to share can take longer than the click counts for, so then one more is asked for before the recording starts
+async function fullForRecording(stream) {
+    const root = document.documentElement; if (await goFull(root) || !(root.requestFullscreen || root.webkitRequestFullscreen)) return true;
+    const ask = $('full-ask'); ask.classList.remove('hidden'); ask.focus();
+    return new Promise(done => {
+        const end = ok => { ask.classList.add('hidden'); removeEventListener('keydown', key, true); removeEventListener('keyup', eat, true); ask.onclick = null; done(ok); }, go = () => goFull(root).then(() => end(true)), eat = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+        const key = e => { if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return; eat(e); if (e.key === 'Escape') end(false); else if (!e.repeat) go(); };
+        addEventListener('keydown', key, true); addEventListener('keyup', eat, true); ask.onclick = go; stream.getVideoTracks().forEach(t => t.addEventListener('ended', () => end(false)));
+    });
+}
+['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => { $('ex-full').classList.toggle('hidden', !!_fsOn()); if (!_fsOn() && _mediaRecorder && _mediaRecorder.state === 'recording') toggleUI(false); }));
 async function toggleScreenRecord() {
     if (_mediaRecorder && _mediaRecorder.state !== 'inactive') { _mediaRecorder.stop(); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || typeof MediaRecorder === 'undefined') { toast("This browser can't record the screen. Try Chrome or Edge on a computer."); return; }
     try {
         const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 60 }, audio: true, preferCurrentTab: true });
+        if (!await fullForRecording(stream)) { stream.getTracks().forEach(t => t.stop()); return; }
         const type = ['video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4'].find(t => MediaRecorder.isTypeSupported(t)), chunks = [], btn = $('rec-btn');
         const rec = _mediaRecorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), videoBitsPerSecond: 12e6 });
         rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
         rec.onstop = () => {
-            stream.getTracks().forEach(t => t.stop()); btn.classList.remove('recording'); btn.classList.add('hidden'); toggleUI(false);
+            stream.getTracks().forEach(t => t.stop()); btn.classList.remove('recording'); btn.classList.add('hidden'); toggleUI(false); leaveFull();
             const kind = rec.mimeType.includes('mp4') ? 'mp4' : 'webm';
             if (chunks.length) { _download(new Blob(chunks, { type: 'video/' + kind }), `line-distribution-${_slug(currentTitle())}.${kind}`); toast('Recording downloaded.'); }
         };

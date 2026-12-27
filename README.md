@@ -37,7 +37,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Lines sung in parts give each member their own words, shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
 - Match lyrics to the members you recorded singing them.
-- Lines stay hidden until they are sung. Turn on **Preview the next line** to show what's coming.
+- Lines stay hidden until they are sung. With the **Words** styles you can turn on **Preview the next line** to show what's coming.
 
 To assign members while pasting, write their names in front:
 
@@ -77,7 +77,8 @@ All: everybody
 **Export**
 - MP4 or WebM, from 720p to 4K, at 24, 30 or 60 frames per second.
 - Each frame is drawn one at a time, so a slow computer takes longer but doesn't drop frames.
-- Keep the tab open and in front until it finishes.
+- Exporting fills the whole screen until it finishes. Keep the tab open and in front.
+- Recording the screen instead also goes full screen before it starts.
 - Save the final ranking, or any moment, as a PNG picture.
 
 **Thumbnails**
