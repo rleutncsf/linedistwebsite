@@ -37,7 +37,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Lines sung in parts give each member their own words, shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
 - Match lyrics to the members you recorded singing them.
-- Lines stay hidden until they are sung. With the **Words** styles you can turn on **Preview the next line** to show what's coming.
+- Lines stay hidden until they are sung. The **Lyric sheet** is the exception: it always shows the lines before and after the current one. With the **Words** styles you can turn on **Preview the next line** to show what's coming.
 
 To assign members while pasting, write their names in front:
 
