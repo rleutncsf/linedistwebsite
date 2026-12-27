@@ -2242,7 +2242,7 @@ const LANE = 30, isCard = x => x.type === 'intro' || x.type === 'end';
 function stRows() {
     const its = stItems(), lanes = k => Math.max(1, ...its.filter(i => i.k === k).map(i => i.lane + 1)), r = [{ k: 'text', h: LANE * lanes('text'), name: 'Text' }];
     if (edit.titles.some(x => x.type === 'img')) r.push({ k: 'image', h: LANE * lanes('image'), name: 'Images' });
-    if (edit.titles.some(isCard)) r.unshift({ k: 'card', h: 34, name: 'Intro, outro' }); if (edit.titles.some(x => x.type === 'mark')) r.unshift({ k: 'mark', h: LANE * lanes('mark'), name: 'Watermarks' });
+    if (edit.titles.some(x => x.type === 'mark')) r.unshift({ k: 'mark', h: LANE * lanes('mark'), name: 'Watermarks' }); if (outroCard()) r.unshift({ k: 'card', type: 'end', h: LANE, name: 'Outro' }); if (introCard()) r.unshift({ k: 'card', type: 'intro', h: LANE, name: 'Intro' });
     r.push({ k: 'lyrics', h: LANE * lanes('lyrics'), name: 'Lyrics' });
     if (hasSrc(video)) r.push({ k: 'video', h: 46, name: 'Video' });
     if (media()) r.push({ k: 'audio', h: 40, name: 'Audio' });
@@ -2251,14 +2251,14 @@ function stRows() {
 }
 function stItems() {
     // Text, images and lyrics that overlap in time get a lane each
-    const ends = { text: [], image: [], mark: [], card: [], lyrics: [] }, put = i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = n; return i; }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : x.type === 'mark' ? 'mark' : isCard(x) ? 'card' : 'text', s: x.all && x.type === 'mark' ? rangeIn() : x.start, e: x.all && x.type === 'mark' ? rangeOut() : x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (cdSoundOn(x) ? '♪ ' : '') + (x.type === 'intro' ? 'Intro: ' : 'Outro: ') + x.text : x.text || 'Text' }));
+    const ends = { text: [], image: [], mark: [], card: [], lyrics: [] }, put = i => { const l = ends[i.k]; let n = l.findIndex(e => e <= i.s + 1e-6); if (n < 0) n = l.length; l[n] = i.e; i.lane = n; return i; }, t = edit.titles.map(x => ({ id: x.id, k: x.type === 'img' ? 'image' : x.type === 'mark' ? 'mark' : isCard(x) ? 'card' : 'text', s: x.all && x.type === 'mark' ? rangeIn() : x.start, e: x.all && x.type === 'mark' ? rangeOut() : x.end, ref: x, lane: 0, name: x.type === 'img' ? x.text || 'Image' : isCard(x) ? (cdSoundOn(x) ? '♪ ' : '') + (x.text || (x.type === 'intro' ? 'Intro' : 'Outro')) : x.text || 'Text' }));
     [...t].sort((a, b) => a.s - b.s).forEach(i => { put(i); if (i.k === 'card') i.lane = undefined; });
     return [...mediaClips().map(c => ({ id: c.id, k: c.k, s: c.at, e: c.at + (isFinite(c.dur) ? c.dur : 1), ref: { file: (_files.get(c.el) || {}).name || '' }, media: c, name: '' })), ...t,
         ...lyrics.filter(l => l.start != null).map(l => ({ id: l.id, k: 'lyrics', s: l.start, e: lyEnd(l), ref: l, name: l.text })).sort((a, b) => a.s - b.s).map(put),
         ...timelineClips.map(c => ({ id: c.id, k: 'm', mid: c.memberId, s: c.start, e: c.start + clipLen(c), ref: c, name: c.name + (c.isAdlib ? ' (ad-lib)' : ''), live: isLive(c) }))];
 }
 const allSel = () => stItems().filter(i => stSel.has(i.id) && !i.live), selItems = () => allSel().filter(i => !i.media);
-const rowOf = (rows, it) => rows.find(r => r.k === it.k && (r.k !== 'm' || r.m.id === it.mid));
+const rowOf = (rows, it) => rows.find(r => r.k === it.k && (r.k !== 'm' || r.m.id === it.mid) && (r.k !== 'card' || r.type === it.ref.type));
 function setSpan(it, s, e, mode) {
     if (it.media) edit[it.media.key] = s;
     else if (it.k === 'card') setCardLen(it.ref, e - it.ref.start);
@@ -2338,10 +2338,10 @@ function stTgl(id) { isPlaying ? tgl(id) : stArm(id); }
 function stArm(id) { const m = findMember(id); if (m && !m.muted && !m.logo) m.armed = !m.armed; }
 let _headSig = '';
 function stBuildHeads() {
-    const rows = stRows(); _headSig = rows.map(r => r.k + r.h).join();
+    const rows = stRows(); _headSig = rows.map(r => r.k + r.h + (r.type || '')).join();
     $('st-heads-in').innerHTML = rows.map(r => r.k === 'm'
         ? `<button class="st-head" id="sth-${r.m.id}" style="height:${r.h}px;--c:${r.m.color}" title="Record ${esc(r.m.name)}" onclick="stTgl(${r.m.id})"${r.m.logo ? ' disabled' : ''}><span class="st-dot"></span><b>${esc(r.m.name)}</b><small id="stt-${r.m.id}"></small><kbd>${esc(r.m.hotkey)}</kbd></button>`
-        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'mark' ? `<button class="v-btn" onclick="addMark('text')" aria-label="Add watermark">Add</button>` : r.k === 'image' ? `<button class="v-btn" onclick="$('image-upload').click()" aria-label="Add image">Add</button>` : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
+        : `<div class="st-head" style="height:${r.h}px;--c:transparent"><b>${r.name}</b>${r.k === 'card' ? `<button class="v-btn" onclick="addCard('${r.type}')" aria-label="Edit ${r.name.toLowerCase()}">Edit</button>` : r.k === 'text' ? '<button class="v-btn" onclick="addTitle()" aria-label="Add text">Add</button>' : r.k === 'mark' ? `<button class="v-btn" onclick="addMark('text')" aria-label="Add watermark">Add</button>` : r.k === 'image' ? `<button class="v-btn" onclick="$('image-upload').click()" aria-label="Add image">Add</button>` : r.k === 'lyrics' ? '<button class="v-btn" onclick="addLyricAt()" aria-label="Add lyric">Add</button>' : ''}</div>`).join('');
 }
 
 // ── Waveform and filmstrip ──
@@ -2476,7 +2476,7 @@ function stFrame() {
     if (!stOpen) return; stRaf = requestAnimationFrame(stFrame);
     const css = getComputedStyle(document.body), col = v => css.getPropertyValue(v), text = css.color, dpr = devicePixelRatio || 1, g = stCv.getContext('2d');
     const W = stScroll.clientWidth, H = stScroll.clientHeight, sx = stScroll.scrollLeft, sy = stScroll.scrollTop, rows = stRows(), t0 = now(), px = t => t * stPps - sx; if (!W) return;
-    if (rows.map(r => r.k + r.h).join() !== _headSig) { stBuildHeads(); loadWave(); loadThumbs(); }
+    if (rows.map(r => r.k + r.h + (r.type || '')).join() !== _headSig) { stBuildHeads(); loadWave(); loadThumbs(); }
     if (stCv.width !== Math.round(W * dpr) || stCv.height !== Math.round(H * dpr)) { stCv.width = Math.round(W * dpr); stCv.height = Math.round(H * dpr); stCv.style.width = W + 'px'; stCv.style.height = H + 'px'; }
     _stSpace(); $('st-heads-in').style.transform = `translateY(${-sy}px)`;
     if (isPlaying && !stDrag && (px(t0) > W - 60 || px(t0) < 0)) stScroll.scrollLeft = Math.max(0, t0 * stPps - 80);
@@ -2545,7 +2545,8 @@ function renderProps() {
     const times = one && `<div class="ed-two">${_tIn('Start', one.s, "propTime('s', this)")}${_tIn('End', one.k === 'lyrics' && x.end == null ? null : one.e, "propTime('e', this)", 'Next line')}</div>`;
     let h;
     if (!its.length) h = `<h2>Video</h2><div class="field"><span>Shape</span><div class="seg">${Object.keys(FRAMES).map(k => `<button aria-pressed="${edit.aspect === k}" onclick="setAspect('${k}')">${k}</button>`).join('')}</div></div>
-        <div class="ed-two"><button class="btn" onclick="addCard('intro')">${introCard() ? 'Edit intro' : 'Add intro'}</button><button class="btn" onclick="addCard('end')">${outroCard() ? 'Edit outro' : 'Add outro'}</button><button class="btn" onclick="$('image-upload').click()">Add image</button><button class="btn" onclick="addTitle()">Add text</button></div><div class="field"><span>Watermark</span><div class="ed-two"><button class="btn" onclick="addMark('text')">Add text</button><button class="btn" onclick="cdPic('mark')">Add picture</button></div>${edit.titles.filter(q => q.type === 'mark').map(q => `<button class="btn ghost" onclick="stSel=new Set(['${q.id}'])">Edit “${esc(q.text.slice(0, 24))}”</button>`).join('')}</div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
+        ${[['intro', 'Intro', 'before', introCard()], ['end', 'Outro', 'after', outroCard()]].map(([t, n, at, x]) => `<div class="field"><span>${n}${x ? ` <output>${+cdLen(x).toFixed(1)}s</output>` : ''}</span><button class="btn" onclick="addCard('${t}')">${x ? `Edit ${n.toLowerCase()}` : `Add an ${n.toLowerCase()} ${at} the song`}</button></div>`).join('')}
+        <div class="ed-two"><button class="btn" onclick="$('image-upload').click()">Add image</button><button class="btn" onclick="addTitle()">Add text</button></div><div class="field"><span>Watermark</span><div class="ed-two"><button class="btn" onclick="addMark('text')">Add text</button><button class="btn" onclick="cdPic('mark')">Add picture</button></div>${edit.titles.filter(q => q.type === 'mark').map(q => `<button class="btn ghost" onclick="stSel=new Set(['${q.id}'])">Edit “${esc(q.text.slice(0, 24))}”</button>`).join('')}</div>${mediaClips().length > 1 ? '<button class="btn" onclick="alignMedia()" title="Match the video to the audio track by their sound">Line up video with audio</button>' : ''}
         <div class="ed-two">${_tIn(introCard() ? 'Song starts at' : 'Starts at', songIn(), "propRange('in', this)")}${_tIn(outroCard() ? 'Song ends at' : 'Ends at', songOut(), "propRange('out', this)")}</div>
         <div class="ed-two"><button class="btn" onclick="setIn(now())">Start here</button><button class="btn" onclick="setOut(now())">End here</button></div>
         ${edit.in > 0 || edit.out != null ? `<button class="btn ghost" onclick="edWhole()">Use the whole song</button>` : ''}
