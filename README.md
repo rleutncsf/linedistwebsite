@@ -71,7 +71,7 @@ All: everybody
 - Drag, trim, split, copy and select several clips at once, with snapping, undo and redo.
 - Drag a line onto another member to give it to them.
 - Fold the tracks down to a time ruler for a bigger picture. While you record, the tracks, the settings and the Edit video tab step aside by themselves and come back when you pause. You can turn that off under **Show** in the settings panel.
-- Shapes: 16:9, 9:16, 1:1 and 4:5.
+- Shapes: 16:9, 9:16, 1:1, 4:5, 3:4, 4:3 and 21:9. Pick one in the editor or when you export.
 - Start and end points, fades, and a hold on the final result.
 
 **Export**
