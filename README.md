@@ -34,7 +34,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Join lines together or split them, keeping their singers, subtitles and word times.
 - Show them in 56 styles. Some are screens, such as a group chat, a record player, photocards, stories, a comic page, a rhythm game or a notebook. Others animate the words, such as a bouncing ball, split-flap board, balloons, 3D blocks, an LED sign and hanging signs.
 - Or make your own: choose how words arrive, move while they're sung and leave, plus the lettering and speed. Start from a ready-made mix, or press **Surprise me**.
-- Place them above, below, beside or instead of the bars.
+- Place them above, below, beside or instead of the bars. Above and below, they lie over the picture, so the bars and video never move or change size. Turn on **Make room for the lyrics** to give them a space of their own.
+- An optional shadow keeps the words readable over a background or a dimmed video. It comes in 10 shapes, such as soft, pill, ribbon, cloud or just around the letters, with a strength setting.
 - Add a romanization, a translation or both under each line, or make either one the main line. Korean can be romanized automatically.
 - Import lyric times into the recordings: see what each member gets first, then fill the gaps in what you recorded or replace it. Lines sung in parts give each member their own words, shared lines can count in full or be split, and lines in (brackets) can be ad-libs.
 - Match lyrics to the members you recorded singing them.
@@ -52,8 +53,8 @@ All: everybody
 **Look**
 - 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
 - 20 sorting animations for when members change places, such as Leapfrog, Somersault, Shuffle and deal, and Glitch, with a speed setting. Overtakes can be marked with arrows, a flash, a sweep of light or a crown for the new leader. A few joined-up layouts, such as Pie, keep their own movement.
-- Bars grow against the current leader, or against a fixed maximum: a number of seconds you set, or the final total of the member with the most lines.
-- 8 colour themes, a choice of fonts, and a separate font for the lyrics. You can add your own font files; they stay in your browser. Large ones make exporting slower.
+- Bars grow against the current leader, or against a fixed maximum: a number of seconds you set, or the most lines any member has by the end of the song.
+- 26 colour themes, 18 dark and 8 light, a choice of fonts, and a separate font for the lyrics. You can add your own font files; they stay in your browser. Large ones make exporting slower.
 - A look for each member, with a live preview: photo framing, shape, border and filter, bar pattern, name font and outline, glow and an emoji badge. Start from a quick look, then copy it to the others in their own colours. Right-click a member to open it.
 - 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
 - 33 equalizers that follow the song, under, above, behind or beside the bars. Choose which notes they follow, add glow or a reflection, and put a panel or any moving background behind them.
