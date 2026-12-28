@@ -59,6 +59,7 @@ All: everybody
 - 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
 - 33 equalizers that follow the song, under, above, behind or beside the bars. Choose which notes they follow, add glow or a reflection, and put a panel or any moving background behind them.
 - Backgrounds and equalizers take the colours of whoever is singing, all members, a rainbow or colours you pick, so audio-only videos don't look empty.
+- **Video frames:** put the video in one of 46 frames, such as neon light, a Polaroid-style photo, a photocard sleeve, an old television, a phone or a gold frame, or cut it to one of 17 shapes. Set the crop, colours, text, size, tilt, shadow and zoom, or let the frame take the colour of whoever is singing.
 - **Shine on the bars:** choose from 8 kinds, such as a sweep, stripes, sparkles or a rainbow, and set who shines, the colour, direction, speed, strength and width. It rises on upright bars.
 - Beat effects: photos, bars or both pulse with the song, for everyone or whoever is singing. The strength is adjustable.
 - Choose the number of columns, or leave it on Auto. Card styles such as Portrait line, Mini box and Photocard can go from one column to everyone in a single row.
