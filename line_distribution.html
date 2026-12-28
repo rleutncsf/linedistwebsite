@@ -48,6 +48,25 @@ body[data-theme="amber"]    { --bg: #130c02; --text: #fff3dc; --accent: #ffb52e;
 body[data-theme="forest"]   { --bg: #06120a; --text: #e9fbe6; --accent: #6fe08a; --accent-fg: #03150a; }
 body[data-theme="slate"]    { --bg: #0d0d17; --text: #e9e8ff; --accent: #b09aff; --accent-fg: #120a2e; }
 body[data-theme="cherry"]   { --bg: #150405; --text: #ffe9e8; --accent: #ff6464; --accent-fg: #240002; }
+body[data-theme="ocean"] { --bg: #04141a; --text: #e2fbff; --accent: #2fd6d0; --accent-fg: #021917; }
+body[data-theme="grape"] { --bg: #12071c; --text: #f5e9ff; --accent: #d07bff; --accent-fg: #1f0330; }
+body[data-theme="sunset"] { --bg: #1a0a12; --text: #ffeee4; --accent: #ff8a5c; --accent-fg: #260b00; }
+body[data-theme="gold"] { --bg: #0f0d08; --text: #faf3df; --accent: #e0bc5e; --accent-fg: #1a1300; }
+body[data-theme="neon"] { --bg: #07080a; --text: #f0fff2; --accent: #b6ff3b; --accent-fg: #101a00; }
+body[data-theme="cyber"] { --bg: #0a0618; --text: #e6fbff; --accent: #ff3fd8; --accent-fg: #26001f; }
+body[data-theme="bubblegum"] { --bg: #1c0a1e; --text: #ffeafb; --accent: #7be8ff; --accent-fg: #02191f; }
+body[data-theme="sky"] { --bg: #0b1220; --text: #e8eefc; --accent: #8fb0ff; --accent-fg: #07122c; }
+body[data-theme="coffee"] { --bg: #140e0a; --text: #f7ebdf; --accent: #d49a6a; --accent-fg: #1e0e02; }
+body[data-theme="steel"] { --bg: #14171a; --text: #eef2f5; --accent: #a9c0d1; --accent-fg: #0c1318; }
+body[data-theme="black"] { --bg: #000000; --text: #ffffff; --accent: #ffffff; --accent-fg: #000000; }
+body[data-theme="cream"] { --bg: #fbf4e4; --text: #2c2114; --accent: #a4591a; --accent-fg: #fff; }
+body[data-theme="blush"] { --bg: #fdeef2; --text: #35121e; --accent: #c02a5e; --accent-fg: #fff; }
+body[data-theme="mint"] { --bg: #eaf7ef; --text: #0f2a1c; --accent: #0f7a4a; --accent-fg: #fff; }
+body[data-theme="cloud"] { --bg: #eaf2fb; --text: #11223a; --accent: #1d5fbf; --accent-fg: #fff; }
+body[data-theme="lilac"] { --bg: #f3eefc; --text: #241638; --accent: #6d3fc4; --accent-fg: #fff; }
+body[data-theme="lemon"] { --bg: #fdf9d8; --text: #2b2808; --accent: #776a00; --accent-fg: #fff; }
+body[data-theme="white"] { --bg: #ffffff; --text: #000000; --accent: #000000; --accent-fg: #fff; }
+body.light-ui:not([data-theme="light"]) { --danger: #b3261e; --rec: #c62828; --adlib: #ffe600; color-scheme: light; }
 
 /* ============================================================
    2. BASE + CONTROLS
@@ -303,7 +322,7 @@ body:is(.vstyle-dim, .vstyle-none) #app.has-video.show-chart #chart-container-wr
 @media (max-width: 1100px) { .ly-row { grid-template-columns: 36px 78px 78px minmax(0, 1fr) auto; } .ly-who { grid-column: 2 / -1; grid-row: 2; max-width: none; } }
 @media (max-width: 760px) { .ly-row { grid-template-columns: 36px 74px minmax(0, 1fr) auto; } .ly-e { display: none; } #lyrics-panel > .drawer-head { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #lyrics-panel > .drawer-head > * { flex-shrink: 0; } #lyrics-panel > .drawer-head > :last-child { position: sticky; right: -12px; background: var(--bg2); } #lyrics-stage { padding: 8px 12px; } }
 @media (pointer: coarse) { .ly-chip { min-height: 36px; } }
-body[data-theme="light"] { --ly-mix: 52%; }
+body.light-ui { --ly-mix: 52%; }
 /* ============================================================
    6. BAR STYLES
    Every row has the same flat markup:
@@ -349,9 +368,6 @@ body[data-theme="light"] { --ly-mix: 52%; }
 .has-data .bar-bg { opacity: 1; }
 .bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--fill) * 100%); border-radius: inherit; background: var(--c); overflow: hidden; transition: filter .3s, box-shadow .3s; }
 .active .bar-fill { box-shadow: 0 0 calc(var(--h) * .16) var(--m-inner-glow, var(--c)); }
-.bar-fill::before { content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, .4) 50%, transparent 80%) 0 0/200% 100%; }
-.active .bar-fill::before { opacity: 1; animation: sheen 1.8s linear infinite; }
-@keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .fill-label { display: none; position: absolute; z-index: 1; left: var(--inset, 0); top: 0; height: 100%; align-items: center; font-size: var(--name); text-transform: var(--nm, uppercase); white-space: nowrap; color: var(--ink); gap: .5em; }
 .fill-label .m-position { color: inherit; opacity: .75; text-transform: none; }
 .bar-lead-avatar { display: none; position: absolute; top: 50%; left: calc(var(--fill) * 100%); width: var(--lead, calc(var(--h) * .6)); height: var(--lead, calc(var(--h) * .6)); transform: translate(-50%, -50%); border-radius: 50%; border: calc(var(--h) * .03) solid var(--c); background: color-mix(in srgb, var(--c) 30%, var(--bg4)); overflow: hidden; z-index: 3; }
@@ -557,7 +573,7 @@ body.ui-hidden .member-row:not(.is-muted) .mic-icon { opacity: 0; }
 #app.sing-color-mode:not(.sing-keep-bar) #viewport .member-row.active .bar-fill { background: var(--sing-bar-color) !important; }
 #app.mute-color-mode:not(.mute-keep-text) #viewport .member-row.is-muted :is(.m-name, .time-box, .m-pct, .fill-label) { color: var(--mute-text-color) !important; }
 #app.mute-color-mode:not(.mute-keep-bar) #viewport .member-row.is-muted .bar-fill { background: var(--mute-bar-color) !important; }
-body[data-theme="light"] .sv :is(.m-name, .time-display) { text-shadow: none; }
+body.light-ui .sv :is(.m-name, .time-display) { text-shadow: none; }
 
 
 /* ---- Whole-stage layouts: JS (section 6b) sizes and places every box, --h is its short side ---- */
@@ -906,7 +922,8 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 #app.bg-on #bg-viz { display: block; }
 #app.has-bg :is(#stage, #lyrics-stage) { background: transparent; } #app.has-bg #lyrics-stage { position: relative; z-index: 1; } #app.has-bg #stage { z-index: 1; }
 /* A soft patch keeps lyrics readable over anything moving behind them */
-#app.has-bg #lyrics-stage:has(.ly-line)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 50% 62% at 50% 52%, color-mix(in srgb, var(--bg) 84%, transparent) 35%, transparent); }
+#ly-shade { display: none; position: absolute; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--bg) var(--shade, 85%), transparent); mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, .1) calc(var(--fx) * .22), rgba(0, 0, 0, .5) calc(var(--fx) * .5), rgba(0, 0, 0, .9) calc(var(--fx) * .8), #000 var(--fx), #000 calc(100% - var(--fx)), rgba(0, 0, 0, .9) calc(100% - var(--fx) * .8), rgba(0, 0, 0, .5) calc(100% - var(--fx) * .5), rgba(0, 0, 0, .1) calc(100% - var(--fx) * .22), transparent), linear-gradient(to bottom, transparent, rgba(0, 0, 0, .1) calc(var(--fy) * .22), rgba(0, 0, 0, .5) calc(var(--fy) * .5), rgba(0, 0, 0, .9) calc(var(--fy) * .8), #000 var(--fy), #000 calc(100% - var(--fy)), rgba(0, 0, 0, .9) calc(100% - var(--fy) * .8), rgba(0, 0, 0, .5) calc(100% - var(--fy) * .5), rgba(0, 0, 0, .1) calc(100% - var(--fy) * .22), transparent); mask-composite: intersect; }
+#app:not(.ly-bare) #lyrics-stage:not(.screen) #ly-shade { display: block; }
 #eq-viz { display: block; width: 100%; height: 100%; }
 #app:is(.eq-behind, .eq-full) #eq-host-behind { display: block; } #app.eq-behind #eq-host-behind { top: auto; bottom: 0; height: var(--tall, 55%); } #app.eq-behind.eq-round #eq-host-behind { height: 100%; }
 #eq-host-strip { grid-area: eq; display: none; height: 17cqh; min-width: 0; padding: 0 clamp(14px, 2.4cqw, 44px); position: relative; z-index: 1; } #app:is(.eq-strip, .eq-top) #eq-host-strip { display: block; } #app.eq-top #eq-host-strip { grid-area: eqt; margin-top: 1.4cqh; }
@@ -934,7 +951,6 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 #lyrics-stage.screen { padding: 0; font-size: calc(clamp(12px, 3.5cqmin, 38px) * var(--ly-size, 1)); height: 36cqh; } #lyrics-stage.screen.big-box { height: auto; } #lyrics-stage.screen #ly-next, #lyrics-stage:is([data-look="big"], [data-look="search"]) #ly-next { display: none; }
 #app.lyrics-full #lyrics-stage.screen { font-size: calc(clamp(13px, 4.4cqmin, 46px) * var(--ly-size, 1)); }
 #lyrics-stage[data-look="big"]:not(.big-box) { height: 30cqh; } #lyrics-stage[data-look="big"] #ly-now { flex: 1; min-height: 0; align-items: center; }
-#app.has-bg #lyrics-stage.screen::before { content: none; }
 .lyx-screen { flex: 1 1 0; align-self: stretch; width: 100%; min-height: 0; max-width: 34em; margin: 0 auto; display: flex; flex-direction: column; text-align: left; font-weight: 500; line-height: 1.28; overflow: hidden; }
 #ly-now.lyx-screen { flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 0; max-width: min(34em, 100%); }
 .lbody { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; mask: linear-gradient(transparent, #000 1.6em); } .llist { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .9em .9em; }
@@ -948,10 +964,10 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 .lyx[data-ly="ball"] p { position: relative; padding-top: 1.05em; line-height: 1.75; } .lyx[data-ly="ball"] .lw { line-height: 1.25; } .lball { position: absolute; left: 0; top: 0; width: .52em; height: .52em; border-radius: 50%; z-index: 2; background-image: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .85), transparent 46%); background-clip: border-box !important; -webkit-background-clip: border-box !important; }
 .lyx[data-ly="marker"] .lw { padding: .02em .16em .06em; margin: 0 -.12em; background: linear-gradient(90deg, var(--hc, var(--text)) 0 var(--k, 0%), transparent var(--k, 0%)) 0 0/100% 100% no-repeat; border-radius: .12em; }
 .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, #fff calc(var(--on, 0) * 82%), color-mix(in srgb, var(--hc, var(--text)) 34%, var(--bg))); text-shadow: 0 0 calc(var(--on, 0) * .08em) #fff, 0 0 calc(var(--on, 0) * .22em) var(--hc, var(--text)), 0 0 calc(var(--on, 0) * .5em) var(--hc, var(--text)), 0 0 calc(var(--on, 0) * 1em) var(--hc, var(--text)); }
-body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, var(--hc, var(--text)) calc(25% + var(--on, 0) * 75%), var(--bg)); text-shadow: 0 0 calc(var(--on, 0) * .35em) var(--hc, var(--text)); }
+body.light-ui .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, var(--hc, var(--text)) calc(25% + var(--on, 0) * 75%), var(--bg)); text-shadow: 0 0 calc(var(--on, 0) * .35em) var(--hc, var(--text)); }
 .lyx[data-ly="big"] { font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); align-content: center; } .lyx[data-ly="big"] .lw { text-transform: uppercase; line-height: 1; white-space: nowrap; letter-spacing: -.01em; } .lyx[data-ly="big"] .ly-names { margin-bottom: .1em; }
 .lcomic { display: flex; align-items: flex-end; gap: .7em; text-align: left; } .lcomic .lav { width: 2.5em; height: 2.5em; } .lcomic .lbub { position: relative; background: #fff; color: #111; padding: .38em .8em .5em; border: .11em solid #111; border-radius: 1.1em; transform-origin: 0 100%; margin-bottom: .5em; box-shadow: .18em .18em 0 var(--hc); }
-.lcomic .lbub::before, .lcomic .lbub::after { content: ''; position: absolute; left: -.52em; bottom: .3em; width: .95em; height: .8em; background: #111; clip-path: polygon(0 100%, 100% 0, 100% 78%); } .lcomic .lbub::after { left: -.27em; bottom: .38em; width: .82em; height: .6em; background: #fff; }
+.lcomic .lbub::before { content: ''; position: absolute; left: -.7em; bottom: -.05em; width: 1.2em; height: 1.05em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 105'%3E%3Cpath d='M67.500 25 15 93 99 79 112 68 80 26z' fill='%23fff'/%3E%3Cpath d='M67.500 25 15 93 99 79' fill='none' stroke='%23111' stroke-width='11' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }          /* one shape: white over the outline, with its own outline on the two outer sides */
 .lcomic .lw { color: #111; } .lcomic small { display: block; color: color-mix(in srgb, var(--hc) 70%, #000); text-transform: var(--nm, uppercase); font-size: .46em; font-weight: 700; }
 .lsearch { width: 24em; max-width: 100%; text-align: left; background: color-mix(in srgb, var(--text) 9%, var(--bg)); border: 1.5px solid color-mix(in srgb, var(--hc) 70%, transparent); border-radius: 1.3em; overflow: hidden; box-shadow: 0 0 1.2em color-mix(in srgb, var(--hc) 28%, transparent); } .lsbar, .lsug { display: flex; align-items: center; gap: .6em; padding: .38em .45em .38em .9em; } .lsbar p { flex: 1; min-width: 0; min-height: 1.25em; } .lsearch .lw { color: var(--text); } .lsbar .lav { width: 1.7em; height: 1.7em; }
 .lsug { font-size: .68em; font-weight: 500; color: var(--text3); border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding: .5em 1.3em; } .lsug[hidden] { display: none; } .lsug span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1041,14 +1057,14 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 .lyx[data-ly="slice"] .lw { position: relative; color: transparent; } .lyx[data-ly="slice"] .lw::before, .lyx[data-ly="slice"] .lw::after { content: attr(data-w); position: absolute; left: 0; top: 0; white-space: nowrap; color: var(--wc, var(--text)); } .lyx[data-ly="slice"] .lw::before { clip-path: polygon(-9em -20%, 200% -20%, 200% 42%, -9em 58%); transform: translateX(calc(var(--x, 0em) * -1)); } .lyx[data-ly="slice"] .lw::after { clip-path: polygon(-9em 58%, 200% 42%, 200% 130%, -9em 130%); transform: translateX(var(--x, 0em)); }
 .lyx[data-ly="block"] p { line-height: 1.6; } .lyx[data-ly="block"] .lw { font-weight: 800; } .lyx[data-ly="block"] .lw b { --e: color-mix(in srgb, var(--hc, #888) 52%, #000); color: color-mix(in srgb, var(--hc, #888) calc(var(--lit, 0) * 22% + 16%), #fff); color: color-mix(in srgb, #fff calc(var(--lit, 0) * 80% + 10%), var(--hc, #999)); text-shadow: calc(var(--d) * .3) calc(var(--d) * .5) var(--e); text-shadow: calc(var(--d) * .5em) calc(var(--d) * .5em) var(--e), calc(var(--d) * 1em) calc(var(--d) * 1em) var(--e), calc(var(--d) * 1.5em) calc(var(--d) * 1.5em) var(--e), calc(var(--d) * 2em) calc(var(--d) * 2em) var(--e), calc(var(--d) * 2.5em) calc(var(--d) * 2.5em) var(--e), calc(var(--d) * 3em) calc(var(--d) * 3em) .06em rgba(0, 0, 0, .35); -webkit-text-stroke: .02em var(--e); }
 .lyx[data-ly="spark"] p { position: relative; padding: .3em .5em; line-height: 1.5; } .lsp { position: absolute; left: 0; top: 0; width: .34em; height: .34em; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); z-index: 2; }
-.lyx[data-ly="foil"] .lw { color: transparent; font-weight: 800; background: linear-gradient(105deg, transparent calc(var(--g, 0%) - 14%), #fff var(--g, 0%), transparent calc(var(--g, 0%) + 14%)), linear-gradient(100deg, var(--hc, #c9c9d6), #ffb3f0, #9fe3ff, #c5ffd9, #fff3a8, #ffb7a8, #d3b3ff, var(--hc, #c9c9d6)) var(--x, 0%) 0/300% 100%; background-clip: text; -webkit-background-clip: text; } body[data-theme="light"] .lyx[data-ly="foil"] .lw { background-image: linear-gradient(105deg, transparent calc(var(--g, 0%) - 14%), rgba(255, 255, 255, .8) var(--g, 0%), transparent calc(var(--g, 0%) + 14%)), linear-gradient(100deg, var(--hc, #555), #c2359f, #1f7fc0, #1c9a58, #b98500, #cf4a2d, #7a3fd0, var(--hc, #555)); }
+.lyx[data-ly="foil"] .lw { color: transparent; font-weight: 800; background: linear-gradient(105deg, transparent calc(var(--g, 0%) - 14%), #fff var(--g, 0%), transparent calc(var(--g, 0%) + 14%)), linear-gradient(100deg, var(--hc, #c9c9d6), #ffb3f0, #9fe3ff, #c5ffd9, #fff3a8, #ffb7a8, #d3b3ff, var(--hc, #c9c9d6)) var(--x, 0%) 0/300% 100%; background-clip: text; -webkit-background-clip: text; } body.light-ui .lyx[data-ly="foil"] .lw { background-image: linear-gradient(105deg, transparent calc(var(--g, 0%) - 14%), rgba(255, 255, 255, .8) var(--g, 0%), transparent calc(var(--g, 0%) + 14%)), linear-gradient(100deg, var(--hc, #555), #c2359f, #1f7fc0, #1c9a58, #b98500, #cf4a2d, #7a3fd0, var(--hc, #555)); }
 .lyx[data-ly="led"] .ly-line { width: 100%; max-width: 26em; } .lled { position: relative; overflow: hidden; background: #0a0a0d; border: .12em solid #2c2c33; border-radius: .3em; padding: .12em 0 .16em; text-align: left; } .lled p { position: relative; display: block; width: max-content; font-size: 1.5em; line-height: 1.3; font-weight: 800; white-space: nowrap; text-transform: uppercase; letter-spacing: .05em; } .lled .lw { color: color-mix(in srgb, var(--hc, #ffb52e) 82%, #fff); } .lled::after { content: ''; position: absolute; inset: 0; height: 2.24em; background: radial-gradient(circle, transparent 54%, #0a0a0d 68%) 0 0/.15em .15em; } .lled .lsubs, .lled .lsubs .s-tr { color: #d6d6dc; text-align: center; padding: .1em 1em .15em; z-index: 2; }
 .lyx[data-ly="arc"] p { position: relative; padding: .55em .6em .5em; line-height: 1.6; } .lyx[data-ly="mirror"] p { line-height: 2.05; } .lyx[data-ly="mirror"] .lw { position: relative; line-height: 1.1; margin-bottom: .35em; } .lyx[data-ly="mirror"] .lw::after { content: attr(data-w); position: absolute; left: 0; top: 74%; white-space: nowrap; transform: translateY(var(--y, 0em)) scaleY(var(--q, -.8)) skewX(var(--k, 0deg)); opacity: .5; mask: linear-gradient(transparent 22%, #000); }
 .lyx[data-ly="swing"] p { padding-top: .85em; line-height: 2.35; } .lyx[data-ly="swing"] .lw { position: relative; line-height: 1.35; padding: 0 .36em; margin: 0 .06em; background: var(--hc, #55555c); background-clip: border-box !important; -webkit-background-clip: border-box !important; color: var(--ink, #fff); border-radius: .16em; box-shadow: 0 .06em .16em rgba(0, 0, 0, .4), inset 0 0 0 .045em rgba(255, 255, 255, .35); transform-origin: 50% -.95em; } .lyx[data-ly="swing"] .lw::before { content: ''; position: absolute; left: 16%; right: 16%; bottom: 100%; height: .82em; background: linear-gradient(var(--text3), var(--text3)) 0 0/.05em 100% no-repeat, linear-gradient(var(--text3), var(--text3)) 100% 0/.05em 100% no-repeat; }
 /* Make your own */
 .lyx[data-ly="mix"] p { line-height: 1.5; } .lyx[data-ly="mix"] .lw { position: relative; color: color-mix(in srgb, var(--wc, var(--text)) var(--c, 100%), color-mix(in srgb, var(--text) 55%, var(--bg))); text-shadow: 0 0 calc(var(--gl, 0) * .25em) var(--hc, var(--text)), 0 0 calc(var(--gl, 0) * .7em) var(--hc, var(--text)); background: linear-gradient(var(--hc, var(--text)), var(--hc, var(--text))) 0 96%/var(--u, 0%) .09em no-repeat; background-clip: border-box !important; -webkit-background-clip: border-box !important; }
 [data-lk="outline"] .lw b { color: var(--bg); -webkit-text-stroke: .13em var(--wc, var(--text)); paint-order: stroke fill; } [data-lk="shadow"] .lw b { text-shadow: .07em .07em 0 color-mix(in srgb, var(--hc, #888) 45%, #000); } [data-lk="shadow"] .lw b, [data-lk="depth"] .lw b { color: color-mix(in srgb, var(--hc, #fff) 25%, #fff); } [data-lk="depth"] .lw b { --e: color-mix(in srgb, var(--hc, #888) 60%, #000); text-shadow: .025em .03em var(--e), .05em .06em var(--e), .075em .09em var(--e), .1em .12em var(--e), .125em .15em var(--e); font-weight: 800; }
-[data-lk="neon"] .lw b { color: #fff; text-shadow: 0 0 .08em #fff, 0 0 .22em var(--hc, var(--text)), 0 0 .6em var(--hc, var(--text)); } body[data-theme="light"] [data-lk="neon"] .lw b { color: var(--wc); text-shadow: 0 0 .3em var(--hc, var(--text)); } [data-lk="caps"] .lw { text-transform: uppercase; font-weight: 900; letter-spacing: -.01em; }
+[data-lk="neon"] .lw b { color: #fff; text-shadow: 0 0 .08em #fff, 0 0 .22em var(--hc, var(--text)), 0 0 .6em var(--hc, var(--text)); } body.light-ui [data-lk="neon"] .lw b { color: var(--wc); text-shadow: 0 0 .3em var(--hc, var(--text)); } [data-lk="caps"] .lw { text-transform: uppercase; font-weight: 900; letter-spacing: -.01em; }
 [data-lk="box"] .lw, [data-lk="tag"] .lw { padding: 0 .26em; margin: .06em 0; z-index: 0; color: var(--ink, var(--bg)); } [data-lk="tag"] .lw { color: color-mix(in srgb, var(--hc, #fff) 70%, #fff); } [data-lk="box"] .lw::before, [data-lk="tag"] .lw::before { content: ''; position: absolute; inset: .04em 0; z-index: -1; border-radius: .16em; background: var(--hc, var(--text)); opacity: var(--in, 1); } [data-lk="tag"] .lw::before { background: #0d0d10; border-radius: 0; }
 
 /* Photos that fill a frame */
@@ -1107,6 +1123,27 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 /* Picker */
 #move-btn { font-weight: 600; } .mv-set { display: grid; gap: 10px; margin-bottom: 14px; } .mv-set output { color: var(--text2); float: right; } .mv-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .mv-opt:hover { border-color: var(--text3); } .mv-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .mv-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
 .mvd { display: block; position: relative; height: 122px; overflow: hidden; pointer-events: none; } .mvr { position: absolute; left: 14px; right: 14px; top: 12px; height: 21px; display: flex; align-items: center; gap: 7px; } .mvr .lav { width: 21px; height: 21px; } .mvr .lav i { font-size: 10px; } .mvr > i { height: 9px; border-radius: 3px; background: var(--c); }
+
+/* Shine. --up turns it, and colour blends, on bars that stand upright: there it rises. */
+.bar-fill::before { content: ''; position: absolute; inset: 0; opacity: 0; --a: calc(90deg - var(--up, 0deg) + var(--sh-sl, 0deg)); --k: var(--sh-c, #fff); --g: color-mix(in srgb, var(--k) var(--sh-o, 40%), transparent); --w: var(--sh-w, 30%); --s: 200% 100%; --p0: 200% 0; --p1: -200% 0;
+    background: linear-gradient(var(--a), transparent calc(50% - var(--w)), var(--g) 50%, transparent calc(50% + var(--w))) 0 0/var(--s); }
+.active .bar-fill::before, #app:is(.sh-all, .sh-demo) .has-data .bar-fill::before { opacity: 1; animation: sheen calc(var(--len, 1.8s) * var(--sh-t, 1)) linear infinite var(--sh-d, normal); }
+@keyframes sheen { from { background-position: var(--p0); } to { background-position: var(--p1); } }
+@keyframes sheen-glow { from { opacity: .12; } to { opacity: 1; } }
+.sv.sv:is(.lds-15, .lds-22, .lds-23, .lds-35, .lds-37:not(.tall), .lds-38, .lds-52, .lds-54) { --up: 90deg; & .bar-fill::before { --s: 100% 200%; --p0: 0 -200%; --p1: 0 200%; } }
+#app.sh-own .bar-fill::before { --k: color-mix(in srgb, var(--c) 35%, #fff); }
+#app.sh-none .bar-fill::before { content: none; }
+#app.sh-glint .bar-fill::before { --n: calc(var(--w) * .16); background-image: linear-gradient(var(--a), transparent calc(50% - var(--n)), var(--g) calc(50% - var(--n) * .4) calc(50% + var(--n) * .4), transparent calc(50% + var(--n))); }
+#app.sh-double .bar-fill::before { --n: calc(var(--w) * .3); background-image: linear-gradient(var(--a), transparent calc(38% - var(--n)), var(--g) 38%, transparent calc(38% + var(--n)), transparent calc(62% - var(--n)), var(--g) 62%, transparent calc(62% + var(--n))); }
+#app.sh-rainbow .bar-fill::before { --m: var(--sh-o, 40%); background-image: linear-gradient(var(--a), color-mix(in srgb, #ff3b5c var(--m), transparent), color-mix(in srgb, #ffb52e var(--m), transparent), color-mix(in srgb, #f6ff4a var(--m), transparent), color-mix(in srgb, #3dff8b var(--m), transparent), color-mix(in srgb, #35c8ff var(--m), transparent), color-mix(in srgb, #a45bff var(--m), transparent), color-mix(in srgb, #ff3b5c var(--m), transparent)); }
+#app:is(.sh-stripes, .sh-sparkle) .bar-fill::before { --u: calc(var(--h) * .3); --s: var(--u) var(--u); --p0: 0 0; --p1: var(--u) 0; --len: .9s; }
+#app.sh-stripes .bar-fill::before { background-image: linear-gradient(-45deg, var(--g) 25%, transparent 25% 50%, var(--g) 50% 75%, transparent 75%); }
+#app.sh-sparkle .bar-fill::before { --u: calc(var(--h) * .42); --len: 2.6s; --q: color-mix(in srgb, var(--k) min(100%, calc(var(--sh-o, 40%) * 1.8)), transparent); background-image: radial-gradient(circle at 22% 30%, var(--q) 0 5%, transparent 8%), radial-gradient(circle at 70% 62%, var(--q) 0 7%, transparent 11%), radial-gradient(circle at 45% 84%, var(--g) 0 4%, transparent 7%), radial-gradient(circle at 88% 16%, var(--g) 0 4%, transparent 7%), radial-gradient(circle at 10% 58%, var(--g) 0 6%, transparent 9%); }
+#app:is(.sh-stripes, .sh-sparkle) .sv.sv:is(.lds-15, .lds-22, .lds-23, .lds-35, .lds-37:not(.tall), .lds-38, .lds-52, .lds-54) .bar-fill::before { --s: var(--u) var(--u); --p0: 0 0; --p1: 0 calc(var(--u) * -1); }
+#app:is(.sh-pulse, .sh-tip) .bar-fill::before { background: var(--g); }
+#app.sh-tip .bar-fill::before { background: linear-gradient(var(--a), transparent calc(100% - var(--w) * 1.6), var(--g)); --a: calc(90deg - var(--up, 0deg)); }
+#app:is(.sh-pulse, .sh-tip):not(.x) .active .bar-fill::before, #app:is(.sh-pulse, .sh-tip):is(.sh-all, .sh-demo) .has-data .bar-fill::before { animation: sheen-glow calc(.7s * var(--sh-t, 1)) ease-in-out infinite alternate; }
+#shine-more > :not(summary) { margin-bottom: 12px; }
 
 /* Beat effects. The classes are only there during a pulse. */
 .sv.beat-p:not(.beat-sing) .avatar-wrap, .sv.beat-p.beat-sing .member-row.active .avatar-wrap { scale: calc(1 + var(--beat, 0) * .12); }
@@ -1201,13 +1238,21 @@ kbd { font-family: var(--mono); }
 
 /* A dimmed video fills the whole picture, behind the bars and the lyrics alike */
 body.vstyle-dim #app.has-video #stage { position: static; background: transparent; } body.vstyle-dim #app.has-video .main-content-area { position: relative; z-index: 2; }
-body.vstyle-dim #app.has-video #lyrics-stage { position: relative; z-index: 2; background: transparent; }
-/* Lyrics get a soft shade without edges, darker where only a line or two is shown */
-body.vstyle-dim #app.has-video.show-lyrics #lyrics-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 80%, transparent) 46%, transparent); }
-body.vstyle-dim #app.has-video.lyrics-top #lyrics-stage::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 80%, transparent) 46%, transparent); }
-body.vstyle-dim #app.has-video.lyrics-side #lyrics-stage::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) 58%, transparent) 22%); }
-body.vstyle-dim #app.has-video.lyrics-full #lyrics-stage::before { background: color-mix(in srgb, var(--bg) 42%, transparent); }
-
+body.vstyle-dim #app.has-video #lyrics-stage { z-index: 2; background: transparent; }
+/* Lyrics above or below lie over the picture, so the bars and the video never move or change size for them */
+#app:not(.ly-room) #lyrics-stage:not(.big-box) { grid-area: auto; position: absolute; left: 0; right: 0; bottom: 0; top: auto; max-height: 100%; pointer-events: none; } #app.lyrics-top:not(.ly-room) #lyrics-stage:not(.big-box) { top: 0; bottom: auto; }
+/* Beside or instead of the bars, a dimmed video gets its own shade. Any shape but the soft one takes its place. */
+body.vstyle-dim #app.has-video:not(.ly-bare).show-lyrics:is(.lyrics-side, .lyrics-full) #lyrics-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; }
+body.vstyle-dim #app.has-video:not(.ly-bare).lyrics-side #lyrics-stage::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) calc(var(--shade, 85%) * .68), transparent) 22%); }
+body.vstyle-dim #app.has-video:not(.ly-bare).lyrics-full #lyrics-stage::before { background: color-mix(in srgb, var(--bg) calc(var(--shade, 85%) * .5), transparent); }
+#app.show-lyrics #lyrics-stage:not(.screen, [data-shade="soft"])::before { content: none !important; } body.vstyle-dim #app.has-video:is(.lyrics-side, .lyrics-full) #lyrics-stage[data-shade="soft"] #ly-shade { display: none; }
+#lyrics-stage[data-shade="oval"] #ly-shade { mask: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, .88) 70%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .12) 94%, transparent); }
+#lyrics-stage[data-shade="pill"] #ly-shade { mask: none; border-radius: calc(var(--em) * 1.5); } #lyrics-stage[data-shade="box"] #ly-shade { mask: none; border-radius: calc(var(--em) * .35); }
+#lyrics-stage[data-shade="slant"] #ly-shade { mask: none; clip-path: polygon(calc(var(--em) * .6) 0, 100% 0, calc(100% - var(--em) * .6) 100%, 0 100%); }
+#lyrics-stage[data-shade="ribbon"] #ly-shade { mask: none; clip-path: polygon(0 0, 100% 0, calc(100% - var(--em) * .6) 50%, 100% 100%, 0 100%, calc(var(--em) * .6) 50%); }
+#lyrics-stage[data-shade="cloud"] #ly-shade { --d: calc(var(--em) * 1.7); --o: radial-gradient(closest-side, #000 96%, transparent); mask: var(--o) 0 0/var(--d) var(--d) round no-repeat, var(--o) 0 100%/var(--d) var(--d) round no-repeat, var(--o) 0 0/var(--d) var(--d) no-repeat round, var(--o) 100% 0/var(--d) var(--d) no-repeat round, linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--d)) calc(100% - var(--d)) no-repeat; mask-composite: add; }
+#lyrics-stage[data-shade="brush"] #ly-shade { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3 12C30 5 80 8 120 4 150 2 175 5 193 3L186 7 198 8 184 12 196 14 189 17 200 19 187 22 197 25 183 27 194 31 178 32 188 36C150 35 120 38 80 35 50 34 25 38 6 33L11 30 1 27 8 23 0 19 9 16z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+#lyrics-stage[data-shade="letters"] #ly-shade { display: none !important; } #app:not(.ly-bare) #lyrics-stage[data-shade="letters"]:not(.screen) :is(#ly-now, #ly-next) { --q: color-mix(in srgb, var(--bg) var(--shade, 85%), transparent); filter: drop-shadow(0 0 .05em var(--q)) drop-shadow(0 0 .1em var(--q)) drop-shadow(0 0 .22em var(--q)); }
 /* The bars, lyrics and chart lie over the watermark layer; everything they used to hide with a background of their own has the same colour behind it */
 #app .main-content-area, #app.has-bg #lyrics-stage, #app #lyrics-stage, #app #lyrics-stage.big-box, body #app.has-video.show-chart #chart-container-wrap, #app #chart-container-wrap { z-index: 2; } #app #lyrics-stage { position: relative; background: transparent; } #app.has-bg #stage { z-index: auto; }
 
@@ -1437,7 +1482,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     </div>
 
     <div id="eq-host-strip"><canvas id="eq-viz"></canvas></div>
-    <div id="lyrics-stage"><div id="ly-now" class="lyx-root"></div><div id="ly-next"></div></div>
+    <div id="lyrics-stage"><div id="ly-now" class="lyx-root"></div><div id="ly-next"></div><div id="ly-shade"></div></div>
     <div id="mark-stage"></div><div id="titles-stage"></div><div id="fade-cover"></div>
     </div></div>
 
@@ -1454,7 +1499,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <section>
             <h2>Layout</h2>
             <div class="field" id="columns-field"><span>Columns</span><div class="seg" id="columns-seg"></div></div>
-            <div class="field"><label for="sizeSlider">Line size <output id="size-out"></output></label><div class="inline"><input type="range" id="sizeSlider" min="20" max="160" oninput="updateLineSizes(this.value, true)"><button class="v-btn" id="size-auto-btn" onclick="resetLineSizeAuto()">Fit</button></div></div>
+            <div class="field"><label for="sizeSlider">Line size <output id="size-out"></output></label><div class="inline"><input type="range" id="sizeSlider" min="20" max="300" oninput="updateLineSizes(this.value, true)"><button class="v-btn" id="size-auto-btn" onclick="resetLineSizeAuto()">Fit</button></div></div>
             <label class="field"><span>Video position</span><select id="vid-style-select" onchange="setVideoStyle(this.value)">
                 <option value="right">Right</option><option value="left">Left</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="dim">Dimmed background</option><option value="none">Hidden, audio only</option></select></label>
         </section>
@@ -1478,11 +1523,23 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label class="field"><span>On the beat</span><select id="beat-sel" onchange="setBeat('beat', this.value)"><option value="none">Nothing</option><option value="photos">Photos pulse</option><option value="bars">Bars pulse</option><option value="both">Photos and bars pulse</option></select></label>
             <label class="field beat-row"><span>Who pulses</span><select id="beat-who" onchange="setBeat('beatWho', this.value)"><option value="all">Everyone</option><option value="sing">Whoever is singing</option></select></label>
             <label class="field beat-row"><span>How strongly</span><input type="range" id="beat-level" min="30" max="250" step="10" oninput="setBeat('beatLevel', +this.value)"></label>
+            <label class="field"><span>Shine on the bars</span><select id="shine-sel" onchange="setShine('shine', this.value)"><option value="sweep">Sweep</option><option value="glint">Thin glint</option><option value="double">Double sweep</option><option value="stripes">Moving stripes</option><option value="sparkle">Sparkles</option><option value="rainbow">Rainbow</option><option value="pulse">Glow in and out</option><option value="tip">Bright tip</option><option value="none">None</option></select></label>
+            <details class="cd-sec" id="shine-more"><summary>Adjust the shine</summary>
+                <label class="field"><span>Who shines</span><select id="shine-who" onchange="setShine('shineWho', this.value)"><option value="sing">Whoever is singing</option><option value="all">Everyone with lines</option></select></label>
+                <label class="field" id="shine-ink-row"><span>Colour</span><select id="shine-ink" onchange="setShine('shineInk', this.value)"><option value="white">White</option><option value="member">Each member's colour, lighter</option><option value="one">Pick a colour</option></select></label>
+                <label class="switch" id="shine-one-row">Shine colour<input type="color" id="shine-one" oninput="setShine('shineOne', this.value)"></label>
+                <label class="field" id="shine-dir-row"><span>Direction</span><select id="shine-dir" onchange="setShine('shineDir', this.value)"><option value="on">With the bar</option><option value="back">Against it</option><option value="both">Back and forth</option></select></label>
+                <label class="field"><span>Speed</span><input type="range" id="shine-pace" min="20" max="400" step="10" oninput="setShine('shinePace', +this.value)"></label>
+                <label class="field"><span>Strength</span><input type="range" id="shine-level" min="5" max="100" step="5" oninput="setShine('shineLevel', +this.value)"></label>
+                <label class="field" id="shine-wide-row"><span>Width</span><input type="range" id="shine-wide" min="10" max="80" step="5" oninput="setShine('shineWide', +this.value)"></label>
+                <label class="switch" id="shine-slant-row">Slanted<input type="checkbox" id="shine-slant" onchange="setShine('shineSlant', this.checked)"></label>
+                <button class="btn ghost" onclick="resetShine()">Reset the shine</button>
+            </details>
             <label class="switch" title="P">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
             <label class="switch">Fixed bar maximum<input type="checkbox" id="max-chk" onchange="setMax()"></label>
-            <label class="field" id="max-mode-field"><span>A full bar is</span><select id="max-mode" onchange="setMax()"><option value="sec">A set number of seconds</option><option value="top">The member with the most lines</option></select></label>
+            <label class="field" id="max-mode-field"><span>A full bar is</span><select id="max-mode" onchange="setMax()"><option value="sec">A set number of seconds</option><option value="top">The most lines at the end of the song</option></select></label>
             <label class="field" id="max-field"><span>Seconds for a full bar</span><input type="number" id="max-input" min="1" max="1000" step="1" value="80" oninput="setMax()"></label>
             <label class="switch" title="The tracks, these settings and the Edit video tab step aside while you record, and come back when you pause.">Hide editing tools while recording<input type="checkbox" id="rechide-chk" onchange="setRecHide(this.checked)"></label>
         </section>
@@ -1490,11 +1547,15 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <h2>Lyrics</h2>
             <label class="switch">Show on stage<input type="checkbox" id="ly-chk" onchange="setLyricsOpt('lyrics', this.checked)"></label>
             <label class="switch" id="ly-nx-row" title="Shows the coming line before it is sung">Preview the next line<input type="checkbox" id="ly-nx" onchange="setLyricsOpt('lyricsNext', this.checked)"></label>
+            <label class="switch" title="Keeps the words readable over a background or a dimmed video">Shadow behind the words<input type="checkbox" id="ly-shade-chk" onchange="setLyricsOpt('lyricsShade', this.checked)"></label>
+            <label class="field" id="ly-shape-row"><span>Shadow shape</span><select id="ly-shade-shape" onchange="setLyricsOpt('lyricsShadeShape', this.value)"><option value="soft">Soft</option><option value="oval">Oval</option><option value="letters">Around the letters</option><option value="band">Edge to edge</option><option value="pill">Pill</option><option value="box">Rounded box</option><option value="slant">Slanted box</option><option value="ribbon">Ribbon</option><option value="cloud">Cloud</option><option value="brush">Brush stroke</option></select></label>
+            <label class="field" id="ly-shade-row"><span>Shadow strength</span><input type="range" id="ly-shade-level" min="10" max="100" step="5" oninput="setLyricsOpt('lyricsShadeLevel', +this.value)"></label>
             <button class="btn" onclick="openLyricStyles()" title="See all lyric styles">Style: <span id="lystyle-btn"></span></button>
             <button class="btn ly-chat-row" data-for="mix" onclick="openLyricStyles()">Change the animation</button>
             <button class="btn" id="ly-font-btn" onclick="openFonts('lyrics')" title="Choose the font for the lyrics"></button>
             <label class="switch">Karaoke fill<input type="checkbox" id="ly-kar" onchange="setLyricsOpt('karaoke', this.checked)"></label>
             <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option><option value="side">Beside the bars</option><option value="full">Instead of the bars</option></select></label>
+            <label class="switch" id="ly-room-row" title="Off: the lyrics lie over the picture, and the bars and video keep their size and place.">Make room for the lyrics<input type="checkbox" id="ly-room" onchange="setLyricsOpt('lyricsRoom', this.checked)"></label>
             <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
             <label class="field ly-chat-row" data-for="chat voice"><span>Whose phone is it?</span><select id="ly-me" onchange="setLyricsOpt('lyricsMe', +this.value)"></select></label>
             <label class="field ly-chat-row" data-for="chat"><span>Chat name</span><input type="text" id="ly-chat" maxlength="40" placeholder="Song title" oninput="setLyricsOpt('lyricsChat', this.value)"></label>
@@ -1597,7 +1658,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <button class="btn ghost" onclick="addTitle()" title="Add text at the playhead"><svg class="i"><use href="#i-text"/></svg><span class="txt">Add text</span></button>
             <span class="sp"></span>
             <label><input type="checkbox" id="st-snap" checked>Snap</label>
-            <input type="range" id="st-zoom" aria-label="Zoom" title="Zoom (Ctrl + scroll)" min="0" max="6" step="0.01" value="4.1" oninput="stSetZoom(Math.exp(+this.value))">
+            <input type="range" id="st-zoom" aria-label="Zoom" title="Zoom (Ctrl + scroll)" min="0" max="7.378" step="0.001" value="4.1" oninput="stSetZoom(Math.exp(+this.value))">
             <button class="v-btn" onclick="stFit()" title="Fit the whole video in view">Fit</button>
             <button class="btn ghost icon" id="st-min" onclick="toggleTracks()" aria-controls="st-body"><svg class="i"><use href="#i-fold"/></svg></button>
         </div>
@@ -1730,6 +1791,7 @@ All: everybody</pre>
     <div class="dlg-body">
         <p>Click the word where a new part starts, then choose who sings each part.</p>
         <div id="lysplit-parts"></div>
+        <label class="switch">Update each member's seconds too<input type="checkbox" id="lysplit-secs" onchange="setPref('splitSecs', this.checked)"></label>
         <p class="builder-note">Parts change when their first word is sung. To set that exactly, select the line in the video editor and press <b>Time the words</b>.</p>
     </div>
     <div class="dlg-foot"><button class="btn ghost" id="lysplit-whole" onclick="lySplitWhole()">Everyone sings the whole line</button><button class="btn primary" onclick="lySplitSave()">Save</button></div>
@@ -1926,6 +1988,7 @@ function advanceClock(real) {
     else if (!lead.el.paused && !lead.el.seeking) playheadPx = (lead.el.currentTime + lead.at) * pxPerSec;
     const o = here[1]; if (o && !o.el.paused && !o.el.seeking && !lead.el.seeking) { const want = now() - o.at; if (Math.abs(o.el.currentTime - want) > 0.2 && want < o.dur) o.el.currentTime = Math.max(0, want); }
     if (fixStep()) return;
+    members.forEach(m => { if (m.activeClipId) autoTake(m); });
     if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= playEnd() - 0.03) _songDone(); else syncMedia();
 }
 function _doPlayVid() {
@@ -2028,7 +2091,7 @@ function _unloadMedia() {
 // ════════════════════════════════════════════════════════════
 function startRecording(m, isAdlib) {
     if (!m || m.activeClipId || !isPlaying || fixWaits()) return;     // while paused a member only waits; _doPlayVid starts them
-    stSnapshot(); fixClear(m);
+    stSnapshot(); fixClear(m); autoTake(m);
     const clip = { id: newClipId(), memberId: m.id, start: now(), duration: 0, color: isAdlib ? ADLIB_COLOR : m.color, name: m.name, isAdlib: !!isAdlib };
     timelineClips.push(clip); m.activeClipId = clip.id; renderClipUI(clip);
 }
@@ -2039,7 +2102,7 @@ function stopRecording(m) {
     if (!clip) return;
     clip.duration = Math.max(0, now() - clip.start);
     if (clip.duration < 0.03) { timelineClips = timelineClips.filter(c => c !== clip); const el = $(clip.id); if (el) el.remove(); }
-    else _sizeClip(clip);
+    else { _sizeClip(clip); autoYield(m, clip.start, clip.start + clip.duration); }
 }
 function _afterTap(m) {
     if (m.active && !media() && !isPlaying) _doPlayVid();        // no song loaded: the first tap starts the clock
@@ -2265,7 +2328,7 @@ const stDur = () => Math.max(songLength(), songEnd(), rangeOut()) + 10;
 // A clip still being recorded is flagged, so undoing past it keeps its final length instead of a half-finished one.
 // Edits that don't touch member lines store no clips: undoing one never affects what has been recorded since.
 const _snap = withClips => ({ clips: withClips ? timelineClips.map(c => ({ ...c, _live: isLive(c) })) : null, lyrics: structuredClone(lyrics), edit: structuredClone(edit) });
-function _pushUndo(s) { stUndoStack.push(s); if (stUndoStack.length > 100) stUndoStack.shift(); stRedoStack = []; }
+function _pushUndo(s) { splitSeen(); stUndoStack.push(s); if (stUndoStack.length > 100) stUndoStack.shift(); stRedoStack = []; }
 function lySnapshot() { _pushUndo(_snap(false)); }
 function stSnapshot() { _pushUndo(_snap(true)); }
 function _travel(from, to, none) {
@@ -2274,7 +2337,7 @@ function _travel(from, to, none) {
     const state = from.pop(), cur = timelineClips; to.push(_snap(!!state.clips));
     const moved = state.edit.vAt !== edit.vAt || state.edit.aAt !== edit.aAt;
     state.lyrics.forEach(l => lyDrop(l, findMember));          // someone may have been removed since
-    lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
+    lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame(); splitMark();
     if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0 && findMember(c.memberId));
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
     fixUndone(); if (state.clips) stSync(); else _editTick++;
@@ -2282,7 +2345,7 @@ function _travel(from, to, none) {
 function stUndo() { _travel(stUndoStack, stRedoStack, 'Nothing to undo.'); }
 function stRedo() { _travel(stRedoStack, stUndoStack, 'Nothing to redo.'); }
 // Redraw after an edit. An edit also moves the checkpoint, so a retake can't bring deleted clips back.
-function stSync() { renderTimeline(); setCheckpoint(); _editTick++; }
+function stSync() { renderTimeline(); setCheckpoint(); _editTick++; splitMark(); }
 
 // ── Open and close ──
 function openStudio(keepDialogs) {
@@ -2404,7 +2467,8 @@ function setSpan(it, s, e, mode) {
 }
 function _edited(its) {
     if (its.some(i => i.media)) seekTo(now());
-    if (its.some(i => i.k === 'lyrics')) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); renderLyrics(); }
+    const ly = its.filter(i => i.k === 'lyrics'), mem = its.filter(i => i.k === 'm'); if (!ly.length) mem.forEach(i => { if (i.ref) delete i.ref.auto; });      // moved by hand: it's theirs now
+    if (ly.length) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); if (!mem.length) splitSync(ly.filter(i => i.ref).map(i => i.ref.id)); renderLyrics(); }
     if (its.some(i => i.k === 'm')) stSync(); else _editTick++;
 }
 const _snapFor = its => its.some(i => i.k === 'm' || i.k === 'card') ? stSnapshot() : lySnapshot();
@@ -2425,7 +2489,7 @@ function stSplit() {
         else { const cut = i.k === 'lyrics' && _lyCut(i.ref, t); if (cut) Object.entries(cut).forEach(([k, v]) => { i.ref[k] = v[0]; r[k] = v[1]; }); if (cut && cut.by) { lyTidy(i.ref); lyTidy(r); } if (!cut && i.k === 'lyrics') { delete r.words; delete i.ref.words; } r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
         stSel.add(r.id);
     });
-    _edited(its);
+    splitMark(); _edited(its.map(({ ref, ...i }) => i));
 }
 function stCopy() { const its = selItems().filter(i => i.k !== 'card'); if (!its.length) return false; const t0 = Math.min(...its.map(i => i.s)); _clipBd = its.map(i => ({ k: i.k, at: i.s - t0, len: i.e - i.s, data: structuredClone(i.ref) })); return true; }
 function stPaste(at) {
@@ -2513,7 +2577,7 @@ async function loadThumbs() {
 }
 
 // ── Zoom and scrolling ──
-function stSetZoom(v, cx) { const t0 = now(), W = stScroll.clientWidth; if (cx == null) cx = Math.max(0, Math.min(W, t0 * stPps - stScroll.scrollLeft)); const t = (cx + stScroll.scrollLeft) / stPps; stPps = Math.min(400, Math.max(1, v)); _stSpace(); stScroll.scrollLeft = Math.max(0, t * stPps - cx); $('st-zoom').value = Math.log(stPps); }
+function stSetZoom(v, cx) { const t0 = now(), W = stScroll.clientWidth; if (cx == null) cx = Math.max(0, Math.min(W, t0 * stPps - stScroll.scrollLeft)); const t = (cx + stScroll.scrollLeft) / stPps; stPps = Math.min(1600, Math.max(1, v)); _stSpace(); stScroll.scrollLeft = Math.max(0, t * stPps - cx); $('st-zoom').value = Math.log(stPps); }
 function stFit() { stPps = Math.max(1, Math.min(400, (stScroll.clientWidth - 40) / Math.max(1, rangeOut()))); _stSpace(); stScroll.scrollLeft = 0; $('st-zoom').value = Math.log(stPps); }
 function _stSpace() { $('st-spacer').style.width = stDur() * stPps + 'px'; $('st-spacer').style.height = stRows().h + ST_RULER + 8 + 'px'; }
 function stJumpEdge(d) {
@@ -2704,7 +2768,7 @@ function renderProps() {
     if (_focusProp && one) { const f = box.querySelector('textarea'); if (f) { f.focus(); f.select(); } } _focusProp = false;
 }
 function propSub(k, v) { const i = selItems()[0]; if (!i) return; if (v.trim()) i.ref[k] = v; else delete i.ref[k]; setLyricsOpt('lyrics', prefs.lyrics); }
-function propSet(k, v) { const i = selItems()[0]; if (!i) return; if (k === 'text' && i.k === 'lyrics') lyRetext(i.ref, v); else i.ref[k] = v; _lyDrawn = ''; }
+function propSet(k, v) { const i = selItems()[0]; if (!i) return; if (k === 'text' && i.k === 'lyrics') { lyRetext(i.ref, v); splitSync(); } else i.ref[k] = v; _lyDrawn = ''; }
 function propTime(k, input) {
     const i = selItems()[0], t = parseTime(input.value); if (!i) return; _propSig = '';
     if (k === 'e' && i.k === 'lyrics' && !input.value.trim()) { lySnapshot(); i.ref.end = null; _edited([i]); return; }
@@ -2757,7 +2821,7 @@ function timeWords(id) {
 function stampWord() {
     const r = _wordRun; if (!r) return; const n = lyTokens(r.l.text).length; if (!isPlaying) { playVid(); return; }
     r.at.push(Math.max(0, r.at.length ? r.at[r.at.length - 1] + 0.01 : 0, now() - r.l.start)); if (r.at.length < n) return;
-    lySnapshot(); r.l.words = r.at; _wordRun = null; pauseVid(); _lyDrawn = ''; toast('Word times saved', 'Undo', stUndo);
+    lySnapshot(); r.l.words = r.at; _wordRun = null; pauseVid(); splitSync([r.l.id]); _lyDrawn = ''; toast('Word times saved', 'Undo', stUndo);
 }
 function endWords() { if (_wordRun) { _wordRun = null; _lyDrawn = ''; if (isPlaying) pauseVid(); } }
 function parseTime(s) {
@@ -2850,15 +2914,16 @@ function renderLyrics() {
     updateLyrics(now());
 }
 const lyFind = id => lyrics.find(l => l.id === id);
-function lyEdit(fn) { lySnapshot(); fn(); renderLyrics(); }
+// how: 'keep' leaves the seconds alone, 'wait' leaves them for later, a list names the lines being worked on
+function lyEdit(fn, how) { lySnapshot(); fn(); if (how === 'keep') splitMark(); else if (how !== 'wait') splitSync(how); renderLyrics(); }
 function lyGo(id) { const l = lyFind(id); if (l.start == null) lyEdit(() => { l.start = now(); }); else seekTo(l.start); }
 function lyTime(id, k, input) {
     const l = lyFind(id), v = input.value.trim(), t = v ? parseTime(v) : null;
     if (v && t == null) { toast('Write times like 0:12.50.'); renderLyrics(); return; }
     if (t != null && ((k === 'end' && l.start != null && t <= l.start) || (k === 'start' && l.end != null && t >= l.end))) { toast('A line has to end after it starts.'); renderLyrics(); return; }
-    lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); });
+    lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); }, [id]);
 }
-function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { const had = !!l.by, n = lyTokens(l.text).length; lySnapshot(); lyRetext(l, input.value); _lyDrawn = ''; const box = $(id) && $(id).querySelector('.ly-who'); if (box && (had || (n > 1) !== (lyTokens(l.text).length > 1))) box.innerHTML = lyWhoHtml(l, lyrics.indexOf(l)); } }
+function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { const had = !!l.by, n = lyTokens(l.text).length; lySnapshot(); lyRetext(l, input.value); splitSync(); _lyDrawn = ''; const box = $(id) && $(id).querySelector('.ly-who'); if (box && (had || (n > 1) !== (lyTokens(l.text).length > 1))) box.innerHTML = lyWhoHtml(l, lyrics.indexOf(l)); } }
 function lyNext(id) { const n = lyrics[lyrics.findIndex(l => l.id === id) + 1]; if (n) $(n.id).querySelector('.ly-x').focus(); else document.activeElement.blur(); }
 function lyWho(id, who) {
     const l = lyFind(id), all = singers().map(m => m.id);
@@ -2880,13 +2945,13 @@ function setLySync(on) {
         showConfirm('Every line already has a time. Time them all again from the start?', 'Time again', () => { lyEdit(() => { lyrics.map((l, i) => _lyWithOn(i)).forEach((w, i) => { const l = lyrics[i]; if (w) l.with = true; else delete l.with; }); lyrics.forEach(l => { l.start = l.end = null; }); }); stopVid(); setLySync(true); });
         return;
     }
-    lySync = on; $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
+    const done = lySync && !on; lySync = on; if (done && lyrics.length) splitSync(); $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
     if (on) toast('Press Play, then Enter each time a line starts.');
 }
 function lyStamp() {
     const n = lyrics.find(l => l.start == null); if (!n) return setLySync(false);
     if (!isPlaying) { toast('Press Play first, then Enter as each line starts.'); return; }
-    lyEdit(() => { const t = now(); let i = lyrics.indexOf(n); do { lyrics[i].start = t; delete lyrics[i].with; i++; } while (lyrics[i] && lyrics[i].with && lyrics[i].start == null); });
+    lyEdit(() => { const t = now(); let i = lyrics.indexOf(n); do { lyrics[i].start = t; delete lyrics[i].with; i++; } while (lyrics[i] && lyrics[i].with && lyrics[i].start == null); }, 'wait');
     if (lyrics.every(l => l.start != null)) { setLySync(false); toast('All lines are timed.'); }
 }
 const _lyLast = () => lyrics.filter(l => l.start != null).reduce((a, l) => !a || l.start >= a.start ? l : a, null);
@@ -2919,6 +2984,7 @@ function updateLyrics(t) {
     }
     if (kar && prefs.lyricsStyle === 'classic') $$('#ly-now .ly-line').forEach((el, n) => { const l = lyView(on[n]), run = _wordRun && _wordRun.l.id === l.id ? _wordRun.at : null, w = lyWordTimes(l); $$('.kw', el).forEach((s, i) => { const k = run ? (i < run.length ? 100 : 0) : Math.round(Math.max(0, Math.min(1, (t - l.start - w[i][0]) / (w[i][1] - w[i][0]))) * 100); if (s._k !== k) s.style.setProperty('--k', s._k = k); }); lySubStep(el, l, w, t, true); });
     if (prefs.lyricsStyle === 'classic' && on.some(l => l.by)) $$('#ly-now .ly-line').forEach((el, n) => lyNameStep(el, on[n], t));
+    lyShade();
     if ($('lyrics-panel').classList.contains('hidden')) return;
     const mark = lySync ? (lyrics.find(l => l.start == null) || {}).id : null, rs = sig + '|' + mark; if (rs === _lyRow) return;
     _lyRow = rs;
@@ -2937,6 +3003,7 @@ function setLyricsOpt(k, v) {
     const subs = lyHasSubs(), main = prefs.lyricsMain; $$('.ly-sub-row').forEach(e => e.classList.toggle('hidden', !subs || e.dataset.k === main || (e.dataset.k === 'text' && main === 'text'))); $('ly-main').value = main; $('ly-s-text').checked = prefs.lyricsOrig; $('ly-s-rom').checked = prefs.lyricsRom; $('ly-s-tr').checked = prefs.lyricsTr; $('ly-subsize').value = prefs.lyricsSubSize;
     $('lyrics-stage').style.setProperty('--ly-sub', prefs.lyricsSubSize); $('lyrics-stage').classList.toggle('has-subs', subs); $('lyrics-stage').style.setProperty('--subs', lyrics.reduce((n, l) => Math.max(n, (lyView(l).subs || []).length), 0));
     $('lyrics-stage').style.setProperty('--ly-size', prefs.lyricsSize / 100); showLyFont();
+    app.classList.toggle('ly-bare', !prefs.lyricsShade); $('lyrics-stage').style.setProperty('--shade', Math.max(0, Math.min(100, +prefs.lyricsShadeLevel || 85)) + '%'); $('ly-shade-chk').checked = !!prefs.lyricsShade; $('ly-room').checked = !!prefs.lyricsRoom; $('ly-room-row').classList.toggle('hidden', lyScreen(prefs.lyricsStyle) || ['side', 'full'].includes(prefs.lyricsPos)); $('ly-shade-level').value = prefs.lyricsShadeLevel; $('ly-shade-shape').value = $('lyrics-stage').dataset.shade = lyShadeShape(); ['ly-shade-row', 'ly-shape-row'].forEach(id => $(id).classList.toggle('hidden', !prefs.lyricsShade)); _shadeKey = '';
     placeLyrics();
 }
 function _lyClean(a, idMap) {
@@ -2991,7 +3058,7 @@ function demoBands(t) { const o = new Float32Array(BANDS), beat = Math.pow(1 - (
 // ── Colour: whoever is singing tints everything, easing in and out ──
 const _rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), _css = ([r, g, b], a) => `rgba(${r | 0},${g | 0},${b | 0},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 function vizPalette(t, mode = prefs.vizColor, one = prefs.vizOne, two = prefs.vizTwo) {
-    const light = document.body.dataset.theme === 'light', idle = light ? [120, 118, 128] : [128, 130, 158]; let seg;
+    const light = lightUi(), idle = light ? [120, 118, 128] : [128, 130, 158]; let seg;
     if (mode === 'one') seg = [[_rgb(one), 1]];
     else if (mode === 'two') seg = [[_rgb(one), 1], [_rgb(two), 1]];
     else if (mode === 'rainbow') seg = ['#ff4d6d', '#ff9f1c', '#ffe03a', '#2fdc8b', '#2fa8ff', '#a45bff'].map(h => [_rgb(h), 1]);
@@ -3130,6 +3197,25 @@ function setBeat(k, v) {
     if (k) setPref(k, v); const on = beatOn(); $('beat-sel').value = on ? prefs.beat : 'none'; $('beat-who').value = prefs.beatWho; $('beat-level').value = prefs.beatLevel; $$('.beat-row').forEach(e => e.classList.toggle('hidden', !on)); _beatGeo = '';
     if (on) { loadWave(); if (k === 'beat' && !media()) toast('Load a song or video to see the beat.'); }
 }
+
+// ════════════════════════════════════════════════════════════
+// 7d. SHINE: the light that runs along a bar. Classes on #app and variables on the page; the drawing is in shine.css
+// ════════════════════════════════════════════════════════════
+const SHINES = { sweep: 'Sweep', glint: 'Thin glint', double: 'Double sweep', stripes: 'Moving stripes', sparkle: 'Sparkles', rainbow: 'Rainbow', pulse: 'Glow in and out', tip: 'Bright tip', none: 'None' };
+const SHINE_DEF = { shine: 'sweep', shineWho: 'sing', shineInk: 'white', shineOne: '#ffe27a', shineDir: 'on', shinePace: 100, shineLevel: 40, shineWide: 60, shineSlant: false };
+Object.entries(SHINE_DEF).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+let _shineT = 0;
+function setShine(k, v) {
+    if (k) setPref(k, v); const p = prefs, s = Object.hasOwn(SHINES, p.shine) ? p.shine : 'sweep', L = $('app').classList, R = document.documentElement.style, moves = !['pulse', 'tip'].includes(s);
+    Object.keys(SHINES).forEach(x => L.toggle('sh-' + x, x === s)); L.toggle('sh-all', p.shineWho === 'all'); L.toggle('sh-own', p.shineInk === 'member');
+    const n = (x, lo, hi, d) => typeof x === 'number' && isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d;
+    R.setProperty('--sh-c', p.shineInk === 'one' && _MX_HEX.test(p.shineOne) ? p.shineOne : '#fff'); R.setProperty('--sh-o', n(p.shineLevel, 5, 100, 40) + '%'); R.setProperty('--sh-w', n(p.shineWide, 10, 80, 60) / 2 + '%'); R.setProperty('--sh-t', (100 / n(p.shinePace, 20, 400, 100)).toFixed(3)); R.setProperty('--sh-d', { back: 'reverse', both: 'alternate' }[p.shineDir] || 'normal'); R.setProperty('--sh-sl', p.shineSlant ? '20deg' : '0deg');
+    $('shine-sel').value = s; $('shine-who').value = p.shineWho; $('shine-ink').value = p.shineInk; $('shine-one').value = p.shineOne; $('shine-dir').value = p.shineDir; $('shine-pace').value = p.shinePace; $('shine-level').value = p.shineLevel; $('shine-wide').value = p.shineWide; $('shine-slant').checked = p.shineSlant;
+    const show = { 'shine-more': s !== 'none', 'shine-ink-row': s !== 'rainbow', 'shine-one-row': p.shineInk === 'one' && s !== 'rainbow', 'shine-dir-row': moves, 'shine-wide-row': ['sweep', 'glint', 'double', 'tip'].includes(s), 'shine-slant-row': ['sweep', 'glint', 'double', 'rainbow'].includes(s) }; Object.entries(show).forEach(([id, on]) => $(id).classList.toggle('hidden', !on));
+    if (!k || !appVisible() || _rendering) return; L.add('sh-demo'); clearTimeout(_shineT); _shineT = setTimeout(shineRest, 3500);          // shown on every bar for a moment, as nobody may be singing
+}
+function shineRest() { clearTimeout(_shineT); $('app').classList.remove('sh-demo'); }
+function resetShine() { Object.entries(SHINE_DEF).forEach(([k, v]) => setPref(k, v)); setShine('shine', 'sweep'); }
 
 // ── More backgrounds ──
 const _ink = (c, k, a) => c.light ? k.map(v => v * (1 - a)) : k.map(v => v + (255 - v) * a);      // lighter on dark themes, darker on the light one
@@ -3301,7 +3387,7 @@ function paintBg(g, w, h, t, id = prefs.bg, s = bandsAt(t), level = prefs.bgLeve
     g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip();
     if (prefs.bgBase !== 'theme') { let f = prefs.bgC1; if (prefs.bgBase === 'gradient') { f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, prefs.bgC1); f.addColorStop(1, prefs.bgC2); } g.fillStyle = f; g.fillRect(0, 0, w, h); }
     s = _bandsScaled(s, prefs.bgReact / 100); if (DRAW_BG[id]) { _bgLayer(g, w, h, t, id, s, level); if (DRAW_BG[prefs.bg2]) _bgLayer(g, w, h, t, prefs.bg2, s, prefs.bg2Level / 100); }
-    if (prefs.bgVig) { const k = document.body.dataset.theme === 'light' ? [235, 233, 226] : [0, 0, 0], a = prefs.bgVig / 100; g.save(); g.scale(w, h); const q = g.createRadialGradient(0.5, 0.5, 0.25, 0.5, 0.5, 0.74); q.addColorStop(0, _css(k, 0)); q.addColorStop(1, _css(k, a)); g.fillStyle = q; g.fillRect(0, 0, 1, 1); g.restore(); }
+    if (prefs.bgVig) { const k = lightUi() ? [235, 233, 226] : [0, 0, 0], a = prefs.bgVig / 100; g.save(); g.scale(w, h); const q = g.createRadialGradient(0.5, 0.5, 0.25, 0.5, 0.5, 0.74); q.addColorStop(0, _css(k, 0)); q.addColorStop(1, _css(k, a)); g.fillStyle = q; g.fillRect(0, 0, 1, 1); g.restore(); }
     g.restore();
 };
 function paintEqBack(g, w, h, t, s, c, id = prefs.eqBack, level = prefs.eqBackLevel / 100) {
@@ -3344,7 +3430,7 @@ function vzBuild() {
     if (k === 'col') { const block = (key, one, two, label, list) => `${sel(key, label, list)}${P[key] === 'one' || P[key] === 'two' ? col(one, P[key] === 'two' ? 'First colour' : 'Colour') : ''}${P[key] === 'two' ? `${col(two, 'Second colour')}<div class="vz-pairs">${VZ_PAIRS.map(([a, b]) => `<button style="background:linear-gradient(90deg, ${a}, ${b})" aria-label="${a} and ${b}" onclick="setViz('${one}', '${a}');vzSet('${two}', '${b}', true)"></button>`).join('')}</div>` : ''}`; body = `<h3>Background</h3>${block('vizColor', 'vizOne', 'vizTwo', 'Colours', VZ_COLORS)}<h3>Equalizer</h3>${block('eqColor', 'eqOne', 'eqTwo', 'Colours', { same: 'Same as the background', ...VZ_COLORS })}`; }
     else if (page === 'designs') { const cats = VIZ_CATS[k], ids = cats[cat] && cats[cat].split(' '), list = k === 'bg' ? BGS : EQS; body = `<div class="mc-tags vz-cats">${Object.keys(cats).map(c => tab(c, c === cat, `_vz.cat = '${c}'; vzBuild()`)).join('')}</div>${k === 'bg' ? pic('bg') : ''}<div class="viz-grid">${Object.entries(list).filter(([v]) => !ids || ids.includes(v)).map(([v, n]) => opt(k, v, n)).join('')}</div>`; }
     else if (page === 'back') body = `${note('Goes behind the equalizer only. Pick a plain one, or any moving background.')}${rng('eqBackLevel', 'Strength', 10, 100, 5)}${P.eqBack === 'solid' ? col('eqBackColor', 'Colour') : ''}${pic('eqBack')}<div class="viz-grid vz-gap">${Object.entries({ ...EQ_BACKS, ...Object.fromEntries(Object.entries(BGS).filter(([v]) => v !== 'none')) }).map(([v, n]) => opt('eqBack', v, n)).join('')}</div>`;
-    else if (k === 'bg') body = `${P.bg === 'none' ? note('Pick a design first to see these change.') : ''}<div class="mc-grid">${rng('bgLevel', 'Strength', 10, 100, 5)}${rng('bgSpeed', 'Speed', 0, 300, 10)}${rng('bgReact', 'Moves with the music', 0, 200, 10)}${rng('bgZoom', 'Zoom', 100, 300, 10)}${rng('bgBlur', 'Blur', 0, 100, 5)}${rng('bgVig', document.body.dataset.theme === 'light' ? 'Light edges' : 'Dark edges', 0, 100, 5)}</div>
+    else if (k === 'bg') body = `${P.bg === 'none' ? note('Pick a design first to see these change.') : ''}<div class="mc-grid">${rng('bgLevel', 'Strength', 10, 100, 5)}${rng('bgSpeed', 'Speed', 0, 300, 10)}${rng('bgReact', 'Moves with the music', 0, 200, 10)}${rng('bgZoom', 'Zoom', 100, 800, 10)}${rng('bgBlur', 'Blur', 0, 100, 5)}${rng('bgVig', lightUi() ? 'Light edges' : 'Dark edges', 0, 100, 5)}</div>
         <h3>Colour behind it</h3><div class="seg">${[['theme', 'Theme'], ['color', 'One colour'], ['gradient', 'Gradient']].map(([v, n]) => tab(n, P.bgBase === v, `vzSet('bgBase', '${v}', true)`)).join('')}</div>${P.bgBase !== 'theme' ? col('bgC1', P.bgBase === 'gradient' ? 'Top' : 'Colour') : ''}${P.bgBase === 'gradient' ? col('bgC2', 'Bottom') : ''}
         <h3>Second background on top</h3>${sel('bg2', 'Design', BGS)}${P.bg2 !== 'none' ? rng('bg2Level', 'Strength', 10, 100, 5) + (P.bg === 'none' ? note('This shows once the first background is picked too.') : '') : ''}`;
     else body = `${P.eq === 'none' ? note('Pick a design first to see these change.') : ''}${sel('eqPlace', 'Position', { strip: 'Strip under the bars', top: 'Strip above the bars', behind: 'Behind the bars', full: 'Behind the bars, full height', panel: 'Beside the bars' })}<div class="mc-grid vz-gap">${rng('eqLevel', 'Strength', 10, 100, 5)}${/strip|top|behind/.test(P.eqPlace) ? rng('eqSize', 'Height', 50, 220, 10) : ''}${rng('eqGain', 'Movement', 40, 250, 10)}${rng('eqSmooth', 'Smoothness', 0, 100, 10)}${rng('eqGlow', 'Glow', 0, 100, 5)}</div>
@@ -3379,8 +3465,8 @@ const LY_STYLES = {
     chat: ['Group chat', 1], live: ['Live comments', 1], notify: ['Notifications', 1], post: ['Social feed', 1], sheet: ['Lyric sheet', 1], voice: ['Voice notes', 1],
     tv: ['Karaoke TV', 1], call: ['Video call', 1], notes: ['Sticky notes', 1], crawl: ['Opening crawl', 1], code: ['Code editor', 1], receipt: ['Receipt', 1]
 };
-Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '', lyricsNext: false }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
-const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat', 'lyricsFont', 'lyricsNext'], lyScreen = s => !!LY_STYLES[s][1];
+Object.entries({ lyricsStyle: 'classic', lyricsMe: 0, lyricsBubble: 'member', lyricsReact: true, lyricsChat: '', lyricsNext: false, lyricsShade: true, lyricsShadeLevel: 85, lyricsShadeShape: 'soft', lyricsRoom: false }).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+const LY_KEYS = ['lyricsStyle', 'lyricsMe', 'lyricsBubble', 'lyricsReact', 'lyricsChat', 'lyricsFont', 'lyricsNext', 'lyricsShade', 'lyricsShadeLevel', 'lyricsShadeShape', 'lyricsRoom'], lyScreen = s => !!LY_STYLES[s][1];
 // '' leaves each lyric style its own font, 'stage' follows the bars, anything else is a font from the list
 const lyFont = () => prefs.lyricsFont === 'stage' ? prefs.font || FONT_LIST.find(f => f.name === 'Inter').stack : FONT_LIST.some(f => f.stack === prefs.lyricsFont) ? prefs.lyricsFont : '';
 function showLyFont() {
@@ -3455,7 +3541,7 @@ const _lyOn = (l, at, t) => l.n === at || (l.start <= t && t < lyEnd(l.src));   
 function _screen(root, lines, t, id, o) {
     if (LY_DUO.includes(id)) lines = lyGroups(lines);
     const at = lines.reduce((k, l, i) => l.start <= t ? i : k, -1), up = lines[at + 1], S = singers(), sheet = id === 'sheet', cur = lines[at], pad = id === 'chat' && up && up.who.length && up.start - t < 1.3 && (!cur || t - cur.start > 0.45);
-    o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = document.body.dataset.theme === 'light'; o.S = S; o.w = root.clientWidth; o.h = root.clientHeight; if (id === 'poster') o.font = getComputedStyle(root).fontFamily;
+    o.me = prefs.lyricsMe >= 0 && S[prefs.lyricsMe] ? S[prefs.lyricsMe].id : null; o.light = lightUi(); o.S = S; o.w = root.clientWidth; o.h = root.clientHeight; if (id === 'poster') o.font = getComputedStyle(root).fontFamily;
     const C = LY_STAGES[id], [from, to] = C ? C.win(at) : [Math.max(0, at - (sheet ? 4 : 9)), sheet ? at + 9 : at + 1], show = lines.slice(from, to).map((l, i) => Object.assign(Object.create(l), { n: from + i, src: l })); if (pad) show.push(Object.assign(Object.create(up), { n: at + 1, src: up, typing: true }));
     const order = id === 'notify' ? [...show].reverse() : show;
     const sig = [id, at, from, !!pad, id === 'call' ? S.map(m => m.id + m.name + m.color).join() : '', root.clientWidth, root.clientHeight, ...show.map(l => l.id + ':' + l.start + ':' + l.end)].join();
@@ -3510,11 +3596,24 @@ function drawLyricStyle(t) {
     const root = $('ly-now'), keep = _lyDrawn !== ''; if (keep && _lyT === t && root._sig && root._cw === root.clientWidth + 'x' + root.clientHeight) return; _lyT = t; if (!root.clientWidth) return; root._cw = root.clientWidth + 'x' + root.clientHeight;
     lyShow(root, lyrics.filter(l => l.start != null).sort((a, b) => a.start - b.start).map(lyView), t, prefs.lyricsStyle, { keep, name: $('title-input').value.trim() }); _lyDrawn = 'x';
 }
+// The shadow goes round the words and is gone before the edge of the lyrics' own space, so no edge of it is ever seen
+let _shadeKey = '';
+// Name, then how far the shape reaches past the words, sideways and up and down, in letter sizes
+const LY_SHADES = { soft: ['Soft', 3.4, 1.3], oval: ['Oval', 4, 1.5], letters: ['Around the letters', 0, 0], band: ['Edge to edge', 0, 1.3], pill: ['Pill', 1.1, 0.4], box: ['Rounded box', 0.9, 0.4], slant: ['Slanted box', 1.5, 0.35], ribbon: ['Ribbon', 2, 0.35], cloud: ['Cloud', 1.5, 0.9], brush: ['Brush stroke', 2.8, 0.85] };
+const lyShadeShape = () => Object.hasOwn(LY_SHADES, prefs.lyricsShadeShape) ? prefs.lyricsShadeShape : 'soft';
+function lyShade() {
+    const el = $('ly-shade'), box = $('lyrics-stage'), root = $('ly-now'); if (!prefs.lyricsShade || lyScreen(prefs.lyricsStyle)) return; const S = lyShadeShape(), [, sx, sy] = LY_SHADES[S];
+    const L = [...root.querySelectorAll('.ly-line')], next = $('ly-next'), W = box.clientWidth, H = box.clientHeight, key = [W, H, S, prefs.lyricsStyle, prefs.lyricsNext && next.textContent, ...L.flatMap(e => [e.offsetWidth, e.offsetHeight, e.offsetLeft, e.offsetTop])].join(); if (key === _shadeKey) return; _shadeKey = key;
+    if (next.textContent && next.offsetHeight) L.push(next); el.style.visibility = L.length ? 'visible' : 'hidden'; if (!L.length) return;
+    let a = Infinity, b = Infinity, c = 0, d = 0; L.forEach(e => { let x = 0, y = 0; for (let n = e; n && n !== box; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x + e.offsetWidth); d = Math.max(d, y + e.offsetHeight); });
+    const em = parseFloat(getComputedStyle(box).fontSize), fx = em * sx, fy = em * sy, wide = S === 'band', l = wide ? 0 : Math.max(0, a - fx), t = Math.max(0, b - fy), w = wide ? W : Math.min(W, c + fx) - l, h = Math.min(H, d + fy) - t;
+    Object.assign(el.style, { left: _n3(l) + 'px', top: _n3(t) + 'px', width: _n3(w) + 'px', height: _n3(h) + 'px' }); el.style.setProperty('--fx', _n3(wide ? prefs.lyricsPos === 'side' ? em * 2 : 0 : Math.min(fx, w * 0.45, Math.min(a - l, l + w - c) + em * 0.7)) + 'px'); el.style.setProperty('--em', em + 'px'); el.style.setProperty('--fy', _n3(Math.min(fy, h * 0.45, Math.min(b - t, t + h - d) + em * 0.35)) + 'px');
+}
 // Puts the lyrics where they were asked to be: a strip, next to the bars, or in the bars' place
 function placeLyrics() {
     const app = $('app'), el = $('lyrics-stage'), show = prefs.lyrics && lyrics.length > 0, pos = prefs.lyricsPos, id = prefs.lyricsStyle; ['top', 'side', 'full'].forEach(p => app.classList.toggle('lyrics-' + p, show && pos === p)); app.classList.toggle('show-lyrics', show);
     const host = pos === 'side' ? $('right-panel') : pos === 'full' ? $('stage') : $('frame'), before = pos === 'side' ? $('eq-host-panel') : pos === 'full' ? $('col-divider') : $('titles-stage'); if (el.parentElement !== host) host.insertBefore(el, before);
-    el.classList.toggle('big-box', pos === 'side' || pos === 'full'); el.classList.toggle('screen', lyScreen(id)); el.dataset.look = id; if (id === 'classic' && $('ly-now')._style) { const r = $('ly-now'); r._style = r._sig = null; delete r.dataset.ly; r.classList.remove('lyx-screen', 'lyx', 'lwide'); r.innerHTML = ''; _lyDrawn = ''; }
+    el.classList.toggle('big-box', pos === 'side' || pos === 'full'); el.classList.toggle('screen', lyScreen(id)); app.classList.toggle('ly-room', !!prefs.lyricsRoom || lyScreen(id)); el.dataset.look = id; if (id === 'classic' && $('ly-now')._style) { const r = $('ly-now'); r._style = r._sig = null; delete r.dataset.ly; r.classList.remove('lyx-screen', 'lyx', 'lwide'); r.innerHTML = ''; _lyDrawn = ''; }
     syncStage();
 }
 function setLyricStyle(id) {
@@ -3823,7 +3922,7 @@ function lyJoin(ids) {
     if (at[at.length - 1] - at[0] !== at.length - 1) { toast('Only lines that follow each other can be joined.'); return null; }
     const list = at.map(i => all[i]); if (list.reduce((n, l) => n + l.text.trim().length + 1, -1) > 300) { toast('That would be too long for one line. A line can have 300 characters.'); return null; }
     if (_wordRun) endWords(); const made = list.reduce(_lyMerge), first = list[0], gone = new Set(list.slice(1));
-    lyEdit(() => { Object.keys(first).forEach(k => { if (!(k in made)) delete first[k]; }); Object.assign(first, made); lyrics = lyrics.filter(l => !gone.has(l)); });
+    lyEdit(() => { Object.keys(first).forEach(k => { if (!(k in made)) delete first[k]; }); Object.assign(first, made); lyrics = lyrics.filter(l => !gone.has(l)); }, 'keep');
     setLyricsOpt('lyrics', prefs.lyrics); if (stSel.size) { stSel.clear(); stSel.add(first.id); } _propSig = '';
     toast(`${list.length} lines joined`, 'Undo', stUndo); return first;
 }
@@ -3922,7 +4021,7 @@ let _lyCutting = null;           // { id, parts: [{ who, from, to }] }, saved on
 function openSplit(id) {
     const l = lyFind(id), n = l ? lyTokens(l.text).length : 0; if (n < 2) { toast('A line needs at least two words to be split.'); return; }
     const who = l.who.filter(findMember), k = l.by ? 0 : Math.min(n, who.length), at = i => Math.round(i * n / k);
-    _lyCutting = { id, parts: k > 1 ? Array.from({ length: k }, (_, i) => ({ who: i === k - 1 ? who.slice(i) : [who[i]], from: at(i), to: at(i + 1) })) : lyParts(l).map(p => ({ ...p, who: [...p.who] })) }; lySplitDraw(); openDialog('lysplit-dialog');
+    _lyCutting = { id, parts: k > 1 ? Array.from({ length: k }, (_, i) => ({ who: i === k - 1 ? who.slice(i) : [who[i]], from: at(i), to: at(i + 1) })) : lyParts(l).map(p => ({ ...p, who: [...p.who] })) }; lySplitDraw(); $('lysplit-secs').checked = prefs.splitSecs; openDialog('lysplit-dialog');
 }
 function lySplitDraw(focus) {
     const l = lyFind(_lyCutting.id), T = lyTokens(l.text), S = singers();
@@ -3939,7 +4038,8 @@ function lySplitWho(i, id) { const p = _lyCutting.parts[i]; p.who = singers().ma
 function lySplitWhole() { const P = _lyCutting.parts; _lyCutting.parts = [{ who: singers().map(m => m.id).filter(x => P.some(p => p.who.includes(x))), from: 0, to: P[P.length - 1].to }]; lySplitDraw('button:not(:disabled)'); }
 function lySplitSave() {
     const l = lyFind(_lyCutting.id), P = _lyCutting.parts; if (!l) { $('lysplit-dialog').close(); return; }
-    lyEdit(() => { l.by = P.flatMap(p => Array.from({ length: p.to - p.from }, () => [...p.who])); lyTidy(l); }); _propSig = ''; $('lysplit-dialog').close(); setLyricsOpt('lyrics', prefs.lyrics);
+    lyEdit(() => { l.by = P.flatMap(p => Array.from({ length: p.to - p.from }, () => [...p.who])); lyTidy(l); }, [l.id]); _propSig = ''; $('lysplit-dialog').close(); setLyricsOpt('lyrics', prefs.lyrics);
+    if (prefs.splitSecs && l.by) toast(l.start == null ? 'Saved. The seconds count once this line has a time.' : `Seconds updated: ${splitSaid(l)}`, 'Undo', stUndo);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -3953,12 +4053,14 @@ const _isAside = l => /^[(（].*[)）]$/.test(l.text.trim());
 function _lyLeft(s, e, cuts) {
     let out = [[s, e]]; cuts.forEach(([a, b]) => { out = out.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, Math.min(y, a)], [Math.max(x, b), y]].filter(q => q[1] > q[0])); }); return out;
 }
+// Who sings when during one line
+function lyLineSpans(l, o) {
+    const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), W = l.by && lyWordTimes(l), P = l.by && lyParts(l), parts = P ? P.map((p, i) => ({ who: p.who.filter(findMember), s: l.start + (i ? W[p.from][0] : 0), e: i + 1 < P.length ? l.start + W[P[i + 1].from][0] : end })) : [{ who: l.who.filter(findMember), s: l.start, e: end }];
+    return parts.flatMap(({ who, s, e }) => who.map((id, i) => { const len = (e - s) / (o.shared === 'split' ? who.length : 1), at = s + (o.shared === 'split' ? i * len : 0); return { id, s: at, e: at + len, ad }; }));
+}
 function lyRecPlan(o = LY_REC, off = new Set()) {
     const use = lyrics.filter(l => l.start != null && l.who.some(findMember)), made = [], had = timelineClips.map(c => ({ ...c, duration: clipLen(c) }));
-    use.forEach(l => {
-        const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), W = l.by && lyWordTimes(l), P = l.by && lyParts(l), parts = P ? P.map((p, i) => ({ who: p.who.filter(findMember), s: l.start + (i ? W[p.from][0] : 0), e: i + 1 < P.length ? l.start + W[P[i + 1].from][0] : end })) : [{ who: l.who.filter(findMember), s: l.start, e: end }];
-        parts.forEach(({ who, s: from, e: to }) => who.forEach((id, i) => { const len = (to - from) / (o.shared === 'split' ? who.length : 1); if (off.has(id)) return; const at = from + (o.shared === 'split' ? i * len : 0) + o.shift, s = Math.max(0, at), e = at + len; if (e - s > 0.04) made.push({ id, s, e, ad }); }));
-    });
+    use.forEach(l => lyLineSpans(l, o).forEach(x => { if (off.has(x.id)) return; const s = Math.max(0, x.s + o.shift), e = x.e + o.shift; if (e - s > 0.04) made.push({ id: x.id, s, e, ad: x.ad }); }));
     // The same member over overlapping lines is still one voice, so those seconds count once
     made.sort((a, b) => a.id - b.id || a.ad - b.ad || a.s - b.s);
     const merged = []; made.forEach(c => { const p = merged[merged.length - 1]; if (p && p.id === c.id && p.ad === c.ad && c.s < p.e - 1e-6) p.e = Math.max(p.e, c.e); else merged.push({ ...c }); });
@@ -4000,6 +4102,51 @@ function lyRecBuild() {
         ${p.asides ? `<label class="switch">Lines in (brackets) are ad-libs<input type="checkbox"${o.adlibs ? ' checked' : ''} onchange="lyRecSet('adlibs', this.checked)"></label>` : ''}`}`;
     if (p.use.length) lyRecShow(); else { $('lyrec-go').disabled = true; $('lyrec-go').textContent = 'Nothing to add'; } $('lyrec-body').scrollTop = y;
     if (at) { const e = [...$('lyrec-dialog').querySelectorAll('button')].find(b => b.getAttribute('onclick') === at); if (e) e.focus({ preventScroll: true }); }
+}
+
+// ── Splits count by themselves ──
+// Changing who sings which words also changes the members' recorded lines during that line. Clips made here are marked
+// "auto": they follow later changes to the line, and give way when the member is recorded by hand.
+if (prefs.splitSecs === undefined) prefs.splitSecs = true;
+let _splitWas = new Map();          // line id -> how it was when the seconds were last right
+function _splitState(l) {
+    const spans = l.start == null ? [] : lyLineSpans(l, { ...LY_REC, ...prefs.lyRec }).filter(x => x.e - x.s > 0.04), who = lyParts(l).map(p => p.who.join()).join('|');
+    return { split: !!l.by, who, spans, a: l.start, b: l.start == null ? null : lyEnd(l), sig: who + JSON.stringify(spans.map(x => [x.id, _n3(x.s), _n3(x.e)])) };
+}
+function splitSeen() { lyrics.forEach(l => { if (!_splitWas.has(l.id)) _splitWas.set(l.id, _splitState(l)); }); }
+function splitMark() { _splitWas = new Map(lyrics.map(l => [l.id, _splitState(l)])); }
+// What stays of a clip once [a, b] is taken out. Leftovers from a slightly early or late key press go too.
+function _clipLess(c, a, b, tiny = 0.35) {
+    const e = c.start + c.duration; if (e <= a || c.start >= b) return [c]; const most = Math.min(e, b) - Math.max(c.start, a) >= 0.6 * c.duration;
+    return _lyLeft(c.start, e, [[a, b]]).filter(([x, y]) => y - x >= (most ? Math.max(1, tiny) : tiny)).map(([x, y], i) => ({ ...c, id: i || x > c.start ? newClipId() + 's' + i : c.id, start: x, duration: y - x }));
+}
+// "force" lists lines the user has just worked on; any other line only follows if its seconds came from here. True when something changed.
+function splitSync(force = []) {
+    if (!prefs.splitSecs || !appVisible()) { splitMark(); return false; }
+    const over = (c, S) => S.some(x => x.id === c.memberId && Math.min(x.e, c.start + c.duration) - Math.max(x.s, c.start) >= 0.5 * c.duration), jobs = [];
+    lyrics.forEach(l => {
+        const is = _splitState(l), was = _splitWas.get(l.id), hit = force.includes(l.id) && is.split; if (!hit && (!was || was.sig === is.sig)) return;
+        const old = was || is, mine = timelineClips.filter(c => c.auto && over(c, old.spans)), redo = hit || ((old.split || is.split) && (old.who !== is.who || !old.spans.length)); if (redo ? is.spans.length || old.spans.length : mine.length) jobs.push({ is, old, mine, redo });
+    });
+    if (!jobs.length) { splitMark(); return false; }
+    const u = stUndoStack[stUndoStack.length - 1]; if (u && !u.clips) u.clips = timelineClips.map(c => ({ ...c, duration: clipLen(c), _live: isLive(c) }));       // so one undo brings back both
+    const gone = new Set(jobs.flatMap(j => j.mine.map(c => c.id))); timelineClips = timelineClips.filter(c => !gone.has(c.id));
+    jobs.filter(j => j.redo).forEach(({ is, old }) => { const ids = new Set([...is.spans, ...old.spans].map(x => x.id)); [old, is].forEach(x => { if (x.a != null) timelineClips = timelineClips.flatMap(c => c.auto || c.isAdlib || isLive(c) || !ids.has(c.memberId) ? [c] : _clipLess(c, x.a, x.b)); }); });
+    jobs.forEach(({ is }) => is.spans.forEach(x => {
+        const m = findMember(x.id), cuts = timelineClips.filter(c => c.memberId === x.id).map(c => [c.start, c.start + clipLen(c)]).filter(k => k[0] < x.e && k[1] > x.s);
+        _lyLeft(x.s, x.e, cuts).forEach(([s, e], i) => { if (m && (!cuts.length || e - s >= 0.3)) timelineClips.push({ id: newClipId() + '-' + timelineClips.length + i, memberId: x.id, start: s, duration: e - s, color: x.ad ? ADLIB_COLOR : m.color, name: m.name, isAdlib: x.ad, auto: true }); });
+    }));
+    if (members.some(m => m.activeClipId)) { renderTimeline(); _editTick++; splitMark(); } else stSync(); return true;
+}
+// Recording a member by hand takes the place of what a split gave them
+function autoYield(m, a, b) {
+    let hit = false; const out = timelineClips.flatMap(c => { if (!c.auto || c.memberId !== m.id || c.start >= b || c.start + c.duration <= a) return [c]; hit = true; return _clipLess(c, a, b, 0.5); });
+    if (hit) { timelineClips = out; renderTimeline(); }
+}
+// While a tap goes on, the split's clip under the playhead gives way from here to its end, so the counter never runs twice
+function autoTake(m) { const t = now(); timelineClips.filter(c => c.auto && c.memberId === m.id && t >= c.start && t < c.start + c.duration).forEach(c => autoYield(m, t, c.start + c.duration)); }
+function splitSaid(l) {
+    const by = new Map(); lyLineSpans(l, { ...LY_REC, ...prefs.lyRec }).forEach(x => by.set(x.id, (by.get(x.id) || 0) + x.e - x.s)); return [...by].map(([id, s]) => `${findMember(id).name} ${s.toFixed(1)}s`).slice(0, 4).join(', ') + (by.size > 4 ? '…' : '');
 }
 
 // ════════════════════════════════════════════════════════════
@@ -4088,10 +4235,14 @@ function openMoves() {
 // ════════════════════════════════════════════════════════════
 // 7. APPEARANCE + STAGE LAYOUT
 // ════════════════════════════════════════════════════════════
-const THEMES = { dark: ['Dark', '#0f0f13', '#f3f1ec'], light: ['Light', '#f4f3ef', '#17171b'], midnight: ['Midnight', '#070c1c', '#63d8ff'], rose: ['Rose', '#17060f', '#ff7ab8'], amber: ['Amber', '#130c02', '#ffb52e'], forest: ['Forest', '#06120a', '#6fe08a'], slate: ['Slate', '#0d0d17', '#b09aff'], cherry: ['Cherry', '#150405', '#ff6464'] };
+const THEMES = { dark: ['Dark', '#0f0f13', '#f3f1ec'], light: ['Light', '#f4f3ef', '#17171b'], midnight: ['Midnight', '#070c1c', '#63d8ff'], rose: ['Rose', '#17060f', '#ff7ab8'], amber: ['Amber', '#130c02', '#ffb52e'], forest: ['Forest', '#06120a', '#6fe08a'], slate: ['Slate', '#0d0d17', '#b09aff'], cherry: ['Cherry', '#150405', '#ff6464'],
+    ocean: ['Ocean', '#04141a', '#2fd6d0'], grape: ['Grape', '#12071c', '#d07bff'], sunset: ['Sunset', '#1a0a12', '#ff8a5c'], gold: ['Gold', '#0f0d08', '#e0bc5e'], neon: ['Neon', '#07080a', '#b6ff3b'], cyber: ['Cyber', '#0a0618', '#ff3fd8'], bubblegum: ['Bubblegum', '#1c0a1e', '#7be8ff'], sky: ['Night sky', '#0b1220', '#8fb0ff'], coffee: ['Coffee', '#140e0a', '#d49a6a'], steel: ['Steel', '#14171a', '#a9c0d1'], black: ['Pure black', '#000000', '#ffffff'],
+    cream: ['Cream', '#fbf4e4', '#a4591a'], blush: ['Blush', '#fdeef2', '#c02a5e'], mint: ['Mint', '#eaf7ef', '#0f7a4a'], cloud: ['Cloud', '#eaf2fb', '#1d5fbf'], lilac: ['Lilac', '#f3eefc', '#6d3fc4'], lemon: ['Lemon', '#fdf9d8', '#776a00'], white: ['Pure white', '#ffffff', '#000000'] };
+const LIGHT_THEMES = ['light', 'cream', 'blush', 'mint', 'cloud', 'lilac', 'lemon', 'white'], lightUi = () => document.body.classList.contains('light-ui');
 function selectTheme(id) {
-    if (!THEMES[id]) id = 'dark';
+    if (!Object.hasOwn(THEMES, id)) id = 'dark';
     if (id === 'dark') document.body.removeAttribute('data-theme'); else document.body.dataset.theme = id;
+    document.body.classList.toggle('light-ui', LIGHT_THEMES.includes(id));
     $('theme-row').innerHTML = Object.entries(THEMES).map(([k, [n, bg, ac]]) => `<button class="theme-opt" style="--sw-bg:${bg};--sw-ac:${ac}" title="${n}" aria-label="${n}" aria-pressed="${k === id}" onclick="selectTheme('${k}')"></button>`).join('');
     $('theme-name').textContent = THEMES[id][0];
     setPref('theme', id);
@@ -4173,7 +4324,7 @@ function relayout() {
     const vp = $('viewport'), cols = colCount(), n = members.length;
     vp.classList.toggle('cols-2', cols === 2); vp.classList.toggle('cols-3', cols === 3);
     lineFitBase = autoFitLineSize();
-    if (_userSize()) { const s = parseInt(safeStorage.getItem('KPOP_LINE_SIZE'), 10); if (s >= 20 && s <= 160) currentLineHeight = s; }
+    if (_userSize()) { const s = parseInt(safeStorage.getItem('KPOP_LINE_SIZE'), 10); if (s >= 20 && s <= 300) currentLineHeight = s; }
     else currentLineHeight = lineFitBase;
     vp.style.setProperty('--row-height', currentLineHeight + 'px');
     if (ldsCardsMode()) {
@@ -4721,7 +4872,8 @@ const MC_LOOKS = {
 };
 function _mcPick(m) { const o = {}; MC_FIELDS.forEach(k => { if (m[k] !== undefined) o[k] = m[k]; }); if (m.logo) o.logo = true; return o; }
 function _mcDim(src, cb) { if (!src) return cb(null); const im = new Image(); im.onload = () => cb({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => cb(null); im.src = src; }
-function _mcGradCSS(g) { return !g ? '' : g.type === 'radial' ? `radial-gradient(circle at center, ${g.c1}, ${g.c2})` : `linear-gradient(${g.angle == null ? 90 : g.angle}deg, ${g.c1}, ${g.c2})`; }
+function _mcGradCSS(g, up) {          // up: on a bar, so it turns with bars that stand upright
+    return !g ? '' : g.type === 'radial' ? `radial-gradient(circle at center, ${g.c1}, ${g.c2})` : `linear-gradient(${up ? `calc(${g.angle == null ? 90 : g.angle}deg - var(--up, 0deg))` : `${g.angle == null ? 90 : g.angle}deg`}, ${g.c1}, ${g.c2})`; }
 const setupDrafts = {};       // builder-row uid -> customisation chosen before starting
 const _mcRow = m => document.querySelector('#member-builder .mb-row[data-uid="' + m.id + '"]');
 function mcSetupList() {
@@ -4750,7 +4902,7 @@ function applyLook(row, m) {
     set('--m-inner-glow', glow(m.innerGlowColor || m.color)); set('--m-outer-glow', glow(m.outerGlowColor || m.color));
     set('--m-shadow-color', q < 100 ? glow(m.shadowColor || m.color) : m.shadowColor); set('--m-text-color', m.textColor); set('--m-text-grad', _mcGradCSS(m.textGrad));
     row.classList.toggle('has-text-color', !!m.textColor); row.classList.toggle('has-text-grad', !!m.textGrad); row.classList.toggle('has-logo-img', !!(m.logo && m.img));
-    const fill = _mcGradCSS(m.fillGrad) || m.fillColor || '', pat = MC_PATTERNS[m.barPattern] && MC_PATTERNS[m.barPattern][1], bar = row.querySelector('.bar-fill'); bar.style.background = pat ? `${pat}, ${fill || 'var(--c)'}` : fill;      // unset: follows the member colour
+    const fill = _mcGradCSS(m.fillGrad, true) || m.fillColor || '', pat = MC_PATTERNS[m.barPattern] && MC_PATTERNS[m.barPattern][1], bar = row.querySelector('.bar-fill'); bar.style.background = pat ? `${pat}, ${fill || 'var(--c)'}` : fill;      // unset: follows the member colour
     set('--ink', inkFor((m.fillGrad && m.fillGrad.c1) || m.fillColor || m.color)); $$('.m-position', row).forEach(el => el.textContent = m.pos || ''); $$('.m-badge', row).forEach(el => el.textContent = m.badge || '');
     set('--nf', m.font); set('--ns', m.nameSize && m.nameSize !== 100 ? m.nameSize / 100 : ''); set('--no', m.outline); row.classList.toggle('n-italic', !!m.italic); row.classList.toggle('n-outline', !!m.outline);
     const ink = row.style.getPropertyValue('--ink'), tc = m.textGrad ? [m.textGrad.c1, m.textGrad.c2] : m.textColor ? [m.textColor] : []; row.classList.toggle('t-clash', !(m.outline && _contrast(m.outline, m.color) > 3) && tc.some(c => _contrast(c, m.color) < 3.2)); row.classList.toggle('o-clash', !!m.outline && _contrast(m.outline, ink) < 3);
@@ -4854,7 +5006,7 @@ const MC_PAGES = {
     photo(m) {
         const p = m.pic || { x: 0, y: 0, zoom: 1 }, src = m.img || m.imgSing, slot = (k, label) => `<div class="mc-slot"><label class="mc-drop" ondragover="event.preventDefault()" ondrop="mcDrop(event, '${k}')"${m[k] ? ` style="background-image:url('${m[k]}')"` : ''}>${m[k] ? '' : icon('photo')}<input type="file" accept="image/*" aria-label="${label}" onchange="mcPhoto('${k}', this)"></label><span>${label}</span>${m[k] ? `<button class="v-btn" onclick="mcSet('${k}', '')">Remove</button>` : ''}</div>`;
         return `<div class="mc-slots">${slot('img', m.logo ? 'Logo' : 'Photo')}${m.logo ? '' : slot('imgSing', 'While singing')}</div>${m.logo ? '' : `
-        ${!src ? _mcNote('Add a photo to frame it and use the filters.') : `<h3>Framing</h3><div class="mc-frame"><div id="mc-framebox" tabindex="0" role="application" aria-label="Drag to move the photo. Arrow keys move it, plus and minus zoom." style="background-image:url('${src}')"></div><div>${_mcNote('Drag the photo to move it. Scroll to zoom.')}${_mcRange('zoom', 'Zoom', 0.5, 3, 0.05, p.zoom, (+p.zoom).toFixed(2) + 'x', "mcPic('zoom', +this.value)")}<div class="mc-two"><button class="btn" aria-pressed="${!!m.flip}" onclick="mcSet('flip', ${m.flip ? "''" : 'true'});mcBuild()">Mirror</button><button class="btn" onclick="mcCentre()">Reset</button></div></div></div>
+        ${!src ? _mcNote('Add a photo to frame it and use the filters.') : `<h3>Framing</h3><div class="mc-frame"><div id="mc-framebox" tabindex="0" role="application" aria-label="Drag to move the photo. Arrow keys move it, plus and minus zoom." style="background-image:url('${src}')"></div><div>${_mcNote('Drag the photo to move it. Scroll to zoom.')}${_mcRange('zoom', 'Zoom', 0.3, 8, 0.05, p.zoom, (+p.zoom).toFixed(2) + 'x', "mcPic('zoom', +this.value)")}<div class="mc-two"><button class="btn" aria-pressed="${!!m.flip}" onclick="mcSet('flip', ${m.flip ? "''" : 'true'});mcBuild()">Mirror</button><button class="btn" onclick="mcCentre()">Reset</button></div></div></div>
         <h3>Filter</h3><div class="mc-picks">${Object.entries(MC_FX).map(([k, n]) => `<button class="mc-pick" aria-pressed="${(m.photoFx || '') === k}" onclick="mcPut('photoFx', '${k}')"><span class="mc-th" data-fx="${k}" style="--c:${m.color};background-image:url('${src}')"></span>${n}</button>`).join('')}</div>`}
         <h3>Shape</h3>${LC.pop && m.img ? _mcNote('Pop-out photos are on, so the photo covers most of its shape. You can turn that off in Positions and colour modes.') : ''}${MC_KEEP_SHAPE.includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} shapes its own photos, so the shape and border won’t show until you switch bar style.`) : ''}<div class="mc-picks">${Object.entries(MC_SHAPES).map(([k, n]) => `<button class="mc-pick" aria-pressed="${(m.shape || '') === k}" onclick="mcPut('shape', '${k}')"><span class="mc-sh" data-shape="${k}" style="--c:${m.color}"></span>${n}</button>`).join('')}</div>
         <h3>Border</h3><div class="mc-line">${_mcColor(m.borderColor || m.color, "mcBorder(this.value)", 'Border colour')}${_mcRange('borderW', 'Width', 0, 12, 1, m.borderW || 0, m.borderW ? m.borderW : 'None', "mcNum('borderW', +this.value)")}</div>`}`;
@@ -4868,7 +5020,7 @@ const MC_PAGES = {
     bar(m) {
         const kind = m.fillGrad ? 'grad' : m.fillColor ? 'own' : ''; return `${MC_NO_BAR.includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no bar to paint, so these won’t show until you switch bar style.`) : ''}<h3>Colour</h3>${_mcSeg('Bar colour', [['', 'Member colour'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcFill')}
         ${kind === 'own' ? `<div class="mc-crow"><span>Bar colour</span>${_mcColor(m.fillColor, "mcSet('fillColor', this.value)", 'Bar colour')}</div>` : kind === 'grad' ? mcGradRows('fillGrad', m.fillGrad) : ''}
-        <h3>Pattern</h3><div class="mc-picks mc-pats">${Object.entries(MC_PATTERNS).map(([k, [n, css]]) => `<button class="mc-pick" aria-pressed="${(m.barPattern || '') === k}" onclick="mcPut('barPattern', '${k}')"><span style="--h:110px;--c:${m.color};background:${esc((css ? css + ', ' : '') + (_mcGradCSS(m.fillGrad) || m.fillColor || m.color))}"></span>${n}</button>`).join('')}</div>`;
+        <h3>Pattern</h3><div class="mc-picks mc-pats">${Object.entries(MC_PATTERNS).map(([k, [n, css]]) => `<button class="mc-pick" aria-pressed="${(m.barPattern || '') === k}" onclick="mcPut('barPattern', '${k}')"><span style="--h:110px;--c:${m.color};background:${esc((css ? css + ', ' : '') + (_mcGradCSS(m.fillGrad, true) || m.fillColor || m.color))}"></span>${n}</button>`).join('')}</div>`;
     },
     name(m) {
         const kind = m.textGrad ? 'grad' : m.textColor ? 'own' : ''; return `<h3>Colour</h3>${_mcSeg('Name colour', [['', 'Automatic'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcText')}
@@ -4950,7 +5102,7 @@ function mcMove(d) {
 // ── Photos ──
 function mcPic(f, v) {
     const m = mcFind(mcSel); if (!m) return; mcSnap('pic' + m.id);
-    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = f === 'zoom' ? Math.max(0.5, Math.min(3, Math.round(v * 100) / 100)) : Math.max(-300, Math.min(300, Math.round(v * 10) / 10)); mcTouch(m); _mcFrameDraw(m);
+    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = f === 'zoom' ? Math.max(0.3, Math.min(8, Math.round(v * 100) / 100)) : Math.max(-1200, Math.min(1200, Math.round(v * 10) / 10)); mcTouch(m); _mcFrameDraw(m);
 }
 function mcCentre() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); delete m.pic; delete m.flip; mcTouch(m); mcBuild(); }
 // Offsets are pixels of the photo on stage, so the box scales them to its own size
@@ -5643,7 +5795,7 @@ async function sceneImage(shots, css, W, H, fw, fh) {
     try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); } return im;
 }
 // While rendering, the page's own loops stand still and the exporter moves the stage
-function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
+function beginRender() { shineRest(); _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
 function endRender(back) { _rendering = false; if (stOpen) syncFrame(); $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 // With a watermark under it, the chart is drawn with the bars and not with the background
 const chartOver = () => { const c = $('distributionChart'); return sdvVisible && c.width > 0 && c.getClientRects().length > 0 && $('mark-stage').childElementCount > 0; };
@@ -5921,7 +6073,7 @@ function deleteGroupTpl(i) { const before = _groups; _storeGroups(before.filter(
 let _looks = readJSON('KPOP_LOOKS', []); if (!Array.isArray(_looks)) _looks = [];
 function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span class="look"><button onclick="useLook(${i})">${esc(l.name)}</button><button onclick="deleteLook(${i})" aria-label="Delete ${esc(l.name)}" title="Delete">${icon('x')}</button></span>`).join(''); }
 function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
-const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), 'names'];
+const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), ...Object.keys(SHINE_DEF), 'names'];
 function makeLook(name) {
     const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
     LOOK_KEYS.forEach(k => l[k] = prefs[k]); return l;
@@ -5940,7 +6092,7 @@ function putLook(l) {
     setPref('columns', l.columns); setPref('cardCols', cardsColumns = l.cards || 0);
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
     $('max-chk').checked = l.max != null; if (l.max != null) { $('max-mode').value = l.max === 'top' ? 'top' : 'sec'; if (l.max !== 'top') $('max-input').value = l.max; } setMax();
-    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); Object.entries(BEAT_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setBeat(); if (l.names) setNames(l.names);
+    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); Object.entries(BEAT_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setBeat(); Object.entries(SHINE_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setShine(); if (l.names) setNames(l.names);
 }
 function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
 
@@ -6032,11 +6184,11 @@ function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedi
 // "LINEDIST", the length of the description (4 bytes), the description as JSON, then the files one after another.
 // ════════════════════════════════════════════════════════════
 const PROJ_MAGIC = 'LINEDIST', PROJ_EXT = '.linedist';
-const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'] };
+const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'], shineWho: ['sing', 'all'], shineInk: ['white', 'member', 'one'], shineDir: ['on', 'back', 'both'] };
 // A look can come from any file: known settings of the right kind only
 function lookClean(l) {
     if (!l || typeof l !== 'object') return null; const o = { name: 'Project' }, own = (L, v) => typeof v === 'string' && Object.hasOwn(L, v), num = v => typeof v === 'number' && isFinite(v);
-    const names = { lyricsStyle: LY_STYLES, bg: BGS, bg2: BGS, eq: EQS, theme: THEMES, moveStyle: MOVES, moveMark: MARKS, beat: BEATS };
+    const names = { lyricsStyle: LY_STYLES, bg: BGS, bg2: BGS, eq: EQS, theme: THEMES, moveStyle: MOVES, moveMark: MARKS, beat: BEATS, shine: SHINES, lyricsShadeShape: LY_SHADES };
     LOOK_KEYS.forEach(k => {
         const v = l[k], now = prefs[k]; if (names[k]) { if (own(names[k], v)) o[k] = v; } else if (LOOK_LISTS[k]) { if (LOOK_LISTS[k].includes(v)) o[k] = v; }
         else if (k === 'style') { if (num(v) && LDS_STYLES[v]) o[k] = v; } else if (k === 'font') o[k] = _fontOk(v) ? v : ''; else if (k === 'lyricsFont') o[k] = v === 'stage' || _fontOk(v) ? v : '';
@@ -6642,9 +6794,9 @@ function thProps(into) {
         O.push(['main', 'Text', `<textarea id="th-textbox" rows="2" maxlength="600" aria-label="Text" oninput="thLive('text', this.value)" onchange="thCommit(false)">${esc(l.text)}</textarea><div class="mc-tags th-tokens">${[['{song}', 'Song'], ['{group}', 'Group'], ['{line}', 'Small line'], ['{star}', 'Featured'], ['{1}', '1st name'], ['{1s}', '1st time'], ['{1%}', '1st share'], ['{n}', 'Members']].map(([t, n]) => `<button onclick="thToken('${t}')" title="Fills itself in">${n}</button>`).join('')}</div>${_thFontPick('font')}<div class="th-two">${thS('weight', 'Weight', [[500, 'Medium'], [700, 'Bold'], [900, 'Heavy']]).replace("thSet('weight', this.value)", "thSet('weight', +this.value)")}${thS('mode', 'Size', { fill: 'Fill the box', wrap: 'Fixed, wraps', free: 'Fixed, one line' })}</div>${l.mode === 'fill' ? thR('lines', 'Most lines', 1, 6) : thR('size', 'Size', px(12), px(400), 1)}${thG('align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']])}<div class="th-two">${thB('caps', 'Capitals')}${thB('italic', 'Italic')}</div>${thR('ls', 'Letter spacing', -80, 500, 5)}${thR('lh', 'Line spacing', 60, 200, 5, '%')}${thR('curve', 'Curve', -100, 100, 5)}`]);
         O.push(['fill', 'Colour', thFill('fill.')], ['line', 'Outline', `${thR('st.w', 'Outline', 0, px(40), 0.5)}${l.st.w ? thColorRow('st.c', 'Outline colour') : ''}${thR('st2.w', 'Second outline', 0, px(40), 0.5)}${l.st2.w ? thColorRow('st2.c', 'Second colour') : ''}`], ['depth', '3D depth', `${thR('ext.n', 'Depth', 0, px(80), 1)}${l.ext.n ? thR('ext.a', 'Direction', 0, 360, 5, '°') + thColorRow('ext.c', 'Depth colour') : ''}`], ['plate', 'Label behind', `${thB('pl.on', 'Show a label')}${l.pl.on ? `${thColorRow('pl.c', 'Label colour')}${thR('pl.o', 'Strength', 5, 100, 5, '%')}${thR('pl.p', 'Room around', 0, px(120), 1)}${thR('pl.r', 'Round corners', 0, px(120), 1)}${thR('pl.sk', 'Slant', -80, 80, 2)}` : ''}`]);
     } else if (l.type === 'photo') {
-        O.push(['main', 'Photo', `${l.src ? `<div class="th-row"><button class="btn" onclick="thPickFile('${l.id}')">Change picture</button><button class="btn" onclick="thSet('src', '')">Use a member</button></div>` : `${thS('who', 'Who', thWhoList(true))}${(thWho(l.who) || {}).sing ? thB('sing', 'Use the singing photo') : ''}<button class="btn wide" onclick="thPickFile('${l.id}')">Use your own picture</button>`}${thS('shape', 'Shape', _thShapes(true))}${corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : ''}${thG('fit', [['cover', 'Fill the shape'], ['whole', 'Whole picture']])}${thR('zoom', 'Zoom', 20, 400, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thB('flip', 'Mirror')}`], ['fx', 'Filter', photoFx()], ['line', 'Border', `${thR('bd.w', 'Border inside', 0, px(60), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}<p class="builder-note">The outline follows cut-out pictures, like a sticker.</p>`], ['fade', 'Fade out an edge', `${thS('fade.s', 'Edge', { none: 'None', bottom: 'Bottom', top: 'Top', left: 'Left', right: 'Right' })}${l.fade.s !== 'none' ? thR('fade.n', 'How far', 5, 100, 5, '%') : ''}`]);
+        O.push(['main', 'Photo', `${l.src ? `<div class="th-row"><button class="btn" onclick="thPickFile('${l.id}')">Change picture</button><button class="btn" onclick="thSet('src', '')">Use a member</button></div>` : `${thS('who', 'Who', thWhoList(true))}${(thWho(l.who) || {}).sing ? thB('sing', 'Use the singing photo') : ''}<button class="btn wide" onclick="thPickFile('${l.id}')">Use your own picture</button>`}${thS('shape', 'Shape', _thShapes(true))}${corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : ''}${thG('fit', [['cover', 'Fill the shape'], ['whole', 'Whole picture']])}${thR('zoom', 'Zoom', 20, 800, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thB('flip', 'Mirror')}`], ['fx', 'Filter', photoFx()], ['line', 'Border', `${thR('bd.w', 'Border inside', 0, px(60), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}<p class="builder-note">The outline follows cut-out pictures, like a sticker.</p>`], ['fade', 'Fade out an edge', `${thS('fade.s', 'Edge', { none: 'None', bottom: 'Bottom', top: 'Top', left: 'Left', right: 'Right' })}${l.fade.s !== 'none' ? thR('fade.n', 'How far', 5, 100, 5, '%') : ''}`]);
     } else if (l.type === 'group') {
-        O.push(['main', 'Arrangement', `${thS('lay', 'Arrangement', { row: 'Row', overlap: 'Overlapping', grid: 'Grid', ring: 'Circle', stairs: 'Staircase', panels: 'Slices' })}${thS('n', 'Who', [[0, 'Everyone'], ...thPeople().slice(0, -1).map((p, i) => [i + 1, i ? `Top ${i + 1}` : 'Only the first'])]).replace("this.value)", "+this.value)")}${thS('ord', 'Order', { rank: 'Most time first', mid: 'First in the middle', asc: 'Least time first', list: 'As in the member list' })}${l.lay === 'panels' ? thR('slant', 'Slant', -40, 40, 1) : thS('shape', 'Shape', _thShapes(false)) + (corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : '')}${thR('gap', 'Gap', -20, 60, 1, '%')}${['row', 'overlap'].includes(l.lay) ? thR('big', 'First one larger', 0, 120, 5, '%') : ''}${thR('zoom', 'Zoom', 100, 300, 5, '%')}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}`], ['names', 'Names and numbers', `${thS('names', 'Names', { none: 'None', plain: 'Underneath', pill: 'On a label', inside: 'Inside the photo' })}${l.names !== 'none' ? `${thR('ns', 'Name size', 40, 220, 5, '%')}${_thFontPick('font')}${l.names !== 'pill' ? thColorRow('nc', 'Name colour') : ''}` : ''}${thB('num', 'Rank numbers')}${thB('crown', 'Crown on the first')}`], ['line', 'Border', `${thR('bd.w', 'Border', 0, px(40), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}`]);
+        O.push(['main', 'Arrangement', `${thS('lay', 'Arrangement', { row: 'Row', overlap: 'Overlapping', grid: 'Grid', ring: 'Circle', stairs: 'Staircase', panels: 'Slices' })}${thS('n', 'Who', [[0, 'Everyone'], ...thPeople().slice(0, -1).map((p, i) => [i + 1, i ? `Top ${i + 1}` : 'Only the first'])]).replace("this.value)", "+this.value)")}${thS('ord', 'Order', { rank: 'Most time first', mid: 'First in the middle', asc: 'Least time first', list: 'As in the member list' })}${l.lay === 'panels' ? thR('slant', 'Slant', -40, 40, 1) : thS('shape', 'Shape', _thShapes(false)) + (corners(l.shape) ? thR('r', 'Round corners', 0, px(200), 1) : '')}${thR('gap', 'Gap', -20, 60, 1, '%')}${['row', 'overlap'].includes(l.lay) ? thR('big', 'First one larger', 0, 120, 5, '%') : ''}${thR('zoom', 'Zoom', 100, 800, 5, '%')}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}`], ['names', 'Names and numbers', `${thS('names', 'Names', { none: 'None', plain: 'Underneath', pill: 'On a label', inside: 'Inside the photo' })}${l.names !== 'none' ? `${thR('ns', 'Name size', 40, 220, 5, '%')}${_thFontPick('font')}${l.names !== 'pill' ? thColorRow('nc', 'Name colour') : ''}` : ''}${thB('num', 'Rank numbers')}${thB('crown', 'Crown on the first')}`], ['line', 'Border', `${thR('bd.w', 'Border', 0, px(40), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Border colour') : ''}${thR('ol.w', 'Outline around', 0, px(40), 0.5)}${l.ol.w ? thColorRow('ol.c', 'Outline colour') : ''}`]);
     } else if (l.type === 'chart') {
         O.push(['main', 'Style', `${thS('data', 'Placements', { real: 'Real results', fake: 'Made up, to tease' })}${l.data === 'fake' ? _thFakeRows(l) : ''}${thS('skip', 'Leave out', [['', 'Nobody'], ...thWhoList(true)])}${thS('style', 'Style', { bars: 'Bars', columns: 'Columns', podium: 'Podium', donut: 'Ring', strip: 'Strip' })}${l.style !== 'podium' ? thS('n', 'Who', [[0, 'Everyone'], ...thPeople().slice(0, -1).map((p, i) => [i + 1, i ? `Top ${i + 1}` : 'Only the first'])]).replace("this.value)", "+this.value)") + (l.data === 'fake' ? '' : thS('ord', 'Order', { rank: 'Most time first', asc: 'Least time first', list: 'As in the member list' })) : ''}${thS('val', 'Numbers', { sec: 'Seconds', pct: 'Share of the song', hide: 'Question marks', none: 'None' })}<div class="th-two">${thB('photos', 'Photos')}${l.style === 'bars' ? thB('num', 'Rank numbers') : ''}${l.style !== 'donut' ? thB('names', 'Names') : ''}</div>${['bars', 'podium', 'columns'].includes(l.style) ? thB('crown', 'Crown on the first') : ''}${['bars', 'columns'].includes(l.style) ? thB('track', 'Show the empty part') : ''}${thR('gap', 'Gap', 0, 100, 2, '%')}${['bars', 'donut'].includes(l.style) ? thR('thick', 'Thickness', 8, 90, 2, '%') : ''}${l.style !== 'donut' ? thR('r', 'Round corners', 0, 100, 5, '%') : ''}${_thFontPick('font')}${thColorRow('c', 'Text colour')}${['bars', 'columns'].includes(l.style) ? thColorRow('bc', 'Bar colour') : ''}${l.photos ? thS('ring', 'Border on photos', { all: 'Everyone', first: 'Only the first', none: 'None' }) + (l.ring !== 'none' ? thColorRow('rc', 'Border colour') : '') : ''}`]);
     } else O.push(['main', 'Shape', `${thS('shape', 'Shape', _thShapes(false))}${corners(l.shape) ? thR('r', 'Round corners', 0, px(300), 1) : ''}${['rect', 'round', 'slant'].includes(l.shape) ? thR('sk', 'Slant', l.shape === 'slant' ? 5 : -100, 100, 1) : ''}${thFill('fill.', [['none', 'No fill']])}${thR('bd.w', 'Outline', 0, px(60), 0.5)}${l.bd.w ? thColorRow('bd.c', 'Outline colour') : ''}`]);
@@ -6656,8 +6808,8 @@ function thToken(t) { const e = $('th-textbox'), l = thOne(); if (!e || !l) retu
 function thBgProps(px) {
     const b = thumb.bg, pic = b.k === 'picture' || b.k === 'member'; const main = `${thS('k', 'Kind', { solid: 'One colour', grad: 'Gradient', radial: 'Round gradient', members: 'All members, blended', stripes: 'All members, stripes', scene: 'Moving background, frozen', member: 'A member’s photo', picture: 'Your own picture', none: 'See-through (PNG)' })}
         ${['solid', 'grad', 'radial', 'scene'].includes(b.k) ? thColorRow('c1', b.k === 'solid' ? 'Colour' : b.k === 'scene' ? 'Behind it' : 'First colour') : ''}${['grad', 'radial'].includes(b.k) ? thColorRow('c2', 'Second colour') : ''}${['grad', 'members', 'stripes'].includes(b.k) ? thR('a', 'Angle', 0, 360, 5, '°') : ''}
-        ${b.k === 'scene' ? `${thS('scene', 'Design', Object.entries(BGS).filter(([k]) => !['none', 'photo', 'wall', 'picture'].includes(k)))}<label class="switch">Colours of all members<input type="checkbox"${b.c2 === '@me' ? ' checked' : ''} onchange="thSet('c2', this.checked ? '@me' : '$a')"></label>${b.c2 === '@me' ? '' : thColorRow('c2', 'First colour') + thColorRow('c3', 'Second colour')}${thR('t', 'Moment', 0, 60, 0.25)}${thR('lv', 'Strength', 5, 100, 5, '%')}${thR('zoom', 'Zoom', 100, 300, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}
-        ${b.k === 'member' ? thS('who', 'Who', thWhoList(true)) : ''}${b.k === 'picture' ? `<button class="btn wide" onclick="thPickFile('bg')">${b.src ? 'Change picture' : 'Choose a picture'}</button>` : ''}${pic ? `${thR('zoom', 'Zoom', 100, 400, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}${thR('sat', 'Colour strength', 0, 250, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}`;
+        ${b.k === 'scene' ? `${thS('scene', 'Design', Object.entries(BGS).filter(([k]) => !['none', 'photo', 'wall', 'picture'].includes(k)))}<label class="switch">Colours of all members<input type="checkbox"${b.c2 === '@me' ? ' checked' : ''} onchange="thSet('c2', this.checked ? '@me' : '$a')"></label>${b.c2 === '@me' ? '' : thColorRow('c2', 'First colour') + thColorRow('c3', 'Second colour')}${thR('t', 'Moment', 0, 60, 0.25)}${thR('lv', 'Strength', 5, 100, 5, '%')}${thR('zoom', 'Zoom', 100, 800, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}
+        ${b.k === 'member' ? thS('who', 'Who', thWhoList(true)) : ''}${b.k === 'picture' ? `<button class="btn wide" onclick="thPickFile('bg')">${b.src ? 'Change picture' : 'Choose a picture'}</button>` : ''}${pic ? `${thR('zoom', 'Zoom', 100, 800, 5, '%')}${thR('px', 'Left and right', -100, 100, 2)}${thR('py', 'Up and down', -100, 100, 2)}${thS('fx', 'Filter', TH_FX)}${thR('sat', 'Colour strength', 0, 250, 5, '%')}${thR('blur', 'Blur', 0, 100, 5, '%')}` : ''}`;
     return `<h3 class="th-title">Background</h3>${thSec('main', 'Colour and picture', main)}${thSec('pat', 'Pattern', `${thS('pat', 'Pattern', { none: 'None', dots: 'Dots', plus: 'Plus signs', lines: 'Stripes', grid: 'Grid', rays: 'Rays', halftone: 'Comic dots', checks: 'Squares' })}${b.pat !== 'none' ? thColorRow('pc', 'Pattern colour') + thR('po', 'Strength', 1, 100, 1, '%') + thR('ps', 'Size', 30, 400, 5, '%') : ''}`)}${thSec('fin', 'Finish', `${thR('dark', 'Darken', 0, 95, 5, '%')}${thR('vig', 'Dark edges', 0, 100, 5, '%')}${thR('grain', 'Film grain', 0, 100, 5, '%')}`)}<p class="builder-note">Click something in the picture to change it. Hold Shift to select several.</p>`;
 }
 
@@ -6833,7 +6985,7 @@ function _sgClean(g) {
     (Array.isArray(g.timeline) ? g.timeline : []).slice(0, 5000).forEach(c => {
         const m = c && mem[idMap.get(String(c.memberId))], dur = c && _mxNum(c.duration, 0); if (!m || !(dur > 0)) return;
         let id = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); if (!id.startsWith('c-') || ids.has(id)) id = newClipId() + timeline.length; ids.add(id);
-        timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib });
+        timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib, ...(c.auto === true ? { auto: true } : {}) });
     });
     return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit, pics), thumb: thClean(g.thumb, pics), assets: pics, media: refs, stamp: _mxNum(g.stamp, Date.now()) };
 }
@@ -6900,6 +7052,11 @@ async function toggleScreenRecord() {
 // ════════════════════════════════════════════════════════════
 // 9. SESSION: start, open, start over, and the frame loop
 // ════════════════════════════════════════════════════════════
+// Everyone's seconds when the song is over, however short the video is cut. In a first take the rest isn't recorded yet, so timed lyrics with members fill in what is still to come.
+function endTotals() {
+    const sum = {}, end = songEnd(); timelineClips.forEach(c => sum[c.memberId] = (sum[c.memberId] || 0) + clipLen(c)); if (stOpen || _rendering) return sum;
+    lyrics.forEach(l => { if (l.start != null && l.start >= end - 0.5 && l.who.length) lyLineSpans(l, { ...LY_REC, ...prefs.lyRec }).forEach(x => { sum[x.id] = (sum[x.id] || 0) + Math.max(0, x.e - Math.max(x.s, end)); }); }); return sum;
+}
 const newMember = m => { const o = { pos: '', hotkey: '', img: '', ...m, typed: rawName(m), time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null }; Object.defineProperty(o, 'name', { get() { return nameShown(this.typed); }, set(v) { this.typed = v; }, enumerable: true, configurable: true }); return o; };
 function resetSession() {
     if (fixUp) { fixUp = null; fixBar(); } _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
@@ -6991,7 +7148,7 @@ function renderTick(dt, clock) {
         const p = tapMode && $('pad-' + m.id); if (p) p.classList.toggle('on', m.active && !m.muted && (tapMode === 'vocal' || m.adlib));
     });
 
-    const final = {}; if (maxTop) { const till = edit.out ?? Infinity; timelineClips.forEach(c => final[c.memberId] = (final[c.memberId] || 0) + Math.max(0, Math.min(clipLen(c), till - c.start))); }
+    const final = maxTop ? endTotals() : {};
     const targetMax = showMax ? manualMax : Math.max(0.1, ...members.map(m => Math.max(m.time, final[m.id] || 0)));
     const order = autoSort ? [...members].sort(byRank) : members;
     order.forEach(m => {
@@ -7166,7 +7323,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); loadOwnFonts(); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setBeat(); setNames(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setBeat(); setShine(); setNames(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>
