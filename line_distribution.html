@@ -279,7 +279,7 @@ body:is(.vstyle-dim, .vstyle-none) #app.has-video.show-chart #chart-container-wr
 .ly-line p { text-wrap: balance; overflow-wrap: anywhere; }
 .ly-line p span { background-clip: text; -webkit-background-clip: text; }
 .ly-names { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin-bottom: .2em; }
-.ly-names i { font: 700 max(11px, .42em)/1 var(--ui); font-style: normal; padding: .32em .6em; border-radius: 4px; text-transform: uppercase; }
+.ly-names i { font: 700 max(11px, .42em)/1 var(--ui); font-style: normal; padding: .32em .6em; border-radius: 4px; text-transform: var(--nm, uppercase); }
 #ly-next { font-size: .6em; font-weight: 500; color: var(--text3); min-height: 1.25em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 #lyrics-panel { border-top: 1px solid var(--border); display: flex; flex-direction: column; height: clamp(200px, 38vh, 400px); }
@@ -333,7 +333,7 @@ body[data-theme="light"] { --ly-mix: 52%; }
 #app.avatar-pop .sv:not(.cards, .free) .m-avatar-pop[src] { display: block; }
 
 .m-id { display: flex; align-items: baseline; gap: .5em; min-width: 0; font-size: var(--name); z-index: 2; translate: var(--text-pos-x, 0) var(--text-pos-y, 0); }
-.m-name { flex: 0 1 auto; min-width: 0; text-transform: uppercase; white-space: nowrap; overflow: clip; overflow-clip-margin: 40px; text-overflow: ellipsis; color: var(--m-text-color, var(--text2)); transition: color .3s, text-shadow .3s; }
+.m-name { flex: 0 1 auto; min-width: 0; text-transform: var(--nm, uppercase); white-space: nowrap; overflow: clip; overflow-clip-margin: 40px; text-overflow: ellipsis; color: var(--m-text-color, var(--text2)); transition: color .3s, text-shadow .3s; }
 .m-position { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .58em; font-weight: 600; color: var(--text3); }
 .m-position:empty { display: none; }
 .key-badge { display: none; flex: none; padding: .1em .45em; border: 1px solid var(--border2); border-radius: 4px; background: var(--bg3); color: var(--text3); font: 600 .6em/1.3 var(--mono); }
@@ -352,7 +352,7 @@ body[data-theme="light"] { --ly-mix: 52%; }
 .bar-fill::before { content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, .4) 50%, transparent 80%) 0 0/200% 100%; }
 .active .bar-fill::before { opacity: 1; animation: sheen 1.8s linear infinite; }
 @keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-.fill-label { display: none; position: absolute; z-index: 1; left: var(--inset, 0); top: 0; height: 100%; align-items: center; font-size: var(--name); text-transform: uppercase; white-space: nowrap; color: var(--ink); gap: .5em; }
+.fill-label { display: none; position: absolute; z-index: 1; left: var(--inset, 0); top: 0; height: 100%; align-items: center; font-size: var(--name); text-transform: var(--nm, uppercase); white-space: nowrap; color: var(--ink); gap: .5em; }
 .fill-label .m-position { color: inherit; opacity: .75; text-transform: none; }
 .bar-lead-avatar { display: none; position: absolute; top: 50%; left: calc(var(--fill) * 100%); width: var(--lead, calc(var(--h) * .6)); height: var(--lead, calc(var(--h) * .6)); transform: translate(-50%, -50%); border-radius: 50%; border: calc(var(--h) * .03) solid var(--c); background: color-mix(in srgb, var(--c) 30%, var(--bg4)); overflow: hidden; z-index: 3; }
 .bar-lead-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
@@ -803,13 +803,13 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 #titles-stage > div:not([class]) { position: absolute; inset: 0; }
 .card h3 { font-size: 11cqmin; line-height: 1; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; } .card header p { font-size: 4.2cqmin; font-weight: 600; color: var(--text3); margin-top: .5em; }
 .card.intro { justify-content: center; gap: 6cqmin; } .card.intro footer { position: absolute; inset: auto 0 0; display: flex; height: 2.4cqmin; } .card.intro footer i { flex: 1; }
-.cd-line { display: flex; flex-wrap: wrap; gap: 1.6cqmin; font-size: 3.6cqmin; } .cd-line > span { background: var(--c); color: var(--ink); padding: .35em .7em; border-radius: .25em; text-transform: uppercase; }
+.cd-line { display: flex; flex-wrap: wrap; gap: 1.6cqmin; font-size: 3.6cqmin; } .cd-line > span { background: var(--c); color: var(--ink); padding: .35em .7em; border-radius: .25em; text-transform: var(--nm, uppercase); }
 .cd-line.photos { gap: 3cqmin; } .cd-line.photos > span { background: none; color: var(--text); padding: 0; display: grid; justify-items: center; gap: .6em; font-size: 2.8cqmin; } .cd-line.photos .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; box-shadow: 0 0 0 .5cqmin var(--c); }
 .cd-pic { border-radius: 50%; background: color-mix(in srgb, var(--c) 30%, var(--bg4)) center 15%/cover no-repeat; display: grid; place-items: center; }
 .card.end { --rh: calc(min(12cqh, 66cqh / var(--n))); gap: 4cqmin; } .card.end h3 { font-size: 7.5cqmin; } .card.end header p { font-size: 3.4cqmin; }
 .card.end ol { list-style: none; margin: auto 0; padding: 0; display: grid; }
 .card.end li { height: var(--rh); display: grid; grid-template-columns: 1.4em auto minmax(0, 24cqw) minmax(0, 1fr) auto 3.6em; align-items: center; gap: .6em; font-size: min(calc(var(--rh) * .42), 5cqmin); font-variant-numeric: tabular-nums; }
-.card.end li b { text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card.end li:not(:has(.cd-pic)) { grid-template-columns: 1.4em minmax(0, 24cqw) minmax(0, 1fr) auto 3.6em; }
+.card.end li b { text-transform: var(--nm, uppercase); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card.end li:not(:has(.cd-pic)) { grid-template-columns: 1.4em minmax(0, 24cqw) minmax(0, 1fr) auto 3.6em; }
 .card.end em { font-style: normal; color: var(--text3); } .card.end small { font-size: .8em; color: var(--text3); text-align: right; } .card.end .cd-pic { width: calc(var(--rh) * .76); height: calc(var(--rh) * .76); font-size: .9em; }
 .cd-bar { height: calc(var(--rh) * .2); background: color-mix(in srgb, var(--text) 9%, transparent); border-radius: .2em; overflow: hidden; } .cd-bar i { display: block; height: 100%; width: calc(var(--f) * 100%); background: var(--c); border-radius: inherit; }
 @container frame (max-aspect-ratio: 1/1) {
@@ -844,19 +844,19 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 .card.end.look-plain .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; } .card.end.many.look-plain .cd-pic { width: 9cqmin; height: 9cqmin; } .card.end.look-plain h3 { font-size: calc(11cqmin * var(--k, 1)); }
 .card.look-lineup { gap: 4cqmin; } .cd-strips { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1cqmin; margin: 0 -7cqmin -7cqmin; }
 .cd-strips span { position: relative; display: grid; min-width: 0; } .cd-strips i { display: grid; place-items: center; background-color: var(--c); color: var(--ink); font-style: normal; font-size: 12cqmin; min-height: 0; }
-.cd-strips b { position: absolute; inset: auto 0 0; padding: 2.4em .3em .7em; text-align: center; text-transform: uppercase; font-size: calc(2.9cqmin * var(--k, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); box-shadow: inset 0 -.35em 0 var(--c); }
+.cd-strips b { position: absolute; inset: auto 0 0; padding: 2.4em .3em .7em; text-align: center; text-transform: var(--nm, uppercase); font-size: calc(2.9cqmin * var(--k, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); box-shadow: inset 0 -.35em 0 var(--c); }
 .card:is(.look-cover, .look-winner, .look-ring) { display: grid; grid-template-columns: 46cqw minmax(0, 1fr); align-items: center; gap: 6cqw; padding: 0 7cqmin 0 0; } .cd-half, .cd-side { min-width: 0; min-height: 0; } .cd-half { height: 100%; display: grid; } .cd-side { display: grid; gap: 4cqmin; }
 .cd-cover, .cd-star { display: grid; place-items: center; background-color: var(--c, var(--bg4)); color: var(--ink, var(--text)); font-size: 30cqmin; } .cd-cover { background-position: center; } .cd-mosaic { display: flex; flex-wrap: wrap; } .cd-mosaic i { flex: 1 1 calc(100% / var(--mc) - .5px); height: calc(100% / var(--mr)); box-sizing: border-box; display: grid; place-items: center; background-color: var(--c); color: var(--ink); font-style: normal; font-size: 8cqmin; }
 .look-cover .cd-side .cd-line { font-size: 3cqmin; } .look-cover .cd-line.photos .cd-pic { width: 9cqmin; height: 9cqmin; font-size: 3.6cqmin; } .look-cover .cd-line.photos > span { font-size: 2.2cqmin; }
-.card.look-title { justify-content: center; gap: 4cqmin; } .look-title h3 { font-size: calc(var(--big) * var(--k, 1)); line-height: .92; text-transform: uppercase; letter-spacing: -.035em; } .card.intro.look-title footer { height: 6cqmin; } .cd-names { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: 3.4cqmin; text-transform: uppercase; } .cd-names b { border-bottom: .22em solid var(--c); } .look-title.al-center .cd-names { justify-content: center; }
+.card.look-title { justify-content: center; gap: 4cqmin; } .look-title h3 { font-size: calc(var(--big) * var(--k, 1)); line-height: .92; text-transform: uppercase; letter-spacing: -.035em; } .card.intro.look-title footer { height: 6cqmin; } .cd-names { display: flex; flex-wrap: wrap; gap: .3em 1em; font-size: 3.4cqmin; text-transform: var(--nm, uppercase); } .cd-names b { border-bottom: .22em solid var(--c); } .look-title.al-center .cd-names { justify-content: center; }
 .card.look-rows { padding: 0; } .card.look-rows .cd-rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; } .cd-rows > div { display: flex; gap: .4em; white-space: nowrap; width: max-content; font-size: 11cqmin; line-height: 1; text-transform: uppercase; color: var(--c); opacity: .34; } .card.look-rows .cd-plate { margin: auto; padding: 5cqmin 8cqmin; max-width: 86cqw; text-align: center; background: var(--bg); } .card.look-rows[style*="background:"] .cd-plate { background: rgba(10, 10, 13, .84); --text: #fff; --text3: rgba(255, 255, 255, .7); color: #fff; } .look-rows header .cd-logo { margin-inline: auto; } .look-rows h3 { font-size: calc(min(var(--big), 13cqmin) * var(--k, 1)); }
-.cd-pod { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24cqw); justify-content: center; align-items: end; gap: 1.6cqmin; } .cd-pod > div { display: grid; justify-items: center; gap: 1.4cqmin; text-align: center; min-width: 0; } .card.end .cd-pod .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; box-shadow: 0 0 0 .5cqmin var(--c); } .cd-pod b { font-size: 3.4cqmin; text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-pod { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 24cqw); justify-content: center; align-items: end; gap: 1.6cqmin; } .cd-pod > div { display: grid; justify-items: center; gap: 1.4cqmin; text-align: center; min-width: 0; } .card.end .cd-pod .cd-pic { width: 13cqmin; height: 13cqmin; font-size: 5cqmin; box-shadow: 0 0 0 .5cqmin var(--c); } .cd-pod b { font-size: 3.4cqmin; text-transform: var(--nm, uppercase); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cd-step { width: 100%; box-sizing: border-box; background: var(--c); color: var(--ink); border-radius: 1cqmin 1cqmin 0 0; display: grid; align-content: start; justify-items: center; gap: .3em; padding-top: 1.6cqmin; font-variant-numeric: tabular-nums; font-size: 3cqmin; height: calc(var(--h) * (.25 + .75 * var(--g, 1))); overflow: hidden; } .cd-step em { font-style: normal; font-size: 6cqmin; line-height: 1; } .cd-step small { font-size: 2.5cqmin; opacity: .8; } .cd-pod .p1 { --h: 34cqh; } .cd-pod .p2 { --h: 26cqh; } .cd-pod .p3 { --h: 20cqh; }
-.cd-rest { display: flex; flex-wrap: wrap; gap: 1.2cqmin 2.6cqmin; justify-content: center; font-size: 2.7cqmin; font-variant-numeric: tabular-nums; } .cd-rest span { display: flex; gap: .5em; align-items: baseline; border-bottom: .2em solid var(--c); padding-bottom: .15em; } .cd-rest b { text-transform: uppercase; } .cd-rest em { font-style: normal; color: var(--text3); } .cd-rest small { font-size: 1em; }
-.cd-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: calc(8cqw / var(--n)); font-size: min(calc(34cqw / var(--n)), 3.4cqmin); font-variant-numeric: tabular-nums; } .cd-cols > div { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: .5em; min-width: 0; } .cd-up { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .2em; min-height: 0; } .cd-up i { display: block; width: 100%; flex: none; height: calc(var(--f) * var(--g, 1) * 74%); min-height: .3cqmin; background: var(--c); border-radius: .8cqmin .8cqmin 0 0; } .cd-up small { font-size: .8em; color: var(--text3); } .cd-cols b { font-size: min(1em, max(1.5cqmin, calc(80cqw / var(--n) / var(--nm)))); text-transform: uppercase; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .card.end .cd-cols .cd-pic { width: min(100%, 11cqmin); height: auto; aspect-ratio: 1; box-shadow: 0 0 0 .4cqmin var(--c); }
-.cd-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1.2cqmin; } .cd-tiles > div { background-color: var(--c); color: var(--ink); border-radius: 1.4cqmin; padding: 1.8cqmin; display: grid; grid-template-rows: 1fr auto auto; overflow: hidden; min-width: 0; font-variant-numeric: tabular-nums; } .cd-tiles .pic { color: #fff; box-shadow: inset 0 -12cqmin 9cqmin -4cqmin rgba(0, 0, 0, .82), inset 0 0 0 .6cqmin var(--c); text-shadow: 0 0 1cqmin rgba(0, 0, 0, .7); } .cd-tiles em { font-style: normal; font-size: 4.6cqmin; line-height: 1; } .cd-tiles b { font-size: 3cqmin; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-tiles span { display: flex; gap: .6em; font-size: 2.7cqmin; align-items: baseline; } .cd-tiles small { font-size: .85em; opacity: .85; }
-.cd-win { display: grid; grid-template-columns: auto auto 1fr; column-gap: .6em; align-items: baseline; font-size: 4.4cqmin; font-variant-numeric: tabular-nums; } .cd-win em { display: none; } .cd-win b { grid-column: 1 / -1; font-size: calc(9cqmin * var(--k, 1)); line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; border-left: 1.2cqmin solid var(--c); padding-left: .3em; margin-bottom: .2em; } .cd-win small { font-size: .8em; color: var(--text3); } .look-winner .cd-rest { justify-content: flex-start; } .card.end.look-winner h3, .card.end.look-ring h3 { font-size: calc(5.6cqmin * var(--k, 1)); }
-.card.look-ring { padding-left: 5cqmin; grid-template-columns: 42cqw minmax(0, 1fr); } .look-ring .cd-half { place-items: center; } .cd-ring { width: min(40cqw, 78cqh); aspect-ratio: 1; border-radius: 50%; mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); -webkit-mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); } .cd-key { display: grid; gap: .5em; font-size: min(3.4cqmin, calc(48cqh / var(--n))); font-variant-numeric: tabular-nums; } .cd-key span { display: grid; grid-template-columns: 1em minmax(0, 1fr) auto 3.4em; gap: .6em; align-items: center; } .cd-key i { width: 1em; height: 1em; border-radius: .25em; background: var(--c); } .cd-key b { text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-key small { font-size: .85em; color: var(--text3); text-align: right; }
+.cd-rest { display: flex; flex-wrap: wrap; gap: 1.2cqmin 2.6cqmin; justify-content: center; font-size: 2.7cqmin; font-variant-numeric: tabular-nums; } .cd-rest span { display: flex; gap: .5em; align-items: baseline; border-bottom: .2em solid var(--c); padding-bottom: .15em; } .cd-rest b { text-transform: var(--nm, uppercase); } .cd-rest em { font-style: normal; color: var(--text3); } .cd-rest small { font-size: 1em; }
+.cd-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: calc(8cqw / var(--n)); font-size: min(calc(34cqw / var(--n)), 3.4cqmin); font-variant-numeric: tabular-nums; } .cd-cols > div { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: .5em; min-width: 0; } .cd-up { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .2em; min-height: 0; } .cd-up i { display: block; width: 100%; flex: none; height: calc(var(--f) * var(--g, 1) * 74%); min-height: .3cqmin; background: var(--c); border-radius: .8cqmin .8cqmin 0 0; } .cd-up small { font-size: .8em; color: var(--text3); } .cd-cols b { font-size: min(1em, max(1.5cqmin, calc(80cqw / var(--n) / var(--nm)))); text-transform: var(--nm, uppercase); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .card.end .cd-cols .cd-pic { width: min(100%, 11cqmin); height: auto; aspect-ratio: 1; box-shadow: 0 0 0 .4cqmin var(--c); }
+.cd-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 1.2cqmin; } .cd-tiles > div { background-color: var(--c); color: var(--ink); border-radius: 1.4cqmin; padding: 1.8cqmin; display: grid; grid-template-rows: 1fr auto auto; overflow: hidden; min-width: 0; font-variant-numeric: tabular-nums; } .cd-tiles .pic { color: #fff; box-shadow: inset 0 -12cqmin 9cqmin -4cqmin rgba(0, 0, 0, .82), inset 0 0 0 .6cqmin var(--c); text-shadow: 0 0 1cqmin rgba(0, 0, 0, .7); } .cd-tiles em { font-style: normal; font-size: 4.6cqmin; line-height: 1; } .cd-tiles b { font-size: 3cqmin; text-transform: var(--nm, uppercase); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-tiles span { display: flex; gap: .6em; font-size: 2.7cqmin; align-items: baseline; } .cd-tiles small { font-size: .85em; opacity: .85; }
+.cd-win { display: grid; grid-template-columns: auto auto 1fr; column-gap: .6em; align-items: baseline; font-size: 4.4cqmin; font-variant-numeric: tabular-nums; } .cd-win em { display: none; } .cd-win b { grid-column: 1 / -1; font-size: calc(9cqmin * var(--k, 1)); line-height: 1; text-transform: var(--nm, uppercase); overflow-wrap: anywhere; border-left: 1.2cqmin solid var(--c); padding-left: .3em; margin-bottom: .2em; } .cd-win small { font-size: .8em; color: var(--text3); } .look-winner .cd-rest { justify-content: flex-start; } .card.end.look-winner h3, .card.end.look-ring h3 { font-size: calc(5.6cqmin * var(--k, 1)); }
+.card.look-ring { padding-left: 5cqmin; grid-template-columns: 42cqw minmax(0, 1fr); } .look-ring .cd-half { place-items: center; } .cd-ring { width: min(40cqw, 78cqh); aspect-ratio: 1; border-radius: 50%; mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); -webkit-mask: radial-gradient(closest-side, transparent 58%, #000 58.6%); } .cd-key { display: grid; gap: .5em; font-size: min(3.4cqmin, calc(48cqh / var(--n))); font-variant-numeric: tabular-nums; } .cd-key span { display: grid; grid-template-columns: 1em minmax(0, 1fr) auto 3.4em; gap: .6em; align-items: center; } .cd-key i { width: 1em; height: 1em; border-radius: .25em; background: var(--c); } .cd-key b { text-transform: var(--nm, uppercase); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-key small { font-size: .85em; color: var(--text3); text-align: right; }
 @container frame (max-aspect-ratio: 1/1) {
     .cd-strips, .cd-tiles { grid-template-columns: repeat(var(--tall), minmax(0, 1fr)); }
     .card:is(.look-cover, .look-winner, .look-ring) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48cqh minmax(0, 1fr); gap: 4cqmin; padding: 0 0 5cqmin; } :is(.look-cover, .look-winner, .look-ring) .cd-side { padding: 0 7cqmin; align-content: center; } .cd-ring { width: min(74cqw, 42cqh); }
@@ -878,21 +878,21 @@ body.ui-hidden :is(#editor, .mode-seg) { display: none; }
 .cd-code { display: block; background: repeating-linear-gradient(90deg, #111 0 2.5%, transparent 2.5% 4%, #111 4% 5%, transparent 5% 8%, #111 8% 12%, transparent 12% 14%); }
 .card.look-magazine { padding: 0; justify-content: flex-start; } .card > .cd-mag { position: absolute; inset: 0; display: flex; } .cd-mag i { flex: 1; min-width: 0; display: grid; place-items: center; background: var(--c, #222) center 15%/cover no-repeat; color: var(--ink); font: 800 22cqmin/1 var(--stage-font, sans-serif); font-style: normal; } .cd-mag::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .5), transparent 34% 52%, rgba(0, 0, 0, .78)); }
 .card > .cd-mast { padding: 3cqmin 4cqmin 0; color: #fff; text-align: center; } .cd-mast h3 { font-size: calc(var(--big) * var(--k, 1)); line-height: .86; text-transform: uppercase; letter-spacing: -.04em; font-weight: 900; } .card > .cd-cov { position: absolute; left: 5cqmin; right: 36cqmin; bottom: 5cqmin; display: grid; gap: 2.4cqmin; color: #fff; justify-items: start; text-align: left; } .card.look-magazine p { font-size: calc(4.6cqmin * var(--k, 1)); color: #fff; margin: 0; line-height: 1.2; } .card.look-magazine .cd-more { font-size: calc(3.2cqmin * var(--k, 1)); opacity: .85; }
-.cd-cov ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1cqmin 1.2cqmin; font-size: 2.9cqmin; font-weight: 800; text-transform: uppercase; } .cd-cov li { background: var(--c); color: var(--ink); padding: .22em .5em; } .card > .cd-issue { position: absolute; right: 5cqmin; bottom: 5cqmin; background: #fff; padding: 1.2cqmin; } .cd-issue .cd-code { width: 22cqmin; height: 11cqmin; }
+.cd-cov ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1cqmin 1.2cqmin; font-size: 2.9cqmin; font-weight: 800; text-transform: var(--nm, uppercase); } .cd-cov li { background: var(--c); color: var(--ink); padding: .22em .5em; } .card > .cd-issue { position: absolute; right: 5cqmin; bottom: 5cqmin; background: #fff; padding: 1.2cqmin; } .cd-issue .cd-code { width: 22cqmin; height: 11cqmin; }
 .card.look-photos { align-items: center; text-align: center; gap: 4cqmin; } .look-photos header { width: 100%; } .cd-pols { flex: 1; min-height: 0; align-self: stretch; --cols: var(--wide); --rows: var(--rw); --pw: min(calc(80cqw / var(--cols)), calc(var(--room, 58cqh) / var(--rows) * .76)); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1.4cqmin calc(var(--pw) * .07); max-width: calc(var(--pw) * (var(--cols) * 1.08)); margin: 0 auto; }
 .cd-pols > div { position: relative; width: var(--pw); box-sizing: border-box; padding: calc(var(--pw) * .06) calc(var(--pw) * .06) calc(var(--pw) * .05); background: #fbfaf5; color: #1b1b1f; box-shadow: 0 .6cqmin 2cqmin rgba(0, 0, 0, .38); rotate: var(--tilt); translate: 0 var(--dy); font-size: calc(var(--pw) * .115); line-height: 1.2; } .cd-pols i { display: grid; place-items: center; aspect-ratio: 1; background: var(--c) center 15%/cover no-repeat; color: var(--ink); font-style: normal; font-weight: 800; font-size: 3.6em; } .cd-pols b { display: block; margin-top: .35em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .card.end .cd-pols { --room: 54cqh; } .cd-pols span { display: flex; justify-content: center; gap: .5em; font-size: .92em; font-variant-numeric: tabular-nums; } .card.end .cd-pols :is(strong, small) { color: #1b1b1f; font-size: 1em; } .card.end .cd-pols em { color: var(--ink); } .cd-pols em { position: absolute; left: -.5em; top: -.5em; min-width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); font-style: normal; font-weight: 800; }
-.card.look-ticket { justify-content: center; align-items: center; } .cd-tick { width: min(86cqw, 150cqmin); display: grid; grid-template-columns: minmax(0, 1fr) 25%; background: #f7f1e3; color: #1b1b1f; --hole: radial-gradient(circle at 75% 0, transparent 3.4cqmin, #000 3.5cqmin) top/100% 51% no-repeat, radial-gradient(circle at 75% 100%, transparent 3.4cqmin, #000 3.5cqmin) bottom/100% 51% no-repeat; mask: var(--hole); -webkit-mask: var(--hole); border-radius: 1.6cqmin; text-align: left; } .cd-tmain { padding: 6cqmin 5cqmin; display: grid; gap: 2cqmin; align-content: center; min-width: 0; } .card .cd-tmain h3 { font-size: calc(13cqmin * var(--fit, 1) * var(--k, 1)); line-height: .98; text-transform: uppercase; overflow-wrap: anywhere; color: #1b1b1f; } .card .cd-tmain p { font-size: calc(3.8cqmin * var(--k, 1)); color: #6a5f4b; margin: 0; } .cd-seats { display: flex; flex-wrap: wrap; gap: 1cqmin; margin-top: 1cqmin; font-size: 2.7cqmin; font-weight: 700; text-transform: uppercase; } .cd-seats span { background: var(--c); color: var(--ink); padding: .3em .6em; border-radius: .3em; }
+.card.look-ticket { justify-content: center; align-items: center; } .cd-tick { width: min(86cqw, 150cqmin); display: grid; grid-template-columns: minmax(0, 1fr) 25%; background: #f7f1e3; color: #1b1b1f; --hole: radial-gradient(circle at 75% 0, transparent 3.4cqmin, #000 3.5cqmin) top/100% 51% no-repeat, radial-gradient(circle at 75% 100%, transparent 3.4cqmin, #000 3.5cqmin) bottom/100% 51% no-repeat; mask: var(--hole); -webkit-mask: var(--hole); border-radius: 1.6cqmin; text-align: left; } .cd-tmain { padding: 6cqmin 5cqmin; display: grid; gap: 2cqmin; align-content: center; min-width: 0; } .card .cd-tmain h3 { font-size: calc(13cqmin * var(--fit, 1) * var(--k, 1)); line-height: .98; text-transform: uppercase; overflow-wrap: anywhere; color: #1b1b1f; } .card .cd-tmain p { font-size: calc(3.8cqmin * var(--k, 1)); color: #6a5f4b; margin: 0; } .cd-seats { display: flex; flex-wrap: wrap; gap: 1cqmin; margin-top: 1cqmin; font-size: 2.7cqmin; font-weight: 700; text-transform: var(--nm, uppercase); } .cd-seats span { background: var(--c); color: var(--ink); padding: .3em .6em; border-radius: .3em; }
 .cd-stub { border-left: .5cqmin dashed rgba(27, 27, 31, .35); display: flex; align-items: center; justify-content: center; gap: 2cqmin; padding: 6cqmin 1cqmin; } .cd-stub b { writing-mode: vertical-rl; rotate: 180deg; font-size: 5cqmin; letter-spacing: .06em; white-space: nowrap; } .cd-stub .cd-code { width: 8cqmin; height: 34cqmin; background: repeating-linear-gradient(#111 0 2.5%, transparent 2.5% 4%, #111 4% 5%, transparent 5% 8%, #111 8% 12%, transparent 12% 14%); }
 .card.look-cassette { justify-content: center; align-items: center; gap: 4cqmin; text-align: center; } .cd-tape { width: min(82cqw, 96cqmin); aspect-ratio: 1.58; background: linear-gradient(#34343c, #1d1d23); border-radius: 3cqmin; padding: 3.4cqmin 4cqmin 0; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 1.4cqmin 4cqmin rgba(0, 0, 0, .45), inset 0 0 0 .4cqmin rgba(255, 255, 255, .1); } .cd-label { flex: 1; min-height: 0; background: #f7f1e3; color: #1b1b1f; border-radius: 1.4cqmin; position: relative; display: flex; flex-direction: column; overflow: hidden; } .card .cd-label header { flex: 1; min-height: 0; padding: 1.6cqmin 3cqmin 0 12.6cqmin; text-align: left; display: grid; align-content: center; } .card .cd-label h3 { font-size: calc(7cqmin * var(--fit, 1) * var(--k, 1)); line-height: 1; color: #1b1b1f; overflow: hidden; text-overflow: ellipsis; } .card .cd-label p { font-size: 2.8cqmin; color: #6a5f4b; margin: .2em 0 0; } .cd-side-a { position: absolute; left: 3cqmin; top: 3cqmin; font-size: 5cqmin; font-weight: 800; border: .5cqmin solid; padding: 0 .3em; line-height: 1.2; }
 .cd-bands i { display: block; flex: 1; } .cd-bands { display: flex; flex-direction: column; height: 21cqmin; } .cd-window { position: absolute; left: 50%; bottom: 3.6cqmin; translate: -50% 0; width: 52cqmin; max-width: 68%; height: 14cqmin; box-sizing: border-box; background: #1d1d23; border-radius: 7cqmin; display: flex; justify-content: space-between; align-items: center; padding: 0 1.6cqmin; } .cd-window span { width: 10.8cqmin; height: 10.8cqmin; border-radius: 50%; background: radial-gradient(circle, #1d1d23 24%, transparent 25%), repeating-conic-gradient(#f7f1e3 0 24deg, #6b6b75 24deg 60deg); box-shadow: inset 0 0 0 1cqmin #f7f1e3; } .cd-foot { height: 8.5cqmin; margin: 1.6cqmin 15% 0; background: rgba(255, 255, 255, .07); clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%); display: flex; justify-content: space-evenly; align-items: center; } .cd-foot i { width: 2.6cqmin; height: 2.6cqmin; border-radius: 50%; background: #0c0c10; } .look-cassette .cd-line { justify-content: center; } .card.many.look-cassette .cd-line { font-size: 2.3cqmin; } .card.many.look-cassette { gap: 2.4cqmin; } .card.look-cassette > p { font-size: 3cqmin; margin: 0; }
-.card.look-select { align-items: center; text-align: center; gap: 4cqmin; } .look-select header { width: 100%; } .cd-sel { --cols: var(--wide); --rows: var(--rw); --pw: min(calc(80cqw / var(--cols)), calc(54cqh / var(--rows) * .8)); flex: 1; min-height: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1.6cqmin; max-width: calc((var(--pw) + 1.6cqmin) * var(--cols) + 1px); } .cd-sel > div { width: var(--pw); position: relative; } .cd-sel i { display: grid; place-items: center; aspect-ratio: 1; background: var(--c) center 15%/cover no-repeat; color: var(--ink); font-style: normal; font-weight: 800; font-size: calc(var(--pw) * .44); box-sizing: border-box; border: .7cqmin solid color-mix(in srgb, #fff calc(var(--on, 0) * 100%), var(--c)); box-shadow: 0 0 0 calc(var(--on, 0) * .8cqmin) var(--c), 0 0 calc(var(--on, 0) * 4cqmin) var(--c); filter: brightness(calc(.62 + var(--on, 0) * .38)); } .cd-sel b { display: block; margin-top: .5em; font-size: min(2.8cqmin, calc(var(--pw) * .16)); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: calc(.6 + var(--on, 0) * .4); } .cd-sel > div::before { content: 'P1'; position: absolute; z-index: 1; left: 50%; top: 0; translate: -50% -62%; background: var(--c); color: var(--ink); font-size: 2.6cqmin; font-weight: 800; padding: .15em .6em; border-radius: .3em; opacity: var(--on, 0); }
-.card.look-slant { padding: 0; } .card > .cd-slant { position: absolute; inset: 0; display: flex; gap: .8cqmin; } .cd-slant > div { flex: 1; min-width: 0; position: relative; } .cd-slant i { position: absolute; inset: 0 -4.2cqw; clip-path: polygon(8.4cqw 0, 100% 0, calc(100% - 8.4cqw) 100%, 0 100%); background: var(--c) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 14cqmin; } .cd-slant > :first-child i { clip-path: polygon(0 0, 100% 0, calc(100% - 8.4cqw) 100%, 0 100%); } .cd-slant > :last-child i { clip-path: polygon(8.4cqw 0, 100% 0, 100% 100%, 0 100%); } .cd-slant > :only-child i { clip-path: none; } .cd-slant b { position: absolute; left: 50%; top: 5cqmin; translate: 1.6cqw 0; writing-mode: vertical-rl; color: #fff; font-size: min(3.4cqmin, calc(60cqw / var(--n))); text-transform: uppercase; background: #0b0b0d; border-left: .6cqmin solid var(--c); padding: .7em .35em; white-space: nowrap; } .card > .cd-over { margin-top: auto; padding: 16cqmin 7cqmin 6cqmin; color: #fff; background: linear-gradient(transparent, rgba(8, 8, 11, .9) 55%); --text: #fff; --text3: rgba(255, 255, 255, .75); } .cd-over h3 { color: #fff; }
-.card.look-credits { display: block; padding: 0; text-align: center; } .card > .cd-roll { position: absolute; left: 8cqw; right: 8cqw; top: 0; display: grid; gap: 2.4cqmin; justify-items: center; transform: translateY(7cqh); padding: 0; } .cd-roll header { width: 100%; margin-bottom: 5cqmin; } .cd-roll header .cd-logo { margin-inline: auto; } .card .cd-roll > small { color: var(--text3); font-size: 3.2cqmin; } .cd-roll b { font-size: calc(6cqmin * var(--k, 1)); line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; } .cd-roll b::after { content: ''; display: block; width: 1.6em; height: .1em; margin: .22em auto 0; background: var(--c); } .cd-cred { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqmin; width: 100%; align-items: baseline; } .cd-cred b { text-align: right; } .cd-cred b::after { margin-right: 0; } .cd-cred span { text-align: left; display: flex; gap: .7em; font-size: calc(4.6cqmin * var(--k, 1)); font-variant-numeric: tabular-nums; align-items: baseline; } .card.end .cd-cred :is(strong, small) { font-size: 1em; }
-.cd-race { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); --lh: min(9cqmin, calc(58cqh / var(--n))); } .cd-race > div { display: grid; grid-template-columns: min(25cqw, 30cqmin) minmax(0, 1fr) auto; gap: 2cqmin; align-items: center; font-size: calc(var(--lh) * .42); border-top: .25cqmin solid color-mix(in srgb, var(--text) 16%, transparent); font-variant-numeric: tabular-nums; } .cd-race b { text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-lane { position: relative; height: 100%; margin-right: calc(var(--lh) * .9); background: linear-gradient(90deg, color-mix(in srgb, var(--text) 26%, transparent) 55%, transparent 0) 0 50%/3cqmin .3cqmin repeat-x; } .cd-lane::after { content: ''; position: absolute; right: calc(var(--lh) * -.9); top: 0; bottom: 0; width: 1.4cqmin; background: repeating-conic-gradient(var(--text) 0 25%, transparent 0 50%) 0 0/1.4cqmin 1.4cqmin; opacity: .55; } .cd-run { position: absolute; left: 0; top: 50%; translate: 0 -50%; height: calc(var(--lh) * .24); width: calc(var(--f) * var(--g, 1) * 100%); background: linear-gradient(90deg, transparent, var(--c)); } .cd-run u { position: absolute; right: calc(var(--lh) * -.42); top: 50%; translate: 0 -50%; width: calc(var(--lh) * .84); aspect-ratio: 1; border-radius: 50%; background: var(--c) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 .4cqmin var(--c); } .cd-val { display: flex; gap: .7em; min-width: 5em; justify-content: flex-end; align-items: baseline; }
-.cd-bub { flex: 1; min-height: 0; --d: var(--dw); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: .8cqmin; } .cd-bub > div { --s: calc(var(--d) * var(--r)); width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 46%); color: var(--ink); display: grid; align-content: center; justify-items: center; font-size: calc(var(--s) * .86 / var(--em)); line-height: 1.15; font-variant-numeric: tabular-nums; overflow: hidden; } .cd-bub b { text-transform: uppercase; white-space: nowrap; } .card.end .cd-bub :is(strong, small) { color: inherit; font-size: min(1em, calc(var(--s) * .17)); }
-.card.look-stack { justify-content: center; gap: 5cqmin; } .cd-stack { display: flex; height: 26cqmin; border-radius: 2cqmin; overflow: hidden; } .cd-stack i { flex: 0 1 0; min-width: 0; background: var(--c); color: var(--ink); display: grid; place-items: center; font-style: normal; overflow: hidden; } .cd-stack b { writing-mode: vertical-rl; rotate: 180deg; font-size: min(3.4cqmin, calc(30cqmin / var(--nl))); text-transform: uppercase; white-space: nowrap; max-height: 24cqmin; overflow: hidden; } .look-stack .cd-key { grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); gap: 1.4cqmin 6cqmin; font-size: min(3.6cqmin, calc(38cqh / var(--rw) / 1.6)); }
-.card.look-receipt { align-items: center; justify-content: center; padding: 3cqmin; } .cd-paper { --u: min(4cqmin, calc(84cqh / var(--rows) / 1.36)); width: min(84cqw, calc(var(--u) * 21)); box-sizing: border-box; background: #fbfaf5; color: #1b1b1f; padding: calc(var(--u) * 1.4) calc(var(--u) * 1.3); font: 600 var(--u)/1.36 var(--mono); --zig: linear-gradient(#000 0 0) 0 calc(var(--u) * .4)/100% calc(100% - var(--u) * .8) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100%/calc(var(--u) * .8) calc(var(--u) * .41) repeat-x, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0/calc(var(--u) * .8) calc(var(--u) * .41) repeat-x; mask: var(--zig); -webkit-mask: var(--zig); } .card.end .cd-paper header { text-align: center; padding-bottom: .7em; margin-bottom: .6em; border-bottom: .12em dashed rgba(27, 27, 31, .4); } .card.end .cd-paper h3 { font: 700 calc(1.5em * var(--k, 1))/1.15 var(--mono); color: #1b1b1f; text-transform: uppercase; } .card.end .cd-paper header p { font: 500 .82em/1.3 var(--mono); color: #66615a; margin: .2em 0 0; } .cd-items > div, .cd-total { display: flex; gap: .5em; align-items: baseline; font-variant-numeric: tabular-nums; } .cd-items b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: uppercase; } .cd-items u { flex: 1; min-width: 1em; border-bottom: .12em dotted rgba(27, 27, 31, .45); } .card.end .cd-paper :is(strong, small) { font: inherit; color: #1b1b1f; } .card.end .cd-paper small { min-width: 3.6em; text-align: right; color: #66615a; } .cd-total { justify-content: space-between; border-top: .12em dashed rgba(27, 27, 31, .4); margin-top: .6em; padding-top: .5em; font-weight: 800; } .cd-paper .cd-code { height: 2.4em; width: 70%; margin: .7em auto 0; } .cd-paper .cd-logo { margin: 0 auto .5em; max-height: 14cqh; }
-.cd-board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, var(--wide)), minmax(0, 1fr)); --rows: var(--rw); gap: 1cqmin 2cqmin; background: #0c0d10; border: 1cqmin solid #2b2d34; border-radius: 1.6cqmin; padding: 2cqmin; align-content: stretch; grid-auto-rows: minmax(0, 1fr); } .cd-board > div { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto auto; gap: .6em; align-items: center; background: #16181d; border-left: .8cqmin solid var(--c); padding: 0 1.6cqmin; font: 700 min(4.6cqmin, calc(56cqh / var(--rows) * .5))/1 var(--mono); font-variant-numeric: tabular-nums; color: #ffb52e; } .cd-board b { color: #f4f4f6; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-board em { font-style: normal; } .card.end .cd-board em { color: #8b8e98; } .card.end .cd-board strong { font: inherit; color: #ffb52e; text-shadow: 0 0 .5em rgba(255, 160, 20, .55); background: #050506; padding: .28em .4em; border-radius: .15em; } .card.end .cd-board small { font: inherit; font-size: .72em; color: #b9bcc6; min-width: 3.6em; text-align: right; }
+.card.look-select { align-items: center; text-align: center; gap: 4cqmin; } .look-select header { width: 100%; } .cd-sel { --cols: var(--wide); --rows: var(--rw); --pw: min(calc(80cqw / var(--cols)), calc(54cqh / var(--rows) * .8)); flex: 1; min-height: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 1.6cqmin; max-width: calc((var(--pw) + 1.6cqmin) * var(--cols) + 1px); } .cd-sel > div { width: var(--pw); position: relative; } .cd-sel i { display: grid; place-items: center; aspect-ratio: 1; background: var(--c) center 15%/cover no-repeat; color: var(--ink); font-style: normal; font-weight: 800; font-size: calc(var(--pw) * .44); box-sizing: border-box; border: .7cqmin solid color-mix(in srgb, #fff calc(var(--on, 0) * 100%), var(--c)); box-shadow: 0 0 0 calc(var(--on, 0) * .8cqmin) var(--c), 0 0 calc(var(--on, 0) * 4cqmin) var(--c); filter: brightness(calc(.62 + var(--on, 0) * .38)); } .cd-sel b { display: block; margin-top: .5em; font-size: min(2.8cqmin, calc(var(--pw) * .16)); text-transform: var(--nm, uppercase); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: calc(.6 + var(--on, 0) * .4); } .cd-sel > div::before { content: 'P1'; position: absolute; z-index: 1; left: 50%; top: 0; translate: -50% -62%; background: var(--c); color: var(--ink); font-size: 2.6cqmin; font-weight: 800; padding: .15em .6em; border-radius: .3em; opacity: var(--on, 0); }
+.card.look-slant { padding: 0; } .card > .cd-slant { position: absolute; inset: 0; display: flex; gap: .8cqmin; } .cd-slant > div { flex: 1; min-width: 0; position: relative; } .cd-slant i { position: absolute; inset: 0 -4.2cqw; clip-path: polygon(8.4cqw 0, 100% 0, calc(100% - 8.4cqw) 100%, 0 100%); background: var(--c) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 14cqmin; } .cd-slant > :first-child i { clip-path: polygon(0 0, 100% 0, calc(100% - 8.4cqw) 100%, 0 100%); } .cd-slant > :last-child i { clip-path: polygon(8.4cqw 0, 100% 0, 100% 100%, 0 100%); } .cd-slant > :only-child i { clip-path: none; } .cd-slant b { position: absolute; left: 50%; top: 5cqmin; translate: 1.6cqw 0; writing-mode: vertical-rl; color: #fff; font-size: min(3.4cqmin, calc(60cqw / var(--n))); text-transform: var(--nm, uppercase); background: #0b0b0d; border-left: .6cqmin solid var(--c); padding: .7em .35em; white-space: nowrap; } .card > .cd-over { margin-top: auto; padding: 16cqmin 7cqmin 6cqmin; color: #fff; background: linear-gradient(transparent, rgba(8, 8, 11, .9) 55%); --text: #fff; --text3: rgba(255, 255, 255, .75); } .cd-over h3 { color: #fff; }
+.card.look-credits { display: block; padding: 0; text-align: center; } .card > .cd-roll { position: absolute; left: 8cqw; right: 8cqw; top: 0; display: grid; gap: 2.4cqmin; justify-items: center; transform: translateY(7cqh); padding: 0; } .cd-roll header { width: 100%; margin-bottom: 5cqmin; } .cd-roll header .cd-logo { margin-inline: auto; } .card .cd-roll > small { color: var(--text3); font-size: 3.2cqmin; } .cd-roll b { font-size: calc(6cqmin * var(--k, 1)); line-height: 1.15; text-transform: var(--nm, uppercase); overflow-wrap: anywhere; } .cd-roll b::after { content: ''; display: block; width: 1.6em; height: .1em; margin: .22em auto 0; background: var(--c); } .cd-cred { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqmin; width: 100%; align-items: baseline; } .cd-cred b { text-align: right; } .cd-cred b::after { margin-right: 0; } .cd-cred span { text-align: left; display: flex; gap: .7em; font-size: calc(4.6cqmin * var(--k, 1)); font-variant-numeric: tabular-nums; align-items: baseline; } .card.end .cd-cred :is(strong, small) { font-size: 1em; }
+.cd-race { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); --lh: min(9cqmin, calc(58cqh / var(--n))); } .cd-race > div { display: grid; grid-template-columns: min(25cqw, 30cqmin) minmax(0, 1fr) auto; gap: 2cqmin; align-items: center; font-size: calc(var(--lh) * .42); border-top: .25cqmin solid color-mix(in srgb, var(--text) 16%, transparent); font-variant-numeric: tabular-nums; } .cd-race b { text-transform: var(--nm, uppercase); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-lane { position: relative; height: 100%; margin-right: calc(var(--lh) * .9); background: linear-gradient(90deg, color-mix(in srgb, var(--text) 26%, transparent) 55%, transparent 0) 0 50%/3cqmin .3cqmin repeat-x; } .cd-lane::after { content: ''; position: absolute; right: calc(var(--lh) * -.9); top: 0; bottom: 0; width: 1.4cqmin; background: repeating-conic-gradient(var(--text) 0 25%, transparent 0 50%) 0 0/1.4cqmin 1.4cqmin; opacity: .55; } .cd-run { position: absolute; left: 0; top: 50%; translate: 0 -50%; height: calc(var(--lh) * .24); width: calc(var(--f) * var(--g, 1) * 100%); background: linear-gradient(90deg, transparent, var(--c)); } .cd-run u { position: absolute; right: calc(var(--lh) * -.42); top: 50%; translate: 0 -50%; width: calc(var(--lh) * .84); aspect-ratio: 1; border-radius: 50%; background: var(--c) center 15%/cover no-repeat; color: var(--ink); display: grid; place-items: center; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 .4cqmin var(--c); } .cd-val { display: flex; gap: .7em; min-width: 5em; justify-content: flex-end; align-items: baseline; }
+.cd-bub { flex: 1; min-height: 0; --d: var(--dw); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: .8cqmin; } .cd-bub > div { --s: calc(var(--d) * var(--r)); width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 46%); color: var(--ink); display: grid; align-content: center; justify-items: center; font-size: calc(var(--s) * .86 / var(--em)); line-height: 1.15; font-variant-numeric: tabular-nums; overflow: hidden; } .cd-bub b { text-transform: var(--nm, uppercase); white-space: nowrap; } .card.end .cd-bub :is(strong, small) { color: inherit; font-size: min(1em, calc(var(--s) * .17)); }
+.card.look-stack { justify-content: center; gap: 5cqmin; } .cd-stack { display: flex; height: 26cqmin; border-radius: 2cqmin; overflow: hidden; } .cd-stack i { flex: 0 1 0; min-width: 0; background: var(--c); color: var(--ink); display: grid; place-items: center; font-style: normal; overflow: hidden; } .cd-stack b { writing-mode: vertical-rl; rotate: 180deg; font-size: min(3.4cqmin, calc(30cqmin / var(--nl))); text-transform: var(--nm, uppercase); white-space: nowrap; max-height: 24cqmin; overflow: hidden; } .look-stack .cd-key { grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); gap: 1.4cqmin 6cqmin; font-size: min(3.6cqmin, calc(38cqh / var(--rw) / 1.6)); }
+.card.look-receipt { align-items: center; justify-content: center; padding: 3cqmin; } .cd-paper { --u: min(4cqmin, calc(84cqh / var(--rows) / 1.36)); width: min(84cqw, calc(var(--u) * 21)); box-sizing: border-box; background: #fbfaf5; color: #1b1b1f; padding: calc(var(--u) * 1.4) calc(var(--u) * 1.3); font: 600 var(--u)/1.36 var(--mono); --zig: linear-gradient(#000 0 0) 0 calc(var(--u) * .4)/100% calc(100% - var(--u) * .8) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100%/calc(var(--u) * .8) calc(var(--u) * .41) repeat-x, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0/calc(var(--u) * .8) calc(var(--u) * .41) repeat-x; mask: var(--zig); -webkit-mask: var(--zig); } .card.end .cd-paper header { text-align: center; padding-bottom: .7em; margin-bottom: .6em; border-bottom: .12em dashed rgba(27, 27, 31, .4); } .card.end .cd-paper h3 { font: 700 calc(1.5em * var(--k, 1))/1.15 var(--mono); color: #1b1b1f; text-transform: uppercase; } .card.end .cd-paper header p { font: 500 .82em/1.3 var(--mono); color: #66615a; margin: .2em 0 0; } .cd-items > div, .cd-total { display: flex; gap: .5em; align-items: baseline; font-variant-numeric: tabular-nums; } .cd-items b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: var(--nm, uppercase); } .cd-items u { flex: 1; min-width: 1em; border-bottom: .12em dotted rgba(27, 27, 31, .45); } .card.end .cd-paper :is(strong, small) { font: inherit; color: #1b1b1f; } .card.end .cd-paper small { min-width: 3.6em; text-align: right; color: #66615a; } .cd-total { justify-content: space-between; border-top: .12em dashed rgba(27, 27, 31, .4); margin-top: .6em; padding-top: .5em; font-weight: 800; } .cd-paper .cd-code { height: 2.4em; width: 70%; margin: .7em auto 0; } .cd-paper .cd-logo { margin: 0 auto .5em; max-height: 14cqh; }
+.cd-board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, var(--wide)), minmax(0, 1fr)); --rows: var(--rw); gap: 1cqmin 2cqmin; background: #0c0d10; border: 1cqmin solid #2b2d34; border-radius: 1.6cqmin; padding: 2cqmin; align-content: stretch; grid-auto-rows: minmax(0, 1fr); } .cd-board > div { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto auto; gap: .6em; align-items: center; background: #16181d; border-left: .8cqmin solid var(--c); padding: 0 1.6cqmin; font: 700 min(4.6cqmin, calc(56cqh / var(--rows) * .5))/1 var(--mono); font-variant-numeric: tabular-nums; color: #ffb52e; } .cd-board b { color: #f4f4f6; text-transform: var(--nm, uppercase); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cd-board em { font-style: normal; } .card.end .cd-board em { color: #8b8e98; } .card.end .cd-board strong { font: inherit; color: #ffb52e; text-shadow: 0 0 .5em rgba(255, 160, 20, .55); background: #050506; padding: .28em .4em; border-radius: .15em; } .card.end .cd-board small { font: inherit; font-size: .72em; color: #b9bcc6; min-width: 3.6em; text-align: right; }
 @container frame (max-aspect-ratio: 1/1) {
     .cd-pols, .cd-sel { --cols: var(--tall); --rows: var(--rt); } .cd-bub { --d: var(--dq); } .look-stack .cd-key { grid-template-columns: repeat(var(--tall), minmax(0, 1fr)); font-size: min(3.8cqmin, calc(44cqh / var(--rt) / 1.6)); } .cd-board { --cols: var(--tall); --rows: var(--rt); }
     .cd-cov { right: 5cqmin; } .card > .cd-cov { right: 5cqmin; bottom: 20cqmin; }
@@ -952,7 +952,7 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 .lyx[data-ly="big"] { font-family: var(--stage-font, 'Inter', 'Segoe UI', sans-serif); align-content: center; } .lyx[data-ly="big"] .lw { text-transform: uppercase; line-height: 1; white-space: nowrap; letter-spacing: -.01em; } .lyx[data-ly="big"] .ly-names { margin-bottom: .1em; }
 .lcomic { display: flex; align-items: flex-end; gap: .7em; text-align: left; } .lcomic .lav { width: 2.5em; height: 2.5em; } .lcomic .lbub { position: relative; background: #fff; color: #111; padding: .38em .8em .5em; border: .11em solid #111; border-radius: 1.1em; transform-origin: 0 100%; margin-bottom: .5em; box-shadow: .18em .18em 0 var(--hc); }
 .lcomic .lbub::before, .lcomic .lbub::after { content: ''; position: absolute; left: -.52em; bottom: .3em; width: .95em; height: .8em; background: #111; clip-path: polygon(0 100%, 100% 0, 100% 78%); } .lcomic .lbub::after { left: -.27em; bottom: .38em; width: .82em; height: .6em; background: #fff; }
-.lcomic .lw { color: #111; } .lcomic small { display: block; color: color-mix(in srgb, var(--hc) 70%, #000); text-transform: uppercase; font-size: .46em; font-weight: 700; }
+.lcomic .lw { color: #111; } .lcomic small { display: block; color: color-mix(in srgb, var(--hc) 70%, #000); text-transform: var(--nm, uppercase); font-size: .46em; font-weight: 700; }
 .lsearch { width: 24em; max-width: 100%; text-align: left; background: color-mix(in srgb, var(--text) 9%, var(--bg)); border: 1.5px solid color-mix(in srgb, var(--hc) 70%, transparent); border-radius: 1.3em; overflow: hidden; box-shadow: 0 0 1.2em color-mix(in srgb, var(--hc) 28%, transparent); } .lsbar, .lsug { display: flex; align-items: center; gap: .6em; padding: .38em .45em .38em .9em; } .lsbar p { flex: 1; min-width: 0; min-height: 1.25em; } .lsearch .lw { color: var(--text); } .lsbar .lav { width: 1.7em; height: 1.7em; }
 .lsug { font-size: .68em; font-weight: 500; color: var(--text3); border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding: .5em 1.3em; } .lsug[hidden] { display: none; } .lsug span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lsicon { position: relative; flex: none; width: .72em; height: .72em; border: .12em solid var(--text3); border-radius: 50%; margin: 0 .2em .2em 0; } .lsicon::after { content: ''; position: absolute; left: 84%; top: 78%; width: .42em; height: .12em; background: var(--text3); transform: rotate(45deg); transform-origin: 0 50%; }
@@ -1029,7 +1029,7 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 .lcode { display: flex; gap: .9em; padding: .24em .9em .24em 0; font-size: .92em; line-height: 1.4; background: color-mix(in srgb, var(--text) calc(var(--on, 0) * 8%), transparent); } .lcode > i { flex: none; width: 2.6em; text-align: right; font-style: normal; color: var(--text3); font-size: .84em; line-height: 1.67; } .lcode > div { min-width: 0; padding-left: 1.4em; text-indent: -1.4em; } .lcode .lw { color: var(--text); text-indent: 0; } .lcode .lw b { position: relative; } .lcode .lw b::after { content: ''; position: absolute; right: -.1em; top: .1em; bottom: .1em; width: .09em; background: var(--text); opacity: var(--caret, 0); } .lfn { color: color-mix(in srgb, var(--hc) var(--ly-mix, 80%), var(--text)); font-weight: 600; } .lpn { color: var(--text3); } .lcode .lsubs { text-indent: 0; margin: 0; color: var(--text3); } .lcode .lsubs > span::before { content: '// '; }
 /* Receipt */
 .lyx-screen[data-ly="receipt"] { padding: 0 1em; } #ly-now.lyx-screen[data-ly="receipt"] { max-width: min(26em, 100%); } .lyx[data-ly="receipt"] .lbody { mask: none; filter: drop-shadow(0 0 .14em rgba(0, 0, 0, .4)); margin: 0 .8em; } .lyx[data-ly="receipt"] .llist { background: #f6f4ec; color: #1c1c1e; font-family: 'JetBrains Mono', monospace; padding: 1em 1.1em .5em; min-height: 2em; clip-path: polygon(0 .4em, 4% 0, 8% .4em, 12% 0, 16% .4em, 20% 0, 24% .4em, 28% 0, 32% .4em, 36% 0, 40% .4em, 44% 0, 48% .4em, 52% 0, 56% .4em, 60% 0, 64% .4em, 68% 0, 72% .4em, 76% 0, 80% .4em, 84% 0, 88% .4em, 92% 0, 96% .4em, 100% 0, 100% 100%, 0 100%); }
-.lrc b { font-weight: 600; } .lrc { padding: .4em 0 .5em; border-bottom: 1.5px dashed rgba(28, 28, 30, .28); } .lrc header { text-align: center; padding: .2em 0 .7em; border-bottom: 1.5px dashed rgba(28, 28, 30, .28); margin-bottom: .4em; } .lrc header b { display: block; font-size: 1.15em; text-transform: uppercase; } .lrc header span { font-size: .62em; } .lrc small { display: flex; justify-content: space-between; gap: 1em; font-size: .78em; text-transform: uppercase; } .lrc p { font-size: .92em; } .lrc .lw, .lrc .lsubs, .lrc .lsubs .s-tr { color: #1c1c1e; } .lrs { text-transform: none; font-variant-numeric: tabular-nums; } .lslot { flex: none; position: relative; z-index: 2; height: 1.5em; margin-bottom: .5em; border-radius: .5em; background: linear-gradient(#08080a .28em, #3a3a41 .28em, #26262b); box-shadow: 0 -.3em .6em rgba(0, 0, 0, .3); }
+.lrc b { font-weight: 600; } .lrc { padding: .4em 0 .5em; border-bottom: 1.5px dashed rgba(28, 28, 30, .28); } .lrc header { text-align: center; padding: .2em 0 .7em; border-bottom: 1.5px dashed rgba(28, 28, 30, .28); margin-bottom: .4em; } .lrc header b { display: block; font-size: 1.15em; text-transform: uppercase; } .lrc header span { font-size: .62em; } .lrc small { display: flex; justify-content: space-between; gap: 1em; font-size: .78em; text-transform: var(--nm, uppercase); } .lrc p { font-size: .92em; } .lrc .lw, .lrc .lsubs, .lrc .lsubs .s-tr { color: #1c1c1e; } .lrs { text-transform: none; font-variant-numeric: tabular-nums; } .lslot { flex: none; position: relative; z-index: 2; height: 1.5em; margin-bottom: .5em; border-radius: .5em; background: linear-gradient(#08080a .28em, #3a3a41 .28em, #26262b); box-shadow: 0 -.3em .6em rgba(0, 0, 0, .3); }
 .lyd .lyx[data-ly="stretch"] p { padding-top: .5em; line-height: 1.6; } .lyd .lyx-screen[data-ly="call"], .lyd .lyx-screen[data-ly="receipt"] { width: 100%; }
 
 /* ---- Third set of lyric styles ---- */
@@ -1068,7 +1068,7 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 /* Film strip */
 .lfr { position: absolute; left: 50%; top: 50%; background: #0b0b0d; } .lfr::before, .lfr::after { content: ''; position: absolute; left: 0; right: 0; height: 5%; background: repeating-linear-gradient(90deg, transparent 0 2.1%, #e9e6dc 2.1% 6.23%, transparent 6.23% 8.333%); border-radius: 2px; } .lfr::before { top: 3.4%; } .lfr::after { bottom: 3.4%; } .lfi { position: absolute; inset: 12% 1.6%; border-radius: .4em; overflow: hidden; } .lfi .lph i, .lpin .lph i { background-position: 50% 30%; } .lfc { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4em 1em .7em; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .82) 55%); } .lfc p { font-size: calc(1.5em * var(--fit, 1)); font-weight: 700; line-height: 1.2; } .lfc .lw { color: color-mix(in srgb, var(--hc, #fff) 22%, #fff); } .lfc .lsubs, .lfc .lsubs .s-tr { color: #fff; }
 /* Comic page */
-.lyx[data-ly="panels"] .llist { background: #fbfaf5; inset: .3em; border-radius: .2em; } .lpan { position: absolute; padding: .22em; } .lpin { position: relative; width: 100%; height: 100%; overflow: hidden; border: .16em solid #111; background: var(--hc); } .lpin::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0, 0, 0, .34) 26%, transparent 30%) 0 0/.36em .36em; mask: linear-gradient(200deg, #000, transparent 55%); } .lpb { position: absolute; z-index: 2; left: .45em; bottom: .45em; max-width: 86%; background: #fff; border: .13em solid #111; border-radius: 1.1em; padding: .3em .7em .36em; transform-origin: 20% 100%; } .lpan.b .lpb { left: auto; right: .45em; transform-origin: 80% 100%; } .lpb p { font-size: calc(1.22em * var(--fit, 1)); font-weight: 700; line-height: 1.14; text-align: center; } .lpb .lw, .lpb .lsubs, .lpb .lsubs .s-tr { color: #111; } .lpin small { position: absolute; z-index: 2; left: 0; top: 0; background: #ffe45c; color: #111; font-weight: 700; padding: .12em .6em .16em; border: solid #111; border-width: 0 .14em .14em 0; text-transform: uppercase; } .lpan.b .lpin small { left: auto; right: 0; border-width: 0 0 .14em .14em; }
+.lyx[data-ly="panels"] .llist { background: #fbfaf5; inset: .3em; border-radius: .2em; } .lpan { position: absolute; padding: .22em; } .lpin { position: relative; width: 100%; height: 100%; overflow: hidden; border: .16em solid #111; background: var(--hc); } .lpin::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0, 0, 0, .34) 26%, transparent 30%) 0 0/.36em .36em; mask: linear-gradient(200deg, #000, transparent 55%); } .lpb { position: absolute; z-index: 2; left: .45em; bottom: .45em; max-width: 86%; background: #fff; border: .13em solid #111; border-radius: 1.1em; padding: .3em .7em .36em; transform-origin: 20% 100%; } .lpan.b .lpb { left: auto; right: .45em; transform-origin: 80% 100%; } .lpb p { font-size: calc(1.22em * var(--fit, 1)); font-weight: 700; line-height: 1.14; text-align: center; } .lpb .lw, .lpb .lsubs, .lpb .lsubs .s-tr { color: #111; } .lpin small { position: absolute; z-index: 2; left: 0; top: 0; background: #ffe45c; color: #111; font-weight: 700; padding: .12em .6em .16em; border: solid #111; border-width: 0 .14em .14em 0; text-transform: var(--nm, uppercase); } .lpan.b .lpin small { left: auto; right: 0; border-width: 0 0 .14em .14em; }
 /* Rhythm game */
 .lyx-screen[data-ly="game"] { position: relative; } .lyx[data-ly="game"] .lbody { position: absolute; inset: 0; } .lhw, .lnts { position: absolute; left: 6%; right: 6%; top: 0; height: 78%; transform: perspective(30em) rotateX(24deg); transform-origin: 50% 100%; } .lhw { display: flex; mask: linear-gradient(transparent, #000 45%); } .lhw > div { flex: 1; min-width: 0; position: relative; border: solid color-mix(in srgb, var(--text) 22%, transparent); border-width: 0 0 0 1px; background: linear-gradient(transparent, color-mix(in srgb, var(--hc) calc(8% + var(--on, 0) * 46%), transparent)); } .lhw > div:last-child { border-right-width: 1px; } .lhw > div > span { position: absolute; left: 50%; top: 86%; width: min(2.3em, 86cqw / var(--n)); translate: -50% -50%; } .lhw { container-type: inline-size; } .lhw .lav { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 .14em var(--hc), 0 0 calc(var(--on, 0) * 1.2em) calc(var(--on, 0) * .4em) var(--hc); }
 .lgl { position: absolute; inset: 0; } .lnts i { position: absolute; top: -.6em; padding: 0 .12em; box-sizing: border-box; font-style: normal; } .lnts b { display: block; height: 1.25em; border-radius: .35em; background: linear-gradient(rgba(255, 255, 255, .45), transparent 45%), var(--hc); color: var(--ink); font: 800 1.05em/1.25 var(--ui); text-align: center; overflow: hidden; white-space: nowrap; box-shadow: 0 .12em .3em rgba(0, 0, 0, .4); } .lgt { position: absolute; left: 1em; right: 1em; bottom: 0; height: 22%; display: flex; flex-direction: column; justify-content: center; text-align: center; } .lgt p { font-size: 1.45em; font-weight: 700; line-height: 1.18; } .ljd { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-weight: 800; color: var(--text); text-shadow: 0 0 .5em var(--bg), 0 0 .2em var(--bg); } .ljd b { display: block; font-size: 1.5em; font-weight: 900; letter-spacing: .04em; } .ljd span { font-size: 1.1em; font-variant-numeric: tabular-nums; }
@@ -1107,6 +1107,17 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 /* Picker */
 #move-btn { font-weight: 600; } .mv-set { display: grid; gap: 10px; margin-bottom: 14px; } .mv-set output { color: var(--text2); float: right; } .mv-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .mv-opt:hover { border-color: var(--text3); } .mv-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .mv-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
 .mvd { display: block; position: relative; height: 122px; overflow: hidden; pointer-events: none; } .mvr { position: absolute; left: 14px; right: 14px; top: 12px; height: 21px; display: flex; align-items: center; gap: 7px; } .mvr .lav { width: 21px; height: 21px; } .mvr .lav i { font-size: 10px; } .mvr > i { height: 9px; border-radius: 3px; background: var(--c); }
+
+/* Beat effects. The classes are only there during a pulse. */
+.sv.beat-p:not(.beat-sing) .avatar-wrap, .sv.beat-p.beat-sing .member-row.active .avatar-wrap { scale: calc(1 + var(--beat, 0) * .12); }
+.sv.beat-b:not(.beat-sing) .bar-bg, .sv.beat-b.beat-sing .member-row.active .bar-bg { scale: calc(1 + var(--beat, 0) * var(--bx, 0)) calc(1 + var(--beat, 0) * var(--by, .1)); }
+.sv.beat-b:not(.beat-sing) .bar-fill, .sv.beat-b.beat-sing .member-row.active .bar-fill { filter: brightness(calc(1 + var(--beat, 0) * .45)); }
+.sv.sv.lds-25.beat-b:not(.beat-sing) .m-id, .sv.sv.lds-25.beat-b.beat-sing .member-row.active .m-id { transform-origin: left center; scale: calc(1 + var(--beat, 0) * .07); }
+
+/* Redo a part */
+#fix-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--bg3); font-size: 13px; } #fix-bar.hidden { display: none; }
+#fix-bar .btn { height: 32px; min-height: 32px; padding: 0 10px; } #fix-time { font: 600 13px var(--mono); font-variant-numeric: tabular-nums; min-width: 17ch; text-align: center; } #fix-bar select { width: auto; height: 32px; padding: 0 28px 0 10px; } #fix-bar label.switch { width: auto; padding: 0; min-height: 0; } #fix-bar label { display: inline-flex; align-items: center; gap: 8px; color: var(--text2); } #fix-n { color: var(--text2); font-weight: 600; }
+#fix-bar .grow { flex: 1; } @media (max-width: 760px) { #fix-bar .grow { display: none; } #fix-bar > b { flex-basis: 100%; } }
 
 /* ============================================================
    7. DIALOGS, TOASTS, STUDIO
@@ -1210,6 +1221,7 @@ dialog#export-dialog:has(#ex-run:not(.hidden)) { width: 100vw; height: 100dvh; m
 #full-ask { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; gap: 6px; border: 0; background: rgba(0, 0, 0, .82); color: #fff; font: inherit; font-size: 17px; text-align: center; cursor: pointer; } #full-ask b { font-size: 30px; } #full-ask.hidden { display: none; }
 .shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; } .shapes button { display: grid; grid-template-rows: 22px auto; place-items: center; gap: 4px; padding: 8px 2px 6px; border: 1px solid var(--border2); border-radius: 8px; background: none; color: var(--text2); font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .shapes i { display: block; box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 2px; } .shapes button:hover { color: var(--text); background: var(--bg4); } .shapes button[aria-pressed="true"] { border-color: var(--accent); color: var(--text); background: var(--bg4); }
+.seg.wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); }
 
 /* ---- A member's own look ---- */
 .m-badge { flex: none; font-size: .86em; line-height: 1; text-shadow: none; } .m-badge:empty { display: none; }
@@ -1435,7 +1447,6 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <h2>Look</h2>
             <div id="look-list"></div>
             <div class="field"><span>Bar style</span><div class="style-pick"><button class="btn icon" onclick="stepStyle(-1)" aria-label="Previous style">‹</button><button class="btn" id="style-btn" onclick="openStyles()" title="See all styles"></button><button class="btn icon" onclick="stepStyle(1)" aria-label="Next style">›</button></div></div>
-            <label class="field" id="cards-cols-field"><span>Cards per row</span><select id="cards-cols-select" onchange="setCardsColumns(+this.value)"></select></label>
             <button class="btn" id="font-btn" onclick="openFonts()">Font</button>
             <button class="btn" onclick="saveLook()" title="Keep this bar style, theme, font and layout under a name">Save this look</button>
             <div class="field"><span>Theme <output id="theme-name"></output></span><div class="theme-row" id="theme-row"></div></div>
@@ -1463,6 +1474,10 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <h2>Show</h2>
             <label class="switch">Sort by time sung<input type="checkbox" id="sort-chk" onchange="setSort(this.checked)"></label>
             <button class="btn" id="move-row" onclick="openMoves()" title="How members change places">Sorting animation: <span id="move-btn"></span></button>
+            <label class="field"><span>Names</span><select id="names-sel" onchange="pickNames(this.value)"><option value="caps">In capitals</option><option value="typed">As typed</option></select></label>
+            <label class="field"><span>On the beat</span><select id="beat-sel" onchange="setBeat('beat', this.value)"><option value="none">Nothing</option><option value="photos">Photos pulse</option><option value="bars">Bars pulse</option><option value="both">Photos and bars pulse</option></select></label>
+            <label class="field beat-row"><span>Who pulses</span><select id="beat-who" onchange="setBeat('beatWho', this.value)"><option value="all">Everyone</option><option value="sing">Whoever is singing</option></select></label>
+            <label class="field beat-row"><span>How strongly</span><input type="range" id="beat-level" min="30" max="250" step="10" oninput="setBeat('beatLevel', +this.value)"></label>
             <label class="switch" title="P">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
@@ -1540,6 +1555,12 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     </div>
 
     <footer id="transport">
+        <div id="fix-bar" class="hidden" role="group" aria-label="Redo a part">
+            <b>Redo a part</b><button class="btn" onclick="fixSet('a', now())" title="The part starts at the playhead">Start here</button><span id="fix-time"></span><button class="btn" onclick="fixSet('b', now())" title="The part ends at the playhead">End here</button>
+            <select id="fix-who" aria-label="Which lines are replaced" onchange="setPref('fixWho', this.value)"><option value="all">Replace everyone's lines</option><option value="mine">Only members I record</option></select>
+            <label class="switch" title="Goes back and plays the part again when it ends">Loop<input type="checkbox" id="fix-loop" onchange="setPref('fixLoop', this.checked)"></label>
+            <span id="fix-n" role="status"></span><span class="grow"></span><button class="btn ghost" onclick="fixAgain()" title="Drops this take and starts the part again (R)">Again</button><button class="btn ghost" onclick="fixCancel()" title="Puts back the lines from before">Cancel</button><button class="btn primary" onclick="fixDone()">Done</button>
+        </div>
         <canvas id="scrub" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0"></canvas>
         <div class="transport-row">
             <button class="btn ghost" onclick="skipVid(-10)" title="Back 10 seconds">−10</button>
@@ -1552,6 +1573,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <span class="grow"></span>
             <svg class="i vol-icon"><use href="#i-vol"/></svg><input type="range" id="volume" min="0" max="1" step="0.01" aria-label="Volume" oninput="setVolume(+this.value)">
             <span class="vr"></span>
+            <button class="btn" id="fix-btn" onclick="fixToggle()" aria-pressed="false" title="Loop one part and record it again"><svg class="i"><use href="#i-undo"/></svg><span class="txt">Redo a part</span></button>
             <button class="btn" id="tap-btn" onclick="setTapMode(tapMode ? null : 'vocal')" aria-pressed="false" title="Tap pads"><svg class="i"><use href="#i-pads"/></svg><span class="txt">Tap pads</span></button>
             <button class="btn" id="tl-toggle-btn" onclick="toggleTimelineUI()" aria-pressed="false" title="Timeline"><svg class="i"><use href="#i-tracks"/></svg><span class="txt">Timeline</span></button>
             <button class="btn" id="ly-btn" onclick="toggleLyrics()" aria-pressed="false" title="Timed lyrics"><svg class="i"><use href="#i-lyrics"/></svg><span class="txt">Lyrics</span></button>
@@ -1602,7 +1624,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
         <div class="help-row"><kbd>Esc</kbd><span>Close or cancel what you’re doing</span></div>
         <h3>Recording lines</h3>
         <div class="help-row"><kbd>1 2 3 …</kbd><span>Start or stop a member. You can also click their row or use the tap pads. Right-click a row to customise the member.</span></div>
-        <div class="help-row"><kbd data-key="R">R</kbd><span>Retake: back to the start, dropping lines recorded since your last pause or checkpoint</span></div>
+        <div class="help-row"><kbd data-key="R">R</kbd><span>Retake: back to the start, dropping lines recorded since your last pause or checkpoint. In <b>Redo a part</b>: start the part again</span></div>
         <div class="help-row"><kbd>Delete</kbd><span>Remove the clip recorded last</span></div>
         <div class="help-row"><kbd data-key="H">H</kbd><span>Hide or show the controls. In the video editor, the tracks.</span></div>
         <p>If a member uses one of these letters, hold Shift for the shortcut.</p>
@@ -1642,9 +1664,9 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <div class="dlg-body">
         <div id="ex-set"><div id="ex-opts"></div><p id="ex-sum"></p><p id="ex-warn"></p>
             <button class="btn ghost" onclick="$('export-dialog').close();openPicture()">Save a picture instead</button>
-            <div class="ed-two"><button class="btn" onclick="$('export-dialog').close();closeStudio();toggleScreenRecord()">Record the screen instead</button><button class="btn primary" onclick="startExport()">Export</button></div></div>
+            <div class="ed-two"><button class="btn" onclick="$('export-dialog').close();closeStudio();toggleScreenRecord()">Record the screen instead</button><button class="btn primary" id="ex-go" onclick="startExport()">Export</button></div></div>
         <div id="ex-run" class="hidden"><canvas id="ex-cv"></canvas><div id="ex-foot"><div id="ex-track"><div id="ex-bar"></div></div><p id="ex-status" role="status"></p><p id="ex-keep">Keep this tab open and in front until it is done.</p><button class="btn" onclick="cancelExport()">Cancel</button><button class="btn" id="ex-full" onclick="exFull()">Full screen</button></div></div>
-        <div id="ex-done" class="hidden"><video id="ex-video" controls playsinline></video><p id="ex-info"></p>
+        <div id="ex-done" class="hidden"><div class="seg" id="ex-files" role="group" aria-label="Finished videos"></div><video id="ex-video" controls playsinline></video><p id="ex-info"></p>
             <div class="ed-two"><button class="btn" onclick="exView('set');exSummary()">Export again</button><button class="btn" onclick="openThumb()">Make a thumbnail</button><button class="btn primary" id="ex-save">Download again</button></div></div>
     </div>
 </dialog>
@@ -1720,6 +1742,9 @@ All: everybody</pre>
         <form class="inline" onsubmit="event.preventDefault(); commitGroupSave()"><input type="text" id="save-group-title-input" placeholder="Name, for example the song title" aria-label="Name" maxlength="80"><button class="btn primary">Save</button></form>
         <h3>Saved on this device</h3>
         <div class="save-list"></div>
+        <h3>Move to another computer</h3>
+        <button class="btn" id="proj-save" onclick="saveProject()"><svg class="i"><use href="#i-down"/></svg>Save project file</button>
+        <p class="builder-note">One file with everything: lines, lyrics, edits, photos, the look, and the song and video. Open it there with Import. The other exports leave out the song and video.</p>
     </div>
     <div class="dlg-foot">
         <button class="btn" onclick="$('dist-import-file').click()">Import</button>
@@ -1746,7 +1771,7 @@ All: everybody</pre>
 <audio id="bg-audio"></audio>
 <input type="file" id="video-upload" accept="video/*" hidden onchange="handleVideo(this)">
 <input type="file" id="audio-upload" accept="audio/*" hidden onchange="handleAudio(this)">
-<input type="file" id="dist-import-file" accept=".json,application/json" multiple hidden onchange="importDistributions(this)">
+<input type="file" id="dist-import-file" accept=".json,.linedist,application/json" multiple hidden onchange="importDistributions(this)">
 <input type="file" id="members-import-file" accept=".json,application/json" hidden onchange="importMembers(this)">
 <input type="file" id="lyrics-upload" accept=".lrc,.srt,.vtt,.txt,text/plain" hidden onchange="readLyricsFile(this)">
 <input type="file" id="thumb-file" accept="image/*" hidden onchange="const f = this.files[0]; this.value = ''; if (f) thPicture(f, _thPickFor)">
@@ -1847,6 +1872,9 @@ const hasSrc = el => !!el.getAttribute('src');
 const media = () => hasSrc(video) ? video : hasSrc(audio) ? audio : null;   // the element that drives the clock
 const now = () => playheadPx / pxPerSec;
 const findMember = id => members.find(m => m.id === id);
+// Names are kept the way they were typed. "name" is how they are shown: in capitals, or as typed.
+if (prefs.names === undefined) prefs.names = 'caps';
+const nameShown = s => prefs.names === 'typed' ? String(s) : String(s).toUpperCase(), rawName = m => m.typed ?? m.name;
 const singers = () => members.filter(m => !m.logo);
 const appVisible = () => !$('app').classList.contains('hidden');
 const byRank = (a, b) => (a.logo ? 1 : 0) - (b.logo ? 1 : 0) || b.time - a.time;
@@ -1875,9 +1903,9 @@ function togglePlay() { (isPlaying || _countdownTimer) ? pauseVid() : playVid();
 function playVid() {
     if (isPlaying) return;
     if (_countdownTimer) { cancelCountdown(); _doPlayVid(); return; }      // pressing Play again skips the countdown
-    if (_videoFinished || _loadedAtEnd) seekTo(0); if (now() < recStart()) seekTo(recStart());       // the intro belongs to the finished video, not to recording
+    if (fixUp && (now() < fixStart() - 0.05 || now() >= fixUp.b - 0.05)) seekTo(fixStart()); if (_videoFinished || _loadedAtEnd) seekTo(0); if (now() < recStart()) seekTo(recStart());       // the intro belongs to the finished video, not to recording
     if (stOpen && edit.out != null && now() >= rangeOut() - 0.02) seekTo(rangeIn());
-    if (hasSrc(video) && now() < recStart() + 0.25 && !stOpen) startCountdown(3, _doPlayVid); else _doPlayVid();
+    if (hasSrc(video) && now() < recStart() + 0.25 && !stOpen && !fixUp) startCountdown(3, _doPlayVid); else _doPlayVid();
 }
 // Starts and stops each file as the playhead enters and leaves it
 const _inside = (c, t) => !quietAt(t) && t >= c.at - 0.001 && t < c.at + c.dur - 0.03 && !c.el.ended;
@@ -1897,6 +1925,7 @@ function advanceClock(real) {
     if (!lead) playheadPx += real * pxPerSec * _rate;
     else if (!lead.el.paused && !lead.el.seeking) playheadPx = (lead.el.currentTime + lead.at) * pxPerSec;
     const o = here[1]; if (o && !o.el.paused && !o.el.seeking && !lead.el.seeking) { const want = now() - o.at; if (Math.abs(o.el.currentTime - want) > 0.2 && want < o.dur) o.el.currentTime = Math.max(0, want); }
+    if (fixStep()) return;
     if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= playEnd() - 0.03) _songDone(); else syncMedia();
 }
 function _doPlayVid() {
@@ -1926,6 +1955,7 @@ function skipVid(secs) { seekTo(now() + secs); }
 
 // R: back to the top, keeping only what the last checkpoint holds
 function retake() {
+    if (fixUp) { fixAgain(); return; }
     stopVid();
     if (_pausedTimelineSnapshot && JSON.stringify(_pausedTimelineSnapshot) !== clipsSig()) {
         stSnapshot();
@@ -1978,7 +2008,7 @@ function _loadMedia(el, input) {
 function setMedia(el, file) {
     if (hasSrc(el)) URL.revokeObjectURL(el.src);
     el.src = URL.createObjectURL(file); _files.set(el, file); el.playbackRate = _rate; video.muted = hasSrc(audio);      // a loaded audio track replaces the video's own sound
-    if (vizOn() || stOpen) loadWave();
+    if (hearOn() || stOpen) loadWave();
     syncStage(); syncTransport();
 }
 function removeMedia(el) {
@@ -1997,8 +2027,8 @@ function _unloadMedia() {
 // 4. RECORDING LINES
 // ════════════════════════════════════════════════════════════
 function startRecording(m, isAdlib) {
-    if (!m || m.activeClipId || !isPlaying) return;     // while paused a member only waits; _doPlayVid starts them
-    stSnapshot();
+    if (!m || m.activeClipId || !isPlaying || fixWaits()) return;     // while paused a member only waits; _doPlayVid starts them
+    stSnapshot(); fixClear(m);
     const clip = { id: newClipId(), memberId: m.id, start: now(), duration: 0, color: isAdlib ? ADLIB_COLOR : m.color, name: m.name, isAdlib: !!isAdlib };
     timelineClips.push(clip); m.activeClipId = clip.id; renderClipUI(clip);
 }
@@ -2097,7 +2127,7 @@ const scrub = $('scrub'); let _scrubSig = '';
 function drawScrub(t, len) {
     const W = scrub.clientWidth, H = scrub.clientHeight; if (!W) return;
     const dpr = devicePixelRatio || 1, x = t / len * W;
-    const sig = [W, dpr, Math.round(x * 2), len, prefs.theme, _editTick, timelineClips.length].join();
+    const sig = [W, dpr, Math.round(x * 2), len, prefs.theme, _editTick, timelineClips.length, fixUp && fixUp.a + '-' + fixUp.b].join();
     if (sig === _scrubSig && !isPlaying && !_activeDrag && !stDrag) return;
     _scrubSig = sig;
     if (scrub.width !== Math.round(W * dpr)) { scrub.width = Math.round(W * dpr); scrub.height = Math.round(H * dpr); }
@@ -2105,14 +2135,18 @@ function drawScrub(t, len) {
     lanes.forEach((m, i) => row[m.id] = i);
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     timelineClips.forEach(c => { if (row[c.memberId] === undefined) return; g.fillStyle = c.color; g.fillRect(c.start / len * W, 3 + row[c.memberId] * lh, Math.max(1.5, clipLen(c) / len * W), Math.max(1.5, lh - 0.5)); });
-    g.fillStyle = getComputedStyle(document.body).color; g.fillRect(Math.min(W - 2, Math.max(0, x - 1)), 0, 2, H);
+    g.fillStyle = getComputedStyle(document.body).color;
+    if (fixUp) { const a = fixUp.a / len * W, b = fixUp.b / len * W; g.save(); g.fillStyle = getComputedStyle(document.body).backgroundColor; g.globalAlpha = 0.68; g.fillRect(0, 0, a, H); g.fillRect(b, 0, W - b, H); g.restore(); g.fillRect(a - 3, 0, 4, H); g.fillRect(b - 1, 0, 4, H); g.fillRect(a, 0, b - a, 2); g.fillRect(a, H - 2, b - a, 2); }
+    g.fillRect(Math.min(W - 2, Math.max(0, x - 1)), 0, 2, H);
     scrub.setAttribute('aria-valuemax', Math.round(len)); scrub.setAttribute('aria-valuenow', Math.round(t)); scrub.setAttribute('aria-valuetext', fmtTime(t));
 }
 let _scrubbing = false, _tlScrub = false, _editTick = 0;
 const _scrubSeek = e => { const r = scrub.getBoundingClientRect(); seekTo((e.clientX - r.left) / r.width * songLength()); };
-scrub.addEventListener('pointerdown', e => { if (e.button) return; _scrubbing = true; scrub.setPointerCapture(e.pointerId); _scrubSeek(e); });
-scrub.addEventListener('pointermove', e => { if (_scrubbing) _scrubSeek(e); });
-['pointerup', 'pointercancel'].forEach(k => scrub.addEventListener(k, () => { _scrubbing = false; }));
+let _fixDrag = '';
+const _fixNear = e => { if (!fixUp) return ''; const r = scrub.getBoundingClientRect(), x = e.clientX - r.left, k = r.width / songLength(), da = Math.abs(x - fixUp.a * k), db = Math.abs(x - fixUp.b * k), max = e.pointerType === 'touch' ? 18 : 9; return Math.min(da, db) > max ? '' : da < db ? 'a' : 'b'; }, _fixAt = e => { const r = scrub.getBoundingClientRect(); return (e.clientX - r.left) / r.width * songLength(); };
+scrub.addEventListener('pointerdown', e => { if (e.button) return; if (_fixDrag = _fixNear(e)) { scrub.setPointerCapture(e.pointerId); return; } _scrubbing = true; scrub.setPointerCapture(e.pointerId); _scrubSeek(e); });
+scrub.addEventListener('pointermove', e => { if (_fixDrag) fixSet(_fixDrag, _fixAt(e)); else if (_scrubbing) _scrubSeek(e); else scrub.style.cursor = _fixNear(e) ? 'ew-resize' : ''; });
+['pointerup', 'pointercancel'].forEach(k => scrub.addEventListener(k, () => { _scrubbing = false; if (_fixDrag) { _fixDrag = ''; if (!isPlaying) seekTo(fixStart()); } }));
 
 const RESIZE_EDGE_PX = 8;
 let _activeDrag = null;
@@ -2159,13 +2193,64 @@ function buildPads() {
 function padTap(e, id) { if (e.button) return; e.preventDefault(); tapMode === 'adlib' ? tglAdlib(id) : tgl(id); }
 
 // ════════════════════════════════════════════════════════════
+// 4b. REDO A PART: play one stretch in a loop and record it again, leaving the rest alone
+// The first line recorded in a round clears that stretch, so a round without any keeps what is there.
+// ════════════════════════════════════════════════════════════
+const FIX_LEAD = 2, FIX_MIN = 0.5; if (prefs.fixWho === undefined) prefs.fixWho = 'all'; if (prefs.fixLoop === undefined) prefs.fixLoop = true;
+let fixUp = null;       // { a, b: the stretch, clear: who was cleared in this round, base: the lines before any of it, round: the lines when this round began, n }
+const _fixCopy = () => timelineClips.map(c => ({ ...c, duration: clipLen(c) })), fixEnd = () => mediaEnd() > 0 ? playEnd() - 0.05 : songLength(), fixStart = () => Math.max(recStart(), fixUp.a - FIX_LEAD);
+function fixToggle() {
+    if (fixUp) { fixDone(); return; } if (stOpen || !members.length) return; if (isPlaying || _countdownTimer) pauseVid();
+    const lo = recStart(), hi = fixEnd(); if (hi - lo < 1) { toast('The song is too short for this.'); return; }
+    const at = Math.min(now(), songEnd() + 2, hi), b = Math.min(hi, Math.max(at + 1, lo + 8)), a = Math.max(lo, b - 9);          // you usually stop just after the mistake
+    members.forEach(m => { m.active = m.adlib = m.armed = false; }); const c = _fixCopy(); fixUp = { a, b, clear: [], base: c, round: c, n: 1 }; setLySync(false); fixBar(); seekTo(fixStart());
+}
+function fixBar() {
+    const on = !!fixUp; $('fix-bar').classList.toggle('hidden', !on); $('fix-btn').setAttribute('aria-pressed', on); $('app').classList.toggle('fixing', on); _scrubSig = ''; if (!on) return;
+    $('fix-time').textContent = `${fmtTime(fixUp.a, true)} to ${fmtTime(fixUp.b, true)}`; $('fix-who').value = prefs.fixWho; $('fix-loop').checked = prefs.fixLoop; $('fix-n').textContent = 'Take ' + fixUp.n;
+}
+function fixSet(k, t) {
+    const lo = recStart(), hi = fixEnd(); if (k === 'a') { fixUp.a = Math.max(lo, Math.min(t, hi - FIX_MIN)); fixUp.b = Math.max(fixUp.b, fixUp.a + FIX_MIN); } else { fixUp.b = Math.min(hi, Math.max(t, lo + FIX_MIN)); fixUp.a = Math.min(fixUp.a, fixUp.b - FIX_MIN); }
+    fixBar();
+}
+const fixWaits = () => !!fixUp && (now() < fixUp.a - 0.001 || now() >= fixUp.b - 0.03);
+// Takes lines out of the stretch. One that reaches past it keeps the part outside.
+function _fixCut(m) {
+    const { a, b } = fixUp, out = []; timelineClips.forEach(c => {
+        const e = c.start + clipLen(c); if (isLive(c) || (m && c.memberId !== m.id) || e <= a || c.start >= b) { out.push(c); return; }
+        if (a - c.start >= 0.03) out.push({ ...c, duration: a - c.start }); if (e - b >= 0.03) out.push({ ...c, id: newClipId() + out.length, start: b, duration: e - b });
+    }); timelineClips = out; renderTimeline();
+}
+// Called right before a new line is added, after the undo step was stored
+function fixClear(m) {
+    if (!fixUp) return; const who = prefs.fixWho === 'all' ? 'all' : m.id, done = fixUp.clear; if (done.some(x => x.who === who || x.who === 'all')) return;
+    if (who === 'all') _fixCut(); else _fixCut(m); done.push({ who, at: stUndoStack.length });
+}
+function fixUndone() { if (fixUp) fixUp.clear = fixUp.clear.filter(x => x.at <= stUndoStack.length); }
+// Every step of the clock. True when it moved the playhead itself.
+function fixStep() {
+    if (!fixUp) return false; const t = now();
+    if (t >= fixUp.b) {
+        playheadPx = fixUp.b * pxPerSec; const said = fixUp.clear.length > 0; members.forEach(stopRecording); _silence(); setCheckpoint(); _editTick++;
+        if (said) fixUp.n++; fixUp.clear = []; fixUp.round = _fixCopy(); fixBar();
+        if (prefs.fixLoop) { seekTo(fixStart()); syncMedia(); } else pauseVid(); return true;
+    }
+    if (t >= fixUp.a) members.forEach(m => { if (m.active && !m.muted && !m.activeClipId) { startRecording(m, m.adlib); } }); return false;
+}
+function _fixBack(clips) { if (JSON.stringify(clips) === JSON.stringify(_fixCopy())) return false; stSnapshot(); timelineClips = clips.map(c => ({ ...c })); stSync(); return true; }
+function fixAgain() { const on = isPlaying; _halt(); _silence(); _fixBack(fixUp.round); fixUp.clear = []; seekTo(fixStart()); syncTransport(); if (on) _doPlayVid(); }
+function fixCancel() { _halt(); _silence(); syncTransport(); if (_fixBack(fixUp.base)) toast('Your old lines are back', 'Undo', stUndo); fixDone(true); }
+function fixDone(quiet) { if (!fixUp) return; if (isPlaying) pauseVid(); _silence(); const n = fixUp.n + (fixUp.clear.length ? 1 : 0) - 1; fixUp = null; setCheckpoint(); fixBar(); if (!quiet && n) toast('Part replaced. The rest is as it was.'); }
+
+// ════════════════════════════════════════════════════════════
 // 6. VIDEO EDITOR (+ undo, shared with recording mode)
 // The preview is the real stage at the size of the exported frame, scaled to fit. Tracks: text, lyrics, video, audio, members.
 // ════════════════════════════════════════════════════════════
 const ST_RULER = 28, ST_EDGE = 7, FRAMES = { '16:9': [1280, 720], '9:16': [540, 960], '1:1': [720, 720], '4:5': [720, 900], '3:4': [720, 960], '4:3': [960, 720], '21:9': [1680, 720] };
 const FRAME_FOR = { '16:9': 'YouTube', '9:16': 'Shorts, Reels, TikTok', '1:1': 'Square', '4:5': 'Instagram post', '3:4': 'Tall photo', '4:3': 'Classic TV', '21:9': 'Cinema' };
+const _shapeIcon = (w, h) => `<i style="width:${(w / Math.max(w, h) * 20).toFixed(1)}px;height:${(h / Math.max(w, h) * 20).toFixed(1)}px"></i>`;
 // One button per shape, each with a small outline of it. "act" is what a click runs, with the shape in place of $.
-const shapePick = (cur, act) => `<div class="shapes">${Object.entries(FRAMES).map(([k, [w, h]]) => `<button aria-pressed="${cur === k}" title="${FRAME_FOR[k]}" aria-label="${k}, ${FRAME_FOR[k]}" onclick="${act.replace('$', `'${k}'`)}"><i style="width:${(w / Math.max(w, h) * 20).toFixed(1)}px;height:${(h / Math.max(w, h) * 20).toFixed(1)}px"></i>${k}</button>`).join('')}</div>`;
+const shapePick = (cur, act) => `<div class="shapes">${Object.entries(FRAMES).map(([k, [w, h]]) => `<button aria-pressed="${cur === k}" title="${FRAME_FOR[k]}" aria-label="${k}, ${FRAME_FOR[k]}" onclick="${act.replace('$', `'${k}'`)}">${_shapeIcon(w, h)}${k}</button>`).join('')}</div>`;
 const ED_DEF = { aspect: '16:9', in: 0, out: null, fadeIn: 0, fadeOut: 0, hold: 0, vAt: 0, aAt: 0, titles: [] };
 let assets = {};                         // pictures on the timeline, by id, kept out of the undo history
 let edit = structuredClone(ED_DEF);      // in / out: the part that is exported. out is null until it is set.
@@ -2192,7 +2277,7 @@ function _travel(from, to, none) {
     lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
     if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0 && findMember(c.memberId));
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
-    if (state.clips) stSync(); else _editTick++;
+    fixUndone(); if (state.clips) stSync(); else _editTick++;
 }
 function stUndo() { _travel(stUndoStack, stRedoStack, 'Nothing to undo.'); }
 function stRedo() { _travel(stRedoStack, stUndoStack, 'Nothing to redo.'); }
@@ -2201,7 +2286,7 @@ function stSync() { renderTimeline(); setCheckpoint(); _editTick++; }
 
 // ── Open and close ──
 function openStudio(keepDialogs) {
-    if (stOpen || !members.length || !appVisible()) return;
+    if (stOpen || !members.length || !appVisible()) return; fixDone(true);
     if (keepDialogs !== true) closeDialogs(); if (isPlaying || _countdownTimer) pauseVid();
     setLySync(false); stOpen = true; stSel.clear(); toggleUI(false);
     $('app').classList.add('editing'); $('mode-rec').setAttribute('aria-pressed', false); $('mode-edit').setAttribute('aria-pressed', true);
@@ -2407,9 +2492,9 @@ async function _peaks(b) {
 function loadWave() {
     const f = media() && songFile(); if (!f) { _wave = null; return Promise.resolve(); }
     if (!_wave || _wave.f !== f) _wave = { f, p: null, spec: null, state: 'Reading audio' }; const w = _wave;
-    if (w.busy || (w.p || w.dead) && (w.spec || w.dead || !vizOn())) return w.busy || Promise.resolve();
+    if (w.busy || (w.p || w.dead) && (w.spec || w.dead || !hearOn())) return w.busy || Promise.resolve();
     return w.busy = (async () => {
-        try { const b = await decodeSong(f); if (!w.p) w.p = await _peaks(b); w.state = ''; if (vizOn() && !w.spec && _wave === w) w.spec = await songBands(b); }
+        try { const b = await decodeSong(f); if (!w.p) w.p = await _peaks(b); w.state = ''; if (hearOn() && !w.spec && _wave === w) w.spec = await songBands(b); }
         catch (e) { w.dead = true; w.state = 'No waveform for this file'; } finally { w.busy = null; }
     })();
 }
@@ -3003,6 +3088,47 @@ function setViz(k, v) {
     $('viz-one-row').classList.toggle('hidden', !/one|two/.test(prefs.vizColor) || !vizOn()); $('viz-color-row').classList.toggle('hidden', !vizOn()); $('viz-bg-row').classList.toggle('hidden', prefs.bg === 'none'); $$('.viz-eq-row').forEach(e => e.classList.toggle('hidden', !eq));
     $$('.viz-opt').forEach(b => b.setAttribute('aria-pressed', prefs[b.dataset.k] === b.dataset.v));
     if (vizOn()) loadWave(); syncStage(); _propSig = '';
+}
+
+// ════════════════════════════════════════════════════════════
+// 7c. BEAT EFFECTS: photos and bars pulse with the music
+// Like the equalizers, a pulse depends only on the song time, so scrubbing, the preview and the export agree.
+// ════════════════════════════════════════════════════════════
+const BEATS = { none: 'Nothing', photos: 'Photos pulse', bars: 'Bars pulse', both: 'Photos and bars pulse' }, BEAT_DEF = { beat: 'none', beatWho: 'all', beatLevel: 100 };
+Object.entries(BEAT_DEF).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+const beatOn = () => prefs.beat !== 'none' && Object.hasOwn(BEATS, prefs.beat), hearOn = () => vizOn() || beatOn();
+// Hits are moments where many notes, low ones above all, get louder at once. They are measured against what is usual around them, so quiet parts have a beat too.
+function songBeats(S) {
+    if (S.beats) return S.beats; const n = S.frames, up = new Float32Array(n), out = [];
+    for (let f = 1; f < n; f++) { let s = 0; for (let k = 0; k < BANDS; k++) { const d = S.data[f * BANDS + k] - S.data[(f - 1) * BANDS + k]; if (d > 0) s += d * (k < 16 ? 3 : 1); } up[f] = s / 255 / 96; }
+    const W = SPS * 2; let sum = 0; for (let f = 0; f < Math.min(n, W); f++) sum += up[f];
+    for (let f = 0; f < n; f++) {
+        const lo = Math.max(0, f - W), hi = Math.min(n, f + W); if (f) { if (f + W <= n) sum += up[f + W - 1]; if (f - W > 0) sum -= up[f - W - 1]; }
+        const v = up[f], mean = sum / Math.max(1, hi - lo); if (v < 0.02 || v < mean * 2) continue;
+        let top = true; for (let j = Math.max(0, f - 4); j <= Math.min(n - 1, f + 4); j++) if (up[j] > v || (up[j] === v && j < f)) { top = false; break; }
+        if (top) out.push([f / SPS, Math.min(1, 0.55 + v * 2.2)]);
+    }
+    return S.beats = out;
+}
+// 0 to 1: how far into a pulse the song is at this moment
+function pulseAt(t) {
+    const c = mediaClips().find(c => c.k === 'audio') || mediaClips()[0], S = _wave && _wave.spec; if (!c || !S || quietAt(t)) return 0;
+    const x = t - c.at, B = songBeats(S), stop = _rendering ? rangeOut() - c.at : Infinity; let lo = 0, hi = B.length; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m][0] <= x && B[m][0] < stop) lo = m + 1; else hi = m; }
+    if (!lo) return 0; const [at, v] = B[lo - 1], u = x - at; return u > 1.2 ? 0 : v * Math.min(1, u / 0.035 + 0.3) * Math.exp(-6.5 * Math.max(0, u - 0.035));
+}
+let _beatIs = 0, _beatGeo = '';
+function stepBeat(t) {
+    const p = beatOn() && !(_still.matches && !stOpen && !_rendering) ? pulseAt(t) * prefs.beatLevel / 100 : 0, v = p < 0.004 ? 0 : +p.toFixed(3); if (!v && !_beatIs) return;
+    const vp = $('viewport'), l = vp.classList, bars = prefs.beat !== 'photos'; _beatIs = v;
+    l.toggle('beat-p', v > 0 && prefs.beat !== 'bars'); l.toggle('beat-b', v > 0 && bars); l.toggle('beat-sing', v > 0 && prefs.beatWho === 'sing'); if (!v) { vp.style.removeProperty('--beat'); return; } vp.style.setProperty('--beat', v);
+    if (bars) {      // a thin bar has to grow by more than a thick one to be seen
+        const d = members[0] && _domCache[members[0].id], b = d && d.row.querySelector('.bar-bg'); if (!b) return; const key = [ldsStyle, d.row.offsetHeight, b.offsetWidth, b.offsetHeight].join(); if (key === _beatGeo) return; _beatGeo = key;
+        const w = b.offsetWidth || 1, h = b.offsetHeight || 1, more = d.row.offsetHeight * 0.085, flat = w > h; vp.style.setProperty('--bx', (flat ? Math.min(0.02, more / w) : Math.min(0.7, more / w)).toFixed(3)); vp.style.setProperty('--by', (flat ? Math.min(0.7, more / h) : Math.min(0.02, more / h)).toFixed(3));
+    }
+}
+function setBeat(k, v) {
+    if (k) setPref(k, v); const on = beatOn(); $('beat-sel').value = on ? prefs.beat : 'none'; $('beat-who').value = prefs.beatWho; $('beat-level').value = prefs.beatLevel; $$('.beat-row').forEach(e => e.classList.toggle('hidden', !on)); _beatGeo = '';
+    if (on) { loadWave(); if (k === 'beat' && !media()) toast('Load a song or video to see the beat.'); }
 }
 
 // ── More backgrounds ──
@@ -4059,10 +4185,9 @@ function relayout() {
     } else vp.style.height = Math.ceil(n / cols) * currentLineHeight + 'px';
     _vpWidth = vp.clientWidth; _cols = cols;
     $('sizeSlider').value = currentLineHeight; $('size-out').textContent = _userSize() ? currentLineHeight + 'px' : 'Fit to screen';
-    $('columns-field').classList.toggle('hidden', ldsCardsMode() || freeMode()); $('cards-cols-field').classList.toggle('hidden', !ldsCardsMode());
-    $('columns-seg').innerHTML = ['auto', 1, 2, 3].map(c => `<button aria-pressed="${prefs.columns === c}" onclick="setColumns(${c === 'auto' ? "'auto'" : c})">${c === 'auto' ? 'Auto' : c}</button>`).join('');
-    $('cards-cols-select').innerHTML = `<option value="0">Auto</option>` + Array.from({ length: n - 1 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
-    $('cards-cols-select').value = cardsColumns < n ? cardsColumns : 0;
+    $('columns-field').classList.toggle('hidden', freeMode()); const card = ldsCardsMode(), have = card ? cardsColumns ? Math.min(cardsColumns, n) : 0 : prefs.columns, top = Math.min(n, 60);
+    const L = card ? [0, ...Array.from({ length: Math.min(top, 7) }, (_, i) => i + 1), ...(top > 7 ? [...new Set([Math.ceil(top / 2), top])].filter(x => x > 7) : [])] : ['auto', 1, 2, 3], seg = $('columns-seg'); if (card && have && !L.includes(have)) L.push(have); seg.classList.toggle('wrap', L.length > 6);
+    const html = L.map(c => `<button aria-pressed="${have === c}" onclick="${card ? `setCardsColumns(${c})` : `setColumns(${c === 'auto' ? "'auto'" : c})`}">${c === 'auto' || c === 0 ? 'Auto' : c}</button>`).join(''); if (seg._h !== html) seg.innerHTML = seg._h = html;
     placeRows();
 }
 let _vpWidth = 0, _cols = 1, _relayoutRaf = 0;
@@ -4096,6 +4221,17 @@ new ResizeObserver(() => { cancelAnimationFrame(_relayoutRaf); _relayoutRaf = re
     $('stage').style.setProperty('--split', (_split || (colCount() > 1 ? 60 : 50)) + '%'); relayout(); }); }).observe(mainArea);
 
 function setSort(on) { autoSort = on; $('sort-chk').checked = on; setPref('sort', on); $('move-row').classList.toggle('hidden', !on); }
+// Capitals, or the names as they were typed
+function setNames(v) {
+    const clean = !isDirty(); if (v) setPref('names', v === 'typed' ? 'typed' : 'caps'); const typed = prefs.names === 'typed'; $('names-sel').value = typed ? 'typed' : 'caps'; document.documentElement.style.setProperty('--nm', typed ? 'none' : 'uppercase');
+    if (!v || !appVisible()) return; timelineClips.forEach(c => { const m = findMember(c.memberId); if (m) c.name = m.name; }); if (clean) _savedSig = sessionSig();
+    _emMap.clear(); rebuildStage(); _lyDrawn = ''; renderLyrics(); _ttlSig = ''; _propSig = ''; _editTick++; if (myChart) initChart(); buildPads(); relayout();
+}
+function pickNames(v) {
+    setNames(v); const S = members.filter(m => !m.logo); if (v !== 'typed' || !S.length || S.some(m => m.typed !== m.typed.toUpperCase() || m.typed === m.typed.toLowerCase())) return;
+    const small = s => s.toLowerCase().replace(/(^|[\s\-.(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()), was = S.map(m => [m, m.typed]);      // saved before names could keep small letters
+    toast('These names were saved in capitals.', `Change to ${small(S[0].typed)}`, () => { S.forEach(m => m.typed = small(m.typed)); setNames('typed'); toast('Names changed', 'Undo', () => { was.forEach(([m, n]) => m.typed = n); setNames('typed'); }); });
+}
 function setMax() {
     const on = $('max-chk').checked, v = parseFloat($('max-input').value);
     maxTop = on && $('max-mode').value === 'top'; showMax = on && !maxTop && v > 0; manualMax = showMax ? Math.min(v, 1000) : 0;
@@ -4397,7 +4533,7 @@ function frontNow() {
     if (!ids.length) { const s = singers().sort(byRank)[0]; if (s) ids = [s.id]; } return new Set(ids);
 }
 const _emMap = new Map(); let _emCtx = null;
-function nameEm(name, font) { const k = font + '|' + name; let v = _emMap.get(k); if (v === undefined) { _emCtx = _emCtx || document.createElement('canvas').getContext('2d'); _emCtx.font = '700 100px ' + font; _emMap.set(k, v = Math.max(0.6, _emCtx.measureText(name.toUpperCase()).width / 100)); } return v; }
+function nameEm(name, font) { const k = font + '|' + name; let v = _emMap.get(k); if (v === undefined) { _emCtx = _emCtx || document.createElement('canvas').getContext('2d'); _emCtx.font = '700 100px ' + font; _emMap.set(k, v = Math.max(0.6, _emCtx.measureText(nameShown(name)).width / 100)); } return v; }
 function _freeBox(row, b, em, z, font) {
     const [x, y, w, h, room, shift] = b, st = row.style, u = Math.min(w, h), name = Math.max(5, Math.min(font || u * 0.17, (room || w * 0.88) / em * 0.97));
     st.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; st.width = w.toFixed(2) + 'px'; st.height = h.toFixed(2) + 'px';
@@ -4434,7 +4570,8 @@ function freeDemo(el, n) {
 const LDS_STYLES = { 1: 'Classic', 5: 'Neon outline', 6: 'Gradient block', 3: 'Gradient block V.2', 4: 'Gradient block V.4', 14: 'Pill fill', 13: 'Block bar', 12: 'Time capsule', 10: 'Centre bar', 7: 'K-pop chart', 16: 'Scoreboard', 17: 'Glass card', 9: 'Big seconds', 18: 'Top line', 8: 'Thin line', 19: 'Mono stripe', 11: 'Equalizer', 27: 'Waveform', 29: 'LED dots', 26: 'Lightstick', 24: 'Race', 25: 'Name fill', 28: 'Colour tag', 15: 'Portrait line', 20: 'Mini box', 23: 'Photocard', 21: 'Progress ring', 22: 'Columns', 30: 'Mosaic', 31: 'Bubbles', 32: 'Orbit', 33: 'Spotlight', 34: 'Formation', 35: 'Podium', 36: 'Lap rings', 37: 'Slices', 38: 'Honeycomb', 39: 'One bar', 40: 'Film strip', 41: 'Battery', 42: 'Piano', 43: 'Zipper', 44: 'Tape measure', 45: 'Thermometer', 46: 'Hearts', 47: 'Ribbon', 48: 'Comet', 49: 'Brush stroke', 50: 'Rising steps', 51: 'Concert ticket', 52: 'Mixer fader', 53: 'Vinyl', 54: 'Bubble tea', 55: 'Pie', 56: 'Balloons', 57: 'Sunburst' };
 const LDS_ORDER = [33, 34, 30, 37, 31, 32, 35, 36, 38, 39, 55, 57, 56, 1, 5, 6, 3, 4, 14, 13, 12, 10, 7, 16, 17, 9, 18, 8, 19, 11, 27, 29, 26, 24, 25, 28, 40, 42, 41, 44, 45, 43, 46, 47, 49, 48, 50, 51, 15, 20, 23, 21, 22, 53, 54, 52];
 const CARD_RATIO = { 15: 2, 20: 1.6, 21: 1.34, 22: 2.3, 23: 1.55, 52: 2.1, 53: 1.34, 54: 1.9 };       // card height / card width
-let ldsStyle = 1, rowGap = 10, v4Speed = 1, cardsColumns = 0;
+if (!(prefs.cardCols >= 0)) prefs.cardCols = 0;
+let ldsStyle = 1, rowGap = 10, v4Speed = 1, cardsColumns = prefs.cardCols;       // 0: as many as makes the cards biggest
 let ldsCardsGeo = { perRow: 1, rows: 1, slot: 0, step: 0, rowH: 0, counts: [1], vpW: 0 };
 const ldsCardsMode = () => ldsStyle in CARD_RATIO;
 function setLDSStyle(n) {
@@ -4456,7 +4593,7 @@ function openStyles() {
     openDialog('style-dialog'); $$('#style-dialog .sv.free').forEach(el => freeDemo(el, +el.parentElement.dataset.style));
     const on = $('style-dialog').querySelector('[aria-pressed="true"]'); if (on) { on.scrollIntoView({ block: 'center' }); on.focus(); }
 }
-function setCardsColumns(n) { cardsColumns = n; pcSnapCards(); relayout(); }
+function setCardsColumns(n) { setPref('cardCols', cardsColumns = Math.max(0, Math.min(60, n | 0))); pcSnapCards(); relayout(); }
 // Black or white text, whichever reads better on a member's colour
 function inkFor(hex) { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? '#0b0b0d' : '#ffffff'; }
 function rowInner(m, rank, secs) {
@@ -4468,11 +4605,11 @@ function rowInner(m, rank, secs) {
 // Card styles: at 1x the cards fill the row they are given without growing past the stage height;
 // the size slider zooms from there and cards that no longer fit wrap to a new row.
 function computeLDSCardsGeo(vp) {
-    const n = members.length, vpW = Math.max(1, vp.clientWidth), cols = cardsColumns >= 1 && cardsColumns < n ? cardsColumns : n, ratio = CARD_RATIO[ldsStyle];
+    const n = members.length, vpW = Math.max(1, vp.clientWidth), ratio = CARD_RATIO[ldsStyle];
     const cs = getComputedStyle(mainArea), availH = mainArea.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), gap = Math.max(0, rowGap);
-    // With no fixed number per row, use however many rows make the cards biggest
+    // On Auto, use however many rows make the cards biggest
     const fit = c => { const r = Math.ceil(n / c); return Math.min(vpW / c, Math.max(110, vpW * 0.4), (availH - (r - 1) * gap) / r / ratio); };
-    const best = cols < n ? cols : Array.from({ length: n }, (_, i) => n - i).reduce((a, c) => fit(c) > fit(a) * 1.15 ? c : a);
+    const best = cardsColumns ? Math.min(cardsColumns, n) : Array.from({ length: n }, (_, i) => n - i).reduce((a, c) => fit(c) > fit(a) * 1.15 ? c : a);
     const zoom = Math.max(0.25, currentLineHeight / (lineFitBase || currentLineHeight)), slot = Math.max(24, Math.min(fit(best) * zoom, vpW));
     const perRow = Math.max(1, Math.min(Math.floor((vpW + 0.5) / slot), best)), rows = Math.ceil(n / perRow);
     // Spread members evenly (7 cards become 4 + 3, not 6 + 1); each row is centred on its own
@@ -4484,7 +4621,7 @@ let _fitCtx = null;
 function fitCardsNameFont(vp, slot) {
     const names = $$('.m-name', vp); if (!names.length) return;
     _fitCtx = _fitCtx || document.createElement('canvas').getContext('2d');
-    const widest = Math.max(...names.map(n => { const m = members.find(x => 'row-' + x.id === n.closest('.member-row').id) || {}; _fitCtx.font = '700 100px ' + getComputedStyle(n).fontFamily; return (_fitCtx.measureText(n.textContent.toUpperCase()).width + (m.badge ? 110 : 0)) * (m.nameSize || 100) / 100; }));
+    const widest = Math.max(...names.map(n => { const m = members.find(x => 'row-' + x.id === n.closest('.member-row').id) || {}; _fitCtx.font = '700 100px ' + getComputedStyle(n).fontFamily; return (_fitCtx.measureText(nameShown(n.textContent)).width + (m.badge ? 110 : 0)) * (m.nameSize || 100) / 100; }));
     if (widest) vp.style.setProperty('--name-fit', Math.max(7, slot * (ldsStyle === 23 ? 0.74 : 0.86) / widest * 97) + 'px');
 }
 // Changes that should land at once (size slider, first layout) skip the glide
@@ -4592,7 +4729,7 @@ function mcSetupList() {
     return $$('#member-builder .mb-row').map(row => {
         const uid = +row.dataset.uid, d = (setupDrafts[uid] = setupDrafts[uid] || { id: uid });
         d.logo = row.dataset.logo === '1'; if (!d.logo) n++;
-        d.name = (row.querySelector('.mb-name').value.trim() || (d.logo ? 'LOGO' : 'MEMBER ' + n)).toUpperCase();
+        d.name = (row.querySelector('.mb-name').value.trim() || (d.logo ? 'Logo' : 'Member ' + n));
         d.color = row.querySelector('.mb-color').value; d.img = row._img || '';
         d.hotkey = d.logo ? '' : row.querySelector('.mb-key-btn').dataset.key || '';
         return d;
@@ -4628,7 +4765,7 @@ function applyMemberCustom(m) {
 
 // ── Undo inside the window ──
 let _mcUndo = [], _mcLast = ['', 0];
-const _mcState = () => mcList().map(m => ({ id: m.id, name: m.name, color: m.color, hotkey: m.hotkey, pos: m.pos, img: m.img, ...structuredClone(_mcPick(m)) }));
+const _mcState = () => mcList().map(m => ({ id: m.id, name: rawName(m), color: m.color, hotkey: m.hotkey, pos: m.pos, img: m.img, ...structuredClone(_mcPick(m)) }));
 function mcSnap(tag) {      // dragging one control is one step
     const t = Date.now(), same = tag && _mcLast[0] === tag && t - _mcLast[1] < 900; _mcLast = [tag, t]; if (same) return; _mcUndo.push(_mcState()); if (_mcUndo.length > 40) _mcUndo.shift(); _mcUndoBtn();
 }
@@ -4664,8 +4801,8 @@ function mcAdd(logo) {
     const list = mcList(), S = list.filter(m => !m.logo); if (logo && list.some(m => m.logo)) return; mcSnap(''); const s = _mcUndo[_mcUndo.length - 1]; let id;
     if (!appVisible()) id = +addMemberRow({ logo: !!logo }).dataset.uid;
     else {
-        _mcTopId = id = Math.max(_mcTopId, ...members.map(m => m.id)) + 1; let n = S.length + 1; while (S.some(m => m.name === 'MEMBER ' + n)) n++;
-        const m = newMember({ id, name: logo ? 'LOGO' : 'MEMBER ' + n, color: logo ? '#ffd700' : crystalColors.find(c => !S.some(m => m.color.toLowerCase() === c.toLowerCase())) || crystalColors[S.length % crystalColors.length], hotkey: logo ? '' : nextFreeKey(members.map(m => m.hotkey)), ...(logo ? { logo: true } : {}) }), at = members.findIndex(m => m.logo); members.splice(at < 0 ? members.length : at, 0, m);
+        _mcTopId = id = Math.max(_mcTopId, ...members.map(m => m.id)) + 1; let n = S.length + 1; while (S.some(m => rawName(m).toUpperCase() === 'MEMBER ' + n)) n++;
+        const m = newMember({ id, name: logo ? 'Logo' : 'Member ' + n, color: logo ? '#ffd700' : crystalColors.find(c => !S.some(m => m.color.toLowerCase() === c.toLowerCase())) || crystalColors[S.length % crystalColors.length], hotkey: logo ? '' : nextFreeKey(members.map(m => m.hotkey)), ...(logo ? { logo: true } : {}) }), at = members.findIndex(m => m.logo); members.splice(at < 0 ? members.length : at, 0, m);
     }
     s.added = id; mcSel = id; mcTab = 'profile'; _mcListChanged(); mcBuild(); const d = $('mc-modal'), f = d.querySelector('.mc-face.on'), t = d.querySelector('.mc-id input'); if (f) f.scrollIntoView({ block: 'nearest', inline: 'center' }); if (t) { t.focus(); t.select(); }
 }
@@ -4680,7 +4817,7 @@ function _mcOrder(ids) {
 }
 // After anything that isn't just a look: names, keys, colours, photos and order
 function mcSync() {
-    if (!appVisible()) { mcListRaw().forEach(m => { const r = _mcRow(m); r.querySelector('.mb-name').value = m.name; r.querySelector('.mb-color').value = m.color; _setRowPhoto(r, m.img); const k = r.querySelector('.mb-key-btn'); if (k) _setKey(k, m.hotkey || ''); }); updateStrip(); mcMarks(); return; }
+    if (!appVisible()) { mcListRaw().forEach(m => { const r = _mcRow(m); r.querySelector('.mb-name').value = rawName(m); r.querySelector('.mb-color').value = m.color; _setRowPhoto(r, m.img); const k = r.querySelector('.mb-key-btn'); if (k) _setKey(k, m.hotkey || ''); }); updateStrip(); mcMarks(); return; }
     const by = new Map(members.map(m => [m.id, m])); timelineClips.forEach(c => { const m = by.get(c.memberId); if (m) { c.name = m.name; if (!c.isAdlib) c.color = m.color; } }); _editTick++; rebuildStage(); members.forEach(applyMemberCustom);
 }
 const mcListRaw = () => $$('#member-builder .mb-row').map(r => setupDrafts[+r.dataset.uid]).filter(Boolean);
@@ -4707,7 +4844,7 @@ const _mcLineNote = m => { const n = appVisible() ? timelineClips.filter(c => c.
 const MC_PAGES = {
     profile(m, list) {
         const same = list.filter(x => !x.logo), i = same.indexOf(m), roles = ['Leader', 'Main vocal', 'Lead vocal', 'Main rapper', 'Main dancer', 'Center', 'Visual', 'Maknae'], has = (m.pos || '').split(/\s*,\s*/).filter(Boolean);
-        return `<div class="mc-grid${m.logo ? '' : ' mc-id'}"><label class="mc-field">Name<div><input type="text" maxlength="60" value="${esc(m.name)}" onchange="mcIdentity('name', this)"></div></label>${m.logo ? '' : `<label class="mc-field">Key<div><input type="text" maxlength="1" value="${esc(m.hotkey)}" onchange="mcIdentity('hotkey', this)"></div></label>`}</div>
+        return `<div class="mc-grid${m.logo ? '' : ' mc-id'}"><label class="mc-field">Name<div><input type="text" maxlength="60" value="${esc(rawName(m))}" onchange="mcIdentity('name', this)"></div></label>${m.logo ? '' : `<label class="mc-field">Key<div><input type="text" maxlength="1" value="${esc(m.hotkey)}" onchange="mcIdentity('hotkey', this)"></div></label>`}</div>
         ${m.logo ? '' : `<h3>Position</h3><input class="mc-wide" type="text" id="mc-pos" aria-label="Position" placeholder="Main vocal" maxlength="60" value="${esc(m.pos)}" oninput="mcSet('pos', this.value)"><div class="mc-tags">${roles.map(r => `<button aria-pressed="${has.includes(r)}" onclick="mcRole('${r}')">${r}</button>`).join('')}</div>
         <h3>Badge next to the name</h3>${[25, 26, 28].includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no room for badges, so it won’t show until you switch bar style.`) : ''}<div class="mc-tags mc-emoji"><input type="text" id="mc-badge" aria-label="Badge" maxlength="8" placeholder="Any" value="${esc(m.badge || '')}" oninput="mcSet('badge', this.value.trim())">${['👑', '⭐', '💖', '🎤', '🔥', '🐰', '🐱', '🐶', '🐻', '🦊', '🌸', '🍓'].map(b => `<button aria-pressed="${m.badge === b}" onclick="mcSet('badge', '${m.badge === b ? '' : b}');mcBuild()">${b}</button>`).join('')}</div>
         <h3>Order</h3><div class="mc-two"><button class="btn" onclick="mcMove(-1)"${i ? '' : ' disabled'}>Move earlier</button><button class="btn" onclick="mcMove(1)"${i < same.length - 1 ? '' : ' disabled'}>Move later</button></div>${_mcNote(`Number ${i + 1} of ${same.length}. ${appVisible() && autoSort ? 'You’ll see this order once “Sort by time sung” is off.' : 'Used when members aren’t sorted by time sung.'}`)}`}
@@ -4775,12 +4912,12 @@ function mcPick(id) { mcSel = id; if (mcCopy) mcCopy = null; mcBuild(); }
 // Rename or re-key without losing any recorded lines
 function mcIdentity(k, input) {
     const m = mcFind(mcSel); if (!m) return;
-    let v = input.value.trim().toUpperCase();
-    if (k === 'name' && !v) v = m.name;
+    let v = input.value.trim(); if (k === 'hotkey') v = v.toUpperCase();
+    if (k === 'name' && !v) v = rawName(m);
     if (k === 'hotkey' && v && (!KEY_OK.test(v) || mcList().some(x => x !== m && x.hotkey === v))) { toast(KEY_OK.test(v) ? `${v} is already used by another member.` : 'Keys can only be letters and numbers.'); v = m.hotkey || ''; }
-    if (v !== m[k]) mcSnap(''); m[k] = v; input.value = v;
+    if (v !== (k === 'name' ? rawName(m) : m[k])) mcSnap(''); m[k] = v; input.value = v;
     if (!appVisible()) { const r = _mcRow(m); if (k === 'name') r.querySelector('.mb-name').value = v; else _setKey(r.querySelector('.mb-key-btn'), v); }
-    else { if (k === 'name') timelineClips.forEach(c => { if (c.memberId === m.id) c.name = v; }); rebuildStage(); }
+    else { if (k === 'name') timelineClips.forEach(c => { if (c.memberId === m.id) c.name = m.name; }); rebuildStage(); }
     const f = $('mc-modal').querySelector('.mc-face.on'); if (f) f.lastChild.textContent = m.name; mcPreview();
 }
 function mcSet(k, v) {
@@ -5364,8 +5501,10 @@ const MB_URL = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/medi
 let _rendering = false, _mb = null, _job = null, _resultUrl = '';
 const loadMB = () => _mb = _mb || import(MB_URL).catch(e => { _mb = null; throw new Error("The video encoder didn't load. Check your connection and try again."); });
 const EX = Object.assign({ format: 'mp4', res: 1080, fps: 30, quality: 1 }, prefs.export);
-const exSize = () => { const [w, h] = FRAMES[edit.aspect], k = Math.min(EX.res / Math.min(w, h), 4096 / Math.max(w, h)); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
-const exBitrate = () => { const [w, h] = exSize(); return Math.round(w * h * 5.5 * EX.quality * (EX.fps > 30 ? 1.5 : 1)); };
+const exAlso = new Set();      // other shapes made in the same go
+const exShapes = () => [edit.aspect, ...Object.keys(FRAMES).filter(k => k !== edit.aspect && exAlso.has(k))];
+const exSize = (shape = edit.aspect) => { const [w, h] = FRAMES[shape], k = Math.min(EX.res / Math.min(w, h), 4096 / Math.max(w, h)); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
+const exBitrate = shape => { const [w, h] = exSize(shape); return Math.round(w * h * 5.5 * EX.quality * (EX.fps > 30 ? 1.5 : 1)); };
 const exLength = () => rangeOut() - rangeIn() + edit.hold;
 const mbTxt = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b > 1e7 ? Math.round(b / 1e6) + ' MB' : (b / 1e6).toFixed(1) + ' MB';
 
@@ -5376,12 +5515,14 @@ function openExport() {
 function exView(v) { ['set', 'run', 'done'].forEach(k => $('ex-' + k).classList.toggle('hidden', k !== v)); $('ex-x').classList.toggle('hidden', v === 'run'); }
 function exSet(k, v) { EX[k] = v; setPref('export', { ...EX }); exSummary(); }
 // The shape belongs to the video, so the editor shows it too
+function exMore(a) { if (!exAlso.delete(a)) exAlso.add(a); exSummary(); const b = $$('#ex-also button').find(b => b.dataset.k === a); if (b) b.focus(); }
 function exShape(a) { setAspect(a); exSummary(); const b = $('ex-opts').querySelector('.shapes [aria-pressed="true"]'); if (b) b.focus(); }
 function exSummary() {
     const seg = (k, list) => `<div class="seg">${list.map(([v, n]) => `<button aria-pressed="${EX[k] === v}" onclick="exSet('${k}', ${typeof v === 'string' ? `'${v}'` : v})">${n}</button>`).join('')}</div>`, [w, h] = exSize();
-    $('ex-opts').innerHTML = `<div class="field"><span>Shape: ${FRAME_FOR[edit.aspect]}</span>${shapePick(edit.aspect, 'exShape($)')}</div><div class="field"><span>File</span>${seg('format', [['mp4', 'MP4'], ['webm', 'WebM']])}</div><div class="field"><span>Resolution</span>${seg('res', [[720, '720p'], [1080, '1080p'], [2160, '4K']])}</div>
+    $('ex-opts').innerHTML = `<div class="field"><span>Shape: ${FRAME_FOR[edit.aspect]}</span>${shapePick(edit.aspect, 'exShape($)')}</div><div class="field"><span>Also make</span><div class="shapes" id="ex-also">${Object.entries(FRAMES).filter(([k]) => k !== edit.aspect).map(([k, [w, h]]) => `<button data-k="${k}" aria-pressed="${exAlso.has(k)}" title="${FRAME_FOR[k]}" aria-label="Also make ${k}, ${FRAME_FOR[k]}" onclick="exMore('${k}')">${_shapeIcon(w, h)}${k}</button>`).join('')}</div></div><div class="field"><span>File</span>${seg('format', [['mp4', 'MP4'], ['webm', 'WebM']])}</div><div class="field"><span>Resolution</span>${seg('res', [[720, '720p'], [1080, '1080p'], [2160, '4K']])}</div>
         <div class="field"><span>Frames per second</span>${seg('fps', [[24, '24'], [30, '30'], [60, '60']])}</div><div class="field"><span>Quality</span>${seg('quality', [[0.5, 'Smaller file'], [1, 'Standard'], [2, 'High']])}</div>`;
-    $('ex-sum').textContent = `${w} × ${h}, ${fmtTime(rangeIn())} to ${fmtTime(rangeOut())}${edit.hold ? ` plus ${edit.hold}s held` : ''}, up to ${mbTxt(exLength() * (exBitrate() + 192e3) / 8)}`;
+    const S = exShapes(), many = S.length > 1, size = S.reduce((n, k) => n + exLength() * (exBitrate(k) + 192e3) / 8, 0); $('ex-go').textContent = many ? `Export ${S.length} videos` : 'Export';
+    $('ex-sum').textContent = `${many ? S.map(k => `${k} at ${exSize(k).join(' × ')}`).join(', ') + '. Each runs' : `${w} × ${h},`} ${fmtTime(rangeIn())} to ${fmtTime(rangeOut())}${edit.hold ? ` plus ${edit.hold}s held` : ''}, up to ${mbTxt(size)}${many ? ' in total' : ''}`;
     $('ex-warn').textContent = typeof VideoEncoder === 'undefined' ? "This browser can't render video. Use a recent Chrome, Edge or Safari, or record the screen instead." : !timelineClips.length ? 'No lines are recorded yet, so the bars will stay empty.' : !media() ? edit.titles.some(cdSoundOn) ? 'No song or video is loaded, so only the intro and outro will have sound.' : 'No song or video is loaded, so the file will have no sound.' : '';
 }
 
@@ -5596,17 +5737,42 @@ async function renderSound(MB) {
 function exFull() { const e = $('ex-run'), can = !!(e.requestFullscreen || e.webkitRequestFullscreen); $('ex-full').classList.toggle('gone', !can); $('ex-full').classList.toggle('hidden', !!_fsOn()); goFull(e).then(on => { if (on && !_job) leaveFull(); }); }
 async function startExport() {
     if (_job || typeof VideoEncoder === 'undefined') { exSummary(); return; }
-    const job = _job = { cancel: false }, back = now(), t0 = performance.now(), [W, H] = exSize(), fps = EX.fps, say = s => { $('ex-status').textContent = s; };
-    exView('run'); exFull(); $('ex-bar').style.width = '0'; say('Getting ready'); let output, painter, footage;
+    const job = _job = { cancel: false }, back = now(), own = edit.aspect, shapes = exShapes(), done = [], say = s => { $('ex-status').textContent = s; };
+    exView('run'); exFull(); $('ex-bar').style.width = '0'; say('Getting ready');
     const check = () => { if (job.cancel) throw job; };
     try {
-        const MB = await loadMB(); check();
-        const mp4 = EX.format === 'mp4', size = { width: W, height: H, bitrate: exBitrate() };
-        const vc = await MB.getFirstEncodableVideoCodec(mp4 ? ['avc', 'hevc', 'vp9', 'av1'] : ['vp9', 'av1', 'vp8'], size); if (!vc) throw new Error(`This browser can't make ${W} × ${H} video. Try a lower resolution.`);
-        const sound = await renderSound(MB); check(); if (vizOn()) { say('Listening to the song'); await loadWave(); check(); }
+        const MB = await loadMB(); check(); const mp4 = EX.format === 'mp4', codec = {};
+        for (const k of shapes) { const [width, height] = exSize(k); codec[k] = await MB.getFirstEncodableVideoCodec(mp4 ? ['avc', 'hevc', 'vp9', 'av1'] : ['vp9', 'av1', 'vp8'], { width, height, bitrate: exBitrate(k) }); if (!codec[k]) throw new Error(`This browser can't make ${width} × ${height} video. Try a lower resolution.`); }
+        const sound = await renderSound(MB); check(); if (hearOn()) { say('Listening to the song'); await loadWave(); check(); }
         const ac = sound && await MB.getFirstEncodableAudioCodec(mp4 ? ['aac', 'opus', 'mp3'] : ['opus', 'vorbis'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 });
         if (sound && !ac) throw new Error("This browser can't encode sound.");
         beginRender();
+        for (const [i, k] of shapes.entries()) {
+            const t0 = performance.now(); if (edit.aspect !== k) { edit.aspect = k; syncFrame(); await new Promise(r => { const t = setTimeout(r, 250); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); r(); })); }); relayout(); check(); }
+            const blob = await _exportOne(MB, { shape: k, vc: codec[k], ac, sound, part: i, parts: shapes.length, say, check }), name = `${_slug($('title-input').value.trim() || 'line distribution')}${shapes.length > 1 ? '-' + k.replace(':', 'x') : ''}.${EX.format}`;
+            done.push({ k, blob, name, took: performance.now() - t0, odd: mp4 && (codec[k] === 'av1' || codec[k] === 'vp9' || ac === 'opus') }); _download(blob, name);
+        }
+    } catch (e) {
+        if (e !== job) { console.error(e); toast(e.message || 'The export failed.'); }
+    } finally {
+        if (edit.aspect !== own) { edit.aspect = own; syncFrame(); }
+        if (_rendering) endRender(back);
+        if (_fsOn() === $('ex-run')) leaveFull();
+        document.title = 'Line Distribution'; _job = null; syncTransport();
+        if (done.length) { _made = done; exView('done'); exShow(0, done.length < shapes.length); } else { exView('set'); exSummary(); }
+    }
+}
+// The finished files: one at a time in the player, with a button for each when there are several
+let _made = [];
+function exShow(i, short) {
+    const d = _made[i]; URL.revokeObjectURL(_resultUrl); _resultUrl = URL.createObjectURL(d.blob); $('ex-video').src = _resultUrl; $('ex-save').onclick = () => _download(d.blob, d.name);
+    $('ex-files').innerHTML = _made.length > 1 ? _made.map((m, j) => `<button aria-pressed="${j === i}" onclick="exShow(${j})">${m.k}</button>`).join('') : ''; $('ex-files').classList.toggle('hidden', _made.length < 2);
+    $('ex-info').textContent = `${short ? 'Stopped early. This one was finished: ' : ''}${d.name}, ${mbTxt(d.blob.size)}, ${fmtTime(exLength())}. Made in ${fmtTime(d.took / 1000)}.${_made.length > 1 ? ' If only one file was downloaded, allow this page to download several, or press Download again for each.' : ''}${d.odd ? ' This browser lacks the usual MP4 codecs, so some players may not open it. Chrome or Edge on Windows or Mac makes the most compatible file.' : ''}`;
+}
+// Renders the video in the shape the stage has now and gives back the file
+async function _exportOne(MB, { shape, vc, ac, sound, part, parts, say, check }) {
+    const [W, H] = exSize(shape), fps = EX.fps, mp4 = EX.format === 'mp4', size = { bitrate: exBitrate(shape) }; let output, painter, footage;
+    try {
         const a = rangeIn(), end = rangeOut(), n = Math.max(1, Math.round(exLength() * fps)), eps = 1e-4, times = Array.from({ length: n }, (_, i) => Math.min(a + i / fps + eps, end - eps));
         if (document.fonts) await document.fonts.ready;
         const cv = $('ex-cv'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { alpha: false });
@@ -5637,25 +5803,16 @@ async function startExport() {
             }
             i--; g.drawImage(sheets[shots.length - 1].canvas, 0, 0);
             const nowT = performance.now();
-            if (nowT - seen > 200) { seen = nowT; const p = (i + 1) / n, left = (nowT - run0) / p * (1 - p) / 1000; $('ex-bar').style.width = p * 100 + '%'; document.title = `${Math.floor(p * 100)}% exporting`; say(`${Math.floor(p * 100)}%${i > fps ? `, about ${left < 60 ? Math.max(1, Math.round(left)) + ' seconds' : Math.round(left / 60) + ' min'} left` : ''}`); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); }
+            if (nowT - seen > 200) { seen = nowT; const p = (i + 1) / n, left = (nowT - run0) / p * (1 - p) / 1000; const all = (part + p) / parts; $('ex-bar').style.width = all * 100 + '%'; document.title = `${Math.floor(all * 100)}% exporting`; say(`${parts > 1 ? `${edit.aspect}, video ${part + 1} of ${parts}: ` : ''}${Math.floor(p * 100)}%${i > fps ? `, about ${left < 60 ? Math.max(1, Math.round(left)) + ' seconds' : Math.round(left / 60) + ' min'} left` : ''}`); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); }
             i++;
         }
         while (as && sec * 48000 < sound.length) await addSound(sec++);
         say('Finishing the file'); await output.finalize(); check();
-        const blob = new Blob([output.target.buffer], { type: mp4 ? 'video/mp4' : 'video/webm' }), name = `${_slug($('title-input').value.trim() || 'line distribution')}.${EX.format}`;
-        URL.revokeObjectURL(_resultUrl); _resultUrl = URL.createObjectURL(blob); $('ex-video').src = _resultUrl; $('ex-save').onclick = () => _download(blob, name);
-        $('ex-info').textContent = `${name}, ${mbTxt(blob.size)}, ${fmtTime(exLength())}. Made in ${fmtTime((performance.now() - t0) / 1000)}.${mp4 && (vc === 'av1' || vc === 'vp9' || ac === 'opus') ? ' This browser lacks the usual MP4 codecs, so some players may not open it. Chrome or Edge on Windows or Mac makes the most compatible file.' : ''}`;
-        exView('done'); _download(blob, name); output = null;
-    } catch (e) {
-        if (e !== job) { console.error(e); toast(e.message || 'The export failed.'); }
-        exView('set'); exSummary();
+        const blob = new Blob([output.target.buffer], { type: mp4 ? 'video/mp4' : 'video/webm' }); output = null; return blob;
     } finally {
         if (output) try { await output.cancel(); } catch (e) {}
         if (footage) try { await footage.close(); } catch (e) {}
         if (painter) painter.stop();
-        if (_rendering) endRender(back);
-        if (_fsOn() === $('ex-run')) leaveFull();
-        document.title = 'Line Distribution'; _job = null; syncTransport();
     }
 }
 function cancelExport() { if (_job) { _job.cancel = true; $('ex-status').textContent = 'Cancelling'; } }
@@ -5744,7 +5901,7 @@ async function _storeGroups(list) { _groups = list; renderGroups(); try { await 
 function renderGroups() {
     $('group-list').innerHTML = _groups.map((g, i) => `<div class="save-slot"><button class="save-open" onclick="useGroup(${i})"><b>${esc(g.name)}</b><small>${esc(g.members.filter(m => !m.logo).map(m => m.name).join(', '))}</small><span class="save-bar">${g.members.map(m => _MX_HEX.test(m.color) ? `<i style="background:${m.color};flex:1"></i>` : '').join('')}</span></button><button class="btn ghost icon" onclick="deleteGroupTpl(${i})" title="Delete" aria-label="Delete ${esc(g.name)}">${icon('trash')}</button></div>`).join('') || `<p class="empty">Save a line-up once and start from it every time.</p>`;
 }
-const _memberList = () => mcList().map((m, i) => ({ name: m.name || 'Member ' + (i + 1), pos: m.pos || '', color: m.color, hotkey: m.hotkey || '', img: m.img || '', logo: !!m.logo, ..._mcPick(m) }));
+const _memberList = () => mcList().map((m, i) => ({ name: rawName(m) || 'Member ' + (i + 1), pos: m.pos || '', color: m.color, hotkey: m.hotkey || '', img: m.img || '', logo: !!m.logo, ..._mcPick(m) }));
 function saveGroupTpl() {
     const members = structuredClone(appVisible() ? _memberList() : mcSetupList().map(m => ({ ...m }))); if (!members.some(m => !m.logo)) { toast('Add at least one member first.'); return; }
     askName('Save this group', '', 'Save group', async name => {
@@ -5764,21 +5921,26 @@ function deleteGroupTpl(i) { const before = _groups; _storeGroups(before.filter(
 let _looks = readJSON('KPOP_LOOKS', []); if (!Array.isArray(_looks)) _looks = [];
 function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span class="look"><button onclick="useLook(${i})">${esc(l.name)}</button><button onclick="deleteLook(${i})" aria-label="Delete ${esc(l.name)}" title="Delete">${icon('x')}</button></span>`).join(''); }
 function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
+const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), 'names'];
+function makeLook(name) {
+    const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
+    LOOK_KEYS.forEach(k => l[k] = prefs[k]); return l;
+}
 function saveLook() {
     askName('Save this look', LDS_STYLES[ldsStyle], 'Save look', name => {
-        const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
-        ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF)].forEach(k => l[k] = prefs[k]);
+        const l = makeLook(name);
         _storeLooks([..._looks.filter(x => x.name.toLowerCase() !== l.name.toLowerCase()), l]); toast('Look saved');
     });
 }
-function useLook(i) {
-    const l = _looks[i]; LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
+function useLook(i) { putLook(_looks[i]); toast(`Look: ${_looks[i].name}`); }
+function putLook(l) {
+    LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
     selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); MOVE_KEYS.forEach(k => setMove(k, l[k] ?? { moveStyle: 'glide', movePace: 100, moveMark: 'none' }[k])); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
     Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
-    setPref('columns', l.columns); cardsColumns = l.cards || 0;
+    setPref('columns', l.columns); setPref('cardCols', cardsColumns = l.cards || 0);
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
     $('max-chk').checked = l.max != null; if (l.max != null) { $('max-mode').value = l.max === 'top' ? 'top' : 'sec'; if (l.max !== 'top') $('max-input').value = l.max; } setMax();
-    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); toast(`Look: ${l.name}`);
+    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); Object.entries(BEAT_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setBeat(); if (l.names) setNames(l.names);
 }
 function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
 
@@ -5822,7 +5984,7 @@ async function momentPicture() {
 // ── Comparing and adding up ──
 let _st = { tab: 'compare', a: 0, b: 1, on: null };
 function statSets() {
-    const read = (g, title) => { const sec = saveSeconds(g), by = new Map(); g.members.forEach((m, i) => { if (m.logo) return; const k = String(m.name).trim().toUpperCase(), e = by.get(k) || { name: String(m.name), color: _MX_HEX.test(m.color) ? m.color : '#888888', img: _IMG_OK(m.img) ? m.img : '', sec: 0 }; e.sec += sec[i]; by.set(k, e); }); return { title, by, sum: sec.reduce((a, b) => a + b, 0) }; };
+    const read = (g, title) => { const sec = saveSeconds(g), by = new Map(); g.members.forEach((m, i) => { if (m.logo) return; const k = String(m.name).trim().toUpperCase(), e = by.get(k) || { name: nameShown(m.name), color: _MX_HEX.test(m.color) ? m.color : '#888888', img: _IMG_OK(m.img) ? m.img : '', sec: 0 }; e.sec += sec[i]; by.set(k, e); }); return { title, by, sum: sec.reduce((a, b) => a + b, 0) }; };
     const out = _sgLoadAll().map(g => read(g, g.title)); if (appVisible() && timelineClips.length) out.unshift(read(currentGroup(''), (currentTitle() || 'UNTITLED') + ' (open now)')); return out;
 }
 function openStats(tab) { const s = statSets(); if (!s.length) { toast('Save a distribution first.'); return; } closeDialogs(); _st = { tab: tab || 'compare', a: 0, b: Math.min(1, s.length - 1), on: new Set(s.map((_, i) => i).filter(i => !/\(open now\)$/.test(s[i].title) || s.length === 1)) }; drawStats(); openDialog('stats-dialog'); }
@@ -5864,6 +6026,70 @@ function findLag(v, a) {
     if (best < 0.3) return null; const X = rise(v, 1), Y = rise(a, 1); let fb = -1, fa = at * K; for (let l = at * K - K * 2; l <= at * K + K * 2; l++) { const s = score(X, Y, l); if (s > fb) { fb = s; fa = l; } } return fa / 100;
 }
 function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedia); }
+
+// ════════════════════════════════════════════════════════════
+// 8e. PROJECT FILE: a distribution with its look, song, video, sounds and fonts in one file
+// "LINEDIST", the length of the description (4 bytes), the description as JSON, then the files one after another.
+// ════════════════════════════════════════════════════════════
+const PROJ_MAGIC = 'LINEDIST', PROJ_EXT = '.linedist';
+const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'] };
+// A look can come from any file: known settings of the right kind only
+function lookClean(l) {
+    if (!l || typeof l !== 'object') return null; const o = { name: 'Project' }, own = (L, v) => typeof v === 'string' && Object.hasOwn(L, v), num = v => typeof v === 'number' && isFinite(v);
+    const names = { lyricsStyle: LY_STYLES, bg: BGS, bg2: BGS, eq: EQS, theme: THEMES, moveStyle: MOVES, moveMark: MARKS, beat: BEATS };
+    LOOK_KEYS.forEach(k => {
+        const v = l[k], now = prefs[k]; if (names[k]) { if (own(names[k], v)) o[k] = v; } else if (LOOK_LISTS[k]) { if (LOOK_LISTS[k].includes(v)) o[k] = v; }
+        else if (k === 'style') { if (num(v) && LDS_STYLES[v]) o[k] = v; } else if (k === 'font') o[k] = _fontOk(v) ? v : ''; else if (k === 'lyricsFont') o[k] = v === 'stage' || _fontOk(v) ? v : '';
+        else if (k === 'lyricsChat') o[k] = _mxText(v, 40); else if (k === 'eqBack') { if (['none', 'solid'].includes(v) || own(BGS, v)) o[k] = v; }
+        else if (typeof v === 'boolean') { if (typeof now !== 'string' && typeof now !== 'number') o[k] = v; } else if (num(v)) { if (typeof now !== 'string') o[k] = Math.max(-1000, Math.min(1000, v)); }
+        else if (typeof v === 'string' && typeof now === 'string') { if (now[0] === '#' ? _MX_HEX.test(v) : _lookWord(v)) o[k] = v; }
+    });
+    ['size', 'cards'].forEach(k => { if (num(l[k])) o[k] = Math.max(0, Math.min(400, l[k])); }); o.chart = l.chart === true; o.pct = l.pct === true; o.max = l.max === 'top' ? 'top' : l.max != null && +l.max > 0 ? String(Math.min(1000, +l.max)) : null;
+    const same = (d, v) => { const r = {}; Object.keys(d).forEach(k => { const x = d[k], y = v && v[k]; r[k] = x && typeof x === 'object' ? same(x, y) : typeof y !== typeof x || (typeof x === 'number' && !isFinite(y)) || (typeof x === 'string' && !_MX_HEX.test(y)) ? x : y; }); return r; }; o.lc = same(LC_DEF, l.lc);
+    return o;
+}
+// The rest are single words, and whatever reads them falls back when it doesn't know one
+const _lookWord = v => /^[\w-]{1,30}$/.test(v);
+
+async function _projFiles() {
+    const out = [], miss = [], add = async (role, f, extra) => { try { if (f.size) await f.slice(0, 1).arrayBuffer(); out.push({ role, f, name: f.name || extra.name || role, ...extra }); } catch (e) { miss.push(f.name || role); } }, refs = mediaRefs();
+    for (const [k, el] of [['video', video], ['audio', audio]]) { const r = refs[k]; if (!r) continue; let f = hasSrc(el) && _files.get(el); if (!f) try { f = await kvGet(r.key); } catch (e) {} if (f instanceof Blob) await add(k, f, { key: r.key, name: r.name }); else miss.push(r.name); }
+    const seen = new Set(); for (const x of edit.titles) if (isCard(x) && x.snd === 'file' && x.key && !seen.has(x.key)) { seen.add(x.key); let f = _cdFiles.get(x.key); if (!f) try { f = await kvGet(x.key); } catch (e) {} if (f instanceof Blob) await add('sound', f, { key: x.key, name: x.file }); else miss.push(x.file || 'the sound of a screen'); }
+    return { out, miss };
+}
+async function buildProject(title) {
+    const group = currentGroup(title), look = makeLook(title), { out, miss } = await _projFiles(), text = JSON.stringify([group.members, group.edit, group.thumb, look.font, look.lyricsFont]);
+    for (const f of FONT_LIST.filter(f => f.own && text.includes(f.name))) { const r = _ownFiles.get(f.name); if (r) out.push({ role: 'font', f: r.file, name: f.name, weight: r.weight }); }
+    const d = { app: 'line-distribution-project', version: 1, group, look, files: out.map(({ f, ...x }) => ({ ...x, type: f.type || '', size: f.size, time: f.lastModified || 0 })) }; if (_ownPic && [look.bg, look.bg2, look.eqBack].includes('picture')) d.picture = _ownPic;
+    const head = new TextEncoder().encode(JSON.stringify(d)), n = new Uint8Array(4); new DataView(n.buffer).setUint32(0, head.length, true);
+    return { blob: new Blob([PROJ_MAGIC, n, head, ...out.map(x => x.f)], { type: 'application/octet-stream' }), miss };
+}
+async function saveProject() {
+    const title = $('save-group-title-input').value.trim().toUpperCase() || currentTitle() || 'DISTRIBUTION', b = $('proj-save'); b.disabled = true;
+    try { const { blob, miss } = await buildProject(title); _download(blob, _slug(title) + PROJ_EXT); toast(miss.length ? `Saved without “${miss.join('” and “')}”, which ${miss.length > 1 ? "aren't" : "isn't"} loaded here.` : `Project file saved, ${mbTxt(blob.size)}. Open it with Import on another computer.`); }
+    catch (e) { console.error(e); toast("The project file couldn't be made."); } finally { b.disabled = false; }
+}
+const isProject = async f => f.size > 12 && await f.slice(0, 8).text() === PROJ_MAGIC;
+async function readProject(file) {
+    const n = new DataView(await file.slice(8, 12).arrayBuffer()).getUint32(0, true); if (12 + n > file.size) throw new Error('cut'); const d = JSON.parse(await file.slice(12, 12 + n).text()); if (!d || d.app !== 'line-distribution-project' || !d.group) throw new Error('kind');
+    let at = 12 + n; const files = (Array.isArray(d.files) ? d.files : []).slice(0, 60).map(x => { const size = x && Number.isSafeInteger(x.size) && x.size >= 0 ? x.size : NaN; if (!(at + size <= file.size)) throw new Error('cut'); const from = at; at += size; const type = /^[\w.+-]+\/[\w.+-]+$/.test(x.type) ? x.type : '', name = _mxText(x.name, 200) || 'file'; return { role: x.role, key: typeof x.key === 'string' && x.key.startsWith('media:') ? x.key.slice(0, 400) : '', weight: /^\d{1,4}( \d{1,4})?$/.test(x.weight) ? x.weight : undefined, name, f: new File([file.slice(from, at, type)], name, { type, lastModified: _mxNum(x.time, 0) }) }; });
+    return { d, files };
+}
+async function openProject(file) {
+    let p; try { p = await readProject(file); } catch (e) { toast(e.message === 'cut' ? 'That project file is incomplete. Copy it over again.' : "That project file can't be read."); return; }
+    const go = async () => {
+        for (const x of p.files.filter(x => x.role === 'font' && /^[\p{L}\p{N} -]{1,40}$/u.test(x.name))) try {        // before the rest is checked: members and text may use them
+            const have = FONT_LIST.find(f => f.name === x.name); if (have) continue; const weight = await _useFont(x.name, x.f, x.weight); FONT_LIST.unshift({ name: x.name, stack: _ownStack(x.name), own: true }); _saveOwn(); kvPut('font:' + x.name, { file: x.f, weight }).catch(() => {});
+        } catch (e) {}
+        if (!_sgClean(p.d.group)) { toast("That project file is damaged and can't be opened."); return; }
+        for (const x of p.files.filter(x => x.role === 'sound' && x.key)) { _cdFiles.set(x.key, x.f); _cdMiss.delete(x.key); kvPut(x.key, x.f).catch(() => {}); }
+        if (_IMG_OK(p.d.picture)) { _ownPic = p.d.picture; kvPut('viz:picture', _ownPic).catch(() => {}); }
+        openGroup({ ...p.d.group, media: {} }); if (!appVisible()) return; closeDialogs(); _unloadMedia(); const end = playheadPx;
+        for (const [k, el] of [['video', video], ['audio', audio]]) { const x = p.files.find(x => x.role === k); if (x) { x.f._key = x.key || undefined; setMedia(el, x.f); } }
+        const look = lookClean(p.d.look); if (look) putLook(look); playheadPx = end; _loadedAtEnd = timelineClips.length > 0; syncStage(); syncTransport(); _savedSig = ''; _openedTitle = ''; toast('Project opened'); autosave();
+    };
+    if (isDirty()) showConfirm('Open this project? Anything you haven\'t saved will be lost.', 'Open', go); else await go();
+}
 
 // ════════════════════════════════════════════════════════════
 // 8d. INTRO AND OUTRO SCREENS, WATERMARKS
@@ -6515,7 +6741,7 @@ const currentTitle = () => $('title-input').value.trim().toUpperCase();
 function currentGroup(title) {
     const secs = {}; timelineClips.forEach(c => secs[c.memberId] = (secs[c.memberId] || 0) + clipLen(c));
     return { title, stamp: Date.now(), timeline: timelineClips.map(c => ({ ...c, duration: clipLen(c) })), lyrics: structuredClone(lyrics), edit: structuredClone(edit), thumb: structuredClone(thumb), assets: usedAssets(), media: mediaRefs(),
-        members: members.map(m => ({ id: m.id, name: m.name, pos: m.pos || '', hotkey: m.hotkey || '', color: m.color, img: m.img || '', time: secs[m.id] || 0, ..._mcPick(m) })) };
+        members: members.map(m => ({ id: m.id, name: rawName(m), pos: m.pos || '', hotkey: m.hotkey || '', color: m.color, img: m.img || '', time: secs[m.id] || 0, ..._mcPick(m) })) };
 }
 function openSaveManager() { $('save-group-title-input').value = currentTitle(); renderSaveList(); openDialog('save-manager-dialog'); }
 function commitGroupSave() {
@@ -6568,7 +6794,7 @@ function exportCurrentDistribution() {
     _download({ app: 'line-distribution-saves', version: 1, groups: [currentGroup(title)] }, 'line-distribution-' + _slug(title) + '.json');
 }
 function exportMembers() {
-    const list = mcList().map(m => ({ name: m.name, pos: m.pos || '', color: m.color, hotkey: m.hotkey || '', img: m.img || '', logo: !!m.logo, ..._mcPick(m) }));
+    const list = mcList().map(m => ({ name: rawName(m), pos: m.pos || '', color: m.color, hotkey: m.hotkey || '', img: m.img || '', logo: !!m.logo, ..._mcPick(m) }));
     if (list.length) _download({ app: 'line-distribution-members', version: 1, members: list }, 'line-distribution-members.json');
 }
 
@@ -6599,7 +6825,7 @@ function _mxClean(raw) {
 function _sgClean(g) {
     if (!g || typeof g !== 'object' || !Array.isArray(g.members)) return null;
     const title = _mxText(g.title, 80).toUpperCase(), idMap = new Map(), mem = [], ids = new Set(); if (!title) return null;
-    g.members.slice(0, 60).forEach(raw => { const c = _mxClean(raw); if (!c) return; c.id = mem.length; if (!c.name) c.name = 'MEMBER ' + (c.id + 1); if (!idMap.has(String(raw.id))) idMap.set(String(raw.id), c.id); mem.push(c); });
+    g.members.slice(0, 60).forEach(raw => { const c = _mxClean(raw); if (!c) return; c.id = mem.length; if (!c.name) c.name = 'Member ' + (c.id + 1); if (!idMap.has(String(raw.id))) idMap.set(String(raw.id), c.id); mem.push(c); });
     if (!mem.length) return null;
     const timeline = [], pics = {}, refs = {};
     if (g.assets && typeof g.assets === 'object') Object.entries(g.assets).slice(0, 100).forEach(([k, v]) => { if (/^a-[a-z0-9]{1,40}$/.test(k) && _IMG_OK(v)) pics[k] = v; });
@@ -6620,6 +6846,7 @@ async function importMembers(input) {
 }
 async function importDistributions(input) {
     const files = Array.from(input.files); input.value = ''; if (!files.length) return;
+    for (const f of files) if (await isProject(f).catch(() => false)) { await openProject(f); return; }
     const incoming = []; let bad = 0;
     for (const f of files) {
         try {
@@ -6673,13 +6900,13 @@ async function toggleScreenRecord() {
 // ════════════════════════════════════════════════════════════
 // 9. SESSION: start, open, start over, and the frame loop
 // ════════════════════════════════════════════════════════════
-const newMember = m => ({ pos: '', hotkey: '', img: '', ...m, time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null });
+const newMember = m => { const o = { pos: '', hotkey: '', img: '', ...m, typed: rawName(m), time: 0, active: false, muted: false, adlib: false, armed: false, activeClipId: null }; Object.defineProperty(o, 'name', { get() { return nameShown(this.typed); }, set(v) { this.typed = v; }, enumerable: true, configurable: true }); return o; };
 function resetSession() {
-    _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
+    if (fixUp) { fixUp = null; fixBar(); } _halt(); closeStudio(); closeDialogs(); cancelAnimationFrame(activeLoop); activeLoop = null;
     thumb = null; if ($('thumb-dialog').open) $('thumb-dialog').close();
     members = []; timelineClips = []; stUndoStack = []; stSel = new Set(); _pausedTimelineSnapshot = null; _videoFinished = _loadedAtEnd = false; lyrics = []; edit = structuredClone(ED_DEF); assets = {}; _wordRun = null; _savedSig = sessionSig(); stRedoStack = []; setLySync(false); renderLyrics(); _openedTitle = '';
     _mcUndo = []; playheadPx = 0; _dispLerp = {}; _pctLerp = {}; _adlibGlow = {}; chartBorderProgress = {}; chartDisplayData = []; _domCache = {};
-    pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on'); cardsColumns = 0;
+    pctRevealed = false; $('pct-chk').checked = false; $('viewport').classList.remove('pct-on');
 }
 function rebuildStage() {
     $('viewport').innerHTML = members.map(m => `
@@ -6736,7 +6963,7 @@ function loop() {
 }
 // Draws the stage for the current time. dt only drives the easing. The exporter calls this too, with its own clock.
 function renderTick(dt, clock) {
-    updateLyrics(now()); updateOverlays(clock ?? now()); drawViz(clock ?? now());
+    updateLyrics(now()); updateOverlays(clock ?? now()); drawViz(clock ?? now()); stepBeat(clock ?? now());
     const t = now(), sum = {}, singing = {}, adlib = {}, passing = new Set();
     for (const c of timelineClips) {
         if (t < c.start) continue;
@@ -6939,7 +7166,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); loadOwnFonts(); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setBeat(); setNames(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>

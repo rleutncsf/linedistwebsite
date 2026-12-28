@@ -20,6 +20,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 **Recording**
 - Add or remove members at any time, even mid-song, in **Customise members**. Undo brings a member back with their lines and lyrics.
 - Record with keys, by clicking a member's row, or with on-screen tap pads.
+- **Redo a part**: play one stretch in a loop and record it again until it's right. Everything outside it stays as it was. Replace everyone's lines there, or only those of the members you record.
 - Save a group's names, colours, photos and keys once, then start from it every time.
 - Mark ad-libs separately, and mute members you don't want to record.
 
@@ -57,6 +58,9 @@ All: everybody
 - 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
 - 33 equalizers that follow the song, under, above, behind or beside the bars. Choose which notes they follow, add glow or a reflection, and put a panel or any moving background behind them.
 - Backgrounds and equalizers take the colours of whoever is singing, all members, a rainbow or colours you pick, so audio-only videos don't look empty.
+- Beat effects: photos, bars or both pulse with the song, for everyone or whoever is singing. The strength is adjustable.
+- Choose the number of columns, or leave it on Auto. Card styles such as Portrait line, Mini box and Photocard can go from one column to everyone in a single row.
+- Names in capitals, or exactly as you typed them.
 - Optional percentages, share chart and member positions.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
@@ -77,6 +81,7 @@ All: everybody
 
 **Export**
 - MP4 or WebM, from 720p to 4K, at 24, 30 or 60 frames per second.
+- Several shapes in one go, such as 16:9 and 9:16, each as its own file.
 - Each frame is drawn one at a time, so a slow computer takes longer but doesn't drop frames.
 - Exporting fills the whole screen until it finishes. Keep the tab open and in front.
 - Recording the screen instead also goes full screen before it starts.
@@ -104,7 +109,9 @@ All: everybody
 
 Unsaved work is also kept every few seconds. If the tab closes or crashes, the start screen offers it back.
 
-Clearing your browser data deletes your saves, and another browser or a moved copy of the file may not show them. Use the export buttons in **Save / open** to keep a backup file, and **Import** to load it again. Backup files don't contain the song or video.
+To move a video to another computer, choose **Save project file** in **Save / open**. That one file holds everything: lines, lyrics, edits, photos, the look, your own fonts, and the song and video. Open it there with **Import**.
+
+Clearing your browser data deletes your saves, and another browser or a moved copy of the file may not show them. Use the export buttons in **Save / open** to keep a backup file, and **Import** to load it again. Backup files don't contain the song or video; project files do.
 
 ## Shortcuts
 
