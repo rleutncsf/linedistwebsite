@@ -349,9 +349,6 @@ body[data-theme="light"] { --ly-mix: 52%; }
 .has-data .bar-bg { opacity: 1; }
 .bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: calc(var(--fill) * 100%); border-radius: inherit; background: var(--c); overflow: hidden; transition: filter .3s, box-shadow .3s; }
 .active .bar-fill { box-shadow: 0 0 calc(var(--h) * .16) var(--m-inner-glow, var(--c)); }
-.bar-fill::before { content: ''; position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent 20%, rgba(255, 255, 255, .4) 50%, transparent 80%) 0 0/200% 100%; }
-.active .bar-fill::before { opacity: 1; animation: sheen 1.8s linear infinite; }
-@keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .fill-label { display: none; position: absolute; z-index: 1; left: var(--inset, 0); top: 0; height: 100%; align-items: center; font-size: var(--name); text-transform: var(--nm, uppercase); white-space: nowrap; color: var(--ink); gap: .5em; }
 .fill-label .m-position { color: inherit; opacity: .75; text-transform: none; }
 .bar-lead-avatar { display: none; position: absolute; top: 50%; left: calc(var(--fill) * 100%); width: var(--lead, calc(var(--h) * .6)); height: var(--lead, calc(var(--h) * .6)); transform: translate(-50%, -50%); border-radius: 50%; border: calc(var(--h) * .03) solid var(--c); background: color-mix(in srgb, var(--c) 30%, var(--bg4)); overflow: hidden; z-index: 3; }
@@ -1108,6 +1105,27 @@ body[data-theme="light"] .lyx[data-ly="neon"] .lw { color: color-mix(in srgb, va
 #move-btn { font-weight: 600; } .mv-set { display: grid; gap: 10px; margin-bottom: 14px; } .mv-set output { color: var(--text2); float: right; } .mv-opt { padding: 0; text-align: left; border: 1px solid var(--border2); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; font: 600 13px/1.2 var(--ui); min-width: 0; } .mv-opt:hover { border-color: var(--text3); } .mv-opt[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .mv-opt .lbl { display: block; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--bg3); }
 .mvd { display: block; position: relative; height: 122px; overflow: hidden; pointer-events: none; } .mvr { position: absolute; left: 14px; right: 14px; top: 12px; height: 21px; display: flex; align-items: center; gap: 7px; } .mvr .lav { width: 21px; height: 21px; } .mvr .lav i { font-size: 10px; } .mvr > i { height: 9px; border-radius: 3px; background: var(--c); }
 
+/* Shine. --up turns it, and colour blends, on bars that stand upright: there it rises. */
+.bar-fill::before { content: ''; position: absolute; inset: 0; opacity: 0; --a: calc(90deg - var(--up, 0deg) + var(--sh-sl, 0deg)); --k: var(--sh-c, #fff); --g: color-mix(in srgb, var(--k) var(--sh-o, 40%), transparent); --w: var(--sh-w, 30%); --s: 200% 100%; --p0: 200% 0; --p1: -200% 0;
+    background: linear-gradient(var(--a), transparent calc(50% - var(--w)), var(--g) 50%, transparent calc(50% + var(--w))) 0 0/var(--s); }
+.active .bar-fill::before, #app:is(.sh-all, .sh-demo) .has-data .bar-fill::before { opacity: 1; animation: sheen calc(var(--len, 1.8s) * var(--sh-t, 1)) linear infinite var(--sh-d, normal); }
+@keyframes sheen { from { background-position: var(--p0); } to { background-position: var(--p1); } }
+@keyframes sheen-glow { from { opacity: .12; } to { opacity: 1; } }
+.sv.sv:is(.lds-15, .lds-22, .lds-23, .lds-35, .lds-37:not(.tall), .lds-38, .lds-52, .lds-54) { --up: 90deg; & .bar-fill::before { --s: 100% 200%; --p0: 0 -200%; --p1: 0 200%; } }
+#app.sh-own .bar-fill::before { --k: color-mix(in srgb, var(--c) 35%, #fff); }
+#app.sh-none .bar-fill::before { content: none; }
+#app.sh-glint .bar-fill::before { --n: calc(var(--w) * .16); background-image: linear-gradient(var(--a), transparent calc(50% - var(--n)), var(--g) calc(50% - var(--n) * .4) calc(50% + var(--n) * .4), transparent calc(50% + var(--n))); }
+#app.sh-double .bar-fill::before { --n: calc(var(--w) * .3); background-image: linear-gradient(var(--a), transparent calc(38% - var(--n)), var(--g) 38%, transparent calc(38% + var(--n)), transparent calc(62% - var(--n)), var(--g) 62%, transparent calc(62% + var(--n))); }
+#app.sh-rainbow .bar-fill::before { --m: var(--sh-o, 40%); background-image: linear-gradient(var(--a), color-mix(in srgb, #ff3b5c var(--m), transparent), color-mix(in srgb, #ffb52e var(--m), transparent), color-mix(in srgb, #f6ff4a var(--m), transparent), color-mix(in srgb, #3dff8b var(--m), transparent), color-mix(in srgb, #35c8ff var(--m), transparent), color-mix(in srgb, #a45bff var(--m), transparent), color-mix(in srgb, #ff3b5c var(--m), transparent)); }
+#app:is(.sh-stripes, .sh-sparkle) .bar-fill::before { --u: calc(var(--h) * .3); --s: var(--u) var(--u); --p0: 0 0; --p1: var(--u) 0; --len: .9s; }
+#app.sh-stripes .bar-fill::before { background-image: linear-gradient(-45deg, var(--g) 25%, transparent 25% 50%, var(--g) 50% 75%, transparent 75%); }
+#app.sh-sparkle .bar-fill::before { --u: calc(var(--h) * .42); --len: 2.6s; --q: color-mix(in srgb, var(--k) min(100%, calc(var(--sh-o, 40%) * 1.8)), transparent); background-image: radial-gradient(circle at 22% 30%, var(--q) 0 5%, transparent 8%), radial-gradient(circle at 70% 62%, var(--q) 0 7%, transparent 11%), radial-gradient(circle at 45% 84%, var(--g) 0 4%, transparent 7%), radial-gradient(circle at 88% 16%, var(--g) 0 4%, transparent 7%), radial-gradient(circle at 10% 58%, var(--g) 0 6%, transparent 9%); }
+#app:is(.sh-stripes, .sh-sparkle) .sv.sv:is(.lds-15, .lds-22, .lds-23, .lds-35, .lds-37:not(.tall), .lds-38, .lds-52, .lds-54) .bar-fill::before { --s: var(--u) var(--u); --p0: 0 0; --p1: 0 calc(var(--u) * -1); }
+#app:is(.sh-pulse, .sh-tip) .bar-fill::before { background: var(--g); }
+#app.sh-tip .bar-fill::before { background: linear-gradient(var(--a), transparent calc(100% - var(--w) * 1.6), var(--g)); --a: calc(90deg - var(--up, 0deg)); }
+#app:is(.sh-pulse, .sh-tip):not(.x) .active .bar-fill::before, #app:is(.sh-pulse, .sh-tip):is(.sh-all, .sh-demo) .has-data .bar-fill::before { animation: sheen-glow calc(.7s * var(--sh-t, 1)) ease-in-out infinite alternate; }
+#shine-more > :not(summary) { margin-bottom: 12px; }
+
 /* Beat effects. The classes are only there during a pulse. */
 .sv.beat-p:not(.beat-sing) .avatar-wrap, .sv.beat-p.beat-sing .member-row.active .avatar-wrap { scale: calc(1 + var(--beat, 0) * .12); }
 .sv.beat-b:not(.beat-sing) .bar-bg, .sv.beat-b.beat-sing .member-row.active .bar-bg { scale: calc(1 + var(--beat, 0) * var(--bx, 0)) calc(1 + var(--beat, 0) * var(--by, .1)); }
@@ -1478,6 +1496,18 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label class="field"><span>On the beat</span><select id="beat-sel" onchange="setBeat('beat', this.value)"><option value="none">Nothing</option><option value="photos">Photos pulse</option><option value="bars">Bars pulse</option><option value="both">Photos and bars pulse</option></select></label>
             <label class="field beat-row"><span>Who pulses</span><select id="beat-who" onchange="setBeat('beatWho', this.value)"><option value="all">Everyone</option><option value="sing">Whoever is singing</option></select></label>
             <label class="field beat-row"><span>How strongly</span><input type="range" id="beat-level" min="30" max="250" step="10" oninput="setBeat('beatLevel', +this.value)"></label>
+            <label class="field"><span>Shine on the bars</span><select id="shine-sel" onchange="setShine('shine', this.value)"><option value="sweep">Sweep</option><option value="glint">Thin glint</option><option value="double">Double sweep</option><option value="stripes">Moving stripes</option><option value="sparkle">Sparkles</option><option value="rainbow">Rainbow</option><option value="pulse">Glow in and out</option><option value="tip">Bright tip</option><option value="none">None</option></select></label>
+            <details class="cd-sec" id="shine-more"><summary>Adjust the shine</summary>
+                <label class="field"><span>Who shines</span><select id="shine-who" onchange="setShine('shineWho', this.value)"><option value="sing">Whoever is singing</option><option value="all">Everyone with lines</option></select></label>
+                <label class="field" id="shine-ink-row"><span>Colour</span><select id="shine-ink" onchange="setShine('shineInk', this.value)"><option value="white">White</option><option value="member">Each member's colour, lighter</option><option value="one">Pick a colour</option></select></label>
+                <label class="switch" id="shine-one-row">Shine colour<input type="color" id="shine-one" oninput="setShine('shineOne', this.value)"></label>
+                <label class="field" id="shine-dir-row"><span>Direction</span><select id="shine-dir" onchange="setShine('shineDir', this.value)"><option value="on">With the bar</option><option value="back">Against it</option><option value="both">Back and forth</option></select></label>
+                <label class="field"><span>Speed</span><input type="range" id="shine-pace" min="20" max="400" step="10" oninput="setShine('shinePace', +this.value)"></label>
+                <label class="field"><span>Strength</span><input type="range" id="shine-level" min="5" max="100" step="5" oninput="setShine('shineLevel', +this.value)"></label>
+                <label class="field" id="shine-wide-row"><span>Width</span><input type="range" id="shine-wide" min="10" max="80" step="5" oninput="setShine('shineWide', +this.value)"></label>
+                <label class="switch" id="shine-slant-row">Slanted<input type="checkbox" id="shine-slant" onchange="setShine('shineSlant', this.checked)"></label>
+                <button class="btn ghost" onclick="resetShine()">Reset the shine</button>
+            </details>
             <label class="switch" title="P">Percentages<input type="checkbox" id="pct-chk" onchange="togglePercentReveal()"></label>
             <label class="switch">Share chart<input type="checkbox" id="sdv-chk" onchange="setSDV(this.checked)"></label>
             <label class="switch" title="K">Key labels<input type="checkbox" id="keys-chk" onchange="toggleKeyBadges()"></label>
@@ -1730,6 +1760,7 @@ All: everybody</pre>
     <div class="dlg-body">
         <p>Click the word where a new part starts, then choose who sings each part.</p>
         <div id="lysplit-parts"></div>
+        <label class="switch">Update each member's seconds too<input type="checkbox" id="lysplit-secs" onchange="setPref('splitSecs', this.checked)"></label>
         <p class="builder-note">Parts change when their first word is sung. To set that exactly, select the line in the video editor and press <b>Time the words</b>.</p>
     </div>
     <div class="dlg-foot"><button class="btn ghost" id="lysplit-whole" onclick="lySplitWhole()">Everyone sings the whole line</button><button class="btn primary" onclick="lySplitSave()">Save</button></div>
@@ -1926,6 +1957,7 @@ function advanceClock(real) {
     else if (!lead.el.paused && !lead.el.seeking) playheadPx = (lead.el.currentTime + lead.at) * pxPerSec;
     const o = here[1]; if (o && !o.el.paused && !o.el.seeking && !lead.el.seeking) { const want = now() - o.at; if (Math.abs(o.el.currentTime - want) > 0.2 && want < o.dur) o.el.currentTime = Math.max(0, want); }
     if (fixStep()) return;
+    members.forEach(m => { if (m.activeClipId) autoTake(m); });
     if (media() && mediaClips().every(c => isFinite(c.dur)) && now() >= playEnd() - 0.03) _songDone(); else syncMedia();
 }
 function _doPlayVid() {
@@ -2028,7 +2060,7 @@ function _unloadMedia() {
 // ════════════════════════════════════════════════════════════
 function startRecording(m, isAdlib) {
     if (!m || m.activeClipId || !isPlaying || fixWaits()) return;     // while paused a member only waits; _doPlayVid starts them
-    stSnapshot(); fixClear(m);
+    stSnapshot(); fixClear(m); autoTake(m);
     const clip = { id: newClipId(), memberId: m.id, start: now(), duration: 0, color: isAdlib ? ADLIB_COLOR : m.color, name: m.name, isAdlib: !!isAdlib };
     timelineClips.push(clip); m.activeClipId = clip.id; renderClipUI(clip);
 }
@@ -2039,7 +2071,7 @@ function stopRecording(m) {
     if (!clip) return;
     clip.duration = Math.max(0, now() - clip.start);
     if (clip.duration < 0.03) { timelineClips = timelineClips.filter(c => c !== clip); const el = $(clip.id); if (el) el.remove(); }
-    else _sizeClip(clip);
+    else { _sizeClip(clip); autoYield(m, clip.start, clip.start + clip.duration); }
 }
 function _afterTap(m) {
     if (m.active && !media() && !isPlaying) _doPlayVid();        // no song loaded: the first tap starts the clock
@@ -2265,7 +2297,7 @@ const stDur = () => Math.max(songLength(), songEnd(), rangeOut()) + 10;
 // A clip still being recorded is flagged, so undoing past it keeps its final length instead of a half-finished one.
 // Edits that don't touch member lines store no clips: undoing one never affects what has been recorded since.
 const _snap = withClips => ({ clips: withClips ? timelineClips.map(c => ({ ...c, _live: isLive(c) })) : null, lyrics: structuredClone(lyrics), edit: structuredClone(edit) });
-function _pushUndo(s) { stUndoStack.push(s); if (stUndoStack.length > 100) stUndoStack.shift(); stRedoStack = []; }
+function _pushUndo(s) { splitSeen(); stUndoStack.push(s); if (stUndoStack.length > 100) stUndoStack.shift(); stRedoStack = []; }
 function lySnapshot() { _pushUndo(_snap(false)); }
 function stSnapshot() { _pushUndo(_snap(true)); }
 function _travel(from, to, none) {
@@ -2274,7 +2306,7 @@ function _travel(from, to, none) {
     const state = from.pop(), cur = timelineClips; to.push(_snap(!!state.clips));
     const moved = state.edit.vAt !== edit.vAt || state.edit.aAt !== edit.aAt;
     state.lyrics.forEach(l => lyDrop(l, findMember));          // someone may have been removed since
-    lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame();
+    lyrics = state.lyrics; edit = state.edit; if (moved) seekTo(now()); _lyDrawn = ''; renderLyrics(); syncFrame(); splitMark();
     if (state.clips) timelineClips = state.clips.map(({ _live, ...c }) => (_live && cur.find(x => x.id === c.id)) || c).filter(c => c.duration > 0 && findMember(c.memberId));
     const ids = new Set(stItems().map(i => i.id)); stSel = new Set([...stSel].filter(id => ids.has(id)));
     fixUndone(); if (state.clips) stSync(); else _editTick++;
@@ -2282,7 +2314,7 @@ function _travel(from, to, none) {
 function stUndo() { _travel(stUndoStack, stRedoStack, 'Nothing to undo.'); }
 function stRedo() { _travel(stRedoStack, stUndoStack, 'Nothing to redo.'); }
 // Redraw after an edit. An edit also moves the checkpoint, so a retake can't bring deleted clips back.
-function stSync() { renderTimeline(); setCheckpoint(); _editTick++; }
+function stSync() { renderTimeline(); setCheckpoint(); _editTick++; splitMark(); }
 
 // ── Open and close ──
 function openStudio(keepDialogs) {
@@ -2404,7 +2436,8 @@ function setSpan(it, s, e, mode) {
 }
 function _edited(its) {
     if (its.some(i => i.media)) seekTo(now());
-    if (its.some(i => i.k === 'lyrics')) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); renderLyrics(); }
+    const ly = its.filter(i => i.k === 'lyrics'), mem = its.filter(i => i.k === 'm'); if (!ly.length) mem.forEach(i => { if (i.ref) delete i.ref.auto; });      // moved by hand: it's theirs now
+    if (ly.length) { if (lyrics.every(l => l.start != null)) lyrics.sort((a, b) => a.start - b.start); if (!mem.length) splitSync(ly.filter(i => i.ref).map(i => i.ref.id)); renderLyrics(); }
     if (its.some(i => i.k === 'm')) stSync(); else _editTick++;
 }
 const _snapFor = its => its.some(i => i.k === 'm' || i.k === 'card') ? stSnapshot() : lySnapshot();
@@ -2425,7 +2458,7 @@ function stSplit() {
         else { const cut = i.k === 'lyrics' && _lyCut(i.ref, t); if (cut) Object.entries(cut).forEach(([k, v]) => { i.ref[k] = v[0]; r[k] = v[1]; }); if (cut && cut.by) { lyTidy(i.ref); lyTidy(r); } if (!cut && i.k === 'lyrics') { delete r.words; delete i.ref.words; } r.start = t; r.end = i.ref.end; i.ref.end = t; if (i.k !== 'lyrics') { r.id = tId(); edit.titles.push(r); } else { r.id = lyId(); lyrics.push(r); } }
         stSel.add(r.id);
     });
-    _edited(its);
+    splitMark(); _edited(its.map(({ ref, ...i }) => i));
 }
 function stCopy() { const its = selItems().filter(i => i.k !== 'card'); if (!its.length) return false; const t0 = Math.min(...its.map(i => i.s)); _clipBd = its.map(i => ({ k: i.k, at: i.s - t0, len: i.e - i.s, data: structuredClone(i.ref) })); return true; }
 function stPaste(at) {
@@ -2704,7 +2737,7 @@ function renderProps() {
     if (_focusProp && one) { const f = box.querySelector('textarea'); if (f) { f.focus(); f.select(); } } _focusProp = false;
 }
 function propSub(k, v) { const i = selItems()[0]; if (!i) return; if (v.trim()) i.ref[k] = v; else delete i.ref[k]; setLyricsOpt('lyrics', prefs.lyrics); }
-function propSet(k, v) { const i = selItems()[0]; if (!i) return; if (k === 'text' && i.k === 'lyrics') lyRetext(i.ref, v); else i.ref[k] = v; _lyDrawn = ''; }
+function propSet(k, v) { const i = selItems()[0]; if (!i) return; if (k === 'text' && i.k === 'lyrics') { lyRetext(i.ref, v); splitSync(); } else i.ref[k] = v; _lyDrawn = ''; }
 function propTime(k, input) {
     const i = selItems()[0], t = parseTime(input.value); if (!i) return; _propSig = '';
     if (k === 'e' && i.k === 'lyrics' && !input.value.trim()) { lySnapshot(); i.ref.end = null; _edited([i]); return; }
@@ -2757,7 +2790,7 @@ function timeWords(id) {
 function stampWord() {
     const r = _wordRun; if (!r) return; const n = lyTokens(r.l.text).length; if (!isPlaying) { playVid(); return; }
     r.at.push(Math.max(0, r.at.length ? r.at[r.at.length - 1] + 0.01 : 0, now() - r.l.start)); if (r.at.length < n) return;
-    lySnapshot(); r.l.words = r.at; _wordRun = null; pauseVid(); _lyDrawn = ''; toast('Word times saved', 'Undo', stUndo);
+    lySnapshot(); r.l.words = r.at; _wordRun = null; pauseVid(); splitSync([r.l.id]); _lyDrawn = ''; toast('Word times saved', 'Undo', stUndo);
 }
 function endWords() { if (_wordRun) { _wordRun = null; _lyDrawn = ''; if (isPlaying) pauseVid(); } }
 function parseTime(s) {
@@ -2850,15 +2883,16 @@ function renderLyrics() {
     updateLyrics(now());
 }
 const lyFind = id => lyrics.find(l => l.id === id);
-function lyEdit(fn) { lySnapshot(); fn(); renderLyrics(); }
+// how: 'keep' leaves the seconds alone, 'wait' leaves them for later, a list names the lines being worked on
+function lyEdit(fn, how) { lySnapshot(); fn(); if (how === 'keep') splitMark(); else if (how !== 'wait') splitSync(how); renderLyrics(); }
 function lyGo(id) { const l = lyFind(id); if (l.start == null) lyEdit(() => { l.start = now(); }); else seekTo(l.start); }
 function lyTime(id, k, input) {
     const l = lyFind(id), v = input.value.trim(), t = v ? parseTime(v) : null;
     if (v && t == null) { toast('Write times like 0:12.50.'); renderLyrics(); return; }
     if (t != null && ((k === 'end' && l.start != null && t <= l.start) || (k === 'start' && l.end != null && t >= l.end))) { toast('A line has to end after it starts.'); renderLyrics(); return; }
-    lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); });
+    lyEdit(() => { l[k] = t; if (k === 'start' && lyrics.every(x => x.start != null)) lyrics.sort((a, b) => a.start - b.start); }, [id]);
 }
-function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { const had = !!l.by, n = lyTokens(l.text).length; lySnapshot(); lyRetext(l, input.value); _lyDrawn = ''; const box = $(id) && $(id).querySelector('.ly-who'); if (box && (had || (n > 1) !== (lyTokens(l.text).length > 1))) box.innerHTML = lyWhoHtml(l, lyrics.indexOf(l)); } }
+function lyText(id, input) { const l = lyFind(id); if (l && l.text !== input.value) { const had = !!l.by, n = lyTokens(l.text).length; lySnapshot(); lyRetext(l, input.value); splitSync(); _lyDrawn = ''; const box = $(id) && $(id).querySelector('.ly-who'); if (box && (had || (n > 1) !== (lyTokens(l.text).length > 1))) box.innerHTML = lyWhoHtml(l, lyrics.indexOf(l)); } }
 function lyNext(id) { const n = lyrics[lyrics.findIndex(l => l.id === id) + 1]; if (n) $(n.id).querySelector('.ly-x').focus(); else document.activeElement.blur(); }
 function lyWho(id, who) {
     const l = lyFind(id), all = singers().map(m => m.id);
@@ -2880,13 +2914,13 @@ function setLySync(on) {
         showConfirm('Every line already has a time. Time them all again from the start?', 'Time again', () => { lyEdit(() => { lyrics.map((l, i) => _lyWithOn(i)).forEach((w, i) => { const l = lyrics[i]; if (w) l.with = true; else delete l.with; }); lyrics.forEach(l => { l.start = l.end = null; }); }); stopVid(); setLySync(true); });
         return;
     }
-    lySync = on; $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
+    const done = lySync && !on; lySync = on; if (done && lyrics.length) splitSync(); $('ly-sync-btn').setAttribute('aria-pressed', on); $('ly-sync-bar').classList.toggle('hidden', !on); _lyRow = '';
     if (on) toast('Press Play, then Enter each time a line starts.');
 }
 function lyStamp() {
     const n = lyrics.find(l => l.start == null); if (!n) return setLySync(false);
     if (!isPlaying) { toast('Press Play first, then Enter as each line starts.'); return; }
-    lyEdit(() => { const t = now(); let i = lyrics.indexOf(n); do { lyrics[i].start = t; delete lyrics[i].with; i++; } while (lyrics[i] && lyrics[i].with && lyrics[i].start == null); });
+    lyEdit(() => { const t = now(); let i = lyrics.indexOf(n); do { lyrics[i].start = t; delete lyrics[i].with; i++; } while (lyrics[i] && lyrics[i].with && lyrics[i].start == null); }, 'wait');
     if (lyrics.every(l => l.start != null)) { setLySync(false); toast('All lines are timed.'); }
 }
 const _lyLast = () => lyrics.filter(l => l.start != null).reduce((a, l) => !a || l.start >= a.start ? l : a, null);
@@ -3130,6 +3164,25 @@ function setBeat(k, v) {
     if (k) setPref(k, v); const on = beatOn(); $('beat-sel').value = on ? prefs.beat : 'none'; $('beat-who').value = prefs.beatWho; $('beat-level').value = prefs.beatLevel; $$('.beat-row').forEach(e => e.classList.toggle('hidden', !on)); _beatGeo = '';
     if (on) { loadWave(); if (k === 'beat' && !media()) toast('Load a song or video to see the beat.'); }
 }
+
+// ════════════════════════════════════════════════════════════
+// 7d. SHINE: the light that runs along a bar. Classes on #app and variables on the page; the drawing is in shine.css
+// ════════════════════════════════════════════════════════════
+const SHINES = { sweep: 'Sweep', glint: 'Thin glint', double: 'Double sweep', stripes: 'Moving stripes', sparkle: 'Sparkles', rainbow: 'Rainbow', pulse: 'Glow in and out', tip: 'Bright tip', none: 'None' };
+const SHINE_DEF = { shine: 'sweep', shineWho: 'sing', shineInk: 'white', shineOne: '#ffe27a', shineDir: 'on', shinePace: 100, shineLevel: 40, shineWide: 60, shineSlant: false };
+Object.entries(SHINE_DEF).forEach(([k, v]) => { if (prefs[k] === undefined) prefs[k] = v; });
+let _shineT = 0;
+function setShine(k, v) {
+    if (k) setPref(k, v); const p = prefs, s = Object.hasOwn(SHINES, p.shine) ? p.shine : 'sweep', L = $('app').classList, R = document.documentElement.style, moves = !['pulse', 'tip'].includes(s);
+    Object.keys(SHINES).forEach(x => L.toggle('sh-' + x, x === s)); L.toggle('sh-all', p.shineWho === 'all'); L.toggle('sh-own', p.shineInk === 'member');
+    const n = (x, lo, hi, d) => typeof x === 'number' && isFinite(x) ? Math.max(lo, Math.min(hi, x)) : d;
+    R.setProperty('--sh-c', p.shineInk === 'one' && _MX_HEX.test(p.shineOne) ? p.shineOne : '#fff'); R.setProperty('--sh-o', n(p.shineLevel, 5, 100, 40) + '%'); R.setProperty('--sh-w', n(p.shineWide, 10, 80, 60) / 2 + '%'); R.setProperty('--sh-t', (100 / n(p.shinePace, 20, 400, 100)).toFixed(3)); R.setProperty('--sh-d', { back: 'reverse', both: 'alternate' }[p.shineDir] || 'normal'); R.setProperty('--sh-sl', p.shineSlant ? '20deg' : '0deg');
+    $('shine-sel').value = s; $('shine-who').value = p.shineWho; $('shine-ink').value = p.shineInk; $('shine-one').value = p.shineOne; $('shine-dir').value = p.shineDir; $('shine-pace').value = p.shinePace; $('shine-level').value = p.shineLevel; $('shine-wide').value = p.shineWide; $('shine-slant').checked = p.shineSlant;
+    const show = { 'shine-more': s !== 'none', 'shine-ink-row': s !== 'rainbow', 'shine-one-row': p.shineInk === 'one' && s !== 'rainbow', 'shine-dir-row': moves, 'shine-wide-row': ['sweep', 'glint', 'double', 'tip'].includes(s), 'shine-slant-row': ['sweep', 'glint', 'double', 'rainbow'].includes(s) }; Object.entries(show).forEach(([id, on]) => $(id).classList.toggle('hidden', !on));
+    if (!k || !appVisible() || _rendering) return; L.add('sh-demo'); clearTimeout(_shineT); _shineT = setTimeout(shineRest, 3500);          // shown on every bar for a moment, as nobody may be singing
+}
+function shineRest() { clearTimeout(_shineT); $('app').classList.remove('sh-demo'); }
+function resetShine() { Object.entries(SHINE_DEF).forEach(([k, v]) => setPref(k, v)); setShine('shine', 'sweep'); }
 
 // ── More backgrounds ──
 const _ink = (c, k, a) => c.light ? k.map(v => v * (1 - a)) : k.map(v => v + (255 - v) * a);      // lighter on dark themes, darker on the light one
@@ -3823,7 +3876,7 @@ function lyJoin(ids) {
     if (at[at.length - 1] - at[0] !== at.length - 1) { toast('Only lines that follow each other can be joined.'); return null; }
     const list = at.map(i => all[i]); if (list.reduce((n, l) => n + l.text.trim().length + 1, -1) > 300) { toast('That would be too long for one line. A line can have 300 characters.'); return null; }
     if (_wordRun) endWords(); const made = list.reduce(_lyMerge), first = list[0], gone = new Set(list.slice(1));
-    lyEdit(() => { Object.keys(first).forEach(k => { if (!(k in made)) delete first[k]; }); Object.assign(first, made); lyrics = lyrics.filter(l => !gone.has(l)); });
+    lyEdit(() => { Object.keys(first).forEach(k => { if (!(k in made)) delete first[k]; }); Object.assign(first, made); lyrics = lyrics.filter(l => !gone.has(l)); }, 'keep');
     setLyricsOpt('lyrics', prefs.lyrics); if (stSel.size) { stSel.clear(); stSel.add(first.id); } _propSig = '';
     toast(`${list.length} lines joined`, 'Undo', stUndo); return first;
 }
@@ -3922,7 +3975,7 @@ let _lyCutting = null;           // { id, parts: [{ who, from, to }] }, saved on
 function openSplit(id) {
     const l = lyFind(id), n = l ? lyTokens(l.text).length : 0; if (n < 2) { toast('A line needs at least two words to be split.'); return; }
     const who = l.who.filter(findMember), k = l.by ? 0 : Math.min(n, who.length), at = i => Math.round(i * n / k);
-    _lyCutting = { id, parts: k > 1 ? Array.from({ length: k }, (_, i) => ({ who: i === k - 1 ? who.slice(i) : [who[i]], from: at(i), to: at(i + 1) })) : lyParts(l).map(p => ({ ...p, who: [...p.who] })) }; lySplitDraw(); openDialog('lysplit-dialog');
+    _lyCutting = { id, parts: k > 1 ? Array.from({ length: k }, (_, i) => ({ who: i === k - 1 ? who.slice(i) : [who[i]], from: at(i), to: at(i + 1) })) : lyParts(l).map(p => ({ ...p, who: [...p.who] })) }; lySplitDraw(); $('lysplit-secs').checked = prefs.splitSecs; openDialog('lysplit-dialog');
 }
 function lySplitDraw(focus) {
     const l = lyFind(_lyCutting.id), T = lyTokens(l.text), S = singers();
@@ -3939,7 +3992,8 @@ function lySplitWho(i, id) { const p = _lyCutting.parts[i]; p.who = singers().ma
 function lySplitWhole() { const P = _lyCutting.parts; _lyCutting.parts = [{ who: singers().map(m => m.id).filter(x => P.some(p => p.who.includes(x))), from: 0, to: P[P.length - 1].to }]; lySplitDraw('button:not(:disabled)'); }
 function lySplitSave() {
     const l = lyFind(_lyCutting.id), P = _lyCutting.parts; if (!l) { $('lysplit-dialog').close(); return; }
-    lyEdit(() => { l.by = P.flatMap(p => Array.from({ length: p.to - p.from }, () => [...p.who])); lyTidy(l); }); _propSig = ''; $('lysplit-dialog').close(); setLyricsOpt('lyrics', prefs.lyrics);
+    lyEdit(() => { l.by = P.flatMap(p => Array.from({ length: p.to - p.from }, () => [...p.who])); lyTidy(l); }, [l.id]); _propSig = ''; $('lysplit-dialog').close(); setLyricsOpt('lyrics', prefs.lyrics);
+    if (prefs.splitSecs && l.by) toast(l.start == null ? 'Saved. The seconds count once this line has a time.' : `Seconds updated: ${splitSaid(l)}`, 'Undo', stUndo);
 }
 
 // ════════════════════════════════════════════════════════════
@@ -3953,12 +4007,14 @@ const _isAside = l => /^[(（].*[)）]$/.test(l.text.trim());
 function _lyLeft(s, e, cuts) {
     let out = [[s, e]]; cuts.forEach(([a, b]) => { out = out.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, Math.min(y, a)], [Math.max(x, b), y]].filter(q => q[1] > q[0])); }); return out;
 }
+// Who sings when during one line
+function lyLineSpans(l, o) {
+    const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), W = l.by && lyWordTimes(l), P = l.by && lyParts(l), parts = P ? P.map((p, i) => ({ who: p.who.filter(findMember), s: l.start + (i ? W[p.from][0] : 0), e: i + 1 < P.length ? l.start + W[P[i + 1].from][0] : end })) : [{ who: l.who.filter(findMember), s: l.start, e: end }];
+    return parts.flatMap(({ who, s, e }) => who.map((id, i) => { const len = (e - s) / (o.shared === 'split' ? who.length : 1), at = s + (o.shared === 'split' ? i * len : 0); return { id, s: at, e: at + len, ad }; }));
+}
 function lyRecPlan(o = LY_REC, off = new Set()) {
     const use = lyrics.filter(l => l.start != null && l.who.some(findMember)), made = [], had = timelineClips.map(c => ({ ...c, duration: clipLen(c) }));
-    use.forEach(l => {
-        const w = l.end == null && o.open === 'words' ? lyWordTimes(l) : [], end = w.length ? Math.min(lyEnd(l), l.start + w[w.length - 1][1]) : lyEnd(l), ad = o.adlibs && _isAside(l), W = l.by && lyWordTimes(l), P = l.by && lyParts(l), parts = P ? P.map((p, i) => ({ who: p.who.filter(findMember), s: l.start + (i ? W[p.from][0] : 0), e: i + 1 < P.length ? l.start + W[P[i + 1].from][0] : end })) : [{ who: l.who.filter(findMember), s: l.start, e: end }];
-        parts.forEach(({ who, s: from, e: to }) => who.forEach((id, i) => { const len = (to - from) / (o.shared === 'split' ? who.length : 1); if (off.has(id)) return; const at = from + (o.shared === 'split' ? i * len : 0) + o.shift, s = Math.max(0, at), e = at + len; if (e - s > 0.04) made.push({ id, s, e, ad }); }));
-    });
+    use.forEach(l => lyLineSpans(l, o).forEach(x => { if (off.has(x.id)) return; const s = Math.max(0, x.s + o.shift), e = x.e + o.shift; if (e - s > 0.04) made.push({ id: x.id, s, e, ad: x.ad }); }));
     // The same member over overlapping lines is still one voice, so those seconds count once
     made.sort((a, b) => a.id - b.id || a.ad - b.ad || a.s - b.s);
     const merged = []; made.forEach(c => { const p = merged[merged.length - 1]; if (p && p.id === c.id && p.ad === c.ad && c.s < p.e - 1e-6) p.e = Math.max(p.e, c.e); else merged.push({ ...c }); });
@@ -4000,6 +4056,51 @@ function lyRecBuild() {
         ${p.asides ? `<label class="switch">Lines in (brackets) are ad-libs<input type="checkbox"${o.adlibs ? ' checked' : ''} onchange="lyRecSet('adlibs', this.checked)"></label>` : ''}`}`;
     if (p.use.length) lyRecShow(); else { $('lyrec-go').disabled = true; $('lyrec-go').textContent = 'Nothing to add'; } $('lyrec-body').scrollTop = y;
     if (at) { const e = [...$('lyrec-dialog').querySelectorAll('button')].find(b => b.getAttribute('onclick') === at); if (e) e.focus({ preventScroll: true }); }
+}
+
+// ── Splits count by themselves ──
+// Changing who sings which words also changes the members' recorded lines during that line. Clips made here are marked
+// "auto": they follow later changes to the line, and give way when the member is recorded by hand.
+if (prefs.splitSecs === undefined) prefs.splitSecs = true;
+let _splitWas = new Map();          // line id -> how it was when the seconds were last right
+function _splitState(l) {
+    const spans = l.start == null ? [] : lyLineSpans(l, { ...LY_REC, ...prefs.lyRec }).filter(x => x.e - x.s > 0.04), who = lyParts(l).map(p => p.who.join()).join('|');
+    return { split: !!l.by, who, spans, a: l.start, b: l.start == null ? null : lyEnd(l), sig: who + JSON.stringify(spans.map(x => [x.id, _n3(x.s), _n3(x.e)])) };
+}
+function splitSeen() { lyrics.forEach(l => { if (!_splitWas.has(l.id)) _splitWas.set(l.id, _splitState(l)); }); }
+function splitMark() { _splitWas = new Map(lyrics.map(l => [l.id, _splitState(l)])); }
+// What stays of a clip once [a, b] is taken out. Leftovers from a slightly early or late key press go too.
+function _clipLess(c, a, b, tiny = 0.35) {
+    const e = c.start + c.duration; if (e <= a || c.start >= b) return [c]; const most = Math.min(e, b) - Math.max(c.start, a) >= 0.6 * c.duration;
+    return _lyLeft(c.start, e, [[a, b]]).filter(([x, y]) => y - x >= (most ? Math.max(1, tiny) : tiny)).map(([x, y], i) => ({ ...c, id: i || x > c.start ? newClipId() + 's' + i : c.id, start: x, duration: y - x }));
+}
+// "force" lists lines the user has just worked on; any other line only follows if its seconds came from here. True when something changed.
+function splitSync(force = []) {
+    if (!prefs.splitSecs || !appVisible()) { splitMark(); return false; }
+    const over = (c, S) => S.some(x => x.id === c.memberId && Math.min(x.e, c.start + c.duration) - Math.max(x.s, c.start) >= 0.5 * c.duration), jobs = [];
+    lyrics.forEach(l => {
+        const is = _splitState(l), was = _splitWas.get(l.id), hit = force.includes(l.id) && is.split; if (!hit && (!was || was.sig === is.sig)) return;
+        const old = was || is, mine = timelineClips.filter(c => c.auto && over(c, old.spans)), redo = hit || ((old.split || is.split) && (old.who !== is.who || !old.spans.length)); if (redo ? is.spans.length || old.spans.length : mine.length) jobs.push({ is, old, mine, redo });
+    });
+    if (!jobs.length) { splitMark(); return false; }
+    const u = stUndoStack[stUndoStack.length - 1]; if (u && !u.clips) u.clips = timelineClips.map(c => ({ ...c, duration: clipLen(c), _live: isLive(c) }));       // so one undo brings back both
+    const gone = new Set(jobs.flatMap(j => j.mine.map(c => c.id))); timelineClips = timelineClips.filter(c => !gone.has(c.id));
+    jobs.filter(j => j.redo).forEach(({ is, old }) => { const ids = new Set([...is.spans, ...old.spans].map(x => x.id)); [old, is].forEach(x => { if (x.a != null) timelineClips = timelineClips.flatMap(c => c.auto || c.isAdlib || isLive(c) || !ids.has(c.memberId) ? [c] : _clipLess(c, x.a, x.b)); }); });
+    jobs.forEach(({ is }) => is.spans.forEach(x => {
+        const m = findMember(x.id), cuts = timelineClips.filter(c => c.memberId === x.id).map(c => [c.start, c.start + clipLen(c)]).filter(k => k[0] < x.e && k[1] > x.s);
+        _lyLeft(x.s, x.e, cuts).forEach(([s, e], i) => { if (m && (!cuts.length || e - s >= 0.3)) timelineClips.push({ id: newClipId() + '-' + timelineClips.length + i, memberId: x.id, start: s, duration: e - s, color: x.ad ? ADLIB_COLOR : m.color, name: m.name, isAdlib: x.ad, auto: true }); });
+    }));
+    if (members.some(m => m.activeClipId)) { renderTimeline(); _editTick++; splitMark(); } else stSync(); return true;
+}
+// Recording a member by hand takes the place of what a split gave them
+function autoYield(m, a, b) {
+    let hit = false; const out = timelineClips.flatMap(c => { if (!c.auto || c.memberId !== m.id || c.start >= b || c.start + c.duration <= a) return [c]; hit = true; return _clipLess(c, a, b, 0.5); });
+    if (hit) { timelineClips = out; renderTimeline(); }
+}
+// While a tap goes on, the split's clip under the playhead gives way from here to its end, so the counter never runs twice
+function autoTake(m) { const t = now(); timelineClips.filter(c => c.auto && c.memberId === m.id && t >= c.start && t < c.start + c.duration).forEach(c => autoYield(m, t, c.start + c.duration)); }
+function splitSaid(l) {
+    const by = new Map(); lyLineSpans(l, { ...LY_REC, ...prefs.lyRec }).forEach(x => by.set(x.id, (by.get(x.id) || 0) + x.e - x.s)); return [...by].map(([id, s]) => `${findMember(id).name} ${s.toFixed(1)}s`).slice(0, 4).join(', ') + (by.size > 4 ? '…' : '');
 }
 
 // ════════════════════════════════════════════════════════════
@@ -4721,7 +4822,8 @@ const MC_LOOKS = {
 };
 function _mcPick(m) { const o = {}; MC_FIELDS.forEach(k => { if (m[k] !== undefined) o[k] = m[k]; }); if (m.logo) o.logo = true; return o; }
 function _mcDim(src, cb) { if (!src) return cb(null); const im = new Image(); im.onload = () => cb({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => cb(null); im.src = src; }
-function _mcGradCSS(g) { return !g ? '' : g.type === 'radial' ? `radial-gradient(circle at center, ${g.c1}, ${g.c2})` : `linear-gradient(${g.angle == null ? 90 : g.angle}deg, ${g.c1}, ${g.c2})`; }
+function _mcGradCSS(g, up) {          // up: on a bar, so it turns with bars that stand upright
+    return !g ? '' : g.type === 'radial' ? `radial-gradient(circle at center, ${g.c1}, ${g.c2})` : `linear-gradient(${up ? `calc(${g.angle == null ? 90 : g.angle}deg - var(--up, 0deg))` : `${g.angle == null ? 90 : g.angle}deg`}, ${g.c1}, ${g.c2})`; }
 const setupDrafts = {};       // builder-row uid -> customisation chosen before starting
 const _mcRow = m => document.querySelector('#member-builder .mb-row[data-uid="' + m.id + '"]');
 function mcSetupList() {
@@ -4750,7 +4852,7 @@ function applyLook(row, m) {
     set('--m-inner-glow', glow(m.innerGlowColor || m.color)); set('--m-outer-glow', glow(m.outerGlowColor || m.color));
     set('--m-shadow-color', q < 100 ? glow(m.shadowColor || m.color) : m.shadowColor); set('--m-text-color', m.textColor); set('--m-text-grad', _mcGradCSS(m.textGrad));
     row.classList.toggle('has-text-color', !!m.textColor); row.classList.toggle('has-text-grad', !!m.textGrad); row.classList.toggle('has-logo-img', !!(m.logo && m.img));
-    const fill = _mcGradCSS(m.fillGrad) || m.fillColor || '', pat = MC_PATTERNS[m.barPattern] && MC_PATTERNS[m.barPattern][1], bar = row.querySelector('.bar-fill'); bar.style.background = pat ? `${pat}, ${fill || 'var(--c)'}` : fill;      // unset: follows the member colour
+    const fill = _mcGradCSS(m.fillGrad, true) || m.fillColor || '', pat = MC_PATTERNS[m.barPattern] && MC_PATTERNS[m.barPattern][1], bar = row.querySelector('.bar-fill'); bar.style.background = pat ? `${pat}, ${fill || 'var(--c)'}` : fill;      // unset: follows the member colour
     set('--ink', inkFor((m.fillGrad && m.fillGrad.c1) || m.fillColor || m.color)); $$('.m-position', row).forEach(el => el.textContent = m.pos || ''); $$('.m-badge', row).forEach(el => el.textContent = m.badge || '');
     set('--nf', m.font); set('--ns', m.nameSize && m.nameSize !== 100 ? m.nameSize / 100 : ''); set('--no', m.outline); row.classList.toggle('n-italic', !!m.italic); row.classList.toggle('n-outline', !!m.outline);
     const ink = row.style.getPropertyValue('--ink'), tc = m.textGrad ? [m.textGrad.c1, m.textGrad.c2] : m.textColor ? [m.textColor] : []; row.classList.toggle('t-clash', !(m.outline && _contrast(m.outline, m.color) > 3) && tc.some(c => _contrast(c, m.color) < 3.2)); row.classList.toggle('o-clash', !!m.outline && _contrast(m.outline, ink) < 3);
@@ -4868,7 +4970,7 @@ const MC_PAGES = {
     bar(m) {
         const kind = m.fillGrad ? 'grad' : m.fillColor ? 'own' : ''; return `${MC_NO_BAR.includes(ldsStyle) ? _mcNote(`${LDS_STYLES[ldsStyle]} has no bar to paint, so these won’t show until you switch bar style.`) : ''}<h3>Colour</h3>${_mcSeg('Bar colour', [['', 'Member colour'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcFill')}
         ${kind === 'own' ? `<div class="mc-crow"><span>Bar colour</span>${_mcColor(m.fillColor, "mcSet('fillColor', this.value)", 'Bar colour')}</div>` : kind === 'grad' ? mcGradRows('fillGrad', m.fillGrad) : ''}
-        <h3>Pattern</h3><div class="mc-picks mc-pats">${Object.entries(MC_PATTERNS).map(([k, [n, css]]) => `<button class="mc-pick" aria-pressed="${(m.barPattern || '') === k}" onclick="mcPut('barPattern', '${k}')"><span style="--h:110px;--c:${m.color};background:${esc((css ? css + ', ' : '') + (_mcGradCSS(m.fillGrad) || m.fillColor || m.color))}"></span>${n}</button>`).join('')}</div>`;
+        <h3>Pattern</h3><div class="mc-picks mc-pats">${Object.entries(MC_PATTERNS).map(([k, [n, css]]) => `<button class="mc-pick" aria-pressed="${(m.barPattern || '') === k}" onclick="mcPut('barPattern', '${k}')"><span style="--h:110px;--c:${m.color};background:${esc((css ? css + ', ' : '') + (_mcGradCSS(m.fillGrad, true) || m.fillColor || m.color))}"></span>${n}</button>`).join('')}</div>`;
     },
     name(m) {
         const kind = m.textGrad ? 'grad' : m.textColor ? 'own' : ''; return `<h3>Colour</h3>${_mcSeg('Name colour', [['', 'Automatic'], ['own', 'Own colour'], ['grad', 'Gradient']], kind, 'mcText')}
@@ -5643,7 +5745,7 @@ async function sceneImage(shots, css, W, H, fw, fh) {
     try { await im.decode(); } catch (e) { throw new Error("This browser couldn't draw the picture. Try a recent Chrome or Edge."); } return im;
 }
 // While rendering, the page's own loops stand still and the exporter moves the stage
-function beginRender() { _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
+function beginRender() { shineRest(); _halt(); _silence(); setRate(1); stSel.clear(); if (document.activeElement) document.activeElement.blur(); cancelAnimationFrame(activeLoop); cancelAnimationFrame(stRaf); _rendering = true; $('app').classList.add('rendering'); }
 function endRender(back) { _rendering = false; if (stOpen) syncFrame(); $('app').classList.remove('rendering'); _ttlSig = ''; seekTo(back); lastTime = performance.now(); cancelAnimationFrame(activeLoop); loop(); if (stOpen) { cancelAnimationFrame(stRaf); stRaf = requestAnimationFrame(stFrame); } }
 // With a watermark under it, the chart is drawn with the bars and not with the background
 const chartOver = () => { const c = $('distributionChart'); return sdvVisible && c.width > 0 && c.getClientRects().length > 0 && $('mark-stage').childElementCount > 0; };
@@ -5921,7 +6023,7 @@ function deleteGroupTpl(i) { const before = _groups; _storeGroups(before.filter(
 let _looks = readJSON('KPOP_LOOKS', []); if (!Array.isArray(_looks)) _looks = [];
 function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span class="look"><button onclick="useLook(${i})">${esc(l.name)}</button><button onclick="deleteLook(${i})" aria-label="Delete ${esc(l.name)}" title="Delete">${icon('x')}</button></span>`).join(''); }
 function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
-const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), 'names'];
+const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), ...Object.keys(SHINE_DEF), 'names'];
 function makeLook(name) {
     const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
     LOOK_KEYS.forEach(k => l[k] = prefs[k]); return l;
@@ -5940,7 +6042,7 @@ function putLook(l) {
     setPref('columns', l.columns); setPref('cardCols', cardsColumns = l.cards || 0);
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
     $('max-chk').checked = l.max != null; if (l.max != null) { $('max-mode').value = l.max === 'top' ? 'top' : 'sec'; if (l.max !== 'top') $('max-input').value = l.max; } setMax();
-    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); Object.entries(BEAT_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setBeat(); if (l.names) setNames(l.names);
+    setLDSStyle(l.style); setSDV(!!l.chart); if (pctRevealed !== !!l.pct) togglePercentReveal(); Object.entries(BEAT_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setBeat(); Object.entries(SHINE_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setShine(); if (l.names) setNames(l.names);
 }
 function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
 
@@ -6032,11 +6134,11 @@ function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedi
 // "LINEDIST", the length of the description (4 bytes), the description as JSON, then the files one after another.
 // ════════════════════════════════════════════════════════════
 const PROJ_MAGIC = 'LINEDIST', PROJ_EXT = '.linedist';
-const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'] };
+const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'], shineWho: ['sing', 'all'], shineInk: ['white', 'member', 'one'], shineDir: ['on', 'back', 'both'] };
 // A look can come from any file: known settings of the right kind only
 function lookClean(l) {
     if (!l || typeof l !== 'object') return null; const o = { name: 'Project' }, own = (L, v) => typeof v === 'string' && Object.hasOwn(L, v), num = v => typeof v === 'number' && isFinite(v);
-    const names = { lyricsStyle: LY_STYLES, bg: BGS, bg2: BGS, eq: EQS, theme: THEMES, moveStyle: MOVES, moveMark: MARKS, beat: BEATS };
+    const names = { lyricsStyle: LY_STYLES, bg: BGS, bg2: BGS, eq: EQS, theme: THEMES, moveStyle: MOVES, moveMark: MARKS, beat: BEATS, shine: SHINES };
     LOOK_KEYS.forEach(k => {
         const v = l[k], now = prefs[k]; if (names[k]) { if (own(names[k], v)) o[k] = v; } else if (LOOK_LISTS[k]) { if (LOOK_LISTS[k].includes(v)) o[k] = v; }
         else if (k === 'style') { if (num(v) && LDS_STYLES[v]) o[k] = v; } else if (k === 'font') o[k] = _fontOk(v) ? v : ''; else if (k === 'lyricsFont') o[k] = v === 'stage' || _fontOk(v) ? v : '';
@@ -6833,7 +6935,7 @@ function _sgClean(g) {
     (Array.isArray(g.timeline) ? g.timeline : []).slice(0, 5000).forEach(c => {
         const m = c && mem[idMap.get(String(c.memberId))], dur = c && _mxNum(c.duration, 0); if (!m || !(dur > 0)) return;
         let id = String(c.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40); if (!id.startsWith('c-') || ids.has(id)) id = newClipId() + timeline.length; ids.add(id);
-        timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib });
+        timeline.push({ id, memberId: m.id, start: Math.max(0, _mxNum(c.start, 0)), duration: dur, color: _MX_HEX.test(c.color) ? c.color : m.color, name: _mxText(c.name, 60) || m.name, isAdlib: !!c.isAdlib, ...(c.auto === true ? { auto: true } : {}) });
     });
     return { title, members: mem, timeline, lyrics: _lyClean(g.lyrics, idMap), edit: _edClean(g.edit, pics), thumb: thClean(g.thumb, pics), assets: pics, media: refs, stamp: _mxNum(g.stamp, Date.now()) };
 }
@@ -7166,7 +7268,7 @@ addEventListener('beforeunload', e => { if (isDirty()) e.preventDefault(); });
 
 ldsStyle = LDS_STYLES[prefs.style] ? prefs.style : 1;
 selectTheme(prefs.theme); selectFont(prefs.font); loadOwnFonts(); applyLC(); setVideoStyle(prefs.video); setVolume(prefs.volume);
-setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setBeat(); setNames(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
+setSort(prefs.sort); setMove('moveStyle', prefs.moveStyle); setMax(); setLyricsOpt('lyrics', prefs.lyrics); loadOwnPic(); setViz(); setBeat(); setShine(); setNames(); setLyricsOpt('lyrics', prefs.lyrics); toggleInspector(prefs.inspector && innerWidth > 760); syncTransport();
 fillBuilder(Array.from({ length: 6 }, () => ({})));
 _pushState(); _sgBoot().then(bootExtras);
 </script>
