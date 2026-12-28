@@ -2411,7 +2411,7 @@ function updateOverlays(t) {
     if (stOpen || _rendering) followOutro(); const clock = t; if (_rendering) t = Math.min(t, rangeOut() - 0.001);        // text stays up while the last picture is held
     const on = edit.titles.filter(x => x.type === 'mark' ? markOn(x, t) : (stOpen || _rendering || x.type !== 'intro' && x.type !== 'end') && ((t >= x.start && t < x.end) || (stOpen && !isPlaying && !_rendering && stSel.has(x.id) && t >= x.start && t <= x.end)));
     const list = on.some(x => x.type === 'end' || x.type === 'intro') ? on.some(x => x.type === 'end') ? rankNow() : singers() : 0;
-    const sig = JSON.stringify([on, list && list.map(m => [m.name, m.color, m.sec, (m.img || '').length])]) + [...stSel].filter(i => i[0] === 't') + _rendering;
+    const sig = JSON.stringify([on, list && list.map(m => [m.name, m.color, m.sec, (m.img || '').length, m.pic, m.flip])]) + [...stSel].filter(i => i[0] === 't') + _rendering;
     if (sig !== _ttlSig) {
         _ttlSig = sig;
         const behind = on.filter(_markLow), marks = behind.map(x => markHtml(x, stSel.has(x.id) && !_rendering ? ' sel' : '')).join(''); $('mark-stage').innerHTML = marks;
@@ -3306,7 +3306,7 @@ function _vizImg(src) {
 }
 let _ownPic = '';
 // A video must not start before the photos in it have loaded
-const vizReady = async () => { const ids = [prefs.bg, prefs.bg2, prefs.eqBack], L = []; if (ids.includes('photo') || ids.includes('wall')) singers().forEach(m => L.push(m.img, m.imgSing)); if (ids.includes('picture')) { await _picLoad; L.push(_ownPic); } L.filter(Boolean).forEach(_vizImg); await Promise.all(L.filter(Boolean).map(s => _imgs.get(s) && _imgs.get(s).ready)); };
+const vizReady = async () => { await facesReady(); const ids = [prefs.bg, prefs.bg2, prefs.eqBack], L = []; if (ids.includes('photo') || ids.includes('wall')) singers().forEach(m => L.push(facePic(m), facePic(m, m.imgSing))); if (ids.includes('picture')) { await _picLoad; L.push(_ownPic); } L.filter(Boolean).forEach(_vizImg); await Promise.all(L.filter(Boolean).map(s => _imgs.get(s) && _imgs.get(s).ready)); };
 function _cover(g, cv, x, y, w, h, z = 1, fy = 0.3) { const k = Math.max(w / cv.width, h / cv.height) * z, W = w / k, H = h / k; g.drawImage(cv, (cv.width - W) / 2, Math.max(0, Math.min(cv.height - H, (cv.height - H) * fy)), W, H, x, y, w, h); }
 const _heartPath = (g, r) => { g.beginPath(); g.moveTo(0, r * 0.95); g.bezierCurveTo(-r * 1.55, -r * 0.05, -r * 0.8, -r * 1.2, 0, -r * 0.42); g.bezierCurveTo(r * 0.8, -r * 1.2, r * 1.55, -r * 0.05, 0, r * 0.95); };
 const _shade = c => c.light ? [70, 68, 80] : [6, 6, 10];
@@ -3337,10 +3337,10 @@ Object.assign(DRAW_BG, {
     // Whoever is singing fills the picture, side by side when there are several. Between lines the last one stays, dimmer.
     photo(g, w, h, t, s, c, real) {
         const W = _singW(real), on = singers().filter(m => W[m.id] > 0), sum = on.reduce((a, m) => a + W[m.id], 0), past = timelineClips.filter(k => k.start <= real).sort((a, b) => b.start + clipLen(b) - a.start - clipLen(a))[0], rest = (past && findMember(past.memberId)) || singers()[0];
-        const put = (m, x, wd, a) => { if (wd < 0.5 || a <= 0) return; const cv = _vizImg((W[m.id] > 0 && m.imgSing) || m.img), z = 1.08 + 0.05 * Math.sin(t * 0.16 + m.id) + s.bass * 0.03; g.save(); g.globalAlpha *= a; g.beginPath(); g.rect(x, 0, wd + 0.6, h); g.clip(); if (cv) _cover(g, cv, x, 0, wd, h, z); else { const k = _rgb(m.color), q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, _css(k, 0.75)); q.addColorStop(1, _css(k, 0.25)); g.fillStyle = q; g.fillRect(x, 0, wd, h); } g.restore(); };
+        const put = (m, x, wd, a) => { if (wd < 0.5 || a <= 0) return; const cv = _vizImg(facePic(m, (W[m.id] > 0 && m.imgSing) || m.img)), z = 1.08 + 0.05 * Math.sin(t * 0.16 + m.id) + s.bass * 0.03; g.save(); g.globalAlpha *= a; g.beginPath(); g.rect(x, 0, wd + 0.6, h); g.clip(); if (cv) _cover(g, cv, x, 0, wd, h, z); else { const k = _rgb(m.color), q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, _css(k, 0.75)); q.addColorStop(1, _css(k, 0.25)); g.fillStyle = q; g.fillRect(x, 0, wd, h); } g.restore(); };
         if (sum < 1 && rest) put(rest, 0, w, 0.45 * (1 - sum) + (on.includes(rest) ? sum * 0.4 : 0)); let x = 0; on.forEach(m => { const wd = w * W[m.id] / sum; put(m, x, wd, Math.min(1, sum)); x += wd; });
     },
-    wall(g, w, h, t, s, c, real) { const S = singers(), n = S.length; if (!n) return; const W = _singW(real), d = Math.min(w, h) / 3.1, gap = d * 0.06, nx = Math.ceil(w / d) + 2, ny = Math.ceil(h / d) + 1; for (let y = -1; y < ny; y++) for (let x = -1; x < nx; x++) { const dir = y % 2 ? -1 : 1, off = _mod(t * 0.045 * dir, n) , i = _mod(x - Math.floor(off) + y * 2 + 60 * n, n), m = S[i], X = (x + _mod(off, 1)) * d - d * 0.5, Y = (y + 0.55) * d - d * 0.4, a = W[m.id] || 0, cv = _vizImg((a > 0 && m.imgSing) || m.img); g.save(); g.globalAlpha *= 0.26 + a * 0.7; g.beginPath(); g.roundRect(X + gap / 2, Y + gap / 2, d - gap, d - gap, d * 0.07); g.clip(); if (cv) _cover(g, cv, X, Y, d, d, 1 + a * (0.05 + s.bass * 0.06)); else { g.fillStyle = m.color; g.fillRect(X, Y, d, d); g.fillStyle = inkFor(m.color); g.font = `700 ${d * 0.42}px Figtree, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(Array.from(m.name)[0] || '', X + d / 2, Y + d / 2); } g.restore(); } },
+    wall(g, w, h, t, s, c, real) { const S = singers(), n = S.length; if (!n) return; const W = _singW(real), d = Math.min(w, h) / 3.1, gap = d * 0.06, nx = Math.ceil(w / d) + 2, ny = Math.ceil(h / d) + 1; for (let y = -1; y < ny; y++) for (let x = -1; x < nx; x++) { const dir = y % 2 ? -1 : 1, off = _mod(t * 0.045 * dir, n) , i = _mod(x - Math.floor(off) + y * 2 + 60 * n, n), m = S[i], X = (x + _mod(off, 1)) * d - d * 0.5, Y = (y + 0.55) * d - d * 0.4, a = W[m.id] || 0, cv = _vizImg(facePic(m, (a > 0 && m.imgSing) || m.img)); g.save(); g.globalAlpha *= 0.26 + a * 0.7; g.beginPath(); g.roundRect(X + gap / 2, Y + gap / 2, d - gap, d - gap, d * 0.07); g.clip(); if (cv) _cover(g, cv, X, Y, d, d, 1 + a * (0.05 + s.bass * 0.06)); else { g.fillStyle = m.color; g.fillRect(X, Y, d, d); g.fillStyle = inkFor(m.color); g.font = `700 ${d * 0.42}px Figtree, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(Array.from(m.name)[0] || '', X + d / 2, Y + d / 2); } g.restore(); } },
     picture(g, w, h, t, s) { const cv = _vizImg(_ownPic); if (cv) _cover(g, cv, 0, 0, w, h, 1.07 + 0.05 * Math.sin(t * 0.14) + s.bass * 0.035, 0.5 + 0.2 * Math.sin(t * 0.1)); }
 });
 let _picLoad = Promise.resolve(); function loadOwnPic() { _picLoad = kvGet('viz:picture').then(p => { if (_IMG_OK(p)) _ownPic = p; }).catch(() => {}); }
@@ -3666,6 +3666,39 @@ function openVF() {
     };
     cancelAnimationFrame(_vfRaf); tick(); const on = d.querySelector('.vf-opt[aria-pressed="true"]'); if (on && prefs.vframe !== 'none') on.scrollIntoView({ block: 'center' });
 }
+// ════════════════════════════════════════════════════════════
+// 7f. FRAMED PHOTOS: a member's photo with its zoom, position and flip, for everywhere outside the photo in their row
+// The photo is cut once into a picture that, laid in a square like the others (centred, 15% down), shows what the framing box shows.
+// ════════════════════════════════════════════════════════════
+const _faces = new Map(), FACE_MAX = 1400; let _faceRun = null, _faceT = 0;
+const _faceNum = (v, d) => typeof v === 'number' && isFinite(v) ? v : d;
+// Offsets are pixels of the box they were set in. Older saves don't say which, so theirs is read from the row.
+function _faceBox(m, p) { if (_faceNum(p.b, 0) > 8) return p.b; const r = m.id !== undefined && appVisible() && _domCache[m.id], w = r && r.avatar.clientWidth; return w > 8 ? w : 90; }
+// src: which photo, their own or the one for singing. The first time it comes back uncut, and what shows it is drawn again when it is ready.
+function facePic(m, src = m.img, flip = true) {
+    const p = m.pic && typeof m.pic === 'object' ? m.pic : null, z = p ? Math.max(0.1, Math.min(20, _faceNum(p.zoom, 1))) : 1, x = p ? _faceNum(p.x, 0) : 0, y = p ? _faceNum(p.y, 0) : 0, turn = flip && !!m.flip; if (!src || (z === 1 && !x && !y && !turn)) return src || '';
+    let e = _faces.get(src); if (!e) { if (_faces.size > 80) _faces.clear(); _faces.set(src, e = { im: null, cuts: new Map(), last: {}, want: new Map() }); }
+    const own = `${m.id}/${x}/${y}/${p && p.b}`, b = x || y ? e.box && e.box[own] || ((e.box ||= {})[own] = _faceBox(m, p)) : 1, key = [z, (x / b).toFixed(4), (y / b).toFixed(4), turn].join(), hit = e.cuts.get(key); if (hit) return hit;
+    if (!e.want.has(key)) { if (e.want.size > 6) e.want.delete(e.want.keys().next().value); e.want.set(key, { z, x: x / b, y: y / b, turn }); if (!_rendering) { clearTimeout(_faceT); _faceT = setTimeout(faceCut, 60); } }
+    return e.last[turn] || src;
+}
+function _faceDraw(im, o) {
+    const w = im.naturalWidth || 800, h = im.naturalHeight || 800, tall = w < h, W = tall ? o.z : o.z * w / h, H = tall ? o.z * h / w : o.z;           // the photo's size, with the box as 1
+    // Along the longer side there is more photo than the square shows. It is kept, as far as the photo goes, for boxes that aren't square.
+    const long = (size, off, at, most) => { const top = -((1 - size) * at + off), n = Math.max(1, Math.min(most, 1 + Math.max(0, top) / at, 1 + Math.max(0, size - top - 1) / (1 - at))); return [top - at * (n - 1), n]; };
+    const [cx, cw] = tall ? [-((1 - W) * 0.5 + o.x), 1] : long(W, o.x, 0.5, w / h), [cy, ch] = tall ? long(H, o.y, 0.15, h / w) : [-((1 - H) * 0.15 + o.y), 1];
+    const px = w / W, k = Math.min(px, FACE_MAX / Math.max(cw, ch)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(cw * k)); c.height = Math.max(1, Math.round(ch * k)); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    if (o.turn) { g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(im, -cx * k, -cy * k, W * k, H * k); return c.toDataURL('image/webp', 0.93);
+}
+async function faceCut() {
+    if (_faceRun) await _faceRun; clearTimeout(_faceT); const todo = [..._faces].filter(([, e]) => e.want.size); if (!todo.length) return;
+    _faceRun = (async () => { for (const [src, e] of todo) { try { if (!e.im) { const i = new Image(); i.src = src; await i.decode(); e.im = i; } } catch (x) { e.want.forEach((o, k) => e.cuts.set(k, src)); e.want.clear(); continue; } const L = [...e.want]; e.want.clear(); for (const [k, o] of L) { if (e.cuts.size > 8) e.cuts.delete(e.cuts.keys().next().value); const u = _faceDraw(e.im, o); e.cuts.set(k, u); e.last[o.turn] = u; } } })();
+    try { await _faceRun; } finally { _faceRun = null; } facesChanged();
+}
+// Everything that shows a photo is drawn again
+function facesChanged() { _lyDrawn = ''; _ttlSig = ''; _propSig = ''; $$('[data-face]').forEach(e => { const m = mcFind(+e.dataset.face); if (m && m.img) e.style.backgroundImage = `url('${facePic(m)}')`; }); }
+// Before a picture or video is made, all of them have to be ready
+async function facesReady() { const ask = () => { if (appVisible()) singers().forEach(m => [m.img, m.imgSing].forEach(s => { facePic(m, s); facePic(m, s, false); })); }; ask(); for (let i = 0; i < 3 && (_faceRun || [..._faces.values()].some(e => e.want.size)); i++) await faceCut(); }
 
 // ════════════════════════════════════════════════════════════
 // 5b-2. LYRIC STYLES
@@ -3697,7 +3730,7 @@ function lyWordsHtml(l, chars, dup, mark = !!l.by) {
     const ink = lyInks(l); let i = 0;
     return l.text.split(/(\s+)/).map(part => /^\s*$/.test(part) ? (part && ' ') : lyTokens(part).map(w => { const hex = ink[i++]; return `<span class="lw${mark && hex ? ' by' : ''}"${dup ? ` data-w="${esc(w)}"` : ''}${hex ? ` style="--hc:${hex};--ink:${inkFor(hex)};--wc:color-mix(in srgb, ${hex} var(--ly-mix, 80%), var(--text))"` : ''}>${chars ? Array.from(w).map(x => `<b>${esc(x)}</b>`).join('') : esc(w)}</span>`; }).join('')).join('');
 }
-const lyAvatar = (M, cls = '') => `<span class="lav ${cls}${M.length > 1 ? ' multi' : ''}">${(M.length ? M : [{ color: '#77777f', name: '♪' }]).slice(0, 3).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`;
+const lyAvatar = (M, cls = '') => `<span class="lav ${cls}${M.length > 1 ? ' multi' : ''}">${(M.length ? M : [{ color: '#77777f', name: '♪' }]).slice(0, 3).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${facePic(m)}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</span>`;
 const lyChips = M => `<div class="ly-names">${M.map(m => `<i style="background:${m.color};color:${inkFor(m.color)}">${esc(m.name)}</i>`).join('')}</div>`;
 // How far each word is sung, 0 to 1; follows the Enter key while words are being timed
 const _sung = (l, W, i, t) => {
@@ -3985,7 +4018,7 @@ function lyMixPanel() {
 }
 
 // ── Screens ──
-const _lyPh = (M, cls = '') => `<div class="lph ${cls}">${(M.length ? M : [{ color: '#5b5b66', name: '♪' }]).slice(0, 4).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</div>`;
+const _lyPh = (M, cls = '') => `<div class="lph ${cls}">${(M.length ? M : [{ color: '#5b5b66', name: '♪' }]).slice(0, 4).map(m => `<i style="--hc:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${facePic(m)}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</i>`).join('')}</div>`;
 const _lyFit = (s, n, lo = 0.62) => _n3(Math.max(lo, Math.min(1, Math.sqrt(n / Math.max(1, [...s].reduce((a, c) => a + (c.charCodeAt(0) > 0x2e80 ? 1.7 : 1), 0)))))), _lyInk = l => { const h = _lyHue(l); return `--hc:${h};--ink:${inkFor(h)}`; };
 // A line broken into rows that each fill the width
 function _lyRows(s) { const w = s.trim().split(/\s+/), n = [...s].length, want = Math.max(5, Math.min(13, n / Math.max(1, Math.round(n / 11)))), out = []; w.forEach(x => { const a = out[out.length - 1]; if (a && (a + ' ' + x).length <= want + 2) out[out.length - 1] = a + ' ' + x; else out.push(x); }); return out; }
@@ -5197,7 +5230,7 @@ function openMemberCustom(uid, tab) {
     mcSel = list.some(x => x.id === uid) ? uid : list.some(x => x.id === mcSel) ? mcSel : list[0].id;
     mcBuild(); openDialog('mc-modal'); const on = $('mc-modal').querySelector('.mc-face.on'); if (on) { on.scrollIntoView({ block: 'nearest', inline: 'center' }); on.focus(); }
 }
-const _face = m => `<span class="mc-av" style="--c:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${m.img}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</span>`;
+const _face = m => `<span class="mc-av" data-face="${m.id}" style="--c:${m.color};--ink:${inkFor(m.color)}${m.img ? `;background-image:url('${facePic(m)}')` : ''}">${m.img ? '' : esc(Array.from(m.name)[0] || '')}</span>`;
 const _mcColor = (v, on, label, dis) => `<input type="color" aria-label="${label}" value="${v}" oninput="${on}" onchange="mcBuild()"${dis ? ' disabled' : ''}>`;
 const _mcRange = (id, label, min, max, step, v, txt, on) => `<label class="mc-field"><span>${label} <b id="mc-v-${id}">${txt}</b></span><div><input type="range" min="${min}" max="${max}" step="${step}" value="${v}" oninput="${on}"></div></label>`;
 const _mcSeg = (label, opts, cur, fn) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button aria-pressed="${v === cur}" onclick="${fn}('${v}')">${t}</button>`).join('')}</div>`;
@@ -5272,7 +5305,7 @@ function mcLookThumbs(m) { $$('.mc-looks button').forEach(b => { const s = b.fir
 // Anything that only changes how a member looks
 function mcTouch(m) {
     applyMemberCustom(m); mcPreview(); if (!appVisible()) mcMarks(); const f = $('mc-modal').querySelector('.mc-face.on .mc-av'); if (f) { f.style.setProperty('--c', m.color); f.style.setProperty('--ink', inkFor(m.color)); }
-    if (freeMode() || ldsCardsMode()) relayout();
+    if (freeMode() || ldsCardsMode()) relayout(); if (m.flip !== m._flip) { Object.defineProperty(m, '_flip', { value: m.flip, writable: true, configurable: true, enumerable: false }); facesChanged(); }
 }
 function mcPick(id) { mcSel = id; if (mcCopy) mcCopy = null; mcBuild(); }
 // Rename or re-key without losing any recorded lines
@@ -5316,9 +5349,9 @@ function mcMove(d) {
 // ── Photos ──
 function mcPic(f, v) {
     const m = mcFind(mcSel); if (!m) return; mcSnap('pic' + m.id);
-    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = f === 'zoom' ? Math.max(0.3, Math.min(8, Math.round(v * 100) / 100)) : Math.max(-1200, Math.min(1200, Math.round(v * 10) / 10)); mcTouch(m); _mcFrameDraw(m);
+    m.pic = Object.assign({ x: 0, y: 0, zoom: 1 }, m.pic); m.pic[f] = f === 'zoom' ? Math.max(0.3, Math.min(8, Math.round(v * 100) / 100)) : Math.max(-1200, Math.min(1200, Math.round(v * 10) / 10)); m.pic.b = Math.round(150 / _mcBoxK(m)); mcTouch(m); facesChanged(); _mcFrameDraw(m);
 }
-function mcCentre() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); delete m.pic; delete m.flip; mcTouch(m); mcBuild(); }
+function mcCentre() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); delete m.pic; delete m.flip; mcTouch(m); facesChanged(); mcBuild(); }
 // Offsets are pixels of the photo on stage, so the box scales them to its own size
 const _mcBoxK = m => { const a = appVisible() && $('row-' + m.id) && $('row-' + m.id).querySelector('.m-avatar').clientWidth; return 150 / (a > 8 ? a : 90); };
 function _mcFrameDraw(m) { const b = $('mc-framebox'); if (!b) return; _mcFrame(b, m, _mcBoxK(m)); b.classList.toggle('flip', !!m.flip); const z = (m.pic && m.pic.zoom) || 1, t = $('mc-v-zoom'); if (t) { t.textContent = z.toFixed(2) + 'x'; t.closest('label').querySelector('input').value = z; } }
@@ -5368,7 +5401,7 @@ function mcCopyGo() {
     mcList().forEach(o => { if (!who.has(o.id)) return; n++; what.forEach(g => MC_GROUPS[g].forEach(k => { if (src[k] === undefined) delete o[k]; else { const v = structuredClone(src[k]); o[k] = own ? _recolour(v, src.color, o.color) : v; } })); applyMemberCustom(o); });
     mcCopy = null; if (!appVisible()) mcMarks(); mcBuild(); toast(`Look copied to ${n} member${n === 1 ? '' : 's'}.`, 'Undo', mcUndo);
 }
-function mcReset() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); _LOOK.forEach(k => delete m[k]); delete m.pic; delete m.flip; mcTouch(m); mcBuild(); toast(`${m.name}’s look is reset.`, 'Undo', mcUndo); }
+function mcReset() { const m = mcFind(mcSel); if (!m) return; mcSnap(''); _LOOK.forEach(k => delete m[k]); delete m.pic; delete m.flip; mcTouch(m); facesChanged(); mcBuild(); toast(`${m.name}’s look is reset.`, 'Undo', mcUndo); }
 $('mc-modal').addEventListener('keydown', e => {
     const t = e.target, typing = t.matches('input[type=text]'); if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); mcUndo(); return; }
     if (t.closest('.mc-faces') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); const L = mcList(), i = L.findIndex(x => x.id === mcSel); mcPick(L[(i + (e.key === 'ArrowLeft' ? -1 : 1) + L.length) % L.length].id); const on = $('mc-modal').querySelector('.mc-face.on'); on.focus(); on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
@@ -5409,7 +5442,7 @@ let _tc = { doc: TH_DOC, people: [], hi: false };          // what is being draw
 // Everyone who sings, most time first, with their photos
 function thPeople() {
     const r = rankNow(), left = singers().slice(), sum = r.reduce((a, x) => a + x.sec, 0);
-    const list = r.map((x, i) => { const k = left.findIndex(m => m.name === x.name && m.color === x.color), m = left.splice(k, 1)[0]; return { ...x, id: m.id, i: singers().indexOf(m), sing: m.imgSing || '', pct: sum ? x.sec / sum * 100 : 0, m }; });
+    const list = r.map((x, i) => { const k = left.findIndex(m => m.name === x.name && m.color === x.color), m = left.splice(k, 1)[0]; return { ...x, id: m.id, i: singers().indexOf(m), sing: m.imgSing || '', face: facePic(m), pct: sum ? x.sec / sum * 100 : 0, m }; });
     list.empty = !sum; if (!sum) list.sort((a, b) => a.i - b.i); return list;
 }
 const thWho = w => { const L = _tc.people; if (w === '*') return thWho(_tc.doc.star && _tc.doc.star !== '*' ? _tc.doc.star : '1') || L[0] || null; return w[0] === 'm' ? L.find(p => p.id === +w.slice(1)) || null : L[(+w || 1) - 1] || null; };
@@ -5436,9 +5469,10 @@ function thImg(src) {
     e.ready = (async () => { try { const i = new Image(); i.src = src; await i.decode(); const k = Math.min(1, 2400 / Math.max(i.naturalWidth, i.naturalHeight, 1)), c = _cv(i.naturalWidth * k || 600, i.naturalHeight * k || 600); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); e.im = c; } catch (x) {} })(); return e;
 }
 const _cv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
-const _thSrcs = d => [d.bg.k === 'picture' ? assets[d.bg.src] : '', ...d.layers.map(l => l.type === 'photo' ? assets[l.src] : ''), ..._tc.people.flatMap(p => [p.img, p.sing])].filter(Boolean);
+const _thSrcs = d => [d.bg.k === 'picture' ? assets[d.bg.src] : '', ...d.layers.map(l => l.type === 'photo' ? assets[l.src] : ''), ..._tc.people.flatMap(p => [p.img, p.sing, p.face])].filter(Boolean);
 // Waits for every photo and font a design needs
 async function thReady(d) {
+    await facesReady();
     _tc.people = thPeople(); const fonts = new Set([d.f1, d.f2, ...d.layers.map(l => l.font).filter(f => f && f[0] !== '$')]);
     const text = d.layers.map(l => l.text ? thText(l.text) : '').join('') + _tc.people.map(p => p.name + p.name.toUpperCase()).join('') + '0123456789.:%?s' + (d.mys ? d.mys.word + d.mys.word.toUpperCase() : '');
     await Promise.all([..._thSrcs(d).map(s => thImg(s).ready), ...(document.fonts ? [...fonts].flatMap(f => [700, 900].map(w => document.fonts.load(`${w} 40px ${f}`, text).catch(() => {}))) : [])]);
@@ -5476,7 +5510,7 @@ function thHidden(d, L) {
     const m = d.mys; if (!m || !m.on || !L.length || L.hide) return L; const kept = thKept(d, L), [r, g, b] = _rgb(m.c); if (_thImgs.size > 200) [..._thImgs.keys()].filter(k => k.startsWith('hidden|')).forEach(k => _thImgs.delete(k));
     const M = L.map((p, i) => {
         if (kept.has(p.id)) return p; const t = [0, 0.24, -0.2, 0.12, -0.1, 0.34][i % 6], color = m.cols === 'keep' ? p.color : m.cols === 'mix' ? TH_MIX[i % TH_MIX.length] : '#' + [r, g, b].map(v => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)).toString(16).padStart(2, '0')).join('');
-        return { ...p, mask: true, name: m.word.replace(/#/g, p.i + 1) || ' ', color, img: _thMask(m, p, color), sing: '' };
+        return { ...p, mask: true, name: m.word.replace(/#/g, p.i + 1) || ' ', color, img: _thMask(m, p, color), face: '', sing: '' };
     });
     M.empty = L.empty; M.word = m.word.replace(/\s*#/g, '') || '???'; M.noGroup = m.group; M.hide = [...L.filter(p => !kept.has(p.id)).map(p => p.name), ...(m.group ? [thGroup(d)] : [])].filter(Boolean); return M;
 }
@@ -5632,7 +5666,7 @@ function thDrawGroup(q, l) {
 // ── Charts ──
 function thDrawChart(q, l) {
     const L = thPick(l), n = L.length, { w, h } = l; if (!n) return; const fake = l.data === 'fake', none = _tc.people.empty && !fake, val = x => fake ? x.len : none ? 1 - x.rank / Math.max(6, n) * 0.85 : x.p.sec, top = Math.max(0.001, ...L.map(val)), sum = L.reduce((a, x) => a + val(x), 0) || 1, ink = thColor(l.c), long = fake ? L.map(x => x.len / 100 * (_tc.people.empty ? 24 : _tc.people[0].sec)) : [], tx = x => l.val === 'hide' || none ? '?' : l.val === 'pct' ? (fake ? x.len / sum * 100 : x.p.pct).toFixed(1) + '%' : (v => v >= 100 ? fmtTime(v) : v.toFixed(1))(fake ? long[x.rank] : x.p.sec), show = l.val !== 'none';
-    const face = (x, cx, cy, s) => { q.save(); q.translate(cx, cy); thPhoto(q, x.p, x.p.img, { shape: 'circle', py: -60, bd: { w: l.ring === 'all' || (l.ring === 'first' && !x.rank) ? s * (l.ring === 'first' ? 0.07 : 0.045) : 0, c: l.rc } }, s, s); q.restore(); }, box = (x, y, a, b, r, c) => { q.save(); q.translate(x + a / 2, y + b / 2); thPath(q, 'rect', a, b, r); q.fillStyle = c; q.fill(); q.restore(); }, line = thRgba(ink, 0.16);
+    const face = (x, cx, cy, s) => { q.save(); q.translate(cx, cy); thPhoto(q, x.p, x.p.face || x.p.img, { shape: 'circle', py: -60, bd: { w: l.ring === 'all' || (l.ring === 'first' && !x.rank) ? s * (l.ring === 'first' ? 0.07 : 0.045) : 0, c: l.rc } }, s, s); q.restore(); }, box = (x, y, a, b, r, c) => { q.save(); q.translate(x + a / 2, y + b / 2); thPath(q, 'rect', a, b, r); q.fillStyle = c; q.fill(); q.restore(); }, line = thRgba(ink, 0.16);
     if (l.style === 'bars') {
         const row = h / (n + (n - 1) * l.gap / 100), nw = l.num ? Math.min(row * 0.7, w * 0.12) : 0, pic = l.photos ? Math.min(row, w * 0.3) : 0, x0 = -w / 2 + nw + (pic ? pic + row * 0.22 : 0), z = Math.min(row * 0.5, w * 0.12), bh = l.names ? row * l.thick / 100 : row * Math.max(l.thick, 40) / 100, vw = show && !l.names ? z * 2.4 : 0, bw = w / 2 - x0 - vw;
         L.forEach((x, i) => { const y = -h / 2 + i * row * (1 + l.gap / 100), by = l.names ? y + row * 0.94 - bh : y + (row - bh) / 2, r = bh * l.r / 100, ty = (y + by) / 2 + row * 0.02, tz = Math.min(z, (by - y) * 0.95); if (nw) thLabel(q, String(x.rank + 1), -w / 2 + nw * 0.4, y + row / 2, nw * 0.8, row * 0.62, '$1', x.rank ? ink : thColor(l.rc, x.p)); if (pic) face(x, -w / 2 + nw + pic / 2, y + row / 2, pic * (l.ring === 'first' && x.rank ? 0.84 : 1)); if (l.track) box(x0, by, bw, bh, r, line); const f = Math.max(bh * (l.r ? 1 : 0.1), bw * val(x) / top); box(x0, by, f, bh, r, thColor(l.bc, x.p)); if (l.names) thLabel(q, x.p.name, x0, ty, bw * 0.68, tz, l.font, ink, 'left'); if (show) thLabel(q, tx(x), w / 2, l.names ? ty : y + row / 2, bw * 0.3 + vw, l.names ? tz : z, l.font, ink, 'right'); if (l.crown && !x.rank && pic) thCrown(q, -w / 2 + nw + pic * 0.5, y - pic * 0.02, pic * 0.42); });
@@ -5698,7 +5732,7 @@ function thDraw(g, d, k, cache, hi) {
     const real = _tc.people; _tc = { doc: d, people: thHidden(d, real), hi: !!hi, k }; try { _thDrawAll(g, d, k, cache); } finally { _tc.people = real; }
 }
 function _thDrawAll(g, d, k, cache) {
-    const W = d.w, H = d.h, hi = _tc.hi; const ctx = JSON.stringify([W, H, k, d.pal, d.f1, d.f2, thSong(d), thGroup(d), d.line, d.mys, _tc.people.map(p => [p.name, p.color, p.sec, p.i, p.mask ? p.img : p.img.length, p.sing.length, !!(p.img && thImg(p.img).im)])]), seen = new Set();
+    const W = d.w, H = d.h, hi = _tc.hi; const ctx = JSON.stringify([W, H, k, d.pal, d.f1, d.f2, thSong(d), thGroup(d), d.line, d.mys, _tc.people.map(p => [p.name, p.color, p.sec, p.i, p.mask ? p.img : p.img.length, p.sing.length, (p.face || '').length, !!(p.face && thImg(p.face).im), !!(p.img && thImg(p.img).im)])]), seen = new Set();
     const get = (id, o, make) => { if (!cache) return make(); const key = ctx + JSON.stringify(o) + (o.src ? !!(assets[o.src] && thImg(assets[o.src]).im) : ''), e = cache.get(id); seen.add(id); if (e && e.key === key) return e.cv; const cv = make(); cache.set(id, { key, cv }); return cv; };
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W * k, H * k); g.drawImage(get('bg', d.bg, () => { const c = _cv(W * k, H * k), q = c.getContext('2d'); q.scale(k, k); thDrawBg(q, d, W, H); return c; }), 0, 0);
     d.layers.forEach(l => { if (l.hide) return; const { op, blend, name, lock, hide, ...look } = l; g.globalAlpha = op / 100; g.globalCompositeOperation = blend; g.drawImage(get(l.id, look, () => thSheet(l, W, H, k)), 0, 0); });
@@ -6014,7 +6048,7 @@ function endRender(back) { _rendering = false; if (stOpen) syncFrame(); $('app')
 // With a watermark under it, the chart is drawn with the bars and not with the background
 const chartOver = () => { const c = $('distributionChart'); return sdvVisible && c.width > 0 && c.getClientRects().length > 0 && $('mark-stage').childElementCount > 0; };
 async function makePainter(W, H) {
-    await vizReady();
+    await vizReady(); renderTick(0, _vizT);          // the photos may only just have been cut
     const f = $('frame'), [fw, fh] = FRAMES[edit.aspect], k = W / fw, clock = new Map(), size = photoSizer(() => W / f.getBoundingClientRect().width);
     let text = members.map(m => m.name + m.name.toUpperCase() + (m.pos || '') + (m.badge || '')).join('') + lyrics.map(l => l.text + (l.rom || '') + (l.tr || '')).join('') + edit.titles.map(x => x.text + (x.sub || '') + (x.sub2 || '')).join('') + prefs.lyricsChat + $('title-input').value + 'Next: Group chat Delivered LIVE watching Everyone Lyrics now ago HA @&!0123456789.,:% ';
     // Fonts are embedded for the characters in use and styles for the parts on stage. A frame that brings a new one gets them again.
@@ -6311,7 +6345,7 @@ function putLook(l) {
 function deleteLook(i) { const before = _looks; _storeLooks(before.filter((_, j) => j !== i)); toast('Look deleted', 'Undo', () => _storeLooks(before)); }
 
 // ── Cards: whole-picture title and result screens ──
-const rankNow = () => { const s = {}; timelineClips.forEach(c => s[c.memberId] = (s[c.memberId] || 0) + clipLen(c)); return singers().map(m => ({ name: m.name, color: m.color, img: m.img || '', sec: s[m.id] || 0 })).sort((a, b) => b.sec - a.sec); };
+const rankNow = () => { const s = {}; timelineClips.forEach(c => s[c.memberId] = (s[c.memberId] || 0) + clipLen(c)); return singers().map(m => ({ id: m.id, name: m.name, color: m.color, img: m.img || '', pic: m.pic, flip: m.flip, sec: s[m.id] || 0 })).sort((a, b) => b.sec - a.sec); };
 
 // ── Pictures ──
 let _pic = null, _picBlob = null, _picRun = 0;
@@ -6332,7 +6366,7 @@ async function drawPicture() {
 }
 function savePicture() { if (_picBlob) _download(_picBlob, _slug(_pic.mode === 'moment' ? currentTitle() || 'line distribution' : _pic.x.text) + (_pic.mode === 'moment' ? '-' + now().toFixed(1).replace('.', '-') + 's' : '-ranking') + '.png'); }
 async function cardPicture(x, list, aspect) {
-    const [fw, fh] = FRAMES[aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    const [fw, fh] = FRAMES[aspect], k = 1080 / Math.min(fw, fh), W = Math.round(fw * k), H = Math.round(fh * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); cardHtml(x, list); await facesReady();
     const text = x.text + x.sub + list.map(m => m.name + m.name.toUpperCase()).join('') + '0123456789.,:% ', html = cardHtml(x, list), css = await sceneCss(text + html.replace(/<[^>]*>/g, ''), fw, fh);
     const holder = document.createElement('div'); holder.innerHTML = html;
     const im = await sceneImage([{ html: `<div id="frame" xmlns="http://www.w3.org/1999/xhtml"><div id="titles-stage">${new XMLSerializer().serializeToString(holder)}</div></div>` }], css, W, H, fw, fh);
@@ -6350,7 +6384,7 @@ async function momentPicture() {
 // ── Comparing and adding up ──
 let _st = { tab: 'compare', a: 0, b: 1, on: null };
 function statSets() {
-    const read = (g, title) => { const sec = saveSeconds(g), by = new Map(); g.members.forEach((m, i) => { if (m.logo) return; const k = String(m.name).trim().toUpperCase(), e = by.get(k) || { name: nameShown(m.name), color: _MX_HEX.test(m.color) ? m.color : '#888888', img: _IMG_OK(m.img) ? m.img : '', sec: 0 }; e.sec += sec[i]; by.set(k, e); }); return { title, by, sum: sec.reduce((a, b) => a + b, 0) }; };
+    const read = (g, title) => { const sec = saveSeconds(g), by = new Map(); g.members.forEach((m, i) => { if (m.logo) return; const k = String(m.name).trim().toUpperCase(), e = by.get(k) || { name: nameShown(m.name), color: _MX_HEX.test(m.color) ? m.color : '#888888', img: _IMG_OK(m.img) ? m.img : '', pic: m.pic, flip: m.flip === true, sec: 0 }; e.sec += sec[i]; by.set(k, e); }); return { title, by, sum: sec.reduce((a, b) => a + b, 0) }; };
     const out = _sgLoadAll().map(g => read(g, g.title)); if (appVisible() && timelineClips.length) out.unshift(read(currentGroup(''), (currentTitle() || 'UNTITLED') + ' (open now)')); return out;
 }
 function openStats(tab) { const s = statSets(); if (!s.length) { toast('Save a distribution first.'); return; } closeDialogs(); _st = { tab: tab || 'compare', a: 0, b: Math.min(1, s.length - 1), on: new Set(s.map((_, i) => i).filter(i => !/\(open now\)$/.test(s[i].title) || s.length === 1)) }; drawStats(); openDialog('stats-dialog'); }
@@ -6471,8 +6505,8 @@ const CARD_INS = { none: 'Nothing', fade: 'Fade in', rise: 'Rise', drop: 'Drop',
 const CARD_OUTS = { fade: 'Fade', up: 'Slide up', side: 'Slide sideways', wipe: 'Wipe', iris: 'Circle', zoom: 'Zoom', blinds: 'Blinds', cut: 'Straight cut' };
 const CARD_SNDS = { chime: 'Chime', chords: 'Warm chords', beat: 'Beat', riser: 'Riser', roll: 'Drum roll', whoosh: 'Whoosh', boom: 'Boom', sparkle: 'Sparkles' };
 // Cards from older saves carry none of these, and look the way they did
-const CARD_DEF = { look: '', sub2: '', font: '', align: '', caps: false, size: 100, color: '', bg: 'theme', c1: '#ff2d78', c2: '#5b2dff', angle: 135, pic: '', dim: 45, blur: 0, logo: '', logoSize: 24, logoRound: false, who: true, photos: false, secs: true, pct: true, inn: 'none', pace: 100, leave: 'fade', grow: false, rev: false, snd: '', key: '', file: '', from: 0, vol: 80, sIn: 0.2, sOut: 0.8, under: false };
-const CARD_NUM = { size: [40, 200], angle: [0, 360], dim: [0, 90], blur: [0, 20], logoSize: [8, 70], pace: [30, 300], from: [0, 3600], vol: [0, 100], sIn: [0, 5], sOut: [0, 5] };
+const CARD_DEF = { look: '', sub2: '', font: '', align: '', caps: false, size: 100, color: '', bg: 'theme', c1: '#ff2d78', c2: '#5b2dff', angle: 135, pic: '', dim: 45, blur: 0, picZoom: 100, picX: 50, picY: 50, logo: '', logoSize: 24, logoRound: false, who: true, photos: false, secs: true, pct: true, inn: 'none', pace: 100, leave: 'fade', grow: false, rev: false, snd: '', key: '', file: '', from: 0, vol: 80, sIn: 0.2, sOut: 0.8, under: false };
+const CARD_NUM = { size: [40, 200], angle: [0, 360], dim: [0, 90], blur: [0, 20], picZoom: [100, 500], picX: [0, 100], picY: [0, 100], logoSize: [8, 70], pace: [30, 300], from: [0, 3600], vol: [0, 100], sIn: [0, 5], sOut: [0, 5] };
 const cdFull = x => { const c = { ...CARD_DEF, ...x }, L = CARD_LOOKS[x.type]; if (!Object.hasOwn(L, c.look)) c.look = Object.keys(L)[0]; return c; };
 const introCard = () => edit.titles.find(x => x.type === 'intro'), outroCard = () => edit.titles.find(x => x.type === 'end'), cdLen = x => x.end - x.start;
 const _own = x => x && !x.under ? x : null;                                       // a card with time of its own
@@ -6537,6 +6571,7 @@ function dropCards(list) { list.forEach(x => { if (x.type === 'intro' && !x.unde
 const _cdInk = c => { if (c.bg === 'theme') return ''; const light = c.bg === 'members' || c.bg === 'pic' ? true : inkFor(c.bg === 'color' ? c.c1 : _hexMix(c.c1, c.c2, 0.5)) !== '#0b0b0d'; return light ? '#ffffff' : '#0b0b0d'; };
 const _cdSec = s => s >= 600 ? fmtTime(s) : s.toFixed(1);
 function cardHtml(x, list, marks = '') {
+    list = list.map(m => m.pic || m.flip ? { ...m, img: facePic(m), pic: null, flip: false } : m);
     const c = cdFull(x), n = list.length, intro = x.type === 'intro', sum = list.reduce((a, m) => a + (m.sec || 0), 0), top = Math.max(0.001, ...list.map(m => m.sec || 0)), pics = c.photos;
     const okPic = m => m.img && _IMG_OK(m.img), bgOf = m => okPic(m) ? `background-image:url('${m.img}')` : '', first = m => okPic(m) ? '' : esc(Array.from(m.name)[0] || ''), pic = m => `<span class="cd-pic" style="${bgOf(m)}">${first(m)}</span>`, who = m => `--c:${m.color};--ink:${inkFor(m.color)}`;
     let a = 0; const A = () => ` data-a="${a++}"`, logo = c.logo && assets[c.logo], font = _fontOk(c.font) ? c.font : '';
@@ -6567,7 +6602,7 @@ function cardHtml(x, list, marks = '') {
         once('art', () => logo ? `<img class="cd-logo${c.logoRound ? ' round' : ''}" alt="" src="${logo}"${A()}>` : ''); once('h3', () => `<h3${A()}>${esc(c.text)}</h3>`); once('p1', () => c.sub ? `<p${A()}>${esc(c.sub)}</p>` : ''); once('p2', () => c.sub2 ? `<p class="cd-more"${A()}>${esc(c.sub2)}</p>` : ''); once('head', () => `<header>${o.art}${o.h3}${o.p1}${o.p2}</header>`); return f(o); };
     const tx = c.color || _cdInk(c), more = CARD_MORE[x.type][c.look], body = more ? _cdMore(more) : B[c.look](), vars = [font && `--stage-font:${font}`, c.size !== 100 && `--k:${c.size / 100}`, big, tx && `--text:${tx};--text3:color-mix(in srgb, ${tx} 68%, transparent)`, c.bg !== 'theme' && `--bg4:color-mix(in srgb, ${tx} 14%, transparent)`].filter(Boolean).join(';');
     const base = c.bg === 'color' ? c.c1 : c.bg === 'blend' ? `linear-gradient(${c.angle}deg, ${c.c1}, ${c.c2})` : c.bg === 'members' ? `linear-gradient(${c.angle}deg, ${(n > 1 ? list.map(m => m.color) : [c.c1, c.c2]).map(k => _hexMix(k, '#0b0b0d', 0.42)).join()})` : c.bg === 'pic' ? '#0b0b0d' : '';
-    const back = c.bg === 'pic' && assets[c.pic] ? `<div class="cd-bg" style="background-image:url('${assets[c.pic]}')${c.blur ? `;filter:blur(${c.blur / 5}cqmin);inset:-${c.blur / 2}cqmin` : ''}"></div><div class="cd-bg" style="background:rgba(0,0,0,${c.dim / 100})"></div>` : '';
+    const back = c.bg === 'pic' && assets[c.pic] ? `<div class="cd-bg" style="background-image:url('${assets[c.pic]}')${c.blur ? `;filter:blur(${c.blur / 5}cqmin);inset:-${c.blur / 2}cqmin` : ''}${c.picX !== 50 || c.picY !== 50 ? `;background-position:${c.picX}% ${c.picY}%` : ''}${c.picZoom !== 100 ? `;transform:scale(${c.picZoom / 100});transform-origin:${c.picX}% ${c.picY}%` : ''}"></div><div class="cd-bg" style="background:rgba(0,0,0,${c.dim / 100})"></div>` : '';
     return `<div class="card ${intro ? 'intro' : 'end'} look-${c.look}${n > 8 ? ' many' : ''}${c.align ? ' al-' + c.align : ''}${c.caps ? ' caps' : ''}" style="--n:${n};--logo:${c.logoSize}cqmin;${esc(vars)}${base ? `;background:${base}` : ''}">${back}${marks}${body}</div>`;
 }
 function _cdRing(P, g) { let at = 0; const s = P.map(([k, p]) => { const a = at; at += p * g; return `${k} ${a.toFixed(2)}% ${at.toFixed(2)}%`; }); return `conic-gradient(${s.join()}${s.length ? ',' : ''}color-mix(in srgb, var(--text) 10%, transparent) ${at.toFixed(2)}% 100%)`; }
@@ -6730,7 +6765,7 @@ function cardProps(x) {
     return `<h2>${intro ? 'Intro screen' : 'Outro screen'}</h2><div class="field"><label>Length <output>${+cdLen(x).toFixed(1)}s</output></label><input type="range" aria-label="Length" min="1" max="20" step="0.5" value="${cdLen(x)}" onpointerdown="_propGrab(true)" onkeydown="_propGrab(true)" oninput="this.previousElementSibling.lastElementChild.textContent=this.value+'s';setCardLen(selItems()[0].ref, +this.value)"></div><p class="builder-note" style="margin:0">${c.under ? `The song plays under the ${intro ? 'intro' : 'outro'}.` : intro ? 'The song starts after the intro.' : 'The song stops before the outro.'}</p>`
         + _sec('Style', looks)
         + _sec('Text', _cdTxt('Heading', c.text, 'text', 120) + _cdTxt('Second line', c.sub, 'sub', 120) + _cdTxt('Third line', c.sub2, 'sub2', 200, intro ? 'Album, year, group' : 'Thanks for watching') + _fontSel(c.font) + r('Text size', 'size', 5, '%') + `<div class="field"><span>Line up</span><div class="seg">${[['', 'Auto'], ['left', 'Left'], ['center', 'Centre'], ['right', 'Right']].map(([v, n]) => `<button aria-pressed="${c.align === v}" onclick="lySnapshot();cdSet('align', '${v}')">${n}</button>`).join('')}</div></div>` + _sw('Capital letters', c.caps, 'caps') + _colr('Colour', c.color || _cdInk(c) || (document.body.dataset.theme === 'light' ? '#111111' : '#ffffff'), 'color') + (c.color ? `<button class="btn ghost" onclick="lySnapshot();cdSet('color', '')">Pick the colour for me</button>` : ''))
-        + _sec('Background', _sel('Fill', c.bg, CARD_BGS, 'bg') + (c.bg === 'color' ? _colr('Colour', c.c1, 'c1') : c.bg === 'blend' ? _colr('From', c.c1, 'c1') + _colr('To', c.c2, 'c2') + r('Direction', 'angle', 5, '°') : c.bg === 'members' ? r('Direction', 'angle', 5, '°') : c.bg === 'pic' ? `<button class="btn" onclick="cdPic('pic')">${c.pic ? 'Change the picture' : 'Choose a picture'}</button>` + r('Darken', 'dim', 5, '%') + r('Blur', 'blur', 1, '') : ''))
+        + _sec('Background', _sel('Fill', c.bg, CARD_BGS, 'bg') + (c.bg === 'color' ? _colr('Colour', c.c1, 'c1') : c.bg === 'blend' ? _colr('From', c.c1, 'c1') + _colr('To', c.c2, 'c2') + r('Direction', 'angle', 5, '°') : c.bg === 'members' ? r('Direction', 'angle', 5, '°') : c.bg === 'pic' ? `<button class="btn" onclick="cdPic('pic')">${c.pic ? 'Change the picture' : 'Choose a picture'}</button>` + (c.pic ? r('Zoom', 'picZoom', 5, '%') + r('Left or right', 'picX', 1, '%') + r('Up or down', 'picY', 1, '%') : '') + r('Darken', 'dim', 5, '%') + r('Blur', 'blur', 1, '') : ''))
         + _sec('Logo or album cover', `<button class="btn" onclick="cdPic('logo')">${c.logo ? 'Change the picture' : 'Choose a picture'}</button>${c.logo ? (c.look === 'cover' ? '' : r('Size', 'logoSize', 1, '') + _sw('Round', c.logoRound, 'logoRound')) + `<button class="btn ghost" onclick="lySnapshot();cdSet('logo', '')">Take it away</button>` : ''}`)
         + (c.look === 'plain' && intro ? '' : _sec(intro ? 'Members' : 'Results', (res ? '' : _sw('Member names', c.who, 'who')) + (CARD_NOPIC.includes(c.look) ? '' : _sw('Member photos', c.photos, 'photos')) + (res ? _sw('Seconds', c.secs, 'secs') + _sw('Percentages', c.pct, 'pct') + _sw('Count up', c.grow, 'grow') + _sw('Most lines comes last', c.rev, 'rev') : '')))
         + _sec('Animation', _sel('Comes in with', c.inn, CARD_INS, 'inn') + r('Speed', 'pace', 10, '%') + _sel(intro ? 'Gives way to the video with' : 'Covers the video with', c.leave, CARD_OUTS, 'leave') + (c.leave === 'cut' ? '' : _rng('Takes', x.fade, 0, 2, 0.1, 's', "propSet('fade', +this.value)")))
@@ -7180,7 +7215,7 @@ function _mxClean(raw) {
     if (logo) o.logo = true;
     if (_IMG_OK(raw.imgSing)) o.imgSing = raw.imgSing;
     _MX_COLOR_KEYS.forEach(k => { if (_MX_HEX.test(raw[k])) o[k] = raw[k]; });
-    if (raw.pic && typeof raw.pic === 'object') o.pic = { x: _mxNum(raw.pic.x, 0), y: _mxNum(raw.pic.y, 0), zoom: Math.max(0.1, _mxNum(raw.pic.zoom, 1)) };
+    if (raw.pic && typeof raw.pic === 'object') o.pic = { x: _mxNum(raw.pic.x, 0), y: _mxNum(raw.pic.y, 0), zoom: Math.max(0.1, _mxNum(raw.pic.zoom, 1)), ...(+raw.pic.b > 8 ? { b: Math.min(4000, _mxNum(raw.pic.b, 90)) } : {}) };
     const has = (o, k) => typeof k === 'string' && k !== '' && Object.hasOwn(o, k), num = (k, lo, hi) => { if (raw[k] != null && isFinite(Number(raw[k]))) o[k] = Math.max(lo, Math.min(hi, Number(raw[k]))); };
     if (has(MC_SHAPES, raw.shape)) o.shape = raw.shape; if (has(MC_FX, raw.photoFx)) o.photoFx = raw.photoFx; if (has(MC_PATTERNS, raw.barPattern)) o.barPattern = raw.barPattern; if (_fontOk(raw.font)) o.font = raw.font;
     const badge = _mxText(raw.badge, 8); if (badge) o.badge = badge; if (raw.flip === true) o.flip = true; if (raw.italic === true) o.italic = true; num('glow', 0, 100); num('nameSize', 60, 130); num('borderW', 0, 12);
@@ -7376,7 +7411,8 @@ function renderTick(dt, clock) {
         const f = Math.min(1, disp / targetMax * (ldsStyle === 4 ? v4Speed : 1)).toFixed(4);
         if (d.fill !== f) d.row.style.setProperty('--fill', d.fill = f);
         const src = (d.act && m.imgSing) || m.img || '';
-        if (d.src !== src) { d.src = src; d.avatar.style.backgroundImage = src ? `url('${src}')` : ''; d.avatar.dataset.i = src || m.logo ? '' : Array.from(m.name)[0] || ''; [d.pop, d.leadImg].forEach(i => src ? i.src = src : i.removeAttribute('src')); }
+        if (d.src !== src) { d.src = src; d.avatar.style.backgroundImage = src ? `url('${src}')` : ''; d.avatar.dataset.i = src || m.logo ? '' : Array.from(m.name)[0] || ''; src ? d.pop.src = src : d.pop.removeAttribute('src'); }
+        const tip = facePic(m, src, false); if (d.tip !== tip) { d.tip = tip; tip ? d.leadImg.src = tip : d.leadImg.removeAttribute('src'); }
     });
     (autoSort ? order : [...members].sort(byRank)).forEach((m, i) => { const d = _domCache[m.id], r = String(i + 1); if (d && d.r !== r) d.rank.textContent = d.r = r; });
     placeRows(order, dt);
