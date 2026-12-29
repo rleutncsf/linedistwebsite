@@ -9,7 +9,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 ## Get started
 
 1. Download [`line_distribution.html`](line_distribution.html) and open it in Chrome or Edge on a computer.
-2. Add your members: name, colour, photo and a key for each one. Press **Start**.
+2. Add your members: name, colour, photo and a key for each one. Press a key to light up its member's row and check it works. Then press **Start**.
 3. Load a song with **Video** or **Audio** at the top.
 4. Press Play. Press a member's key when they start singing, and again when they stop.
 5. Open **Edit video** to fix the timing and add text.
@@ -51,6 +51,7 @@ All: everybody
 ```
 
 **Look**
+- The settings panel is split into topics: Look, Layout, Motion, Background, Lyrics, Show and More. In the video editor there is also Edit, which opens by itself when you select something.
 - 56 layouts: rows such as Piano, Ribbon and Concert ticket, cards such as Vinyl and Bubble tea, and 13 that use the whole stage, such as Spotlight, Formation, Mosaic and Pie.
 - 20 sorting animations for when members change places, such as Leapfrog, Somersault, Shuffle and deal, and Glitch, with a speed setting. Overtakes can be marked with arrows, a flash, a sweep of light or a crown for the new leader. A few joined-up layouts, such as Pie, keep their own movement.
 - Bars grow against the current leader, or against a fixed maximum: a number of seconds you set, or the most lines any member has by the end of the song.
