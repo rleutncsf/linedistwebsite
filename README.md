@@ -155,4 +155,5 @@ Plain HTML, CSS and JavaScript, with no build step. These load from the web when
 
 - [Chart.js](https://www.chartjs.org/) for the share chart
 - [Mediabunny](https://mediabunny.dev/) for reading and writing video files
+- [kuromoji.js](https://github.com/takuyaa/kuromoji.js) and its IPADIC dictionary for kanji readings
 - [Google Fonts](https://fonts.google.com/)
