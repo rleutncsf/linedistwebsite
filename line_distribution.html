@@ -1681,7 +1681,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <label class="field ly-chat-row" data-for="chat voice"><span>Whose phone is it?</span><select id="ly-me" onchange="setLyricsOpt('lyricsMe', +this.value)"></select></label>
             <label class="field ly-chat-row" data-for="chat"><span>Chat name</span><input type="text" id="ly-chat" maxlength="40" placeholder="Song title" oninput="setLyricsOpt('lyricsChat', this.value)"></label>
             <label class="field ly-chat-row" data-for="chat"><span>Bubble colours</span><select id="ly-bubble" onchange="setLyricsOpt('lyricsBubble', this.value)"><option value="member">Member colours</option><option value="plain">Blue and grey</option></select></label>
-            <label class="field ly-chat-row" data-for="type search code novel"><span>Japanese and Korean typing</span><select id="ly-typing" onchange="setLyricsOpt('lyricsTyping', this.value)"><option value="pad">Phone keys, with the keypad</option><option value="plain">Phone keys, no keypad</option><option value="off">Letter by letter</option></select></label>
+            <label class="field ly-chat-row" data-for="type search code novel"><span>Japanese and Korean typing</span><select id="ly-typing" onchange="setLyricsOpt('lyricsTyping', this.value)"><option value="plain">Phone keys</option><option value="pad">Phone keys, with the keypad shown</option><option value="off">Letter by letter</option></select></label>
             <label class="switch ly-chat-row" data-for="chat">Reactions<input type="checkbox" id="ly-react" onchange="setLyricsOpt('lyricsReact', this.checked)"></label>
             <label class="field ly-sub-row"><span>Main line</span><select id="ly-main" onchange="setLyricsOpt('lyricsMain', this.value)"><option value="text">Original lyrics</option><option value="rom">Romanization</option><option value="tr">Translation</option></select></label>
             <label class="switch ly-sub-row" data-k="text">Original lyrics underneath<input type="checkbox" id="ly-s-text" onchange="setLyricsOpt('lyricsOrig', this.checked)"></label>
@@ -4445,7 +4445,7 @@ async function readAllKanji(only) {
 // Japanese: a key is tapped until its kana comes round (か き く), marks are added after it (か が), and the kana of a whole word turn into kanji.
 // Korean: the Cheonjiin pad, which builds vowels from ㅣ ㆍ ㅡ, and where a consonant hangs on to the syllable before until its vowel comes (산 사니).
 // ════════════════════════════════════════════════════════════
-if (!['pad', 'plain', 'off'].includes(prefs.lyricsTyping)) prefs.lyricsTyping = 'pad'; LY_KEYS.push('lyricsTyping');
+if (!['pad', 'plain', 'off'].includes(prefs.lyricsTyping)) prefs.lyricsTyping = 'plain'; LY_KEYS.push('lyricsTyping');
 const LY_TYPES = new Set(['type', 'search', 'code', 'novel']), TK_JA = ['あ', 'か', 'さ', 'た', 'な', 'は', 'ま', 'や', 'ら', '゛゜小', 'わ', '、。?!'], TK_KO = ['ㅣ', 'ㆍ', 'ㅡ', 'ㄱㅋ', 'ㄴㄹ', 'ㄷㅌ', 'ㅂㅍ', 'ㅅㅎ', 'ㅈㅊ', '.,?!', 'ㅇㅁ', '␣'];
 const _TK_ROWS = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの', 'はひふへほ', 'まみむめも', 'やゆよ', 'らりるれろ', '', 'わをんー', '、。？！'], _TK_MARK = {}; 'がかぎきぐくげけごこざさじしずすぜせぞそだたぢちでてどとばはびひぶふべへぼほっつぁあぃいぅうぇえぉおゃやゅゆょよゎわゔう'.match(/../g).forEach(([a, b]) => { _TK_MARK[a] = [b]; }); 'ぱばはぴびひぷぶふぺべへぽぼほづっつ'.match(/.../g).forEach(([a, b, c]) => { _TK_MARK[a] = [c, b]; });
 // Every tap needed for one kana: [key, what it shows, whether it is finished]
@@ -6870,7 +6870,7 @@ function bootExtras() { loadGroups(); renderLooks(); loadDrafts().then(sweepMedi
 // "LINEDIST", the length of the description (4 bytes), the description as JSON, then the files one after another.
 // ════════════════════════════════════════════════════════════
 const PROJ_MAGIC = 'LINEDIST', PROJ_EXT = '.linedist';
-const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], lyricsTyping: ['pad', 'plain', 'off'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'], shineWho: ['sing', 'all'], shineInk: ['white', 'member', 'one'], shineDir: ['on', 'back', 'both'], vfCrop: Object.keys(VF_CROPS) };
+const LOOK_LISTS = { lyricsPos: ['bottom', 'top', 'side', 'full'], video: VIDEO_STYLES, columns: ['auto', 1, 2, 3], lyricsBubble: ['member', 'plain'], lyricsMain: ['text', 'rom', 'tr'], lyricsTyping: ['plain', 'pad', 'off'], eqPlace: ['strip', 'top', 'behind', 'full', 'panel'], beatWho: ['all', 'sing'], names: ['caps', 'typed'], shineWho: ['sing', 'all'], shineInk: ['white', 'member', 'one'], shineDir: ['on', 'back', 'both'], vfCrop: Object.keys(VF_CROPS) };
 // A look can come from any file: known settings of the right kind only
 function lookClean(l) {
     if (!l || typeof l !== 'object') return null; const o = { name: 'Project' }, own = (L, v) => typeof v === 'string' && Object.hasOwn(L, v), num = v => typeof v === 'number' && isFinite(v);
