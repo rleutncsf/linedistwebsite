@@ -1361,6 +1361,15 @@ body.vstyle-dim #app.has-video:not(.ly-bare).lyrics-full #lyrics-stage::before {
 /* The bars, lyrics and chart lie over the watermark layer; everything they used to hide with a background of their own has the same colour behind it */
 #app .main-content-area, #app.has-bg #lyrics-stage, #app #lyrics-stage, #app #lyrics-stage.big-box, body #app.has-video.show-chart #chart-container-wrap, #app #chart-container-wrap { z-index: 2; } #app #lyrics-stage { position: relative; background: transparent; } #app.has-bg #stage { z-index: auto; }
 
+/* Placed by hand */
+#app #lyrics-stage.free { position: absolute !important; grid-area: auto !important; flex: none !important; left: var(--px) !important; top: var(--py) !important; width: var(--pw) !important; height: var(--ph) !important; right: auto !important; bottom: auto !important; min-height: 0 !important; max-height: none !important; pointer-events: none; } #app #lyrics-stage.free:not(.screen) { overflow: visible; } #app #lyrics-stage.free:not(.screen)::before { content: none !important; } #app:not(.ly-bare) #lyrics-stage.free:not(.screen, [data-shade="letters"]) #ly-shade { display: block !important; }
+#app.has-video #inline-video-wrap.free { position: absolute !important; flex: none; left: var(--px); top: var(--py); width: var(--pw); height: auto; aspect-ratio: var(--ar); } #inline-video-wrap.free #bg-video { position: absolute; inset: 0; }
+#pos-layer { position: absolute; inset: 0; z-index: 9; overflow: hidden; touch-action: none; } .pos-box { position: absolute; border: 2px solid var(--accent); border-radius: 3px; cursor: move; touch-action: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(0, 0, 0, .35); outline: none; } .pos-box:focus-visible, .pos-box:focus { background: color-mix(in srgb, var(--accent) 10%, transparent); z-index: 1; }
+.pos-box > span { position: absolute; left: -2px; top: -2px; padding: 5px 9px; font: 600 13px/1 var(--ui); background: #111116; color: #fff; border-radius: 3px 0 6px 0; pointer-events: none; } .pos-box > b { position: absolute; width: 28px; height: 28px; margin: -14px; display: grid; place-items: center; } .pos-box > b::after { content: ''; width: 12px; height: 12px; border-radius: 3px; background: #fff; border: 2px solid var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+.pos-box > b[data-d*=n] { top: 0; } .pos-box > b[data-d*=s] { top: 100%; } .pos-box > b[data-d*=w] { left: 0; } .pos-box > b[data-d*=e] { left: 100%; } .pos-box > b:is([data-d=n], [data-d=s]) { left: 50%; cursor: ns-resize; } .pos-box > b:is([data-d=w], [data-d=e]) { top: 50%; cursor: ew-resize; } .pos-box > b:is([data-d=nw], [data-d=se]) { cursor: nwse-resize; } .pos-box > b:is([data-d=ne], [data-d=sw]) { cursor: nesw-resize; }
+.pos-box.thin > b { width: 20px; height: 20px; margin: -10px; } .pos-box.thin > b[data-d*=n] { top: -9px; } .pos-box.thin > b[data-d*=s] { top: calc(100% + 9px); } .pos-box.thin > b:is([data-d=w], [data-d=e]) { display: none; } .pos-box.thin > span { top: auto; bottom: calc(100% + 1px); left: 12px; border-radius: 6px 6px 0 0; }
+.pos-g { position: absolute; display: none; background: var(--rec); z-index: 2; pointer-events: none; } .pos-g.v { top: 0; bottom: 0; width: 1.5px; } .pos-g.h { left: 0; right: 0; height: 1.5px; } #pos-bar { position: absolute; right: 10px; top: 10px; z-index: 3; display: flex; gap: 6px; padding: 6px; border-radius: 10px; background: var(--panel); box-shadow: 0 4px 18px rgba(0, 0, 0, .4); } #pos-layer.busy #pos-bar { visibility: hidden; } #pos-fields h3 { margin: 12px 0 8px; } #pos-fields input { width: 100%; }
+
 /* Exporting and recording in full screen */
 dialog#export-dialog:has(#ex-run:not(.hidden)) { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; overflow: hidden; background: #000; }
 #ex-run:not(.hidden) { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0; background: #000; }
@@ -1599,7 +1608,7 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
     <div id="eq-host-strip"><canvas id="eq-viz"></canvas></div>
     <div id="lyrics-stage"><div id="ly-now" class="lyx-root"></div><div id="ly-next"></div><div id="ly-shade"></div></div>
     <div id="mark-stage"></div><div id="titles-stage"></div><div id="fade-cover"></div>
-    </div></div>
+    </div><div id="pos-layer" class="hidden"></div></div>
 
     <aside id="inspector" aria-label="Settings">
         <nav id="insp-nav" aria-label="Settings topics"><button data-t="clip">Edit</button><button data-t="look">Look</button><button data-t="layout">Layout</button><button data-t="motion">Motion</button><button data-t="back">Background</button><button data-t="lyrics">Lyrics</button><button data-t="show">Show</button><button data-t="more">More</button></nav>
@@ -1617,8 +1626,9 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <h2>Layout</h2>
             <div class="field" id="columns-field"><span>Columns</span><div class="seg" id="columns-seg"></div></div>
             <div class="field"><label for="sizeSlider">Line size <output id="size-out"></output></label><div class="inline"><input type="range" id="sizeSlider" min="20" max="300" oninput="updateLineSizes(this.value, true)"><button class="v-btn" id="size-auto-btn" onclick="resetLineSizeAuto()">Fit</button></div></div>
-            <label class="field"><span>Video position</span><select id="vid-style-select" onchange="setVideoStyle(this.value)">
-                <option value="right">Right</option><option value="left">Left</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="dim">Dimmed background</option><option value="none">Hidden, audio only</option></select></label>
+            <label class="field"><span>Video position</span><select id="vid-style-select" onchange="pickPos('vid', this.value)">
+                <option value="right">Right</option><option value="left">Left</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="dim">Dimmed background</option><option value="none">Hidden, audio only</option><option value="free">Where I put it</option></select></label>
+            <button class="btn pos-btn" onclick="placeMode(!_placing)" aria-pressed="false" title="Drag them where you want them, and pull a corner to resize">Move the video and lyrics</button><div id="pos-fields" class="hidden"></div>
             <button class="btn" id="vf-row" onclick="openVF()" title="What surrounds the video">Video frame: <span id="vf-btn"></span></button>
         </section>
         <section data-t="motion">
@@ -1675,7 +1685,8 @@ dialog#thumb-dialog { width: 100vw; height: 100dvh; max-width: none; max-height:
             <button class="btn ly-chat-row" data-for="mix" onclick="openLyricStyles()">Change the animation</button>
             <button class="btn" id="ly-font-btn" onclick="openFonts('lyrics')" title="Choose the font for the lyrics"></button>
             <label class="switch">Karaoke fill<input type="checkbox" id="ly-kar" onchange="setLyricsOpt('karaoke', this.checked)"></label>
-            <label class="field"><span>Position</span><select id="ly-pos" onchange="setLyricsOpt('lyricsPos', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option><option value="side">Beside the bars</option><option value="full">Instead of the bars</option></select></label>
+            <label class="field"><span>Position</span><select id="ly-pos" onchange="pickPos('lyr', this.value)"><option value="bottom">Below the bars</option><option value="top">Above the bars</option><option value="side">Beside the bars</option><option value="full">Instead of the bars</option><option value="free">Where I put them</option></select></label>
+            <button class="btn pos-btn" onclick="placeMode(!_placing)" aria-pressed="false" title="Drag them where you want them, and pull a corner to resize">Move the video and lyrics</button>
             <label class="switch" id="ly-room-row" title="Off: the lyrics lie over the picture, and the bars and video keep their size and place.">Make room for the lyrics<input type="checkbox" id="ly-room" onchange="setLyricsOpt('lyricsRoom', this.checked)"></label>
             <label class="field"><span>Text size</span><input type="range" id="ly-size" min="60" max="200" step="5" oninput="setLyricsOpt('lyricsSize', +this.value)"></label>
             <label class="field ly-chat-row" data-for="chat voice"><span>Whose phone is it?</span><select id="ly-me" onchange="setLyricsOpt('lyricsMe', +this.value)"></select></label>
@@ -3786,7 +3797,7 @@ function composeVF(g, k, rect, footage) {
 // ── Choosing one ──
 function setVF(k, v) {
     if (k) setPref(k, v); const F = VFRAMES, p = prefs; Object.entries({ vframe: F, vfShape: VF_SHAPES, vfCrop: VF_CROPS, vfInk: VF_INKS }).forEach(([n, l]) => { if (!Object.hasOwn(l, p[n])) p[n] = VF_DEF[n]; }); Object.entries(VF_RANGE).forEach(([n, [a, b]]) => { p[n] = typeof p[n] === 'number' && isFinite(p[n]) ? Math.max(a, Math.min(b, p[n])) : VF_DEF[n]; });
-    $('vf-btn').textContent = F[p.vframe].n; if ($('vf-dialog').open) _vfPanel(); if (!_rendering) stepVF(now());
+    $('vf-btn').textContent = F[p.vframe].n; if ($('vf-dialog').open) _vfPanel(); if (!_rendering) { applyPos(); stepVF(now()); }
 }
 function resetVF() { Object.entries(VF_DEF).forEach(([k, v]) => { if (k !== 'vframe') setPref(k, v); }); setVF(); }
 function _vfPanel() {
@@ -4032,7 +4043,7 @@ function lyShade() {
 // Puts the lyrics where they were asked to be: a strip, next to the bars, or in the bars' place
 function placeLyrics() {
     const app = $('app'), el = $('lyrics-stage'), show = prefs.lyrics && lyrics.length > 0, pos = prefs.lyricsPos, id = prefs.lyricsStyle; ['top', 'side', 'full'].forEach(p => app.classList.toggle('lyrics-' + p, show && pos === p)); app.classList.toggle('show-lyrics', show);
-    const host = pos === 'side' ? $('right-panel') : pos === 'full' ? $('stage') : $('frame'), before = pos === 'side' ? $('eq-host-panel') : pos === 'full' ? $('col-divider') : $('titles-stage'); if (el.parentElement !== host) host.insertBefore(el, before);
+    const host = pos === 'side' ? $('right-panel') : pos === 'full' ? $('stage') : $('frame'), before = pos === 'side' ? $('eq-host-panel') : pos === 'full' ? $('col-divider') : $('titles-stage'); if (prefs.lyrFree) { if (el.parentElement !== $('frame')) $('frame').insertBefore(el, $('titles-stage')); } else if (el.parentElement !== host) host.insertBefore(el, before);
     el.classList.toggle('big-box', pos === 'side' || pos === 'full'); el.classList.toggle('screen', lyScreen(id)); app.classList.toggle('ly-room', !!prefs.lyricsRoom || lyScreen(id)); el.dataset.look = id; if (id === 'classic' && $('ly-now')._style) { const r = $('ly-now'); r._style = r._sig = null; delete r.dataset.ly; r.classList.remove('lyx-screen', 'lyx', 'lwide'); r.innerHTML = ''; _lyDrawn = ''; }
     syncStage();
 }
@@ -4888,7 +4899,7 @@ inspTab(_inspLook);
 let _awakeT = 0;
 function toggleUI(hide) {
     const h = document.body.classList.toggle('ui-hidden', hide);
-    if (h) _wake();
+    if (h) { placeMode(false); _wake(); }
 }
 function _wake() { if (!document.body.classList.contains('ui-hidden')) return; document.body.classList.add('pointer-awake'); clearTimeout(_awakeT); _awakeT = setTimeout(() => document.body.classList.remove('pointer-awake'), 1600); }
 addEventListener('pointermove', _wake, { passive: true }); addEventListener('pointerdown', _wake, { passive: true });
@@ -4913,7 +4924,7 @@ function syncStage() {
     app.classList.toggle('panel-on', sdvVisible || app.classList.contains('eq-panel') || app.classList.contains('lyrics-side') || (v && videoStyle !== 'dim' && videoStyle !== 'none'));
     $('vid-btn').setAttribute('aria-pressed', v); $('aud-btn').setAttribute('aria-pressed', hasSrc(audio));
     $('stage').style.setProperty('--split', (_split || (colCount() > 1 ? 60 : 50)) + '%');
-    relayout();
+    applyPos(); relayout();
 }
 (function initSplitter() {
     const d = $('col-divider'), stage = $('stage'); let on = false;
@@ -4927,6 +4938,72 @@ function syncStage() {
     });
     ['pointerup', 'pointercancel'].forEach(k => d.addEventListener(k, () => { on = false; d.classList.remove('dragging'); }));
     d.addEventListener('dblclick', () => { _split = null; syncStage(); });
+})();
+
+// ── Placing the video and the lyrics by hand ──
+// Everything is kept in percent of the picture, so it holds in any size and in the export. The video's height follows from its width.
+const POS_DEF = { vidFree: false, vidX: 50, vidY: 25, vidW: 50, lyrFree: false, lyrX: 10, lyrY: 75, lyrW: 80, lyrH: 20 }, POS_ITEMS = { vid: { n: 'Video', f: ['X', 'Y', 'W'] }, lyr: { n: 'Lyrics', f: ['X', 'Y', 'W', 'H'] } }, POS_NAMES = { X: 'From the left', Y: 'From the top', W: 'Width', H: 'Height' };
+Object.entries(POS_DEF).forEach(([k, v]) => { if (typeof prefs[k] !== typeof v) prefs[k] = v; });
+let _placing = false, _posRaf = 0, _posDrag = null;
+const _posEl = p => p === 'vid' ? $('inline-video-wrap') : $('lyrics-stage'), _posBase = p => p === 'vid' ? $('stage') : $('frame');
+const _posCan = p => p === 'vid' ? hasSrc(video) && !['dim', 'none'].includes(videoStyle) : prefs.lyrics && lyrics.length > 0;
+// The space a video needs with its frame, for each unit of width and height
+function _posShape() { if (!vfOn()) return [_vfWide(), _vfTall()]; const L = vfLayout(prefs, 1000, 1000, _vfWide(), _vfTall()), C = Math.cos(L.r), S = Math.abs(Math.sin(L.r)), z = prefs.vfSize / 100; return [(L.W * C + L.H * S) / z, (L.W * S + L.H * C) / z]; }
+function _posClean() { const p = prefs, c = (k, a, b) => { p[k] = isFinite(p[k]) ? Math.round(Math.max(a, Math.min(b, p[k])) * 100) / 100 : POS_DEF[k]; }; ['vid', 'lyr'].forEach(i => { c(i + 'W', 8, 150); c(i + 'X', -p[i + 'W'] / 2, 100 - p[i + 'W'] / 2); }); c('lyrH', 5, 120); const [a, b] = _posShape(), S = $('stage'), h = p.vidW * (S.offsetWidth || 16) / (S.offsetHeight || 9) * b / a; c('vidY', -h / 2, 100 - h / 2); c('lyrY', -p.lyrH / 2, 100 - p.lyrH / 2); }
+function applyPos() {
+    _posClean(); const p = prefs, V = _posEl('vid'), L = _posEl('lyr'), vf = p.vidFree && _posCan('vid'), set = (e, o) => Object.entries(o).forEach(([k, v]) => e.style.setProperty(k, v)); V.classList.toggle('free', vf); L.classList.toggle('free', p.lyrFree);
+    set(V, { '--px': p.vidX + '%', '--py': p.vidY + '%', '--pw': p.vidW + '%', '--ar': _posShape().map(v => v.toFixed(3)).join('/') }); set(L, { '--px': p.lyrX + '%', '--py': p.lyrY + '%', '--pw': p.lyrW + '%', '--ph': p.lyrH + '%' });
+    $('vid-style-select').value = vf ? 'free' : videoStyle; $('ly-pos').value = p.lyrFree ? 'free' : p.lyricsPos; if (p.lyrFree) $('ly-room-row').classList.add('hidden'); if (_placing) _posFields();
+}
+// Where something is now, in percent
+function _posNow(p) {
+    const e = _posEl(p).getBoundingClientRect(), b = _posBase(p).getBoundingClientRect(); let [x, y, w, h] = [e.left - b.left, e.top - b.top, e.width, e.height]; if (w < 2 || h < 2) return null;
+    if (p === 'vid' && !prefs.vidFree) { const [a, c] = _posShape(), k = Math.min(w / a, h / c); x += (w - a * k) / 2; y += (h - c * k) / 2; w = a * k; h = c * k; } return { X: x / b.width * 100, Y: y / b.height * 100, W: w / b.width * 100, H: h / b.height * 100 };
+}
+// Taking hold of one keeps the other where it is too, since they can share a side of the picture
+function _posFree() { const now = ['vid', 'lyr'].filter(p => _posCan(p) && !prefs[p + 'Free']).map(p => [p, _posNow(p)]); now.forEach(([p, r]) => { if (!r) return; POS_ITEMS[p].f.forEach(k => setPref(p + k, r[k])); setPref(p + 'Free', true); }); if (now.length) { placeLyrics(); } }
+function pickPos(p, v) {
+    if (v === 'free') { if (p === 'vid' && ['dim', 'none'].includes(videoStyle)) setVideoStyle('right'); if (!_posCan(p)) { applyPos(); toast(p === 'vid' ? 'Load a video first.' : 'Add lyrics first.'); return; } _posFree(); placeMode(true, p); return; }
+    setPref(p + 'Free', false); p === 'vid' ? setVideoStyle(v) : setLyricsOpt('lyricsPos', v); if (_placing && !['vid', 'lyr'].some(_posCan)) placeMode(false);
+}
+function resetPos() { const was = Object.keys(POS_DEF).map(k => [k, prefs[k]]), go = l => { l.forEach(([k, v]) => setPref(k, v)); placeLyrics(); }; go([['vidFree', false], ['lyrFree', false]]); toast('Back to the usual places', 'Undo', () => go(was)); }
+function _posBox(p, o) { _posFree(); Object.entries(o).forEach(([k, v]) => setPref(p + k, v)); applyPos(); _lyDrawn = ''; }
+function placeMode(on, focus) {
+    if (on === _placing && !focus) return; if (on && !['vid', 'lyr'].some(_posCan)) { toast('Load a video or add lyrics first.'); return; } if (on) toggleUI(false);
+    _placing = on; _posDrag = null; const L = $('pos-layer'); L.classList.toggle('hidden', !on); $$('.pos-btn').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Done moving' : 'Move the video and lyrics'; }); $('pos-fields').classList.toggle('hidden', !on); cancelAnimationFrame(_posRaf); if (!on) return;
+    L.innerHTML = `<i class="pos-g v"></i><i class="pos-g h"></i>` + Object.entries(POS_ITEMS).map(([p, x]) => `<div class="pos-box" data-p="${p}" tabindex="0" role="group" aria-label="${x.n}: drag to move, arrow keys to nudge"><span>${x.n}</span>${(p === 'vid' ? ['nw', 'ne', 'sw', 'se'] : ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se']).map(d => `<b data-d="${d}"></b>`).join('')}</div>`).join('') + `<div id="pos-bar"><button class="btn ghost" onclick="resetPos()">Reset</button><button class="btn" onclick="placeMode(false)">Done</button></div>`;
+    _posFields(); const tick = () => { if (!_placing) return; if (_rendering || !appVisible()) { placeMode(false); return; } _posRaf = requestAnimationFrame(tick); _posDraw(); }; tick(); if (focus) L.querySelector(`[data-p="${focus}"]`).focus({ preventScroll: true });
+}
+function _posDraw() { const m = $('monitor').getBoundingClientRect(); $$('.pos-box', $('pos-layer')).forEach(e => { const p = e.dataset.p, r = _posCan(p) && _posNow(p); e.classList.toggle('hidden', !r); if (!r) return; const b = _posBase(p).getBoundingClientRect(); _put(e, 'left', _px(b.left - m.left + r.X / 100 * b.width)); _put(e, 'top', _px(b.top - m.top + r.Y / 100 * b.height)); _put(e, 'width', _px(r.W / 100 * b.width)); _put(e, 'height', _px(r.H / 100 * b.height)); e.classList.toggle('thin', r.H / 100 * b.height < 84); }); }
+function _posFields() {
+    const F = $('pos-fields'), can = Object.keys(POS_ITEMS).filter(_posCan), key = can.join(); if (F.dataset.k !== key) { F.dataset.k = key; F.innerHTML = can.map(p => `<h3>${POS_ITEMS[p].n}</h3><div class="ed-two">${POS_ITEMS[p].f.map(k => `<label class="field"><span>${POS_NAMES[k]} (%)</span><input type="number" step="1" data-pos="${p + k}" onchange="_posType('${p}', '${k}', this.value)"></label>`).join('')}</div>`).join(''); }
+    const at = {}; can.forEach(p => at[p] = _posNow(p)); $$('[data-pos]', F).forEach(i => { const r = at[i.dataset.pos.slice(0, 3)]; if (r && i !== document.activeElement) i.value = Math.round(r[i.dataset.pos[3]] * 10) / 10; });
+}
+function _posType(p, k, v) { v = parseFloat(v); if (isFinite(v)) _posBox(p, { [k]: v }); document.activeElement.blur(); _posFields(); }
+(function initPlacing() {
+    const L = $('pos-layer'), guide = (s, x) => { const g = L.querySelector('.pos-g.' + s); g.style.display = x == null ? 'none' : 'block'; if (x != null) g.style[s === 'v' ? 'left' : 'top'] = _px(x); };
+    L.addEventListener('pointerdown', e => {
+        const b = e.target.closest('.pos-box'); if (!b || e.button || _posDrag) return; e.preventDefault(); b.focus({ preventScroll: true }); L.setPointerCapture(e.pointerId); const p = b.dataset.p;
+        _posDrag = { p, d: e.target.dataset.d || '', cx: e.clientX, cy: e.clientY, id: e.pointerId, moved: false, was: Object.keys(POS_DEF).map(k => [k, prefs[k]]) };
+    });
+    L.addEventListener('pointermove', e => {
+        const D = _posDrag; if (!D || e.pointerId !== D.id) return; const dx = e.clientX - D.cx, dy = e.clientY - D.cy; if (!D.moved) { if (Math.hypot(dx, dy) < 3) return; D.moved = true; _posFree(); D.o = _posNow(D.p); L.classList.add('busy'); if (!D.o) { _posDrag = null; return; } }
+        // In pixels of the screen, from the corner of what the percentages count from
+        const B = _posBase(D.p).getBoundingClientRect(), f = $('frame').getBoundingClientRect(), o = D.o, W = B.width, H = B.height; let l = o.X / 100 * W, t = o.Y / 100 * H, r = l + o.W / 100 * W, b = t + o.H / 100 * H; const ar = (r - l) / (b - t), d = D.d, vid = D.p === 'vid';
+        const fx = f.left - B.left, fy = f.top - B.top, gx = [0, f.width / 2, f.width].map(v => v + fx), gy = [0, f.height / 2, f.height].map(v => v + fy), q = vid ? 'lyr' : 'vid', s = _posCan(q) && _posNow(q); if (s) { const Q = _posBase(q).getBoundingClientRect(), x = Q.left - B.left + s.X / 100 * Q.width, y = Q.top - B.top + s.Y / 100 * Q.height, w = s.W / 100 * Q.width, h = s.H / 100 * Q.height; gx.push(x, x + w / 2, x + w); gy.push(y, y + h / 2, y + h); }
+        const near = (G, vs) => { let best = null; if (!e.altKey) G.forEach(g => vs.forEach(v => { const k = g - v; if (Math.abs(k) < 7 && (!best || Math.abs(k) < Math.abs(best[0]))) best = [k, g]; })); return best || [0, null]; }; let sx = [0, null], sy = [0, null];
+        if (!d) { l += dx; r += dx; t += dy; b += dy; sx = near(gx, [l, (l + r) / 2, r]); sy = near(gy, [t, (t + b) / 2, b]); l += sx[0]; r += sx[0]; t += sy[0]; b += sy[0]; }
+        else if (vid) { const w0 = r - l, h0 = b - t, east = d.includes('e'), south = d.includes('s'); let w = Math.max(W * 0.08, ((w0 + (east ? dx : -dx)) + (h0 + (south ? dy : -dy)) * ar) / 2); sx = near(gx, [east ? l + w : r - w]); if (sx[1] != null) w += east ? sx[0] : -sx[0]; else { sy = near(gy, [south ? t + w / ar : b - w / ar]); if (sy[1] != null) w += (south ? sy[0] : -sy[0]) * ar; } if (east) r = l + w; else l = r - w; if (south) b = t + w / ar; else t = b - w / ar; }
+        else { const mw = W * 0.08, mh = H * 0.05; if (/[we]/.test(d)) { const east = d.includes('e'); sx = near(gx, [(east ? r : l) + dx]); if (east) r = Math.max(l + mw, r + dx + sx[0]); else l = Math.min(r - mw, l + dx + sx[0]); } if (/[ns]/.test(d)) { const south = d.includes('s'); sy = near(gy, [(south ? b : t) + dy]); if (south) b = Math.max(t + mh, b + dy + sy[0]); else t = Math.min(b - mh, t + dy + sy[0]); } }
+        _posBox(D.p, { X: l / W * 100, Y: t / H * 100, W: (r - l) / W * 100, ...(vid ? {} : { H: (b - t) / H * 100 }) }); const m = $('monitor').getBoundingClientRect(); guide('v', sx[1] == null ? null : sx[1] + B.left - m.left); guide('h', sy[1] == null ? null : sy[1] + B.top - m.top);
+    });
+    const end = back => { const D = _posDrag; _posDrag = null; L.classList.remove('busy'); if (_placing) { guide('v'); guide('h'); } if (D && D.moved) { if (back) { D.was.forEach(([k, v]) => setPref(k, v)); } placeLyrics(); } };
+    L.addEventListener('pointerup', () => end()); L.addEventListener('pointercancel', () => end(true));
+    addEventListener('keydown', e => {
+        if (!_placing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape' && !e.target.matches('input, textarea, select')) { e.preventDefault(); e.stopImmediatePropagation(); if (_posDrag) end(true); else placeMode(false); return; }
+        const b = e.target.closest && e.target.closest('.pos-box'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!b || !d || e.ctrlKey || e.metaKey) return; e.preventDefault(); e.stopImmediatePropagation(); const p = b.dataset.p, k = e.shiftKey ? 5 : 0.5, r = _posNow(p); if (r) _posBox(p, { X: r.X + d[0] * k, Y: r.Y + d[1] * k });
+    }, true);
+    ['loadedmetadata', 'resize'].forEach(n => video.addEventListener(n, applyPos));
 })();
 
 // ── Columns, line size, row positions ──
@@ -6759,7 +6836,7 @@ function deleteGroupTpl(i) { const before = _groups; _storeGroups(before.filter(
 let _looks = readJSON('KPOP_LOOKS', []); if (!Array.isArray(_looks)) _looks = [];
 function renderLooks() { $('look-list').innerHTML = _looks.map((l, i) => `<span class="look"><button onclick="useLook(${i})">${esc(l.name)}</button><button onclick="deleteLook(${i})" aria-label="Delete ${esc(l.name)}" title="Delete">${icon('x')}</button></span>`).join(''); }
 function _storeLooks(l) { _looks = l; safeStorage.setItem('KPOP_LOOKS', JSON.stringify(l)); renderLooks(); }
-const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), ...Object.keys(SHINE_DEF), ...Object.keys(VF_DEF), 'names'];
+const LOOK_KEYS = ['style', 'theme', 'font', 'columns', 'video', 'lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', 'sort', ...LY_KEYS, ...MOVE_KEYS, ...Object.keys(VIZ_DEF), ...Object.keys(BEAT_DEF), ...Object.keys(SHINE_DEF), ...Object.keys(VF_DEF), ...Object.keys(POS_DEF), 'names'];
 function makeLook(name) {
     const l = { name: name.slice(0, 40), size: _userSize() ? currentLineHeight : null, cards: cardsColumns, chart: sdvVisible, pct: pctRevealed, max: $('max-chk').checked ? maxTop ? 'top' : $('max-input').value : null, lc: structuredClone(LC) };
     LOOK_KEYS.forEach(k => l[k] = prefs[k]); return l;
@@ -6773,7 +6850,7 @@ function saveLook() {
 function useLook(i) { putLook(_looks[i]); toast(`Look: ${_looks[i].name}`); }
 function putLook(l) {
     LC = Object.assign(structuredClone(LC_DEF), structuredClone(l.lc || {})); applyLC(true);
-    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); MOVE_KEYS.forEach(k => setMove(k, l[k] ?? { moveStyle: 'glide', movePace: 100, moveMark: 'none' }[k])); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
+    selectTheme(l.theme); selectFont(l.font); setSort(!!l.sort); MOVE_KEYS.forEach(k => setMove(k, l[k] ?? { moveStyle: 'glide', movePace: 100, moveMark: 'none' }[k])); Object.entries(POS_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setVideoStyle(l.video); ['lyrics', 'lyricsPos', 'lyricsSize', 'karaoke', ...LY_KEYS].forEach(k => setLyricsOpt(k, l[k] ?? prefs[k]));
     Object.entries(VIZ_DEF).forEach(([k, v]) => setPref(k, l[k] ?? v)); setViz();
     setPref('columns', l.columns); setPref('cardCols', cardsColumns = l.cards || 0);
     if (l.size) { safeStorage.setItem('KPOP_LINE_SIZE', String(l.size)); safeStorage.setItem('KPOP_LINE_SIZE_USER', '1'); } else safeStorage.removeItem('KPOP_LINE_SIZE_USER');
