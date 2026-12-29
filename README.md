@@ -93,6 +93,7 @@ All: everybody
 
 **Thumbnails**
 - Choose **Make a thumbnail** in the editor, or after an export. It starts from your song, members, photos and results.
+- Everything is sorted into topics: Templates, Words, Style, Hide, Add and Layers. **Add** shows each part in your design's own fonts and colours before you pick it.
 - 26 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
 - Bars can show made-up placements as a teaser. Shuffle them, or set each member's place and bar length. Your real results don't change.
 - Turn on **Hide who the members are** to avoid spoilers. Every photo, name and colour is replaced, in any template, by shadow figures, question marks, photocard backs, pixels or a blur. Show only the members you choose. The editor points out anything that could still give someone away, such as the group's name or a picture you added.
