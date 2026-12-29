@@ -70,7 +70,7 @@ All: everybody
 - 80 bar styles in three groups. Rows include a train, a pencil, a laser sword, a music player and a neon tube. Cards include polaroids, candles, potions and speedometers. Whole-stage styles include a Ferris wheel, a photo wall, rockets and a bullseye.
 - Choose the number of columns, or leave it on Auto. Card styles such as Portrait line, Mini box and Photocard can go from one column to everyone in a single row.
 - Names in capitals, or exactly as you typed them.
-- Optional percentages, share chart and member positions.
+- Optional percentages, share chart and member positions. Seconds and percentages can have one or two decimals.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
 **Video editor**
