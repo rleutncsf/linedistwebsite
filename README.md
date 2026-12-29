@@ -32,7 +32,7 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
 - Join lines together or split them, keeping their singers, subtitles and word times.
-- Show them in 56 styles. Some are screens, such as a group chat, a record player, photocards, stories, a comic page, a rhythm game or a notebook. Others animate the words, such as a bouncing ball, split-flap board, balloons, 3D blocks, an LED sign and hanging signs.
+- Show them in 73 styles, or make your own. Some are screens, such as a group chat, a record player, photocards, a comic page, a cinema sign, love letters, a metro line or a news channel. Others animate the words, such as a bouncing ball, balloons, keyboard keys, a slot machine, folded paper and hanging signs.
 - Or make your own: choose how words arrive, move while they're sung and leave, plus the lettering and speed. Start from a ready-made mix, or press **Surprise me**.
 - Place them above, below, beside or instead of the bars. Above and below, they lie over the picture, so the bars and video never move or change size. Turn on **Make room for the lyrics** to give them a space of their own.
 - An optional shadow keeps the words readable over a background or a dimmed video. It comes in 10 shapes, such as soft, pill, ribbon, cloud or just around the letters, with a strength setting.
@@ -60,7 +60,7 @@ All: everybody
 - 43 moving backgrounds, such as a lightstick ocean, a concert crowd, a galaxy, the singer's photo or your own picture. Change the speed, zoom, blur, edges and colour behind, or lay a second one on top.
 - 33 equalizers that follow the song, under, above, behind or beside the bars. Choose which notes they follow, add glow or a reflection, and put a panel or any moving background behind them.
 - Backgrounds and equalizers take the colours of whoever is singing, all members, a rainbow or colours you pick, so audio-only videos don't look empty.
-- **Video frames:** put the video in one of 46 frames, such as neon light, a Polaroid-style photo, a photocard sleeve, an old television, a phone or a gold frame, or cut it to one of 17 shapes. Set the crop, colours, text, size, tilt, shadow and zoom, or let the frame take the colour of whoever is singing.
+- **Video frames:** put the video in one of 61 frames, such as neon light, a Polaroid-style photo, a photocard sleeve, a cassette, a backstage pass, an arcade machine or a billboard, or cut it to one of 22 shapes. Set the crop, colours, text, size, tilt, shadow and zoom, or let the frame take the colour of whoever is singing.
 - **Shine on the bars:** choose from 8 kinds, such as a sweep, stripes, sparkles or a rainbow, and set who shines, the colour, direction, speed, strength and width. It rises on upright bars.
 - Beat effects: photos, bars or both pulse with the song, for everyone or whoever is singing. The strength is adjustable.
 - Choose the number of columns, or leave it on Auto. Card styles such as Portrait line, Mini box and Photocard can go from one column to everyone in a single row.
@@ -72,7 +72,7 @@ All: everybody
 - **Intro**, **Song** and **Outro** buttons in the control bar jump to each part, or add the screen if it isn't there yet.
 - Separate tracks for the intro and the outro, plus watermarks, text, images, lyrics, video, audio and each member.
 - Intro and outro screens with their own time: the song starts after the intro and stops before the outro, even when the song is trimmed or a screen gets longer.
-- 14 intro styles, such as a magazine cover, polaroids, a concert ticket, a cassette or a player select screen, and 14 outro styles, such as a podium, a race, bubbles, a receipt, a scoreboard or rolling credits. Change the text, font, colours, background picture, logo, animations and transitions.
+- 21 intro styles, such as a magazine cover, a concert ticket, a record sleeve, backstage passes, a film countdown or a stage curtain, and 21 outro styles, such as a podium, a race, a scoreboard, lightsticks, a skyline, a trophy or an end screen with room for YouTube's buttons. Change the text, font, colours, background picture, logo, animations and transitions.
 - Intros and outros can have their own sound: 8 built-in ones, or your own file.
 - Watermarks, as text or a picture: in one place, repeated all over, drifting, or moving from corner to corner. Put one on every new video automatically. They sit over the background and equalizer, behind the bars and lyrics, or in front of everything if you prefer.
 - Album covers and other images, for part of the video or all of it.
@@ -94,7 +94,7 @@ All: everybody
 **Thumbnails**
 - Choose **Make a thumbnail** in the editor, or after an export. It starts from your song, members, photos and results.
 - Everything is sorted into topics: Templates, Words, Style, Hide, Add and Layers. **Add** shows each part in your design's own fonts and colours before you pick it.
-- 26 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
+- 37 templates, plus a blank one. Pick a featured member for the close-up styles, or press **Surprise me**.
 - Bars can show made-up placements as a teaser. Shuffle them, or set each member's place and bar length. Your real results don't change.
 - Turn on **Hide who the members are** to avoid spoilers. Every photo, name and colour is replaced, in any template, by shadow figures, question marks, photocard backs, pixels or a blur. Show only the members you choose. The editor points out anything that could still give someone away, such as the group's name or a picture you added.
 - Move, resize and turn anything. Add text, photos, members, charts, shapes and your own pictures, and change their fonts, colours, outlines, shadows and glow.
