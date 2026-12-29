@@ -32,6 +32,8 @@ Everything is in one file, `line_distribution.html`. There is nothing to install
 - Set times by pressing Enter as each line starts, or type them in.
 - Karaoke fill: words colour in as they're sung. Times are estimated, read from karaoke LRC files, or tapped in word by word.
 - Join lines together or split them, keeping their singers, subtitles and word times.
+- Every style works with Japanese, Chinese and Korean. Lines break between words, not inside them.
+- Kanji can show their readings above them, in every style. Press **Fill in the readings** to add them with a Japanese dictionary (18 MB, loaded only when you ask), then correct any the song sings differently. You can also paste lyrics that already have them, like 夜空(よぞら).
 - Show them in 73 styles, or make your own. Some are screens, such as a group chat, a record player, photocards, a comic page, a cinema sign, love letters, a metro line or a news channel. Others animate the words, such as a bouncing ball, balloons, keyboard keys, a slot machine, folded paper and hanging signs.
 - Or make your own: choose how words arrive, move while they're sung and leave, plus the lettering and speed. Start from a ready-made mix, or press **Surprise me**.
 - Place them above, below, beside or instead of the bars. Above and below, they lie over the picture, so the bars and video never move or change size. Turn on **Make room for the lyrics** to give them a space of their own.
