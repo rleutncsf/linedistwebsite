@@ -67,9 +67,10 @@ All: everybody
 - **Video frames:** put the video in one of 61 frames, such as neon light, a Polaroid-style photo, a photocard sleeve, a cassette, a backstage pass, an arcade machine or a billboard, or cut it to one of 22 shapes. Set the crop, colours, text, size, tilt, shadow and zoom, or let the frame take the colour of whoever is singing.
 - **Shine on the bars:** choose from 8 kinds, such as a sweep, stripes, sparkles or a rainbow, and set who shines, the colour, direction, speed, strength and width. It rises on upright bars.
 - Beat effects: photos, bars or both pulse with the song, for everyone or whoever is singing. The strength is adjustable.
+- 80 bar styles in three groups. Rows include a train, a pencil, a laser sword, a music player and a neon tube. Cards include polaroids, candles, potions and speedometers. Whole-stage styles include a Ferris wheel, a photo wall, rockets and a bullseye.
 - Choose the number of columns, or leave it on Auto. Card styles such as Portrait line, Mini box and Photocard can go from one column to everyone in a single row.
 - Names in capitals, or exactly as you typed them.
-- Optional percentages, share chart and member positions.
+- Optional percentages, share chart and member positions. Seconds and percentages can have one or two decimals.
 - Save a bar style, theme, font and layout together as a look, and apply it in one click.
 
 **Video editor**
